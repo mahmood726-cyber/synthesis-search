@@ -35,7 +35,7 @@ Nothing in `allsearch/` changes between the freeze and the run.
 | Also | Included studies retrieved, with an exact interval. Studies cluster within topics, so the interval is optimistic |
 | Also | Widening: translated records up to the estimated search date, divided by original records |
 
-Proposed pass mark, to be confirmed or changed before the freeze: median share at least
+Proposed pass mark, to be agreed or changed before the freeze: median share at least
 0.99, no translated topic below 0.90, and at least 4 in 5 topics translated. Falling
 short is reported as falling short.
 
