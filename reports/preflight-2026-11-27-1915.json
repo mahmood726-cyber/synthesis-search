@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-11-27 19:15 UTC",
+  "query": "hypertension",
+  "results": [
+    {
+      "id": "pubmed",
+      "name": "PubMed (E-utilities)",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 732717,
+      "detail": "",
+      "seconds": 0.39,
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=hypertension&retmax=1&retmode=json&tool=allsearch-preflight"
+    },
+    {
+      "id": "ctgov",
+      "name": "ClinicalTrials.gov API v2",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 20356,
+      "detail": "",
+      "seconds": 0.19,
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=hypertension&pageSize=1&countTotal=true"
+    },
+    {
+      "id": "europepmc",
+      "name": "Europe PMC",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 1894581,
+      "detail": "",
+      "seconds": 1.6,
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=hypertension&format=json&pageSize=1"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex (no key)",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 3421528,
+      "detail": "",
+      "seconds": 0.57,
+      "url": "https://api.openalex.org/works?search=hypertension&per-page=1"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 351439,
+      "detail": "",
+      "seconds": 0.42,
+      "url": "https://api.crossref.org/works?query=hypertension&rows=1"
+    },
+    {
+      "id": "doaj",
+      "name": "DOAJ articles",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 126217,
+      "detail": "",
+      "seconds": 0.13,
+      "url": "https://doaj.org/api/search/articles/hypertension?pageSize=1"
+    },
+    {
+      "id": "semanticscholar",
+      "name": "Semantic Scholar (no key)",
+      "outcome": "rate_limited",
+      "http_status": 429,
+      "reported_count": null,
+      "detail": "HTTP 429",
+      "seconds": 0.2,
+      "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=hypertension&limit=1"
+    },
+    {
+      "id": "core",
+      "name": "CORE v3 (no key)",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 614942,
+      "detail": "",
+      "seconds": 36.18,
+      "url": "https://api.core.ac.uk/v3/search/works?q=hypertension&limit=1"
+    },
+    {
+      "id": "openfda",
+      "name": "openFDA drug labels",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 53589,
+      "detail": "",
+      "seconds": 1.27,
+      "url": "https://api.fda.gov/drug/label.json?search=hypertension&limit=1"
+    }
+  ]
+}

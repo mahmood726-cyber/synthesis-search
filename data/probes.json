@@ -1,0 +1,24 @@
+{
+  "query": "hypertension",
+  "note": "One request per source, documented routes only. The count is whatever that source reports; counts are not comparable between sources.",
+  "probes": [
+    {"id": "pubmed", "name": "PubMed (E-utilities)", "format": "json", "count_path": ["esearchresult", "count"],
+     "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term={q}&retmax=1&retmode=json&tool=allsearch-preflight"},
+    {"id": "ctgov", "name": "ClinicalTrials.gov API v2", "format": "json", "count_path": ["totalCount"],
+     "url": "https://clinicaltrials.gov/api/v2/studies?query.term={q}&pageSize=1&countTotal=true"},
+    {"id": "europepmc", "name": "Europe PMC", "format": "json", "count_path": ["hitCount"],
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={q}&format=json&pageSize=1"},
+    {"id": "openalex", "name": "OpenAlex (no key)", "format": "json", "count_path": ["meta", "count"],
+     "url": "https://api.openalex.org/works?search={q}&per-page=1"},
+    {"id": "crossref", "name": "Crossref", "format": "json", "count_path": ["message", "total-results"],
+     "url": "https://api.crossref.org/works?query={q}&rows=1"},
+    {"id": "doaj", "name": "DOAJ articles", "format": "json", "count_path": ["total"],
+     "url": "https://doaj.org/api/search/articles/{q}?pageSize=1"},
+    {"id": "semanticscholar", "name": "Semantic Scholar (no key)", "format": "json", "count_path": ["total"],
+     "url": "https://api.semanticscholar.org/graph/v1/paper/search?query={q}&limit=1"},
+    {"id": "core", "name": "CORE v3 (no key)", "format": "json", "count_path": ["totalHits"],
+     "url": "https://api.core.ac.uk/v3/search/works?q={q}&limit=1"},
+    {"id": "openfda", "name": "openFDA drug labels", "format": "json", "count_path": ["meta", "results", "total"],
+     "url": "https://api.fda.gov/drug/label.json?search={q}&limit=1"}
+  ]
+}
