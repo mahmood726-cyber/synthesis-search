@@ -1,8 +1,10 @@
 """Small PubMed E-utilities client. Fails closed and stays within a request budget.
 
 NCBI asks that jobs of more than 100 requests run at weekends or between 9 PM and
-5 AM US Eastern time, so the default budget is 100. No email address is sent.
+5 AM US Eastern time, so the default budget is 100 and the real client refuses to go
+past that at other times. No email address is sent.
 """
+import datetime as dt
 import json
 import time
 import urllib.error
@@ -13,6 +15,7 @@ import xml.etree.ElementTree as ET
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 TOOL = "allsearch"
 MAX_BYTES = 20_000_000
+PEAK_BUDGET = 100  # largest job NCBI accepts at any time of day
 
 
 class PubMedError(RuntimeError):
@@ -21,6 +24,26 @@ class PubMedError(RuntimeError):
 
 class BudgetExhausted(PubMedError):
     pass
+
+
+def _nth_sunday(year, month, nth):
+    first = dt.date(year, month, 1)
+    return first + dt.timedelta(days=(6 - first.weekday()) % 7 + 7 * (nth - 1))
+
+
+def off_peak(now):
+    """Is this aware datetime a weekend, or 9 PM-5 AM, in US Eastern time?"""
+    now = now.astimezone(dt.timezone.utc)
+    # Daylight time runs from 07:00 UTC, 2nd Sunday of March, to 06:00 UTC,
+    # 1st Sunday of November (written out: Windows ships no time zone database).
+    starts = dt.datetime.combine(_nth_sunday(now.year, 3, 2), dt.time(7), dt.timezone.utc)
+    ends = dt.datetime.combine(_nth_sunday(now.year, 11, 1), dt.time(6), dt.timezone.utc)
+    eastern = now - dt.timedelta(hours=4 if starts <= now < ends else 5)
+    return eastern.weekday() >= 5 or eastern.hour >= 21 or eastern.hour < 5
+
+
+def _utc_now():
+    return dt.datetime.now(dt.timezone.utc)
 
 
 def _http(endpoint, params, timeout=60):
@@ -32,16 +55,24 @@ def _http(endpoint, params, timeout=60):
 
 
 class PubMed:
-    def __init__(self, budget=100, delay=0.4, retries=3, transport=_http, sleep=time.sleep):
+    def __init__(self, budget=PEAK_BUDGET, delay=0.4, retries=3, transport=_http,
+                 sleep=time.sleep, clock=_utc_now, polite=None):
         self.budget, self.delay, self.retries = budget, delay, retries
-        self.transport, self.sleep = transport, sleep
+        self.transport, self.sleep, self.clock = transport, sleep, clock
+        self.polite = transport is _http if polite is None else polite
         self.used = 0
         self.warnings = {}
+        if self.polite and budget > PEAK_BUDGET and not off_peak(clock()):
+            raise PubMedError(
+                f"a job of more than {PEAK_BUDGET} requests is for weekends or 9 PM-5 AM "
+                "US Eastern time (NCBI policy); it is not off-peak now")
 
     def _call(self, endpoint, params):
         for attempt in range(self.retries):
             if self.used >= self.budget:
                 raise BudgetExhausted(f"request budget of {self.budget} used up")
+            if self.polite and self.used >= PEAK_BUDGET and not off_peak(self.clock()):
+                raise BudgetExhausted("off-peak hours ended during a large job")
             self.used += 1
             self.sleep(self.delay)
             try:
@@ -85,14 +116,14 @@ class PubMed:
         except (ValueError, KeyError, TypeError, IndexError) as error:
             raise PubMedError("PubMed database information was not readable") from error
 
-    def matching(self, query, pmids):
-        """Which of these PMIDs does the query retrieve?"""
+    def matching(self, query, pmids, size=200):
+        """Which of these PMIDs does the query retrieve? size PMIDs per request."""
         pmids = list(pmids)
         if not pmids:
             return set()
         found = set()
-        for start in range(0, len(pmids), 200):
-            chunk = pmids[start:start + 200]
+        for start in range(0, len(pmids), size):
+            chunk = pmids[start:start + size]
             uids = " OR ".join(f"{p}[uid]" for p in chunk)
             term = f"({uids})" if query is None else f"({query}) AND ({uids})"
             count, ids = self.search(term, retmax=len(chunk))
@@ -100,6 +131,20 @@ class PubMed:
                 raise PubMedError("PubMed returned an inconsistent PMID check")
             found |= set(ids)
         return found
+
+    def entry_date(self, pmid):
+        """The day a record entered PubMed, as YYYY/MM/DD."""
+        body = self._call("efetch.fcgi", {"id": pmid, "retmode": "xml"})
+        try:
+            for article in ET.fromstring(body).iter("PubmedArticle"):
+                if article.findtext("./MedlineCitation/PMID") != str(pmid):
+                    continue
+                date = article.find("./PubmedData/History/PubMedPubDate[@PubStatus='entrez']")
+                year, month, day = (int(date.findtext(k)) for k in ("Year", "Month", "Day"))
+                return dt.date(year, month, day).strftime("%Y/%m/%d")
+        except (ET.ParseError, AttributeError, TypeError, ValueError) as error:
+            raise PubMedError(f"no readable entry date for PMID {pmid}") from error
+        raise PubMedError(f"PubMed did not return PMID {pmid}")
 
     def describe(self, pmids):
         """{pmid: {title, year, mesh}} for the records PubMed returns."""

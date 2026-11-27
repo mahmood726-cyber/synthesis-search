@@ -30,6 +30,13 @@ Numbers per topic: `reports/benchmark-dev.json`.
 We have not compared these files with the published reviews, so we do not know whether
 the faults are in the reviews or arose when the benchmark was assembled.
 
+### Since this run
+
+Words with two wildcards, or a wildcard inside, are now translated, so 17 of 20
+strategies compile (CD008201 and CD012223 added). Neither has been run against PubMed,
+and the CD008201 query is about 24,700 characters, which PubMed has not yet been shown
+to accept. The figures above are unchanged and describe the earlier translator.
+
 ## What the X-ray found
 
 **A heading that returns nothing (CD010526).** Line 1 is `Dental cavity liners/`.

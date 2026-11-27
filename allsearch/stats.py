@@ -52,6 +52,12 @@ def digest(items):
     return hashlib.sha256("\n".join(sorted(map(str, items))).encode()).hexdigest()
 
 
+def spread(pmids, size):
+    """Up to size identifiers in a fixed pseudo-random order, the same every time."""
+    ranked = sorted(set(map(str, pmids)), key=lambda p: hashlib.sha256(p.encode()).hexdigest())
+    return ranked[:size]
+
+
 def hold_back(pmids, fraction):
     """Split known studies into (tuning, held_out), the same way every time."""
     if not 0 < fraction < 1:
@@ -60,6 +66,5 @@ def hold_back(pmids, fraction):
     count = round(len(unique) * fraction)
     if not 0 < count < len(unique):
         raise ValueError(f"{len(unique)} known studies are too few to hold back {fraction}")
-    ranked = sorted(unique, key=lambda p: hashlib.sha256(p.encode()).hexdigest())
-    held = set(ranked[:count])
+    held = set(spread(unique, count))
     return [p for p in unique if p not in held], [p for p in unique if p in held]

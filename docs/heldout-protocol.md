@@ -1,0 +1,61 @@
+# Held-out test of the translator: protocol
+
+Draft, written 2026-11-27 before any retrieval result on the development set and before
+the Testing topics were read. It becomes final when the translator commit is entered
+below. Changes after that are listed under Departures.
+
+## Question
+
+When AllSearch translates an Ovid MEDLINE strategy to PubMed, how much of the original
+search result does the translation still retrieve, on strategies it was not built on?
+
+## Material
+
+CLEF TAR 2019, Task 2, **Testing**, Intervention topics, at the same repository commit
+as the development set (`data/benchmark/clef2019-intervention-dev.json`). All eligible
+topics are used. A topic ID that also occurs in the development set is excluded and
+reported.
+
+## Freeze
+
+| Item | Value |
+|---|---|
+| Translator commit | not yet frozen |
+| Date frozen | |
+| Date run | |
+
+Nothing in `allsearch/` changes between the freeze and the run.
+
+## Outcomes
+
+| | Measure |
+|---|---|
+| Primary | For each translated topic, the share of original records still in PubMed that the translation retrieves. Reported as every topic's value, the median and the lowest |
+| Also | Topics translated, of all eligible. Pooled share of original records. The median again with untranslated topics counted as zero |
+| Also | Included studies retrieved, with an exact interval. Studies cluster within topics, so the interval is optimistic |
+| Also | Widening: translated records up to the estimated search date, divided by original records |
+
+Proposed pass mark, to be confirmed or changed before the freeze: median share at least
+0.99, no translated topic below 0.90, and at least 4 in 5 topics translated. Falling
+short is reported as falling short.
+
+## Rules
+
+1. One scored run. Later runs are labelled development, because the topics will have
+   been seen.
+2. If the run stops for a reason unrelated to translation (network, request limit, a
+   file the reader cannot open), the cause is fixed, recorded under Departures, and the
+   run resumed. Finished topics are not rerun.
+3. Every eligible topic is reported, including faulty strategy files.
+4. The run is made off-peak under NCBI policy.
+
+## Limits
+
+- Strategies come from one group of Cochrane reviews of about the same period.
+- Agreement with the original result is not accuracy against all relevant studies.
+- PubMed today differs from MEDLINE on Ovid at the time of the search.
+- The search date is estimated from the newest record in the original result.
+
+## Departures
+
+None.

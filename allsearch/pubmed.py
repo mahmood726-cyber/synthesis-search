@@ -5,6 +5,7 @@ lose records. Inside the wanted part of a search it widens; inside a NOT it
 narrows the exclusion. Every departure is recorded as a note.
 """
 import itertools
+import math
 import re
 from dataclasses import dataclass
 
@@ -13,6 +14,7 @@ from . import ovid
 ALL = object()   # "cannot express; treat as everything" (wanted side)
 NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
+MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
 SUBHEADINGS = {
@@ -227,6 +229,14 @@ class Compiler:
             return self.wildcard(word, tag, wanted, line, soft)
         match = re.fullmatch(r"(.*?)[*$](\d*)", word)
         if not match:
+            inner = re.fullmatch(r"([A-Za-z0-9]{2,})[*$]([A-Za-z0-9]{2,})", word)
+            if inner and wanted:
+                head, tail = inner.groups()
+                self.note(line, "may differ",
+                          f"{word}: wildcard inside a word searched as {head}{tail}, "
+                          f"or {head} and {tail}")
+                self.variants.add((head + tail).lower())
+                return f"({head}{tail}[{tag}] OR ({head}[{tag}] AND {tail}[{tag}]))"
             if re.search(r"[*$]", word):
                 return self.give_up(word, line, soft, failed, "wildcard inside a word")
             return f"{word}[{tag}]"
@@ -255,18 +265,35 @@ class Compiler:
         marks = list(re.finditer(r"[?#]", word))
         first = marks[0]
         prefix, rest = word[:first.start()], word[first.end():].rstrip("*$")
-        if len(marks) == 1 and len(rest) >= 3:
-            letters = "abcdefghijklmnopqrstuvwxyz"
-            options = (["", "-"] if first.group() == "?" else ["-"]) + list(letters)
-            truncated = word[-1] in "*$"
-            variants = [prefix + c + rest + ("*" if truncated else "") for c in options]
-            self.note(line, "may differ", f"{word} spelled out as {len(variants)} variants")
-            self.variants.update(v.lower() for v in variants)
-            return _join("OR", [f"{v}[{tag}]" for v in variants])
+        if len(marks) > 1 or len(rest) >= 3:
+            variants = self.spellings(word)
+            if variants:
+                self.note(line, "may differ", f"{word} spelled out as {len(variants)} variants")
+                self.variants.update(v.lower() for v in variants)
+                return _join("OR", [f"{v}[{tag}]" for v in variants])
         if len(prefix) >= MIN_STEM:
             self.note(line, "may add records", f"{word} widened to {prefix}*")
             return f"{prefix}*[{tag}]"
         return self.give_up(word, line, soft, failed, "wildcard cannot be expressed")
+
+    @staticmethod
+    def spellings(word):
+        """Every spelling of a word with '?' or '#', or None if that is not possible."""
+        core = word.rstrip("*$")
+        truncated = core != word
+        if re.search(r"[*$]", core):
+            return None
+        letters = list("abcdefghijklmnopqrstuvwxyz")
+        choices = {"?": ["", "-"] + letters, "#": ["-"] + letters}
+        pieces = [choices.get(p, [p]) for p in re.split(r"([?#])", core)]
+        if math.prod(len(p) for p in pieces) > MAX_VARIANTS:
+            return None
+        words = list(dict.fromkeys("".join(c) for c in itertools.product(*pieces)))
+        if truncated:
+            if min(len(w) for w in words) < MIN_STEM:
+                return None
+            words = [w + "*" for w in words]
+        return words
 
     def adjacent(self, node, wanted, line):
         choices = [self._plain_words(p) for p in node.parts]

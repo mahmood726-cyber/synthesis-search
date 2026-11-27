@@ -174,7 +174,7 @@ This order replaces the sequence of the table further down.
 
 | Order | Build | Gate | Status |
 |---|---|---|---|
-| 1 | Retrieval of the original result set on every translated topic; wildcards; per-line losses | Freeze the translator, then score the unread Testing topics once | Next |
+| 1 | Retrieval of the original result set on every translated topic; wildcards; per-line losses | Freeze the translator, then score the unread Testing topics once ([protocol](heldout-protocol.md)) | Tool and wildcards built; not yet run |
 | 2 | Held-back known studies, exact intervals, run receipt, run comparison | A saved run can be audited and compared | Built, PubMed |
 | 3 | Seeded-error test set, then an audit of published strategies | Checker sensitivity and false alarms published | Not started |
 | 4 | Repair suggestions: headings, variants, truncation, restrictive blocks | Each shows gains and losses; nothing applied automatically | Not started |

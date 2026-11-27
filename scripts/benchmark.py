@@ -67,6 +67,14 @@ def _git(repo, *args):
     return done.stdout.decode("utf-8", "replace")
 
 
+def original_results(repo, commit, split=SPLIT):
+    """{topic: [PMIDs the original search retrieved]}, read at a fixed commit."""
+    paths = _git(repo, "ls-tree", "-r", "--name-only", commit, split).splitlines()
+    topics = [parse_topic(_git(repo, "cat-file", "blob", f"{commit}:{p}"))
+              for p in sorted(paths) if "/topics/" in p]
+    return {t["id"]: list(dict.fromkeys(t["pids"])) for t in topics}
+
+
 def build(repo):
     commit = _git(repo, "rev-parse", "HEAD").strip()
     paths = _git(repo, "ls-tree", "-r", "--name-only", "HEAD", SPLIT).splitlines()

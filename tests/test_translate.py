@@ -84,7 +84,7 @@ def test_unknown_limit_widens_and_says_so():
     ("Wounds and Injuries/", []),           # heading split by 'and'
     ("aaaa.ti. bbbb.ti.", []),
     ("Veins/zz", []),
-    ("ND*YAG.tw.", []),
+    ("a*YAG.tw.", []),                      # one letter before an inner wildcard
     ("ab*.tw.", []),                        # stem too short
 ])
 def test_fails_closed(text, earlier):
@@ -160,8 +160,8 @@ def test_every_development_topic_translates_or_says_why():
             assert query.count("(") == query.count(")")
             assert "$" not in query and "?" not in query and "#" not in query
             translated.append(name)
-    assert refused == ["CD007868", "CD008201", "CD012223", "CD012521", "CD012930"]
-    assert len(translated) == 15
+    assert refused == ["CD007868", "CD012521", "CD012930"]  # faults in the files
+    assert len(translated) == 17
 
 
 # ---- lint ------------------------------------------------------------

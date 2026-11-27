@@ -34,7 +34,8 @@ count for every line.
 
 `--detail` measures what each part of an OR block contributes; it uses two requests per
 part. Runs stop at 100 PubMed requests (`--budget`) and then say the report is
-incomplete. Your strategy is sent to NCBI to be run. No email address is sent.
+incomplete. Jobs over 100 requests are refused outside weekends and 9 PM-5 AM US
+Eastern time, following NCBI policy. Your strategy is sent to NCBI to be run. No email address is sent.
 
 ## What exists
 
@@ -46,6 +47,7 @@ incomplete. Your strategy is sent to NCBI to be run. No email address is sent.
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
 | `reports/` | Dated preflight results |
 | `scripts/benchmark.py` | Freezes and scores a development benchmark |
+| `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
 | `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 
