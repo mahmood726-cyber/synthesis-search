@@ -1,0 +1,137 @@
+"""Render an X-ray as one self-contained HTML page (no scripts, no outside files)."""
+from html import escape
+
+CSS = """
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mut:#5b6775;--line:#dde2e8;
+--good:#0f7a4f;--bad:#b3261e;--warn:#8a5a00;--accent:#2357c6}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#19212a;--ink:#e7ecf2;
+--mut:#9aa7b5;--line:#2b3641;--good:#4cc38a;--bad:#ff8a80;--warn:#e5b454;--accent:#8ab0ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:32px 0 10px}
+p{margin:6px 0}.mut{color:var(--mut)}a{color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:1.7rem;line-height:1.2}.card{margin-bottom:10px}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.tag{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 9px;
+font-size:.8rem;margin:2px 4px 2px 0}
+code{font:12.5px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}summary{cursor:pointer;font-weight:600}
+"""
+
+
+def _link(pmid):
+    p = escape(str(pmid))
+    return f'<a href="https://pubmed.ncbi.nlm.nih.gov/{p}/" rel="noopener">PMID {p}</a>'
+
+
+def _short(text, limit=220):
+    return escape(text if len(text) <= limit else text[:limit] + " …")
+
+
+def render(r):
+    known = r["known"]
+    recall = known["recall"]
+    out = ["<!doctype html><html lang='en'><head><meta charset='utf-8'>",
+           "<meta name='viewport' content='width=device-width,initial-scale=1'>",
+           "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
+           "style-src 'unsafe-inline'\">",
+           f"<title>Search X-ray: {escape(r['title'])}</title><style>{CSS}</style></head><body><main>",
+           f"<p class='mut'>Search X-ray · {escape(r['source'])} · {escape(r['run_at'])}</p>",
+           f"<h1>{escape(r['title'])}</h1>"]
+    if r["status"] != "complete":
+        out.append(f"<p class='card bad'><b>Incomplete report.</b> {escape(r['incomplete_reason'])}"
+                   "</p>")
+    tone = "mut" if recall is None else "good" if recall == 1 else "bad"
+    shown = "no known studies" if recall is None else f"{len(known['found'])} of {known['in_pubmed']}"
+    errors = sum(f["level"] == "error" for f in r["lint"])
+    out.append(
+        "<div class='tiles'>"
+        f"<div class='tile'><span class='mut'>Records to screen</span><b>{r['records']:,}</b></div>"
+        f"<div class='tile'><span class='mut'>Known studies found</span><b class='{tone}'>{shown}</b></div>"
+        f"<div class='tile'><span class='mut'>Known studies missed</span><b>{known['in_pubmed'] - len(known['found'])}</b></div>"
+        f"<div class='tile'><span class='mut'>Strategy faults</span><b>{errors} errors, "
+        f"{len(r['lint']) - errors} warnings</b></div></div>")
+    out.append("<p class='mut'>Finding every known study does not show the search is complete: "
+               "studies nobody knows about, and studies outside PubMed, are not counted.</p>")
+    if known["not_in_pubmed"]:
+        out.append("<p class='warn'>Not found in PubMed at all: "
+                   + ", ".join(_link(p) for p in known["not_in_pubmed"]) + "</p>")
+
+    if r.get("unrecognised"):
+        out.append("<h2>Terms PubMed does not recognise</h2><div class='card'>"
+                   "<p>These add nothing as written. Check the spelling or the current subject "
+                   "heading.</p>" + "".join(
+                       f"<span class='tag warn'><code>{escape(v)}</code></span>"
+                       for v in r["unrecognised"]) + "</div>")
+
+    out.append("<h2>Why studies were missed</h2>")
+    if not r["missed"]:
+        out.append("<p class='card'>No known study in PubMed was missed.</p>")
+    texts = {b["line"]: b for b in r["blocks"]}
+    for study in r["missed"]:
+        out.append(f"<div class='card'><b>{escape(study['title']) or 'Title unavailable'}</b>"
+                   f"<p class='mut'>{escape(study['year'])} · {_link(study['pmid'])}</p>")
+        if not study["blocked_by"]:
+            out.append("<p class='warn'>No single condition explains this miss.</p>")
+        for number in study["blocked_by"]:
+            block = texts[number]
+            verb = "Does not match" if block["wanted"] else "Removed by the exclusion in"
+            out.append(f"<p><span class='tag bad'>{verb} line {number}</span> "
+                       f"<code>{_short(block['text'])}</code></p>")
+        if study["mesh"]:
+            out.append("<p class='mut'>Indexed as: "
+                       + "".join(f"<span class='tag'>{escape(m)}</span>" for m in study["mesh"])
+                       + "</p>")
+        out.append("</div>")
+
+    out.append("<h2>What a record has to satisfy</h2>")
+    for block in r["blocks"]:
+        kind = "Must match" if block["wanted"] else "Excluded"
+        lost = (f"<span class='tag bad'>stops {len(block['blocks'])} known</span>"
+                if block["blocks"] else "")
+        out.append(f"<div class='card'><b>{kind}: line {block['line']}</b> {lost}"
+                   f"<p><code>{_short(block['text'])}</code></p>")
+        if block["operands"]:
+            out.append("<div class='scroll'><table><tr><th>Part</th><th>Terms</th>"
+                       "<th class='n'>Records only it adds</th>"
+                       "<th class='n'>Known studies only it finds</th></tr>")
+            for op in sorted(block["operands"],
+                             key=lambda o: (-len(o["known_only"]), -o["records_only"])):
+                out.append(f"<tr><td>line {op['line']}</td><td><code>{_short(op['text'], 140)}</code>"
+                           f"</td><td class='n'>{op['records_only']:,}</td>"
+                           f"<td class='n'>{len(op['known_only'])}</td></tr>")
+            out.append("</table></div><p class='mut'>A part that finds no known study can still be "
+                       "the only route to an unknown one. Do not delete terms on this table alone.</p>")
+        out.append("</div>")
+
+    out.append("<h2>Strategy faults</h2>")
+    if not r["lint"]:
+        out.append("<p class='card'>No faults detected by the automatic checks.</p>")
+    else:
+        out.append("<div class='card'>" + "".join(
+            f"<p><span class='tag {'bad' if f['level'] == 'error' else 'warn'}'>"
+            f"{escape(f['level'])}</span> line {f['line']}: {escape(f['message'])}</p>"
+            for f in r["lint"]) + "</div>")
+
+    out.append("<h2>How the search was translated</h2>")
+    out.append(f"<details class='card'><summary>{len(r['notes'])} places where PubMed differs"
+               "</summary>" + "".join(
+                   f"<p>line {n['line']} · <b>{escape(n['effect'])}</b> · {escape(n['text'])}</p>"
+                   for n in r["notes"]) + "</details>")
+    if r["pubmed_warnings"]:
+        out.append(f"<details class='card'><summary>{len(r['pubmed_warnings'])} messages from PubMed"
+                   "</summary>" + "".join(
+                       f"<p>{escape(w['kind'])}: <code>{escape(str(w['value']))}</code></p>"
+                       for w in r["pubmed_warnings"]) + "</details>")
+    out.append("<details class='card'><summary>Original strategy</summary><ol>" + "".join(
+        f"<li><code>{escape(line)}</code></li>" for line in r["strategy"]) + "</ol></details>")
+    out.append(f"<details class='card'><summary>Exact PubMed query</summary><p><code>"
+               f"{escape(r['query'])}</code></p></details>")
+    out.append(f"<p class='mut'>{r['requests']} requests to PubMed. Source: National Library of "
+               "Medicine. Results change as PubMed is updated.</p></main></body></html>")
+    return "".join(out)

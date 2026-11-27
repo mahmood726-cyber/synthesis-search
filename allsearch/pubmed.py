@@ -1,0 +1,322 @@
+"""Compile a parsed strategy into a PubMed query.
+
+Rule: when PubMed cannot express something exactly, the translation should not
+lose records. Inside the wanted part of a search it widens; inside a NOT it
+narrows the exclusion. Every departure is recorded as a note.
+"""
+import itertools
+import re
+from dataclasses import dataclass
+
+from . import ovid
+
+ALL = object()   # "cannot express; treat as everything" (wanted side)
+NONE = object()  # "cannot express; treat as nothing" (excluded side)
+MIN_STEM = 4     # PubMed needs four characters before '*'
+STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
+             "of", "on", "or", "the", "to", "with"}
+SUBHEADINGS = {
+    "ab": "abnormalities", "ad": "administration and dosage", "ae": "adverse effects",
+    "ag": "agonists", "ai": "antagonists and inhibitors", "an": "analysis", "bl": "blood",
+    "ci": "chemically induced", "co": "complications", "de": "drug effects",
+    "df": "deficiency", "dg": "diagnostic imaging", "dh": "diet therapy", "di": "diagnosis",
+    "dt": "drug therapy", "ec": "economics", "ed": "education", "en": "enzymology",
+    "ep": "epidemiology", "et": "etiology", "ge": "genetics", "hi": "history",
+    "im": "immunology", "me": "metabolism", "mi": "microbiology", "mo": "mortality",
+    "mt": "methods", "nu": "nursing", "pa": "pathology", "pc": "prevention and control",
+    "pd": "pharmacology", "ph": "physiology", "pk": "pharmacokinetics",
+    "pp": "physiopathology", "px": "psychology", "rh": "rehabilitation",
+    "rt": "radiotherapy", "su": "surgery", "th": "therapy", "to": "toxicity",
+    "tu": "therapeutic use", "ur": "urine", "ve": "veterinary", "vi": "virology"}
+
+
+class Untranslatable(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Note:
+    line: int
+    effect: str  # "may add records" | "may differ" | "exclusion narrowed"
+    text: str
+
+
+def _clean(text):
+    return re.sub(r'[\[\]"]', " ", text).strip()
+
+
+def _join(op, parts):
+    return parts[0] if len(parts) == 1 else "(" + f" {op} ".join(parts) + ")"
+
+
+class Compiler:
+    def __init__(self, lines):
+        self.lines = {line.number: line for line in lines}
+        self.notes = {}
+        self.variants = set()  # spellings we generated; PubMed need not know them
+        self._cache = {}
+
+    def note(self, line, effect, text):
+        self.notes[Note(line, effect, text)] = None
+
+    def query(self, node=None, line=None, wanted=True):
+        """PubMed text for a line number or a node. Fails if nothing remains."""
+        if node is None:
+            line = line or max(self.lines)
+            node = ovid.Ref(line)
+        result = self.compile(node, wanted, line or 0)
+        if result is ALL or result is NONE:
+            raise Untranslatable(f"line {line}: nothing in it can be expressed in PubMed")
+        return result
+
+    def compile(self, node, wanted, line):
+        if isinstance(node, ovid.Ref):
+            key = (node.line, wanted)
+            if key not in self._cache:
+                target = self.lines[node.line]
+                if target.error:
+                    raise Untranslatable(f"line {node.line}: {target.error}")
+                self._cache[key] = self.compile(target.node, wanted, node.line)
+            return self._cache[key]
+        if isinstance(node, ovid.Bool):
+            parts = [self.compile(p, wanted, line) for p in node.parts]
+            return self.boolean(node.op, parts, line)
+        if isinstance(node, ovid.Not):
+            keep = self.compile(node.keep, wanted, line)
+            drop = self.compile(node.drop, not wanted, line)
+            if drop is NONE:
+                return keep
+            if drop is ALL:
+                return NONE
+            if keep is NONE:
+                return NONE
+            return f"({'all[sb]' if keep is ALL else keep} NOT {drop})"
+        if isinstance(node, ovid.Term):
+            return self.term(node, wanted, line)
+        if isinstance(node, ovid.Heading):
+            return self.heading(node, wanted, line)
+        if isinstance(node, ovid.Adj):
+            return self.adjacent(node, wanted, line)
+        if isinstance(node, ovid.Dates):
+            if node.field == "ed":
+                return self.entry_date(node.start, node.end, wanted, line)
+            return f'("{node.start}"[dp] : "{node.end}"[dp])'
+        if isinstance(node, ovid.UnsupportedLimit):
+            child = self.compile(node.child, wanted, line)
+            effect = "may add records" if wanted else "exclusion narrowed"
+            self.note(line, effect, f"limit not translated: {node.text}")
+            return child if wanted else NONE
+        raise Untranslatable(f"line {line}: unknown node {type(node).__name__}")
+
+    def entry_date(self, start, end, wanted, line):
+        """Ovid's entry date matched neither PubMed date alone, so use both safely."""
+        ranges = [f'("{start}"[{tag}] : "{end}"[{tag}])' for tag in ("edat", "dcom")]
+        if wanted:
+            self.note(line, "may add records",
+                      "Ovid entry date searched as PubMed entry date OR completion date")
+            return _join("OR", ranges)
+        self.note(line, "exclusion narrowed",
+                  "excluded entry date required on both PubMed entry and completion date")
+        return _join("AND", ranges)
+
+    def boolean(self, op, parts, line):
+        absorbing, neutral = (ALL, NONE) if op == "or" else (NONE, ALL)
+        if any(p is absorbing for p in parts):
+            return absorbing
+        kept = list(dict.fromkeys(p for p in parts if p is not neutral))
+        if not kept:
+            return neutral
+        if len(kept) < len([p for p in parts]) and any(p is neutral for p in parts):
+            self.note(line, "may add records" if neutral is ALL else "exclusion narrowed",
+                      f"a part of this {op.upper()} could not be expressed and was left out")
+        return _join(op.upper(), kept)
+
+    def heading(self, node, wanted, line):
+        tag = "majr" if node.major else "mh"
+        if not node.explode:
+            tag += ":noexp"
+        name = _clean(node.name)
+        if not node.subheadings:
+            if wanted and node.explode and not node.major:
+                # Without drugs indexed by their action, translated drug-class
+                # headings lost records the original searches had retrieved.
+                action = f'"{name}"[pa]'
+                self.note(line, "may add records",
+                          f"exp {name}/ also searched as a pharmacological action [pa]")
+                return f'("{name}"[{tag}] OR {action})'
+            return f'"{name}"[{tag}]'
+        unknown = [s for s in node.subheadings if s not in SUBHEADINGS]
+        if unknown:
+            raise Untranslatable(f"line {line}: unknown subheading code {unknown}")
+        return _join("OR", [f'"{name}/{SUBHEADINGS[s]}"[{tag}]' for s in node.subheadings])
+
+    # ---- free text -----------------------------------------------------
+
+    def term(self, node, wanted, line):
+        fields = set(node.fields) or {"mp"}
+        text = _clean(node.text)
+        if fields <= {"pt"}:
+            return f'"{text}"[pt]'
+        if fields <= {"sh"}:
+            return f'"{text}"[mh:noexp]'
+        if fields <= {"fs"}:
+            name = SUBHEADINGS.get(text.lower(), text if len(text) > 2 else None)
+            if not name:
+                raise Untranslatable(f"line {line}: unknown subheading code {text!r}")
+            return f'"{name}"[sh]'
+        if fields <= {"ed"}:
+            year = re.fullmatch(r"(\d{4})[*$]?", text)
+            if not year:
+                raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
+            return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
+                                   wanted, line)
+        if fields & {"pt", "sh", "fs", "ed"}:
+            raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
+        if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
+            # Title plus keywords: search each, never widen to the abstract.
+            parts = [self.term(ovid.Term(node.text, (f,)), wanted, line)
+                     for f in ("ti", "kf")]
+            return self.boolean("or", parts, line)
+        tag = self.tag(fields, wanted, line)
+        if tag is None:
+            return NONE
+        words = text.split()
+        if len(words) == 1:
+            return self.word(words[0], tag, wanted, line)
+        has_wildcard = bool(re.search(r"[*$?#]", text))
+        if not wanted:
+            if re.search(r"[?#]", text) or not self._stems_ok(words):
+                self.note(line, "exclusion narrowed", f"excluded phrase left out: {text}")
+                return NONE
+            self.note(line, "exclusion narrowed", f"excluded phrase searched exactly: {text}")
+            return f'"{text.replace("$", "*")}"[{tag}]'
+        if not has_wildcard and tag in ("ti", "tiab"):
+            self.note(line, "may add records", f"phrase searched as adjacent words, any order: {text}")
+            return f'"{text}"[{tag}:~0]'
+        self.note(line, "may add records", f"phrase searched as separate words joined by AND: {text}")
+        parts = [self.word(w, tag, True, line, soft=True) for w in words
+                 if w.lower() not in STOPWORDS]
+        return self.boolean("and", parts or [ALL], line)
+
+    def tag(self, fields, wanted, line):
+        if fields == {"ti"}:
+            return "ti"
+        if not wanted:
+            # Every other PubMed field is at least as wide as the Ovid one, so
+            # excluding on it could remove records the original keeps.
+            self.note(line, "exclusion narrowed", "excluded term in a wider PubMed field left out")
+            return None
+        if fields & {"mp", "af"}:
+            self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]")
+            return "all"
+        if fields <= {"kw", "kf"}:
+            self.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]")
+            return "ot"
+        self.note(line, "may add records", "title/abstract/keyword fields searched in PubMed [tiab]")
+        return "tiab"
+
+    @staticmethod
+    def _stems_ok(words):
+        return all(len(w.rstrip("*$0123456789")) >= MIN_STEM
+                   for w in words if re.search(r"[*$]", w))
+
+    def word(self, word, tag, wanted, line, soft=False):
+        """One word, possibly with Ovid wildcards. soft: failure may be dropped."""
+        failed = ALL if wanted else NONE
+        if "?" in word or "#" in word:
+            return self.wildcard(word, tag, wanted, line, soft)
+        match = re.fullmatch(r"(.*?)[*$](\d*)", word)
+        if not match:
+            if re.search(r"[*$]", word):
+                return self.give_up(word, line, soft, failed, "wildcard inside a word")
+            return f"{word}[{tag}]"
+        stem, limit = match.groups()
+        if len(stem) < MIN_STEM:
+            return self.give_up(word, line, soft, failed,
+                                f"fewer than {MIN_STEM} letters before the wildcard")
+        if limit:
+            if not wanted:
+                return NONE
+            self.note(line, "may add records", f"limited truncation widened: {word}")
+        return f"{stem}*[{tag}]"
+
+    def give_up(self, word, line, soft, failed, reason):
+        if soft or failed is NONE:
+            effect = "may add records" if failed is ALL else "exclusion narrowed"
+            self.note(line, effect, f"{word} left out: {reason}")
+            return failed
+        raise Untranslatable(f"line {line}: {word!r}: {reason}")
+
+    def wildcard(self, word, tag, wanted, line, soft):
+        """Ovid '?' (zero or one character) and '#' (exactly one)."""
+        failed = ALL if wanted else NONE
+        if not wanted:
+            return self.give_up(word, line, soft, NONE, "wildcard in an excluded term")
+        marks = list(re.finditer(r"[?#]", word))
+        first = marks[0]
+        prefix, rest = word[:first.start()], word[first.end():].rstrip("*$")
+        if len(marks) == 1 and len(rest) >= 3:
+            letters = "abcdefghijklmnopqrstuvwxyz"
+            options = (["", "-"] if first.group() == "?" else ["-"]) + list(letters)
+            truncated = word[-1] in "*$"
+            variants = [prefix + c + rest + ("*" if truncated else "") for c in options]
+            self.note(line, "may differ", f"{word} spelled out as {len(variants)} variants")
+            self.variants.update(v.lower() for v in variants)
+            return _join("OR", [f"{v}[{tag}]" for v in variants])
+        if len(prefix) >= MIN_STEM:
+            self.note(line, "may add records", f"{word} widened to {prefix}*")
+            return f"{prefix}*[{tag}]"
+        return self.give_up(word, line, soft, failed, "wildcard cannot be expressed")
+
+    def adjacent(self, node, wanted, line):
+        choices = [self._plain_words(p) for p in node.parts]
+        fields = [self._fields(p) for p in node.parts]
+        plain = all(choices) and len({frozenset(f) for f in fields}) == 1
+        tag = None
+        if plain and fields[0] and not fields[0] & {"mp", "af"}:
+            tag = "ti" if fields[0] == {"ti"} else "tiab" if fields[0] & {"ab", "tw", "ti"} else None
+        if not wanted:
+            if tag == "ti" and node.distance == 1:
+                phrases = [f'"{" ".join(c)}"[ti]' for c in itertools.product(*choices)]
+                self.note(line, "exclusion narrowed", "excluded adjacency searched as exact phrase")
+                return _join("OR", phrases)
+            self.note(line, "exclusion narrowed", "excluded adjacency left out")
+            return NONE
+        combos = 1
+        for choice in choices:
+            combos *= len(choice) if choice else 0
+        if tag and 0 < combos <= 25:
+            gap = node.distance - 1
+            self.note(line, "may add records", f"adj{node.distance} searched as proximity ~{gap}")
+            return _join("OR", [f'"{" ".join(c)}"[{tag}:~{gap}]'
+                                for c in itertools.product(*choices)])
+        self.note(line, "may add records", f"adj{node.distance} widened to AND")
+        parts = []
+        for part in node.parts:
+            try:
+                parts.append(self.compile(part, True, line))
+            except Untranslatable as error:
+                self.note(line, "may add records", f"part of an adjacency left out ({error})")
+                parts.append(ALL)
+        return self.boolean("and", parts, line)
+
+    @staticmethod
+    def _plain_words(node):
+        """Single words without wildcards, or None."""
+        items = node.parts if isinstance(node, ovid.Bool) and node.op == "or" else (node,)
+        if all(isinstance(i, ovid.Term) and re.fullmatch(r"[A-Za-z0-9\-']+", i.text)
+               for i in items):
+            return [i.text for i in items]
+        return None
+
+    @staticmethod
+    def _fields(node):
+        items = node.parts if isinstance(node, ovid.Bool) else (node,)
+        return set().union(*(set(getattr(i, "fields", ())) for i in items))
+
+
+def translate(lines, final=None):
+    """Return (query, notes) for a list of strategy line strings."""
+    compiler = Compiler(ovid.parse(lines))
+    query = compiler.query(line=final)
+    return query, list(compiler.notes)

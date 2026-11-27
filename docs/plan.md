@@ -1,6 +1,7 @@
 # AllSearch (working name): project plan
 
-Draft 1, 2026-11-27. Planning only. Nothing is built.
+Draft 2, 2026-11-27. The direction is set out in [vision.md](vision.md): a search that can
+be tested. First results: [xray-first-results.md](xray-first-results.md).
 
 ## 1. Goal
 
@@ -171,7 +172,7 @@ Durations are rough estimates for one person with AI agents. Gates matter more t
 | Phase | Content | Gate to pass | Estimate |
 |---|---|---|---|
 | 0. Access and benchmark | Verify terms; send permission requests; ICTRP institutional request; build benchmark; competitor review; preflight script | Source register complete; targets frozen | 2-3 weeks, replies may take months |
-| 1. Honest core | PubMed, ClinicalTrials.gov, Europe PMC, OpenAlex live; ICTRP import; query builder; receipt; basic interface; RIS/CSV export | Counts match native interfaces; nothing silently capped | 4-6 weeks |
+| 1. Honest core (translator and X-ray for PubMed built) | PubMed, ClinicalTrials.gov, Europe PMC, OpenAlex live; ICTRP import; query builder; receipt; basic interface; RIS/CSV export | Counts match native interfaces; nothing silently capped | 4-6 weeks |
 | 2. Studies | De-duplication, study linking, study cards, PRISMA outputs | De-duplication and linking targets met | 4-6 weeks |
 | 3. Reach | SciELO, J-STAGE, ISRCTN, CTIS, DOAJ, Crossref, preprints; regional importers; multilingual terms | Each connector passes its contract; added unique yield reported | 6-8 weeks |
 | 4. Power | Local index, semantic layer, ranking | Recall rises on held-out benchmark | 8 weeks or more |

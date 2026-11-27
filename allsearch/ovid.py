@@ -1,0 +1,296 @@
+"""Parse Ovid MEDLINE style search strategies into a query tree.
+
+Anything the parser does not understand raises StrategyError for that line. It
+never guesses: a silently misread line would corrupt every count that follows.
+"""
+import re
+from dataclasses import dataclass, field
+
+FIELDS = "ti|ab|tw|mp|pt|fs|sh|af|kw|kf|ed"
+SUFFIX = rf"\.(?:{FIELDS})(?:,\s*(?:{FIELDS})(?![a-z]))*,?\.?(?=\s|\)|\(|$)"
+TOKEN = re.compile(
+    rf"""\s*(?:
+    (?P<suffix>{SUFFIX}) |
+    (?P<quoted>"[^"]*") |
+    (?P<slash>/(?:(?P<sub>[a-z]{{2}}(?:,[a-z]{{2}})*)(?![a-z]))?(?:\s*\[[^\]]*\])?) |
+    (?P<open>\() | (?P<close>\)) |
+    (?P<word>(?:(?!{SUFFIX})[^\s()"/])+)
+    )""", re.X)
+BOOLEAN = ("and", "or", "not")
+ADJ = re.compile(r"adj(\d*)$", re.I)
+
+
+class StrategyError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class Term:
+    text: str
+    fields: tuple = ()
+
+
+@dataclass(frozen=True)
+class Heading:
+    name: str
+    explode: bool = False
+    major: bool = False
+    subheadings: tuple = ()
+
+
+@dataclass(frozen=True)
+class Ref:
+    line: int
+
+
+@dataclass(frozen=True)
+class Bool:
+    op: str  # "and" | "or"
+    parts: tuple
+
+
+@dataclass(frozen=True)
+class Not:
+    keep: object
+    drop: object
+
+
+@dataclass(frozen=True)
+class Adj:
+    distance: int
+    parts: tuple
+
+
+@dataclass(frozen=True)
+class Dates:
+    field: str  # "ed" or "yr"
+    start: str  # YYYY/MM/DD
+    end: str
+
+
+@dataclass(frozen=True)
+class UnsupportedLimit:
+    child: object
+    text: str
+
+
+@dataclass
+class Line:
+    number: int
+    text: str
+    node: object = None
+    error: str = ""
+    notes: list = field(default_factory=list)
+
+
+def _tokens(text):
+    position, out = 0, []
+    text = text.rstrip()
+    while position < len(text):
+        match = TOKEN.match(text, position)
+        if not match or match.end() == position:
+            raise StrategyError(f"cannot read from: {text[position:position + 30]!r}")
+        kind = match.lastgroup if match.lastgroup != "sub" else "slash"
+        value = match.group(kind)
+        extra = match.group("sub") if kind == "slash" else None
+        out.append((kind, value, extra))
+        position = match.end()
+    return out
+
+
+def _operator(token):
+    if token is None or token[0] != "word":
+        return None
+    word = token[1].lower()
+    if word in BOOLEAN:
+        return word
+    return "adj" if ADJ.match(word) else None
+
+
+class _Parser:
+    def __init__(self, tokens, number):
+        self.tokens, self.i, self.number = tokens, 0, number
+
+    def peek(self):
+        return self.tokens[self.i] if self.i < len(self.tokens) else None
+
+    def take(self):
+        token = self.peek()
+        self.i += 1
+        return token
+
+    def expression(self):
+        parts, operators = [self.adjacency()], []
+        while _operator(self.peek()) in BOOLEAN:
+            operators.append(_operator(self.take()))
+            parts.append(self.adjacency())
+        if not operators:
+            return parts[0]
+        if "or" in operators and set(operators) != {"or"}:
+            raise StrategyError("mixes OR with AND/NOT without brackets: order is ambiguous")
+        if set(operators) == {"or"}:
+            return Bool("or", tuple(parts))
+        node = parts[0]
+        for op, part in zip(operators, parts[1:]):
+            if op == "not":
+                node = Not(node, part)
+            elif isinstance(node, Bool) and node.op == "and":
+                node = Bool("and", node.parts + (part,))
+            else:
+                node = Bool("and", (node, part))
+        return node
+
+    def adjacency(self):
+        parts, distance = [self.operand()], 0
+        while _operator(self.peek()) == "adj":
+            size = ADJ.match(self.take()[1]).group(1)
+            distance = max(distance, int(size or 1))
+            parts.append(self.operand())
+        if len(parts) == 1:
+            return parts[0]
+        node = Adj(distance, tuple(parts))
+        last = parts[-1]
+        if isinstance(last, Term) and last.fields and all(
+                not getattr(p, "fields", ()) for p in parts[:-1]):
+            node = _apply_fields(node, last.fields)
+        return node
+
+    def operand(self):
+        token = self.peek()
+        if token is None:
+            raise StrategyError("line ends where a term was expected")
+        if token[0] == "open":
+            self.take()
+            node = self.expression()
+            closing = self.take()
+            if closing is None or closing[0] != "close":
+                raise StrategyError("bracket is not closed")
+            return self.suffixed(node)
+        words, quoted = [], False
+        while (token := self.peek()) and token[0] in ("word", "quoted") and not _operator(token):
+            quoted |= token[0] == "quoted"
+            words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
+            self.take()
+        if not words:
+            raise StrategyError(f"expected a term, found {token[1] if token else 'nothing'!r}")
+        if self.peek() and self.peek()[0] == "slash":
+            return self.heading(words, self.take()[2])
+        if words[0].lower() == "exp":
+            raise StrategyError("'exp' used without a subject heading '/'")
+        if len(words) == 1 and not quoted and re.fullmatch(r"#?\d+", words[0]):
+            if not (self.peek() and self.peek()[0] == "suffix"):
+                reference = int(words[0].lstrip("#"))
+                if not 1 <= reference < self.number:
+                    raise StrategyError(f"refers to line {reference}, which is not an earlier line")
+                return Ref(reference)
+        text = " ".join(w for w in words if w)
+        if not text:
+            raise StrategyError("empty term")
+        return self.suffixed(Term(text))
+
+    def heading(self, words, subheadings):
+        explode = words[0].lower() == "exp"
+        if explode:
+            words = words[1:]
+        name = " ".join(words)
+        major = name.startswith("*")
+        name = name.lstrip("*").strip()
+        if not name:
+            raise StrategyError("subject heading has no name")
+        return Heading(name, explode, major, tuple(subheadings.split(",")) if subheadings else ())
+
+    def suffixed(self, node):
+        token = self.peek()
+        if not token or token[0] != "suffix":
+            return node
+        self.take()
+        names = tuple(n.strip() for n in token[1].strip(".,").split(",") if n.strip(" .,"))
+        return _apply_fields(node, tuple(n.strip(".") for n in names))
+
+
+def _apply_fields(node, fields):
+    """Give a field list to every term inside node that has none of its own."""
+    if isinstance(node, Term):
+        return node if node.fields else Term(node.text, fields)
+    if isinstance(node, Bool):
+        return Bool(node.op, tuple(_apply_fields(p, fields) for p in node.parts))
+    if isinstance(node, Adj):
+        return Adj(node.distance, tuple(_apply_fields(p, fields) for p in node.parts))
+    if isinstance(node, Not):
+        return Not(_apply_fields(node.keep, fields), _apply_fields(node.drop, fields))
+    if isinstance(node, Heading):
+        return node
+    raise StrategyError("a field label cannot be applied to line numbers")
+
+
+def _walk(node):
+    yield node
+    for child in getattr(node, "parts", ()):
+        yield from _walk(child)
+    for name in ("keep", "drop", "child"):
+        if hasattr(node, name):
+            yield from _walk(getattr(node, name))
+
+
+def _limit(match, number):
+    target, spec = int(match.group(1)), match.group(2).strip()
+    if not 1 <= target < number:
+        raise StrategyError(f"limits line {target}, which is not an earlier line")
+    entry = re.fullmatch(r'ed\s*=\s*"?\s*(\d{8})\s*-\s*(\d{8})\s*"?', spec, re.I)
+    year = re.fullmatch(r'yr\s*=\s*"?\s*(\d{4})\s*-\s*(\d{4}|current)\s*"?', spec, re.I)
+    if entry:
+        start, end = (f"{d[:4]}/{d[4:6]}/{d[6:]}" for d in entry.groups())
+        return Bool("and", (Ref(target), Dates("ed", start, end)))
+    if year:
+        end = "3000" if year.group(2).lower() == "current" else year.group(2)
+        return Bool("and", (Ref(target), Dates("yr", f"{year.group(1)}/01/01", f"{end}/12/31")))
+    return UnsupportedLimit(Ref(target), spec)
+
+
+def _combine(match, number):
+    op, spec = match.group(1).lower(), match.group(2)
+    refs = []
+    for chunk in spec.split(","):
+        bounds = [b.strip().lstrip("#") for b in chunk.split("-")]
+        if len(bounds) > 2 or not all(b.isdecimal() for b in bounds):
+            raise StrategyError(f"cannot read line range {chunk.strip()!r}")
+        first, last = int(bounds[0]), int(bounds[-1])
+        if not 1 <= first <= last < number:
+            raise StrategyError(
+                f"range {chunk.strip()} refers to lines that are not earlier lines")
+        refs.extend(range(first, last + 1))
+    return Bool(op, tuple(Ref(r) for r in refs))
+
+
+def parse_line(text, number):
+    line = Line(number, text)
+    stripped = text.strip().rstrip(";").strip()
+    try:
+        if match := re.fullmatch(r"limit\s+#?(\d+)\s+to\s+(.+)", stripped, re.I):
+            line.node = _limit(match, number)
+        elif match := re.fullmatch(r"(or|and)\s*/\s*([\d,\-\s#]+)", stripped, re.I):
+            line.node = _combine(match, number)
+        elif match := re.fullmatch(r"(or|and)\s+(\d+\s*-\s*\d+)", stripped, re.I):
+            line.node = _combine(match, number)
+            line.notes.append("non-standard range syntax read as a line range")
+        else:
+            parser = _Parser(_tokens(stripped), number)
+            node = parser.expression()
+            if parser.peek() is not None:
+                raise StrategyError(f"unexpected {parser.peek()[1]!r}")
+            nodes = list(_walk(node))
+            bare = [n for n in nodes if isinstance(n, Term) and not n.fields]
+            if bare and any(isinstance(n, Heading) for n in nodes):
+                raise StrategyError(
+                    "mixes subject headings with unlabelled words: a heading containing "
+                    "'and' or 'or' may have been split")
+            line.node = node
+    except StrategyError as error:
+        line.error = str(error)
+    return line
+
+
+def parse(lines):
+    if not lines:
+        raise StrategyError("empty strategy")
+    return [parse_line(text, number) for number, text in enumerate(lines, 1)]

@@ -3,14 +3,35 @@
 A free search across PubMed, trial registries, regional databases and other open
 sources, with results grouped by study. No Embase.
 
-**Status: Phase 0 (access and benchmark). There is no search interface yet.**
+**Status: early Phase 1. A command-line search X-ray works on PubMed. There is no
+search interface yet.**
 
-Plan: [docs/plan.md](docs/plan.md)
+- Direction: [docs/vision.md](docs/vision.md)
+- Plan: [docs/plan.md](docs/plan.md)
+- First results: [docs/xray-first-results.md](docs/xray-first-results.md)
+
+## Search X-ray
+
+Give it an Ovid MEDLINE strategy (one line per row) and the PMIDs of studies you already
+know are relevant. It translates the strategy to PubMed, runs it, explains each missed
+study, flags faults and unrecognised terms, and writes an HTML report.
+
+```
+python -m allsearch lint --strategy my-search.txt
+python -m allsearch translate --strategy my-search.txt
+python -m allsearch xray --strategy my-search.txt --seeds known-pmids.txt --detail
+python -m allsearch xray --topic CD010526 --detail
+```
+
+`--detail` measures what each part of an OR block contributes; it uses two requests per
+part. Runs stop at 100 PubMed requests (`--budget`) and then say the report is
+incomplete. Your strategy is sent to NCBI to be run. No email address is sent.
 
 ## What exists
 
 | File | Purpose |
 |---|---|
+| `allsearch/` | Strategy parser, PubMed translator, fault checks, X-ray, report |
 | `data/sources.json` | Access route and rules for 43 sources; the only place these are recorded |
 | `scripts/register.py` | Validates the register and renders [docs/source-register.md](docs/source-register.md) |
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
@@ -25,7 +46,7 @@ Python 3.11 or later. The scripts use the standard library; tests need pytest.
 
 ```
 python scripts/preflight.py
-python -m pytest -q tests
+python -m pytest -q
 ```
 
 Rebuilding the benchmark needs a local clone of the source repository. It contains

@@ -1,0 +1,233 @@
+{
+ "commit": "dbc13d02bb3e2f8ebc90e62ff47f5eb591e5ca20",
+ "totals": {
+  "topics": 20,
+  "run": 15,
+  "found": 247,
+  "in_pubmed": 250,
+  "included_all_topics": 286,
+  "requests": 43
+ },
+ "topics": [
+  {
+   "id": "CD005139",
+   "title": "Anti\u2010vascular endothelial growth factor for neovascular age\u2010related macular degeneration",
+   "original_records": 5392,
+   "records": 6070,
+   "notes": 32,
+   "status": "run",
+   "included": 68,
+   "in_pubmed": 68,
+   "found": 68,
+   "missed": []
+  },
+  {
+   "id": "CD005253",
+   "title": "Iodine supplementation for the prevention of mortality and adverse neurodevelopmental outcomes in preterm infants",
+   "original_records": 2014,
+   "records": 2152,
+   "notes": 47,
+   "status": "run",
+   "included": 3,
+   "in_pubmed": 3,
+   "found": 3,
+   "missed": []
+  },
+  {
+   "id": "CD006715",
+   "title": "Epidural analgesia for adults undergoing cardiac surgery with or without cardiopulmonary bypass",
+   "original_records": 149,
+   "records": 845,
+   "notes": 14,
+   "status": "run",
+   "included": 9,
+   "in_pubmed": 9,
+   "found": 9,
+   "missed": []
+  },
+  {
+   "id": "CD007868",
+   "title": "Fluoride toothpastes of different concentrations for preventing dental caries",
+   "original_records": 300,
+   "status": "not translated",
+   "reason": "line 27: limits line 27, which is not an earlier line"
+  },
+  {
+   "id": "CD008018",
+   "title": "Adjuvant gonadotropin\u2010releasing hormone analogues for the prevention of chemotherapy\u2010induced premature ovarian failure in premenopausal women",
+   "original_records": 739,
+   "records": 1337,
+   "notes": 22,
+   "status": "run",
+   "included": 13,
+   "in_pubmed": 13,
+   "found": 13,
+   "missed": []
+  },
+  {
+   "id": "CD008170",
+   "title": "First\u2010line drugs inhibiting the renin angiotensin system versus other first\u2010line antihypertensive drug classes for hypertension",
+   "original_records": 12320,
+   "records": 15770,
+   "notes": 76,
+   "status": "run",
+   "included": 81,
+   "in_pubmed": 81,
+   "found": 81,
+   "missed": []
+  },
+  {
+   "id": "CD008201",
+   "title": "Interventions for implementation of thromboprophylaxis in hospitalized patients at risk for venous thromboembolism",
+   "original_records": 3574,
+   "status": "not translated",
+   "reason": "line 10: 's?nc?umar': wildcard cannot be expressed"
+  },
+  {
+   "id": "CD010019",
+   "title": "Outpatient versus inpatient treatment for acute pulmonary embolism",
+   "original_records": 728,
+   "records": 1546,
+   "notes": 33,
+   "status": "run",
+   "included": 1,
+   "in_pubmed": 1,
+   "found": 1,
+   "missed": []
+  },
+  {
+   "id": "CD010355",
+   "title": "Non\u2010invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
+   "original_records": 43,
+   "records": 58,
+   "notes": 20,
+   "status": "run",
+   "included": 6,
+   "in_pubmed": 6,
+   "found": 6,
+   "missed": []
+  },
+  {
+   "id": "CD010526",
+   "title": "Dental cavity liners for Class I and Class II resin\u2010based composite restorations",
+   "original_records": 652,
+   "records": 1493,
+   "notes": 18,
+   "status": "run",
+   "included": 8,
+   "in_pubmed": 8,
+   "found": 7,
+   "missed": [
+    "16683683"
+   ]
+  },
+  {
+   "id": "CD010778",
+   "title": "Intralesional treatment versus wide resection for central low\u2010grade chondrosarcoma of the long bones",
+   "original_records": 339,
+   "records": 426,
+   "notes": 12,
+   "status": "run",
+   "included": 18,
+   "in_pubmed": 18,
+   "found": 18,
+   "missed": []
+  },
+  {
+   "id": "CD011380",
+   "title": "Interventions for infantile seborrhoeic dermatitis (including cradle cap)",
+   "original_records": 66,
+   "records": 72,
+   "notes": 29,
+   "status": "run",
+   "included": 4,
+   "in_pubmed": 4,
+   "found": 4,
+   "missed": []
+  },
+  {
+   "id": "CD011436",
+   "title": "The use of ultrasound guidance for perioperative neuraxial and peripheral nerve blocks in children",
+   "original_records": 290,
+   "records": 592,
+   "notes": 21,
+   "status": "run",
+   "included": 19,
+   "in_pubmed": 19,
+   "found": 19,
+   "missed": []
+  },
+  {
+   "id": "CD011571",
+   "title": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
+   "original_records": 146,
+   "records": 156,
+   "notes": 12,
+   "status": "run",
+   "included": 6,
+   "in_pubmed": 6,
+   "found": 6,
+   "missed": []
+  },
+  {
+   "id": "CD012120",
+   "title": "Physical exercise training for type 3 spinal muscular atrophy",
+   "original_records": 169,
+   "records": 1995,
+   "notes": 37,
+   "status": "run",
+   "included": 0,
+   "in_pubmed": 0,
+   "found": 0,
+   "missed": []
+  },
+  {
+   "id": "CD012164",
+   "title": "Subfascial endoscopic perforator surgery (SEPS) for treating venous leg ulcers",
+   "original_records": 55,
+   "records": 94,
+   "notes": 16,
+   "status": "run",
+   "included": 3,
+   "in_pubmed": 3,
+   "found": 3,
+   "missed": []
+  },
+  {
+   "id": "CD012223",
+   "title": "Cyclodestructive procedures for refractory glaucoma",
+   "original_records": 2456,
+   "status": "not translated",
+   "reason": "line 26: 'ND*YAG': wildcard inside a word"
+  },
+  {
+   "id": "CD012347",
+   "title": "Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease",
+   "original_records": 1098,
+   "records": 111870,
+   "notes": 39,
+   "status": "run",
+   "included": 11,
+   "in_pubmed": 11,
+   "found": 9,
+   "missed": [
+    "11352373",
+    "25322078"
+   ]
+  },
+  {
+   "id": "CD012521",
+   "title": "Interventions using social networking sites to promote contraception in women of reproductive age",
+   "original_records": 375,
+   "status": "not translated",
+   "reason": "line 1: unexpected 'EXP'"
+  },
+  {
+   "id": "CD012930",
+   "title": "Once daily long\u2010acting beta2\u2010agonists and long\u2010acting muscarinic antagonists in a combined inhaler versus placebo for chronic obstructive pulmonary disease",
+   "original_records": 740,
+   "status": "not translated",
+   "reason": "line 18: range 11-77 refers to lines that are not earlier lines"
+  }
+ ]
+}

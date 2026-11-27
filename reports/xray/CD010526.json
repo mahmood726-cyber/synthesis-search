@@ -1,0 +1,291 @@
+{
+ "title": "CD010526: Dental cavity liners for Class I and Class II resin\u2010based composite restorations",
+ "source": "PubMed",
+ "run_at": "2026-11-27 19:52 UTC",
+ "strategy": [
+  "Dental cavity liners/",
+  "((dental or cavit$) adj3 (liner$ or lining$)).ti,ab.",
+  "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.",
+  "((liner$ or lining$ or base$) adj3 (\"zinc oxide-eugenol\" or \"zinc oxide eugenol\"\u00a0or \"zinc phosphate\" or polycarboxylate or \"glass ionomer\" or glassionomer or\u00a0\u00a0glass-ionomer or \"calcium hydroxide\")).ti,ab.",
+  "or/1-4",
+  "randomized controlled trial.pt.",
+  "controlled clinical trial.pt.",
+  "randomized.ab.",
+  "placebo.ab.",
+  "drug therapy.fs.",
+  "randomly.ab.",
+  "trial.ab.",
+  "groups.ab.",
+  "or/6-13",
+  "exp animals/ not humans.sh.",
+  "14 not 15",
+  "5 AND 16",
+  "limit 17 to ED=19460101-20181112"
+ ],
+ "query": "(((\"Dental cavity liners\"[mh:noexp] OR ((dental[tiab] OR cavit*[tiab]) AND (liner*[tiab] OR lining*[tiab])) OR ((cavity[tiab] AND lining[tiab] AND varnish*[tiab]) OR (cavity[tiab] AND varnish*[tiab])) OR ((liner*[tiab] OR lining*[tiab] OR base*[tiab]) AND (\"zinc oxide-eugenol\"[tiab:~0] OR \"zinc oxide eugenol\"[tiab:~0] OR \"zinc phosphate\"[tiab:~0] OR polycarboxylate[tiab] OR \"glass ionomer\"[tiab:~0] OR glassionomer[tiab] OR glass-ionomer[tiab] OR \"calcium hydroxide\"[tiab:~0]))) AND ((\"randomized controlled trial\"[pt] OR \"controlled clinical trial\"[pt] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT \"humans\"[mh:noexp]))) AND ((\"1946/01/01\"[edat] : \"2018/11/12\"[edat]) OR (\"1946/01/01\"[dcom] : \"2018/11/12\"[dcom])))",
+ "notes": [
+  {
+   "line": 2,
+   "effect": "may add records",
+   "text": "adj3 widened to AND"
+  },
+  {
+   "line": 2,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 3,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 3,
+   "effect": "may add records",
+   "text": "phrase searched as separate words joined by AND: cavity lining varnish$"
+  },
+  {
+   "line": 3,
+   "effect": "may add records",
+   "text": "phrase searched as separate words joined by AND: cavity varnish$"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "adj3 widened to AND"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "phrase searched as adjacent words, any order: zinc oxide-eugenol"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "phrase searched as adjacent words, any order: zinc oxide eugenol"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "phrase searched as adjacent words, any order: zinc phosphate"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "phrase searched as adjacent words, any order: glass ionomer"
+  },
+  {
+   "line": 4,
+   "effect": "may add records",
+   "text": "phrase searched as adjacent words, any order: calcium hydroxide"
+  },
+  {
+   "line": 8,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 9,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 11,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 12,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 13,
+   "effect": "may add records",
+   "text": "title/abstract/keyword fields searched in PubMed [tiab]"
+  },
+  {
+   "line": 18,
+   "effect": "may add records",
+   "text": "Ovid entry date searched as PubMed entry date OR completion date"
+  }
+ ],
+ "lint": [],
+ "status": "complete",
+ "incomplete_reason": "",
+ "records": 1493,
+ "known": {
+  "given": 8,
+  "in_pubmed": 8,
+  "not_in_pubmed": [],
+  "found": [
+   "16708724",
+   "19492715",
+   "19953773",
+   "22532941",
+   "23355492",
+   "23904575",
+   "25427330"
+  ],
+  "recall": 0.875
+ },
+ "missed": [
+  {
+   "pmid": "16683683",
+   "blocked_by": [
+    5
+   ],
+   "title": "Performance of 2 packable composites at 12 months.",
+   "year": "2006",
+   "mesh": [
+    "Adult",
+    "Color",
+    "Composite Resins",
+    "Dental Bonding",
+    "Dental Caries",
+    "Dental Cavity Lining",
+    "Dental Cavity Preparation",
+    "Dental Marginal Adaptation",
+    "Dental Restoration Failure",
+    "Dental Restoration, Permanent",
+    "Double-Blind Method",
+    "Follow-Up Studies",
+    "Humans",
+    "Molar",
+    "Recurrence",
+    "Surface Properties"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "line": 5,
+   "text": "or/1-4",
+   "wanted": true,
+   "blocks": [
+    "16683683"
+   ],
+   "operands": [
+    {
+     "line": 1,
+     "text": "Dental cavity liners/",
+     "records_only": 0,
+     "known_only": []
+    },
+    {
+     "line": 2,
+     "text": "((dental or cavit$) adj3 (liner$ or lining$)).ti,ab.",
+     "records_only": 299,
+     "known_only": [
+      "16708724",
+      "22532941"
+     ]
+    },
+    {
+     "line": 3,
+     "text": "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.",
+     "records_only": 97,
+     "known_only": []
+    },
+    {
+     "line": 4,
+     "text": "((liner$ or lining$ or base$) adj3 (\"zinc oxide-eugenol\" or \"zinc oxide eugenol\"\u00a0or \"zinc phosphate\" or polycarboxylate or \"glass ionomer\" or glassionomer or\u00a0\u00a0glass-ionomer or \"calcium hydroxide\")).ti,ab.",
+     "records_only": 955,
+     "known_only": [
+      "23904575",
+      "25427330"
+     ]
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "text": "or/6-13",
+   "wanted": true,
+   "blocks": [],
+   "operands": [
+    {
+     "line": 6,
+     "text": "randomized controlled trial.pt.",
+     "records_only": 0,
+     "known_only": []
+    },
+    {
+     "line": 7,
+     "text": "controlled clinical trial.pt.",
+     "records_only": 24,
+     "known_only": []
+    },
+    {
+     "line": 8,
+     "text": "randomized.ab.",
+     "records_only": 33,
+     "known_only": []
+    },
+    {
+     "line": 9,
+     "text": "placebo.ab.",
+     "records_only": 2,
+     "known_only": []
+    },
+    {
+     "line": 10,
+     "text": "drug therapy.fs.",
+     "records_only": 61,
+     "known_only": []
+    },
+    {
+     "line": 11,
+     "text": "randomly.ab.",
+     "records_only": 20,
+     "known_only": []
+    },
+    {
+     "line": 12,
+     "text": "trial.ab.",
+     "records_only": 35,
+     "known_only": []
+    },
+    {
+     "line": 13,
+     "text": "groups.ab.",
+     "records_only": 692,
+     "known_only": []
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "text": "exp animals/ not humans.sh.",
+   "wanted": false,
+   "blocks": [],
+   "operands": []
+  },
+  {
+   "line": 18,
+   "text": "limit 17 to ED=19460101-20181112",
+   "wanted": true,
+   "blocks": [],
+   "operands": []
+  }
+ ],
+ "unrecognised": [
+  "\"Dental cavity liners\"[mh:noexp]"
+ ],
+ "pubmed_warnings": [
+  {
+   "kind": "quotedphrasesnotfound",
+   "value": "\"Dental cavity liners\"[mh:noexp]"
+  },
+  {
+   "kind": "outputmessages",
+   "value": "No items found."
+  }
+ ],
+ "requests": 32
+}
