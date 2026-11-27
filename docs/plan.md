@@ -19,7 +19,7 @@ before any testing.
 | Query fidelity | Our count against the source's own interface for the same query, same day | Exact match on a fixed test set |
 | De-duplication | Precision and recall on a hand-labelled set | Precision 99.5% or more, recall 95% or more |
 | Study linking | Correct registry-to-publication links | Precision 95% or more |
-| Reproducibility | Re-running a saved search on the same snapshot | Identical record set |
+| Reproducibility | Re-running a saved search on the same snapshot | Identical record set, for sources whose terms allow storage |
 | Speed | First results on screen | Under 5 seconds |
 
 Without Embase we do not claim to match an Embase-inclusive search. One study reported
@@ -48,42 +48,48 @@ Epistemonikos, Trip or Elicit. A competitor review is a Phase 0 task.
 
 ## 3. Sources and access
 
-Access decides the design. "Official" means an operator's page; "third party" means not
-confirmed with the operator.
+Access decides the design. Terms for 43 sources were checked on 2026-11-27. The full
+table, with evidence level and the rule for each, is in
+[source-register.md](source-register.md), generated from `data/sources.json`.
 
-| Source | What was found | Evidence level | Route |
-|---|---|---|---|
-| PubMed | Annual baseline plus daily update files; no fees; attribute NLM; some abstracts are copyrighted. Search API returns about 10,000 IDs per query | Search summary of NLM terms; cap is third party | Index |
-| ClinicalTrials.gov | Public API v2 and bulk files; no official rate limit found; current terms not read | Third party | Index |
-| WHO ICTRP | Free CSV/XML from the portal, updated weekly; attribution and currency date required; no commercial or promotional use | Official, read 2026-11-27 | Index (import) |
-| ICTRP web service | Real-time JSON for research use; price on request. Crawling service "currently not available". Institutions can request all new and updated records | Official | Apply |
-| OpenAlex | Free key gives $1 of use a day; CC0 snapshot refreshed quarterly | [Official blog](https://blog.openalex.org/openalex-api-new-features-and-usage-based-pricing/) and help pages | Index or live |
-| Europe PMC | API available; automated bulk download only through its listed bulk files | [Official](https://europepmc.org/developers) | Live and bulk |
-| EU CTIS | Undocumented public JSON interface | Third party | Live, may break |
-| ISRCTN | Public XML API | Third party | Live |
-| J-STAGE | Free for non-commercial use; commercial use needs an application | [Official](https://www.jstage.jst.go.jp/static/pages/WebAPI/-char/ja) | Live |
-| SciELO | ArticleMeta API for metadata | Docs listing | Index |
-| LILACS, Global Index Medicus | Free to search; no API or reuse terms found | Not established | Ask; import until then |
-| Cochrane CENTRAL | No public API found; general terms restrict automated access | [Official terms](https://account.cochrane.org/terms), scope unclear | Import only |
-| Google Scholar | No bulk access; 1,000-result cap | Official help | Link out |
-| CTRI, ChiCTR | No access terms found | Not established | Via ICTRP |
-| ANZCTR, jRCT, CRiS, DRKS, IRCT, PACTR, ReBEC and others | Direct terms not checked | Not checked | Via ICTRP first |
-| Crossref, DOAJ, medRxiv/bioRxiv, openFDA | Terms not checked | Not checked | Likely open; verify |
-| AJOL, KoreaMed, CiNii, Semantic Scholar, CORE | Terms not checked | Not checked | Verify |
-| CNKI, Wanfang, SinoMed | Current terms unknown | Not established | Import only |
+| Route | Sources | Which |
+|---|---|---|
+| Index (local dated copy) | 4 | PubMed, ClinicalTrials.gov, SciELO, DRKS (records from 2025 only) |
+| Live query | 9 | Europe PMC, OpenAlex, Crossref, DOAJ, J-STAGE, ISRCTN, OpenAIRE, DataCite, openFDA |
+| Import the user's export | 9 | WHO ICTRP, CRiS, EU CTIS, LILACS, Global Index Medicus, African Index Medicus, IMEMR, WPRIM, Cochrane CENTRAL |
+| Through ICTRP only | 8 | ANZCTR, CTRI, ChiCTR, jRCT, IRCT, PACTR, ReBEC, TCTR |
+| Link out only | 9 | IMSEAR, AJOL, KoreaMed, CNKI, Wanfang, SinoMed, CyberLeninka, SID, Google Scholar |
+| On hold | 4 | CiNii, IndMED, CORE, Semantic Scholar |
+
+At the start, 13 of 43 can be searched automatically. Most regional databases cannot,
+until their owners agree. The eight ICTRP-only registries also depend on a manual
+ICTRP export unless WHO grants access.
+
+Findings that change the design:
+
+- **J-STAGE** bars machine-readable storage or caching for 24 hours or more. Saved
+  searches keep its query and count, delete its records before 24 hours, and exclude
+  it from the identical-rerun target.
+- **OpenAlex** help pages say CC0, but its terms revised 2 October 2026 forbid
+  unauthorised redistribution without written consent and do not mention CC0. It is
+  live only until they clarify.
+- **ISRCTN** records are CC BY, while its terms restrict building databases.
+- **Semantic Scholar** restricts sharing its data, so it is not used.
+- **CNKI, Wanfang and CyberLeninka** bar automated collection.
 
 ICTRP currency differs by registry. On 2026-11-27 most were imported in November 2026,
 but Iran was last imported 1 June 2026 and Lebanon 2 February 2026. The interface must
 show this per registry.
 
-### Four routes
+### Routes
 
 - **Index:** we hold a dated local copy, where terms permit.
 - **Live:** we query the source at search time.
 - **Import:** the user runs our translated query on the source site and uploads the export.
 - **Link out:** we give the translated query and a link, and the receipt says "not searched".
 
-We do not scrape a source against its terms. Permission requests move sources up a route.
+We do not scrape a source against its terms. Permission requests move sources up a route
+(drafts in [permission-letters.md](permission-letters.md), none sent).
 
 ## 4. Architecture
 
@@ -109,7 +115,7 @@ API server
 | Front end | React and TypeScript | Large result sets, keyboard use |
 
 **Connector contract.** Each connector declares its route, supported query features, caps,
-rate limit, licence, attribution text and currency date. A response that is partial,
+rate limit, retention limit, licence, attribution text and currency date. A response that is partial,
 HTML where data was expected, or schema-drifted fails closed. Each has recorded-response
 tests and a daily live check.
 
@@ -182,6 +188,10 @@ Durations are rough estimates for one person with AI agents. Gates matter more t
 
 ## 8. Benchmark
 
+Status 2026-11-27: a 20-topic development set is frozen from CLEF TAR 2019. All its
+relevant PMIDs lie inside the original MEDLINE results, so it tests query translation
+only.
+
 - Public screening datasets (CLEF TAR, SYNERGY) for a first baseline. They are built from
   mainstream indexes, so they flatter us and cannot measure regional or registry gain.
 - A purpose-built set of reviews that searched regional databases and registries, with
@@ -194,6 +204,7 @@ Durations are rough estimates for one person with AI agents. Gates matter more t
 
 | Risk | Response |
 |---|---|
+| Terms forbid storing or redisplaying records | Retention limits enforced in code from the source register |
 | Regional sources refuse or never reply | Import route; show them as not searched automatically |
 | ICTRP and J-STAGE bar or restrict commercial use | The service stays free, with no advertising; recheck before any funding model |
 | Source interfaces change | Contract tests, daily checks, visible failure status |

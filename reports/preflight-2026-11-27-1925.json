@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-11-27 19:25 UTC",
+  "query": "hypertension",
+  "results": [
+    {
+      "id": "openaire",
+      "name": "OpenAIRE Graph",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 952787,
+      "detail": "",
+      "seconds": 0.64,
+      "url": "https://api.openaire.eu/graph/v2/researchProducts?search=hypertension&pageSize=1"
+    },
+    {
+      "id": "datacite",
+      "name": "DataCite",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 78185,
+      "detail": "",
+      "seconds": 0.16,
+      "url": "https://api.datacite.org/dois?query=hypertension&page%5Bsize%5D=1"
+    },
+    {
+      "id": "jstage",
+      "name": "J-STAGE (title search)",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 5255,
+      "detail": "",
+      "seconds": 0.88,
+      "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article=hypertension&count=1"
+    },
+    {
+      "id": "isrctn",
+      "name": "ISRCTN",
+      "outcome": "ok",
+      "http_status": 200,
+      "reported_count": 2311,
+      "detail": "",
+      "seconds": 0.2,
+      "url": "https://www.isrctn.com/api/query/format/default?q=hypertension&limit=1"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# Source register
+
+Generated from `data/sources.json` by `scripts/register.py`. Terms checked 2026-11-27. Wording was mostly read through a page reader; verify it before relying on it or publishing it. This is not legal advice.
+
+## Routes
+
+- **index**: We hold a dated local copy
+- **live**: We query the source when the user searches
+- **import**: The user runs our query on the source site and uploads the export
+- **link**: We give the query and a link; the receipt says not searched
+- **ictrp**: Reached through WHO ICTRP records only
+- **hold**: Not used until a question is resolved
+
+## Evidence
+
+- **official**: Read on the operator's own page or file
+- **excerpt**: Operator page seen only as a search excerpt; unverified
+- **none**: Terms not found or page not loaded
+
+## Sources (43)
+
+index 4, live 9, import 9, link 9, ictrp 8, hold 4.
+
+| Source | Route | Evidence | Finding | To ask |
+|---|---|---|---|---|
+| [PubMed](https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/README.txt) | index | official | Attribute NLM; stay current or say the copy is not; some abstracts are copyrighted. 3 requests a second without a key. Search returns up to 10,000 IDs (search excerpt). |  |
+| [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions) | index | official | Attribute; keep current; show processing date; describe modifications. No rate limit found. |  |
+| [WHO ICTRP](https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database) | import | official | Attribute; keep current; show processing date; no marketing, promotional or commercial use. | Institutional access to new and updated records; web service conditions |
+| [Europe PMC](https://europepmc.org/Copyright) | live | excerpt | Bulk only through its bulk services. 10 requests a second reported on a 2020 forum. |  |
+| [OpenAlex](https://openalex.org/OpenAlex_termsofservice.pdf) | live | official | Help pages say CC0. Terms revised 2 October 2026 forbid unauthorised redistribution without written consent and do not mention CC0. Metered use. | Whether CC0 permits storing and redisplaying records |
+| [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) | live | official | Most metadata free to use; some abstracts copyrighted. Public limit 1 list request a second. |  |
+| [DOAJ](https://doaj.org/terms/) | live | official | Metadata CC0. 2 requests a second. |  |
+| [SciELO](https://www.scielo.br/media/files/20240900-Criteria-SciELO-Brazil-en.pdf) | index | official | CC0 metadata stated for the Brazil collection; other collections not established. Monthly bulk file. | Licence for non-Brazil collections |
+| [J-STAGE](https://www.jstage.jst.go.jp/static/pages/WebAPI/-char/ja) | live | official | Non-commercial use needs no application. No machine-readable storage or caching for 24 hours or more. No mechanical bulk download. Show 'Powered by J-STAGE' with a link. |  |
+| [ISRCTN](https://www.isrctn.com/page/terms) | live | official | Records CC BY per FAQ, but terms restrict building databases and non-browser access. Requests one at a time. | Which rule governs API reuse and local copies |
+| [DRKS (Germany)](https://www.bfarm.de/EN/BfArM/Tasks/German-Clinical-Trials-Register/Search-studies/_node.html#terms-of-use) | index | official | CC BY 4.0 only for studies registered or updated from 2025; older ones may need consent. Index the CC BY records only. | Consent for pre-2025 records |
+| [CRiS (Korea)](https://cris.nih.go.kr/cris/search/listDetail.do) | import | official | No commercial use; attribute, state download date and changes, keep current. |  |
+| [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | import | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. | Programmatic access and reuse of portal data |
+| [ANZCTR](https://www.anzctr.org.au/Support/Terms.aspx) | ictrp | excerpt | Terms page refused access. |  |
+| CTRI (India) | ictrp | none | Site refused connection. |  |
+| ChiCTR (China) | ictrp | none | Terms not found. |  |
+| [jRCT (Japan)](https://jrct.mhlw.go.jp/agreement) | ictrp | excerpt | Asks users not to collect data in bulk by program. |  |
+| IRCT (Iran) | ictrp | none | Terms not found. |  |
+| [PACTR (Africa)](https://pactr.samrc.ac.za/TermsAndConditions.aspx) | ictrp | official | Personal, non-commercial use; no copying or redistribution without written permission. | Permission to display records |
+| ReBEC (Brazil) | ictrp | none | Reuse terms not found. |  |
+| TCTR (Thailand) | ictrp | none | Terms not found. |  |
+| [LILACS (BIREME)](http://politicas.bireme.org/terminos/en/) | import | official | RIS and CSV export. No article API or clear reuse clause found. | API or bulk access and reuse |
+| [WHO Global Index Medicus](http://politicas.bireme.org/terminos/en/) | import | official | Uses the BIREME terms. No API found. | API or bulk access and reuse |
+| [African Index Medicus](https://indexmedicus.afro.who.int/disclaimer.html) | import | none | No reuse terms found. | Reuse permission |
+| [IMEMR (Eastern Mediterranean)](https://www.emro.who.int/copyright.html) | import | excerpt | Terms page failed to load. | Reuse permission |
+| IMSEAR (South-East Asia) | link | none | Site did not resolve. A harvesting address appeared only in a search excerpt. | Availability and harvesting |
+| [WPRIM (Western Pacific)](https://wprim.whocc.org.cn/wprim/about) | import | none | Policy text did not load. | Reuse permission |
+| [African Journals Online](https://ajol.info/index.php/ajol/terms-and-conditions) | link | excerpt | Terms page refused access. | Metadata harvesting and reuse |
+| [KoreaMed](https://koreamed.org/Disclaimer.php) | link | official | Free to search; acknowledge KAMJE; further use is a publisher matter. No API found. | Programmatic access |
+| [CiNii Research](https://support.nii.ac.jp/en/cinii/terms) | hold | official | Application and ID required; research or non-profit use; no redistribution without permission. | Whether a free public search service qualifies |
+| IndMED | hold | none | Sites did not resolve or refused connection. |  |
+| [CNKI](https://o.oversea.cnki.net/Register/cn/UserAgreement.html) | link | official | Bars robots, systematic download and text mining; downloads for own use only. |  |
+| [Wanfang](https://cx.wanfangdata.com.cn/s/terms.html) | link | official | Bars automated access without written permission, and republishing. |  |
+| SinoMed | link | none | Login required; terms not found. |  |
+| [CyberLeninka](https://cyberleninka.ru/terms.html) | link | official | Bars automated collection, including metadata, without written consent. |  |
+| [SID (Iran)](https://www.sid.ir/en/journal/contact.aspx) | link | excerpt | Non-commercial use with link and citation (excerpt only). |  |
+| [Cochrane CENTRAL](https://account.cochrane.org/terms) | import | excerpt | No public API found; general terms restrict automated access. | Whether CENTRAL is covered |
+| [Google Scholar](https://scholar.google.com/intl/en/scholar/help.html) | link | excerpt | No bulk access; 1,000-result cap. |  |
+| [CORE](https://core.ac.uk/terms) | hold | excerpt | Terms pages refused access; small free allowance. | Reuse of API metadata |
+| [Semantic Scholar](https://www.semanticscholar.org/product/api/license) | hold | official | Two licence texts differ; both restrict sharing. | Whether results may be shown in a public service |
+| [OpenAIRE Graph](https://graph.openaire.eu/docs/apis/terms/) | live | official | CC BY. 60 requests an hour without a token. |  |
+| [DataCite](https://support.datacite.org/docs/datacite-data-file-use-policy) | live | official | Annual data file CC0; separate API metadata licence not found. |  |
+| [openFDA (supplementary)](https://open.fda.gov/terms/) | live | official | CC0 with exceptions. 1,000 requests a day without a key. |  |

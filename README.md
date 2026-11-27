@@ -11,10 +11,13 @@ Plan: [docs/plan.md](docs/plan.md)
 
 | File | Purpose |
 |---|---|
+| `data/sources.json` | Access route and rules for 43 sources; the only place these are recorded |
+| `scripts/register.py` | Validates the register and renders [docs/source-register.md](docs/source-register.md) |
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
 | `reports/` | Dated preflight results |
 | `scripts/benchmark.py` | Freezes and scores a development benchmark |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
+| `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 
 ## Run
 
