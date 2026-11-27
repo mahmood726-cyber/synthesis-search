@@ -145,7 +145,7 @@ records. It never includes or excludes a study, and never creates a record.
 ## 6. Reuse and net-new
 
 Recon note: `find-related-repos.py` read a 7-project sample manifest
-(`C:\Users\mahmo\code\ProjectIndex`, generated 2026-04-27). Its only matches were
+(local ProjectIndex folder, generated 2026-04-27). Its only matches were
 ctgov-hiddenness-atlas and responder-floor-atlas (weak, token only). The fuller manifest
 (2026-06-04, 529 projects) and the folders were checked by hand.
 
