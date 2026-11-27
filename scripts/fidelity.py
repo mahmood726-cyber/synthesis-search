@@ -2,12 +2,14 @@
 
 A rerun reuses any topic whose translated query has not changed, so a job that stops
 (budget, network, end of off-peak hours) can be resumed. The held-out Testing topics
-are not read by this script.
+are not read by this script (see heldout.py).
 """
 import argparse
+import datetime as dt
 import json
 import statistics
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,17 +25,31 @@ def totals(rows, topics):
     shares = [r["share"] for r in ran]
     retrieved = sum(r["retrieved"] for r in ran)
     available = sum(r["original"] - r["no_longer_in_pubmed"] for r in ran)
+    refused = sum(r["status"] == "not translated" for r in rows)
+    widenings = [r["widening"] for r in ran if r["widening"] is not None]
+    found = sum(r["included_found"] for r in ran)
+    included = sum(r["included"] for r in ran)
+    interval = stats.exact_interval(found, included)
     return {
         "topics": topics, "measured": len(ran),
-        "not_translated": sum(r["status"] == "not translated" for r in rows),
+        "not_translated": refused,
         "not_finished": topics - len(rows) + sum(r["status"] == "failed" for r in rows),
         "median_share": statistics.median(shares) if shares else None,
         "lowest_share": min(shares) if shares else None,
+        "median_share_untranslated_as_zero":
+            statistics.median(shares + [0.0] * refused) if shares or refused else None,
         "pooled_share": retrieved / available if available else None,
-        "median_widening": statistics.median(r["widening"] for r in ran) if ran else None,
-        "included_found": sum(r["included_found"] for r in ran),
-        "included": sum(r["included"] for r in ran),
+        "median_widening": statistics.median(widenings) if widenings else None,
+        "included_found": found,
+        "included": included,
+        "included_interval": list(interval) if interval else None,
     }
+
+
+def wait_for_off_peak(clock, sleep=time.sleep):
+    """Sleep, a minute at a time, until NCBI accepts large jobs."""
+    while not eutils.off_peak(clock()):
+        sleep(60)
 
 
 def previous(path, commit):
@@ -58,9 +74,11 @@ def run(data, originals, client, out):
                              f"{item['original_result_count']}")
         try:
             query, _ = pubmed.translate(item["query_lines"])
-        except pubmed.Untranslatable as error:
+        except Exception as error:  # a translator crash is a result, not a stop
+            reason = str(error) if isinstance(error, pubmed.Untranslatable) else \
+                f"translator error: {type(error).__name__}: {error}"
             rows[name] = {"id": name, "title": item["title"],
-                          "status": "not translated", "reason": str(error)}
+                          "status": "not translated", "reason": reason}
             continue
         saved = earlier.get(name)
         if saved and saved["query_sha256"] == stats.digest([query]):
@@ -104,9 +122,15 @@ def main(argv=None):
     parser.add_argument("--out", default=ROOT / "reports" / "fidelity-dev.json")
     parser.add_argument("--budget", type=int, default=400,
                         help="over 100 only runs off-peak (NCBI policy)")
+    parser.add_argument("--wait", action="store_true",
+                        help="wait for off-peak hours before starting")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
+        if args.wait:
+            print("waiting for off-peak hours", flush=True)
+            wait_for_off_peak(lambda: dt.datetime.now(dt.timezone.utc))
+            print("off-peak: starting", flush=True)
         client = eutils.PubMed(budget=args.budget)
         data = json.loads(benchmark.FROZEN.read_text(encoding="utf-8"))
         originals = benchmark.original_results(Path(args.repo), data["commit"], data["split"])

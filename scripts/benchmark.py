@@ -75,17 +75,18 @@ def original_results(repo, commit, split=SPLIT):
     return {t["id"]: list(dict.fromkeys(t["pids"])) for t in topics}
 
 
-def build(repo):
-    commit = _git(repo, "rev-parse", "HEAD").strip()
-    paths = _git(repo, "ls-tree", "-r", "--name-only", "HEAD", SPLIT).splitlines()
-    topics = [parse_topic(_git(repo, "cat-file", "blob", f"HEAD:{p}"))
+def build(repo, split=SPLIT, ref="HEAD", role="development"):
+    """Freeze one split. Outside development, stray relevant PMIDs are counted, not fatal."""
+    commit = _git(repo, "rev-parse", ref).strip()
+    paths = _git(repo, "ls-tree", "-r", "--name-only", commit, split).splitlines()
+    topics = [parse_topic(_git(repo, "cat-file", "blob", f"{commit}:{p}"))
               for p in sorted(paths) if "/topics/" in p]
     judged = {}
     for key, suffix in QRELS.items():
         matches = [p for p in paths if p.endswith(suffix)]
         if len(matches) != 1:
             raise ValueError(f"expected one {suffix} file, found {len(matches)}")
-        judged[key] = parse_qrels(_git(repo, "cat-file", "blob", f"HEAD:{matches[0]}"))
+        judged[key] = parse_qrels(_git(repo, "cat-file", "blob", f"{commit}:{matches[0]}"))
     out = []
     for topic in topics:
         pids = set(topic.pop("pids"))
@@ -93,11 +94,13 @@ def build(repo):
         for key in QRELS:
             gold = judged[key].get(topic["id"], set())
             if gold - pids:
-                raise ValueError(f"{topic['id']}: {key} PMIDs outside the original results")
-            row[key] = sorted(gold, key=int)
+                if role == "development":
+                    raise ValueError(f"{topic['id']}: {key} PMIDs outside the original results")
+                row[f"{key}_outside_results"] = len(gold - pids)
+            row[key] = sorted(gold & pids, key=int)
         out.append(row)
     return {"source": "https://github.com/CLEF-TAR/tar", "licence": "MIT",
-            "commit": commit, "split": SPLIT, "role": "development",
+            "commit": commit, "split": split, "role": role,
             "limit": "All relevant PMIDs lie inside the original MEDLINE result set.",
             "topics": out}
 

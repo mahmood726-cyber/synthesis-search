@@ -3,10 +3,22 @@
 Recall of included studies can look complete while a translation loses much of the
 original result, so this measures the whole result set.
 """
-from . import ovid, pubmed, stats, xray
+from . import eutils, ovid, pubmed, stats, xray
 
 CHUNK = 500  # PMIDs checked per request
 SAMPLE = 20  # lost records traced back to a strategy line
+
+
+def _cutoff(client, available):
+    """Entry date of the highest PMID that has one; books, for example, may not."""
+    for pmid in sorted(available, key=int, reverse=True)[:3]:
+        try:
+            return client.entry_date(pmid)
+        except eutils.BudgetExhausted:
+            raise
+        except eutils.PubMedError:
+            continue
+    return None
 
 
 def measure(raw_lines, original, client, included=(), sample=SAMPLE):
@@ -35,7 +47,8 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
     available = found | lost
     cutoff = until = None
     if available:
-        cutoff = client.entry_date(max(available, key=int))
+        cutoff = _cutoff(client, available)
+    if cutoff:
         until = client.search(f'({query}) AND ("1800/01/01"[edat] : "{cutoff}"[edat])')[0]
     picked = stats.spread(lost, sample)
     blocked_by, unexplained = [], set(picked)
@@ -59,7 +72,7 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
         "no_longer_in_pubmed": len(original) - len(available),
         "retrieved": len(found),
         "share": len(found) / len(available) if available else None,
-        "widening": until / len(available) if available else None,
+        "widening": None if until is None else until / len(available),
         "lost": sorted(lost, key=int),
         "sampled": picked,
         "blocked_by": blocked_by,

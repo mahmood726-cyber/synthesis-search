@@ -21,10 +21,13 @@ reported.
 | Item | Value |
 |---|---|
 | Translator commit | not yet frozen |
+| Pass mark agreed | not yet agreed |
 | Date frozen | |
 | Date run | |
 
 Nothing in `allsearch/` changes between the freeze and the run.
+`scripts/heldout.py` checks both entries above and that `allsearch/` matches the
+frozen commit before it opens any Testing file.
 
 ## Outcomes
 

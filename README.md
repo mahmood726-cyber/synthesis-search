@@ -48,6 +48,7 @@ Eastern time, following NCBI policy. Your strategy is sent to NCBI to be run. No
 | `reports/` | Dated preflight results |
 | `scripts/benchmark.py` | Freezes and scores a development benchmark |
 | `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
+| `scripts/heldout.py` | One-time held-out score; refuses to start until the [protocol](docs/heldout-protocol.md) is frozen |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
 | `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 
