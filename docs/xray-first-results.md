@@ -50,6 +50,20 @@ only route to none of the 8 known studies. That is a prompt to look, not to dele
 
 **Report:** `reports/xray/CD010526.html`.
 
+## Held-back studies and comparing runs
+
+The same search, with 3 of its 8 included studies held back:
+
+| | Records | Tuning studies found | Held-back studies found |
+|---|---|---|---|
+| As written | 1,493 | 5 of 5 | 2 of 3 |
+| Heading repaired | 1,648 | 5 of 5 | 3 of 3 |
+
+The comparison reports 155 records added and none removed. This shows the mechanism and
+is **not** a fair held-back test: the repair was already known from studying the missed
+paper. With three studies, the interval is very wide in any case.
+Reports: `reports/xray/CD010526-heldback.html` and `CD010526-repaired.html`.
+
 ## Faults it found in our own translator
 
 1. **Entry date.** Two included studies were missed because Ovid's entry date was read
@@ -82,5 +96,5 @@ file does not show. This is an inference.
 ## Request volume
 
 NCBI asks for jobs over 100 requests to run at weekends or 9 PM to 5 AM US Eastern.
-Each run here was under 100, but development on 2026-11-27 totalled roughly 300 during a
+Each run here was under 100, but development on 2026-11-27 totalled roughly 400, mostly during a
 weekday. Run further benchmark work off-peak.

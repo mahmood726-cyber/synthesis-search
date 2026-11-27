@@ -48,12 +48,11 @@ Treat a search as an instrument that has to pass tests before anyone relies on i
 
 ## What already exists
 
-[searchrefiner](https://ielab.io/projects/systematic-reviews.html) visualises Boolean
-queries, research by the same group covers
-[automatic query refinement](https://ielab.io/publications/scells-2019-refining), and
-[Symmathy](https://symmathy.org/systematic-review-software) advertises federated search.
-None has been tested by us. We do not claim any single idea above is new. The aim is one
-tool that does all of it, openly, with published measurements.
+Most of these ideas have precedents, among them searchrefiner, QueryVis, CiteSource,
+searchbuildR, PubMed Search Tester, Medline Transpose, Polyglot, citationchaser and
+Symmathy. The [research review](research/search-and-screening-2026-11.md) compares them
+from their descriptions; we have tested none. We do not claim to be first or only. The
+aim is one tool that does all of it, openly, with its own error rates published.
 
 ## How we would show it changes practice
 

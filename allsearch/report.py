@@ -1,6 +1,8 @@
 """Render an X-ray as one self-contained HTML page (no scripts, no outside files)."""
 from html import escape
 
+from . import stats
+
 CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mut:#5b6775;--line:#dde2e8;
 --good:#0f7a4f;--bad:#b3261e;--warn:#8a5a00;--accent:#2357c6}
@@ -33,6 +35,34 @@ def _short(text, limit=220):
     return escape(text if len(text) <= limit else text[:limit] + " …")
 
 
+def _range(interval):
+    if not interval:
+        return "nothing to measure"
+    return f"95% interval {interval[0]:.0%} to {interval[1]:.0%}"
+
+
+def _test_section(r):
+    held = r.get("held_out")
+    out = ["<h2>How much these numbers can bear</h2><div class='card'>"]
+    if held:
+        out.append(f"<p><b>Held-back studies: {held['found']} of {held['in_pubmed']} found.</b> "
+                   f"{_range(held['interval'])}.</p>")
+        if held["revealed"]:
+            out.append("<p class='warn'>The missed ones are listed, so they can no longer test a "
+                       "changed search: " + (", ".join(_link(p) for p in held["missed"]) or "none")
+                       + "</p>")
+        else:
+            out.append("<p class='mut'>Which ones were missed is not shown. Every look at this "
+                       "number followed by a change to the search weakens the test.</p>")
+    else:
+        out.append("<p class='warn'>No studies were held back. If any known study helped write "
+                   "this search, finding it shows little.</p>")
+    out.append(f"<p class='mut'>For the lower end of the interval to reach 95%, at least "
+               f"{stats.needed_without_a_miss()} independent known studies must all be found. "
+               "Intervals assume independent studies and are optimistic.</p></div>")
+    return "".join(out)
+
+
 def render(r):
     known = r["known"]
     recall = known["recall"]
@@ -46,18 +76,20 @@ def render(r):
     if r["status"] != "complete":
         out.append(f"<p class='card bad'><b>Incomplete report.</b> {escape(r['incomplete_reason'])}"
                    "</p>")
-    tone = "mut" if recall is None else "good" if recall == 1 else "bad"
+    tone = "mut" if recall is None else "" if recall == 1 else "bad"
     shown = "no known studies" if recall is None else f"{len(known['found'])} of {known['in_pubmed']}"
     errors = sum(f["level"] == "error" for f in r["lint"])
     out.append(
         "<div class='tiles'>"
         f"<div class='tile'><span class='mut'>Records to screen</span><b>{r['records']:,}</b></div>"
-        f"<div class='tile'><span class='mut'>Known studies found</span><b class='{tone}'>{shown}</b></div>"
+        f"<div class='tile'><span class='mut'>Known studies found</span><b class='{tone}'>{shown}</b>"
+        f"<span class='mut'>{_range(known.get('interval'))}</span></div>"
         f"<div class='tile'><span class='mut'>Known studies missed</span><b>{known['in_pubmed'] - len(known['found'])}</b></div>"
         f"<div class='tile'><span class='mut'>Strategy faults</span><b>{errors} errors, "
         f"{len(r['lint']) - errors} warnings</b></div></div>")
     out.append("<p class='mut'>Finding every known study does not show the search is complete: "
                "studies nobody knows about, and studies outside PubMed, are not counted.</p>")
+    out.append(_test_section(r))
     if known["not_in_pubmed"]:
         out.append("<p class='warn'>Not found in PubMed at all: "
                    + ", ".join(_link(p) for p in known["not_in_pubmed"]) + "</p>")
@@ -132,6 +164,26 @@ def render(r):
         f"<li><code>{escape(line)}</code></li>" for line in r["strategy"]) + "</ol></details>")
     out.append(f"<details class='card'><summary>Exact PubMed query</summary><p><code>"
                f"{escape(r['query'])}</code></p></details>")
+    receipt = r.get("receipt")
+    if receipt:
+        database = receipt["database"]
+        saved = (f"{len(receipt['result_ids']):,} PMIDs saved with this run"
+                 if receipt["result_ids"] is not None
+                 else "result list not saved (more than 10,000 records)")
+        rows = "".join(
+            f"<tr><td>{c['line']}</td><td class='n'>"
+            f"{'-' if c['records'] is None else format(c['records'], ',')}</td>"
+            f"<td>{escape(c['note'])}</td></tr>" for c in receipt["line_counts"])
+        table = ("<div class='scroll'><table><tr><th>Line</th><th class='n'>Records</th><th></th>"
+                 f"</tr>{rows}</table></div>") if rows else ""
+        out.append(
+            "<details class='card'><summary>Receipt</summary>"
+            f"<p>PubMed build <code>{escape(database['build'] or 'not recorded')}</code>, last "
+            f"updated {escape(database['last_update'] or 'not recorded')}</p><p>{saved}</p>"
+            f"<p>Strategy <code>{escape(receipt['strategy_sha256'][:16])}</code> · query "
+            f"<code>{escape(receipt['query_sha256'][:16])}</code> · results <code>"
+            f"{escape((receipt['result_sha256'] or 'not recorded')[:16])}</code></p>{table}"
+            "</details>")
     out.append(f"<p class='mut'>{r['requests']} requests to PubMed. Source: National Library of "
                "Medicine. Results change as PubMed is updated.</p></main></body></html>")
     return "".join(out)

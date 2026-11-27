@@ -9,6 +9,7 @@ search interface yet.**
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
+- Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
 ## Search X-ray
 
@@ -21,7 +22,15 @@ python -m allsearch lint --strategy my-search.txt
 python -m allsearch translate --strategy my-search.txt
 python -m allsearch xray --strategy my-search.txt --seeds known-pmids.txt --detail
 python -m allsearch xray --topic CD010526 --detail
+python -m allsearch xray --strategy my-search.txt --seeds known-pmids.txt --hold-back 0.3
+python -m allsearch diff first-run.json second-run.json
 ```
+
+**Hold some known studies back.** Use `--holdout test-pmids.txt` or `--hold-back 0.3`.
+Only their count is reported, so the search is not shaped to fit them. Each run also
+shows a 95% interval and saves a receipt: PubMed build, fingerprints of the strategy and
+query, and the result list when it has 10,000 records or fewer. `--line-counts` adds the
+count for every line.
 
 `--detail` measures what each part of an OR block contributes; it uses two requests per
 part. Runs stop at 100 PubMed requests (`--budget`) and then say the report is

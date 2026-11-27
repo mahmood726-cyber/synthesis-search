@@ -47,6 +47,9 @@ def evaluate(query):
 
 
 def fake(endpoint, params):
+    if endpoint == "einfo.fcgi":
+        return json.dumps({"einforesult": {"dbinfo": [
+            {"dbbuild": "Build-1", "lastupdate": "2026/11/27 00:00"}]}}).encode()
     if endpoint == "esearch.fcgi":
         ids = sorted(evaluate(params["term"]))
         return json.dumps({"esearchresult": {
@@ -87,9 +90,9 @@ def test_operand_contributions():
 
 
 def test_budget_exhaustion_is_reported_not_hidden():
-    result = xray.xray(STRATEGY, SEEDS, client(budget=4), detail=True)
+    result = xray.xray(STRATEGY, SEEDS, client(budget=5), detail=True)
     assert result["status"] == "partial" and "budget" in result["incomplete_reason"]
-    assert result["requests"] <= 4
+    assert result["requests"] <= 5
     assert "Incomplete report" in report.render(result)
 
 

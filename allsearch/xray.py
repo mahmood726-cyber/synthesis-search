@@ -1,7 +1,9 @@
 """Search X-ray: what a strategy catches, why it misses, and what each part costs."""
 import datetime as dt
 
-from . import eutils, lint, ovid, pubmed
+from . import __version__, eutils, lint, ovid, pubmed, stats
+
+LIST_LIMIT = 10_000  # most PMIDs one PubMed search will return
 
 
 def factors(lines, final):
@@ -69,12 +71,30 @@ def unrecognised(warnings, variants):
     return list(out)
 
 
-def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy"):
-    """Run a strategy on PubMed against PMIDs known to be relevant."""
-    client = client or eutils.PubMed()
-    seeds = list(dict.fromkeys(str(s).strip() for s in seeds if str(s).strip()))
-    if any(not s.isdecimal() for s in seeds):
+def _pmids(values):
+    out = list(dict.fromkeys(str(v).strip() for v in values if str(v).strip()))
+    if any(not v.isdecimal() for v in out):
         raise ValueError("known studies must be given as PMIDs (digits only)")
+    return out
+
+
+def _recall(found, total):
+    interval = stats.exact_interval(found, total)
+    return {"recall": found / total if total else None,
+            "interval": list(interval) if interval else None}
+
+
+def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
+         held_out=(), reveal=False, line_counts=False):
+    """Run a strategy on PubMed against PMIDs known to be relevant.
+
+    held_out studies are a test: only their counts are reported unless reveal is
+    set, so that the search is not adjusted to fit them.
+    """
+    client = client or eutils.PubMed()
+    seeds, held_out = _pmids(seeds), _pmids(held_out)
+    if set(seeds) & set(held_out):
+        raise ValueError("a study cannot be both a tuning study and a held-back study")
     lines = ovid.parse(raw_lines)
     compiler = pubmed.Compiler(lines)
     final = len(lines)
@@ -87,7 +107,25 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy"):
         "lint": lint.lint(raw_lines),
         "status": "complete", "incomplete_reason": "",
     }
-    report["records"] = client.search(query)[0]
+    database = {"build": "", "last_update": ""}
+    try:
+        database = client.info()
+    except eutils.BudgetExhausted:
+        raise
+    except eutils.PubMedError as error:
+        report["database_note"] = str(error)
+    report["records"], ids = client.search(query, retmax=LIST_LIMIT)
+    saved = ids if len(ids) == report["records"] else None
+    report["receipt"] = {
+        "tool_version": __version__, "database": database,
+        "strategy_sha256": stats.digest(f"{n} {t}" for n, t in enumerate(raw_lines, 1)),
+        "query_sha256": stats.digest([query]),
+        "known_sha256": stats.digest(seeds),
+        "held_out_sha256": stats.digest(held_out) if held_out else None,
+        "result_ids": saved,
+        "result_sha256": stats.digest(saved) if saved is not None else None,
+        "line_counts": [],
+    }
     known = client.matching(None, seeds)
     found = client.matching(query, sorted(known, key=int))
     missed = sorted(known - found, key=int)
@@ -95,8 +133,17 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy"):
         "given": len(seeds), "in_pubmed": len(known),
         "not_in_pubmed": sorted(set(seeds) - known, key=int),
         "found": sorted(found, key=int),
-        "recall": len(found) / len(known) if known else None,
+        **_recall(len(found), len(known)),
     }
+    report["held_out"] = None
+    if held_out:
+        present = client.matching(None, held_out)
+        hit = client.matching(query, sorted(present, key=int))
+        report["held_out"] = {
+            "given": len(held_out), "in_pubmed": len(present), "found": len(hit),
+            **_recall(len(hit), len(present)), "revealed": bool(reveal),
+            "missed": sorted(present - hit, key=int) if reveal else None,
+        }
     blocks = []
     for number, node, wanted in factors(lines, final):
         blocks.append({"line": number, "text": raw_lines[number - 1].strip(),
@@ -132,6 +179,15 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy"):
                         "line": number, "text": text,
                         "records_only": report["records"] - records,
                         "known_only": sorted(found - kept, key=int)})
+        if line_counts:
+            for line in lines:
+                entry = {"line": line.number, "records": None, "note": ""}
+                try:
+                    entry["records"] = client.search(
+                        pubmed.Compiler(lines).query(line=line.number))[0]
+                except pubmed.Untranslatable as error:
+                    entry["note"] = str(error)
+                report["receipt"]["line_counts"].append(entry)
     except eutils.BudgetExhausted as error:
         report["status"], report["incomplete_reason"] = "partial", str(error)
     for block in blocks:

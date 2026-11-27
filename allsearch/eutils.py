@@ -75,6 +75,16 @@ class PubMed:
                     self.warnings[(kind, value)] = None
         return count, ids
 
+    def info(self):
+        """Which build of PubMed answered, and when it was last updated."""
+        body = self._call("einfo.fcgi", {"retmode": "json"})
+        try:
+            record = json.loads(body.decode("utf-8"), strict=False)["einforesult"]["dbinfo"]
+            record = record[0] if isinstance(record, list) else record
+            return {"build": record["dbbuild"], "last_update": record["lastupdate"]}
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            raise PubMedError("PubMed database information was not readable") from error
+
     def matching(self, query, pmids):
         """Which of these PMIDs does the query retrieve?"""
         pmids = list(pmids)

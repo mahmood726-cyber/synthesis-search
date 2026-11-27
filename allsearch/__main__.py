@@ -1,11 +1,11 @@
-"""Command line: lint, translate, xray, benchmark."""
+"""Command line: lint, translate, xray, diff, benchmark."""
 import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
-from . import eutils, lint, pubmed, report, xray
+from . import diff, eutils, lint, pubmed, report, stats, xray
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -35,9 +35,21 @@ def load(args):
     if args.topic:
         item = topic(args.topic)
         return item["query_lines"], item["included"], f"{item['id']}: {item['title']}"
-    seeds = (re.findall(r"\d+", Path(args.seeds).read_text(encoding="utf-8-sig"))
-             if getattr(args, "seeds", None) else [])
+    seeds = read_pmids(args.seeds) if getattr(args, "seeds", None) else []
     return read_strategy(args.strategy), seeds, Path(args.strategy).stem
+
+
+def read_pmids(path):
+    """One PMID per line, optionally written 'PMID: 123'. Anything else is an error."""
+    out = []
+    for number, raw in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
+        text = re.sub(r"^\s*PMID\s*:?\s*", "", raw, flags=re.I).strip().rstrip(",;")
+        if not text:
+            continue
+        if not re.fullmatch(r"\d{1,9}", text):
+            raise ValueError(f"{path}, row {number}: not a PMID: {raw.strip()[:60]!r}")
+        out.append(text)
+    return out
 
 
 def run_benchmark(args):
@@ -89,8 +101,19 @@ def main(argv=None):
             sub.add_argument("--seeds", help="text file of PMIDs known to be relevant")
             sub.add_argument("--detail", action="store_true",
                              help="measure what each OR part contributes (more requests)")
+            held = sub.add_mutually_exclusive_group()
+            held.add_argument("--holdout", help="PMIDs kept back to test the search")
+            held.add_argument("--hold-back", type=float, metavar="FRACTION",
+                              help="keep this share of the known studies back, e.g. 0.3")
+            sub.add_argument("--reveal-holdout", action="store_true",
+                             help="list missed held-back studies (they stop being a test)")
+            sub.add_argument("--line-counts", action="store_true",
+                             help="record the count for every line (one request each)")
             sub.add_argument("--budget", type=int, default=100)
             sub.add_argument("--out", default=ROOT / "reports" / "xray")
+    compare = commands.add_parser("diff", help="compare two saved X-ray runs")
+    compare.add_argument("first")
+    compare.add_argument("second")
     bench = commands.add_parser("benchmark")
     bench.add_argument("--budget", type=int, default=100)
     bench.add_argument("--out", default=ROOT / "reports")
@@ -99,6 +122,11 @@ def main(argv=None):
     try:
         if args.command == "benchmark":
             return run_benchmark(args)
+        if args.command == "diff":
+            first, second = (json.loads(Path(p).read_text(encoding="utf-8"))
+                             for p in (args.first, args.second))
+            print(diff.diff(first, second))
+            return 0
         lines, seeds, title = load(args)
         if args.command == "lint":
             findings = lint.lint(lines)
@@ -112,8 +140,12 @@ def main(argv=None):
             for note in notes:
                 print(f"line {note.line}: {note.effect}: {note.text}", file=sys.stderr)
             return 0
+        held = read_pmids(args.holdout) if args.holdout else []
+        if args.hold_back is not None:
+            seeds, held = stats.hold_back(seeds, args.hold_back)
         result = xray.xray(lines, seeds, eutils.PubMed(budget=args.budget),
-                           detail=args.detail, title=title)
+                           detail=args.detail, title=title, held_out=held,
+                           reveal=args.reveal_holdout, line_counts=args.line_counts)
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
         stem = re.sub(r"[^A-Za-z0-9_-]+", "-", args.topic or title)
