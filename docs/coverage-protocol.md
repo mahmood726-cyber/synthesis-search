@@ -49,4 +49,15 @@ that metadata or, failing that, from review titles, without using per-review cov
 
 ## Departures
 
-None.
+1. **2026-11-28, after the all-subject results and per-review figures had been seen.**
+   `datasets.toml` (same commit) has no subject field, only each review's DOI and
+   eligibility criteria. Review titles are therefore looked up on Crossref by that DOI.
+   Because the author of this measurement had seen per-review coverage, a separate AI
+   agent classifies the titles; it is given only numbered titles and the definition
+   below, not review names or any result. Its answers are used unchanged.
+
+   *Health:* the review's main question concerns human health or disease, health care or
+   health services, mental health, or biomedical research on these, including animal
+   models of human disease. *Not health:* everything else, such as software,
+   engineering, education, ecology, agriculture or economics with no health question.
+   *Unclear:* cannot be decided from the title; reported separately.
