@@ -17,7 +17,18 @@ other 9 were not traced.
 **Check on matching.** The 8 studies the DOI-only check missed were all in one review
 (Farisogullari_2023). We have not established why.
 
-**What this means.** In these data, Europe PMC added little beyond PubMed outside a few
-reviews that draw on agricultural literature. No health-only figure exists yet, so we do
-not claim this for medical reviews. Preprints, trial registries and regional databases
-are not tested by this measurement.
+**What this meant at the time.** No health-only figure existed yet.
+
+## Health reviews (added the same day)
+
+Figures: the "By subject" table in [coverage.md](coverage.md). In the 42 reviews classed as
+health, PubMed held 2,017 of 2,157 included studies (93.5%), Europe PMC alone added 7
+(0.3%), and 133 (6.2%) were in neither.
+
+- **The sample is lopsided.** 17 of the 42 reviews, with 1,049 studies, are in
+  rheumatology (judged by words in their titles), many from one guideline programme
+  (EULAR), and three titles appear twice. In the other 25 reviews, 1,020 of 1,108 studies
+  were in PubMed, 7 only in Europe PMC and 81 (7.3%) in neither.
+- **"Neither" includes matching failures.** The method check missed 2.2% of studies known
+  to be present, so some of the 6.2% are probably in these sources.
+- **Not yet examined:** what the 133 are.

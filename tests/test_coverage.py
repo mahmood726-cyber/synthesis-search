@@ -120,3 +120,28 @@ def test_europe_pmc_refuses_a_cut_off_doi_check():
             {"id": str(i), "source": "MED"} for i in range(1000)]}}).encode()
     with pytest.raises(europepmc.EuropePMCError):
         europepmc.EuropePMC(transport=many, sleep=lambda _: None).dois([A])
+
+
+def test_totals_by_subject_and_reuse_keeps_the_measurement_date(tmp_path):
+    paths = [review(tmp_path, "R", [("1", "", 1)]), review(tmp_path, "S", [("2", "", 1)])]
+    out = tmp_path / "c.json"
+    coverage.run(paths, *clients(), out)
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    saved["run_at"] = "earlier"
+    out.write_text(json.dumps(saved), encoding="utf-8")
+    again = clients()
+    result = coverage.run(paths, *again, out, {"R": "health", "S": "not"})
+    assert again[0].used == 0 and result["run_at"] == "earlier"
+    assert result["by_class"]["health"]["cells"]["both"] == 1
+    assert result["by_class"]["not"]["cells"]["only_pubmed"] == 1
+    assert result["by_class"]["unclear"]["reviews"] == 0
+    assert json.loads(out.read_text(encoding="utf-8"))["by_class"]
+    page = coverage.markdown(result)
+    assert "## By subject" in page and "added after the fact" in page
+
+
+@pytest.mark.parametrize("classes", [{"R": "health"}, {"R": "health", "S": "medical"}])
+def test_every_review_needs_a_known_class(tmp_path, classes):
+    paths = [review(tmp_path, "R", [("1", "", 1)]), review(tmp_path, "S", [("2", "", 1)])]
+    with pytest.raises(ValueError):
+        coverage.run(paths, *clients(), tmp_path / "c.json", classes)

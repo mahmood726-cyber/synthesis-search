@@ -1681,5 +1681,64 @@
     "europepmc": 0
    }
   }
- ]
+ ],
+ "by_class": {
+  "health": {
+   "reviews": 42,
+   "studies": 2157,
+   "cells": {
+    "both": 2017,
+    "only_pubmed": 0,
+    "only_europepmc": 7,
+    "neither": 133
+   },
+   "rows_without_identifier": 83,
+   "included_rows": 2256,
+   "median_only_europepmc": 0.0,
+   "median_neither": 0.02261178861788618,
+   "check": {
+    "studies": 363,
+    "pubmed": 355,
+    "europepmc": 355
+   }
+  },
+  "not": {
+   "reviews": 17,
+   "studies": 1318,
+   "cells": {
+    "both": 216,
+    "only_pubmed": 0,
+    "only_europepmc": 157,
+    "neither": 945
+   },
+   "rows_without_identifier": 35,
+   "included_rows": 1353,
+   "median_only_europepmc": 0.0,
+   "median_neither": 0.8,
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  "unclear": {
+   "reviews": 5,
+   "studies": 444,
+   "cells": {
+    "both": 315,
+    "only_pubmed": 0,
+    "only_europepmc": 10,
+    "neither": 119
+   },
+   "rows_without_identifier": 7,
+   "included_rows": 451,
+   "median_only_europepmc": 0.0,
+   "median_neither": 0.09302325581395349,
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  }
+ }
 }

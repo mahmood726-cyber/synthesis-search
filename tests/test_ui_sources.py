@@ -109,6 +109,11 @@ def test_coverage_is_shown_with_its_limits(server, tmp_path, monkeypatch):
     monkeypatch.setattr(web, "COVERAGE", saved)
     _, html = call(server, "/scoreboard")
     assert "2 (20.0%)" in html and "not only health" in html and "75.0% in PubMed" in html
-    assert "<b><b>" not in html and "&lt;b&gt;" in html
+    assert "<b><b>" not in html and "&lt;b&gt;" in html and "Health reviews only" not in html
+    data["by_class"] = {"health": data["totals"], "not": {"reviews": 4},
+                        "unclear": {"reviews": 1}}
+    saved.write_text(json.dumps(data), encoding="utf-8")
+    _, html = call(server, "/scoreboard")
+    assert "Health reviews only" in html and "4 reviews classed" in html
     monkeypatch.setattr(web, "COVERAGE", tmp_path / "none.json")
     assert "Not measured yet" in call(server, "/scoreboard")[1]

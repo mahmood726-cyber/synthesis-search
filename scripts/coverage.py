@@ -21,6 +21,8 @@ COMMIT = "7efde4a37bed9e8d71f19421b90eae3485184c4d"
 DATA = ROOT / "data" / "external" / "synergy-7efde4a"
 OUT = ROOT / "reports" / "coverage.json"
 PAGE = ROOT / "docs" / "coverage.md"
+CLASSES = ROOT / "data" / "coverage-classes.json"
+GROUPS = ("health", "not", "unclear")
 ELIGIBLE = 0.90
 CHUNK = 50  # DOIs per request
 CELLS = ("both", "only_pubmed", "only_europepmc", "neither")
@@ -99,6 +101,41 @@ def totals(rows):
             "median_neither": median("neither"), "check": check}
 
 
+def by_class(rows, classes):
+    """Totals for each subject class. Every measured review must have one."""
+    unclassed = sorted(r["id"] for r in rows if r["status"] == "run" and r["id"] not in classes)
+    if unclassed or set(classes.values()) - set(GROUPS):
+        raise ValueError(f"reviews without a known subject class: {unclassed}")
+    return {g: totals([r for r in rows if classes.get(r["id"]) == g]) for g in GROUPS}
+
+
+def load_classes(path):
+    if not path.exists():
+        return {}
+    saved = json.loads(path.read_text(encoding="utf-8"))["reviews"]
+    return {name: entry["class"] for name, entry in saved.items()}
+
+
+def _class_table(classes):
+    titles = {"health": "Health", "not": "Not health", "unclear": "Unclear"}
+    lines = ["## By subject", "",
+             "Classed after the all-subject figures were seen, from titles only, by a separate "
+             "AI agent ([protocol](coverage-protocol.md), departure 1).", "",
+             "| Subject | Reviews | Studies | Both | Only PubMed | Only Europe PMC | Neither |",
+             "|---|---|---|---|---|---|---|"]
+    for group, title in titles.items():
+        t = classes[group]
+        cells = " | ".join(f"{t['cells'][c]:,} ({_share(t['cells'][c], t['studies'])})"
+                           for c in CELLS)
+        lines.append(f"| {title} | {t['reviews']} | {t['studies']:,} | {cells} |")
+    health = classes["health"]
+    if health["reviews"]:
+        lines += ["", f"Health reviews, median per review: only Europe PMC "
+                  f"{health['median_only_europepmc']:.1%}, neither "
+                  f"{health['median_neither']:.1%}."]
+    return lines
+
+
 def _share(part, whole):
     return f"{part / whole:.1%}" if whole else "n/a"
 
@@ -116,7 +153,10 @@ def markdown(result):
              f"{t['rows_without_identifier']:,} included rows had no identifier and are left "
              "out.", "", "| Held by | Studies | Share |", "|---|---|---|"]
     lines += [f"| {labels[c]} | {cells[c]:,} | {_share(cells[c], n)} |" for c in CELLS]
-    lines += ["", f"Per review (median): only Europe PMC {t['median_only_europepmc']:.1%}, "
+    classed = result.get("by_class")
+    if classed:
+        lines += [""] + _class_table(classed)
+    lines += ["", f"All subjects, per review (median): only Europe PMC {t['median_only_europepmc']:.1%}, "
               f"neither {t['median_neither']:.1%}.", "", "## Check on the method", "",
               f"{check['studies']:,} studies had both identifiers and were held by PubMed. "
               f"Looking them up by DOI alone found {_share(check['pubmed'], check['studies'])} "
@@ -125,17 +165,20 @@ def markdown(result):
               "## Limits", "",
               "- Coverage, not search success: it says a source could be found to hold a "
               "study, not that a search would retrieve it.",
-              "- All subjects. A health-only figure has not been produced.",
+              ("- Subject classes were added after the fact and judged from titles alone."
+               if classed else "- All subjects. A health-only figure has not been produced."),
               "- The included studies come from the reviews' own searches.",
               "- Leaving out studies without identifiers probably overstates coverage.", ""]
     return "\n".join(lines)
 
 
-def run(paths, client, other, out):
-    earlier = {}
+def run(paths, client, other, out, classes=None):
+    earlier, measured_at = {}, ""
     if out.exists():
-        earlier = {r["id"]: r for r in json.loads(out.read_text(encoding="utf-8"))["reviews"]}
-    rows, stopped = [], ""
+        saved = json.loads(out.read_text(encoding="utf-8"))
+        earlier = {r["id"]: r for r in saved["reviews"]}
+        measured_at = saved["run_at"]
+    rows, stopped, fresh = [], "", False
     for path in paths:
         name = path.parent.name
         studies, included, without = read_review(path)
@@ -151,6 +194,7 @@ def run(paths, client, other, out):
         if stopped:
             rows.append(dict(base, status="waiting"))
             continue
+        fresh = True
         try:
             rows.append(dict(base, status="run", **measure(studies, client, other)))
         except eutils.BudgetExhausted as error:
@@ -162,17 +206,26 @@ def run(paths, client, other, out):
         print(name, rows[-1]["status"], rows[-1].get("cells", rows[-1].get("reason")),
               flush=True)
         _save(out, rows, len(paths), stopped)
-    return _save(out, rows, len(paths), stopped)
+    result = _save(out, rows, len(paths), stopped, "" if fresh else measured_at)
+    if classes and result["complete"]:
+        result["by_class"] = by_class(rows, classes)
+        _write(out, result)
+    return result
 
 
-def _save(out, rows, count, stopped):
+def _write(out, result):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def _save(out, rows, count, stopped, measured_at=""):
     unfinished = sum(r["status"] in ("waiting", "failed") for r in rows) + count - len(rows)
-    result = {"run_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    result = {"run_at": measured_at or now,
               "commit": COMMIT, "reviews_in_data": count, "complete": unfinished == 0,
               "not_finished": unfinished, "stopped": stopped, "totals": totals(rows),
               "reviews": rows}
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
+    _write(out, result)
     return result
 
 
@@ -190,7 +243,8 @@ def main(argv=None):
         paths = sorted(args.data.glob("datasets/*/*_ids.csv"))
         if not paths:
             raise ValueError("no review files found")
-        result = run(paths, eutils.PubMed(budget=args.budget), europepmc.EuropePMC(), OUT)
+        result = run(paths, eutils.PubMed(budget=args.budget), europepmc.EuropePMC(), OUT,
+                     load_classes(CLASSES))
     except (ValueError, RuntimeError, OSError, KeyError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

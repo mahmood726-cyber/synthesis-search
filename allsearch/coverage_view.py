@@ -8,28 +8,47 @@ LABELS = {"both": "Both PubMed and Europe PMC", "only_pubmed": "Only PubMed",
 HEADING = "<h2>What each source holds</h2>"
 
 
+def _bars(totals):
+    n, cells = totals["studies"], totals["cells"]
+    out = ["<div class='card'>"]
+    for name, label in LABELS.items():
+        share = cells[name] / n if n else 0
+        out.append(f"<div class='row'><div>{label}</div><div class='track'><div class='fill' "
+                   f"style='width:{share * 100:.1f}%'></div></div><div class='n'>"
+                   f"{cells[name]:,} ({share:.1%})</div></div>")
+    return "".join(out) + "</div>"
+
+
+def _health(data):
+    classes = data.get("by_class")
+    if not classes:
+        return ""
+    health = classes["health"]
+    return (f"<h3>Health reviews only</h3><p class='mut'>{health['reviews']} reviews, "
+            f"{health['studies']:,} included studies. {classes['not']['reviews']} reviews classed "
+            f"as not health and {classes['unclear']['reviews']} unclear are left out. Classed "
+            "after the first results, from titles only, by a separate AI agent.</p>"
+            + _bars(health))
+
+
 def render(path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         totals = data["totals"]
-        n, cells, check = totals["studies"], totals["cells"], totals["check"]
+        n, check = totals["studies"], totals["check"]
         out = [HEADING]
         if not data["complete"]:
             out.append(f"<p class='card bad'><b>Incomplete run:</b> {data['not_finished']} "
                        "review(s) are missing.</p>")
-        out.append(f"<p class='mut'>{totals['reviews']} systematic reviews, {n:,} studies they "
-                   f"included. <b>All subjects, not only health.</b> Run "
-                   f"{escape(data['run_at'])}.</p><div class='card'>")
-        for name, label in LABELS.items():
-            share = cells[name] / n if n else 0
-            out.append(f"<div class='row'><div>{label}</div><div class='track'><div class='fill' "
-                       f"style='width:{share * 100:.1f}%'></div></div><div class='n'>"
-                       f"{cells[name]:,} ({share:.1%})</div></div>")
+        out.append(_health(data))
+        out.append(f"<h3>All reviews</h3><p class='mut'>{totals['reviews']} systematic reviews, "
+                   f"{n:,} studies they included. <b>All subjects, not only health.</b> Run "
+                   f"{escape(data['run_at'])}.</p>{_bars(totals)}")
         recovery = (f"Looking up by DOI alone recovered {check['pubmed'] / check['studies']:.1%} "
                     f"in PubMed and {check['europepmc'] / check['studies']:.1%} in Europe PMC of "
                     f"{check['studies']:,} studies known to be there."
                     if check["studies"] else "The matching could not be checked.")
-        out.append("</div><div class='card warn'><b>What this cannot show.</b> It shows whether "
+        out.append("<div class='card warn'><b>What this cannot show.</b> It shows whether "
                    "a source holds a study, not whether your search would find it. "
                    f"{totals['rows_without_identifier']:,} included rows had no identifier and "
                    f"are left out, which probably flatters both sources. {recovery}</div>")

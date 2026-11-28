@@ -27,9 +27,9 @@ Four found in one day suggests there are others. A new unseen test is needed.
 - Four development strategies are refused (see the scoreboard).
 - Three-letter stems are searched as three forms only and may lose records.
 - Study links between PubMed and ClinicalTrials.gov: accuracy not measured.
-- What Europe PMC adds was measured for coverage only, across all subjects
-  ([coverage.md](coverage.md), [checks](coverage-checks.md)). No health-only figure yet.
-  What registries and regional databases add is not measured.
+- Coverage only ([coverage.md](coverage.md), [checks](coverage-checks.md)): in health
+  reviews Europe PMC added 0.3% beyond PubMed and 6.2% were in neither. What registries
+  and regional databases add is not measured.
 - No other search tool has been tested. Europe PMC was compared only on title words.
 - WHO ICTRP, regional databases and OpenAlex are not searched: access or reuse terms
   are unresolved (see [source-register.md](source-register.md)).

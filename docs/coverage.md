@@ -11,7 +11,19 @@ Run 2026-11-28 20:06 UTC. Rules: [coverage-protocol.md](coverage-protocol.md). N
 | Only Europe PMC | 174 | 4.4% |
 | Neither | 1,197 | 30.5% |
 
-Per review (median): only Europe PMC 0.0%, neither 5.7%.
+## By subject
+
+Classed after the all-subject figures were seen, from titles only, by a separate AI agent ([protocol](coverage-protocol.md), departure 1).
+
+| Subject | Reviews | Studies | Both | Only PubMed | Only Europe PMC | Neither |
+|---|---|---|---|---|---|---|
+| Health | 42 | 2,157 | 2,017 (93.5%) | 0 (0.0%) | 7 (0.3%) | 133 (6.2%) |
+| Not health | 17 | 1,318 | 216 (16.4%) | 0 (0.0%) | 157 (11.9%) | 945 (71.7%) |
+| Unclear | 5 | 444 | 315 (70.9%) | 0 (0.0%) | 10 (2.3%) | 119 (26.8%) |
+
+Health reviews, median per review: only Europe PMC 0.0%, neither 2.3%.
+
+All subjects, per review (median): only Europe PMC 0.0%, neither 5.7%.
 
 ## Check on the method
 
@@ -20,6 +32,6 @@ Per review (median): only Europe PMC 0.0%, neither 5.7%.
 ## Limits
 
 - Coverage, not search success: it says a source could be found to hold a study, not that a search would retrieve it.
-- All subjects. A health-only figure has not been produced.
+- Subject classes were added after the fact and judged from titles alone.
 - The included studies come from the reviews' own searches.
 - Leaving out studies without identifiers probably overstates coverage.
