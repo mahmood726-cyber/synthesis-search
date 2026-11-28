@@ -95,8 +95,12 @@ def render(found, linked):
     return "".join(out)
 
 
-def section(client, query, terms, registry_client):
+def section(client, query, terms, registry_client, limit=None):
     """The HTML for one run. A failure is shown in place; it never hides PubMed results."""
+    dated = ("" if not limit else
+             f"<p class='card warn'><b>Your strategy has a date limit</b> ({escape(limit[0])} to "
+             f"{escape(limit[1])}); the registry search has none. Papers outside it show as not "
+             "retrieved.</p>")
     try:
         found = registry_client.search(**terms)
     except (registry.RegistryError, ValueError) as error:
@@ -110,4 +114,4 @@ def section(client, query, terms, registry_client):
         return ("<h2>Trials from ClinicalTrials.gov, not linked to PubMed</h2><p class='card bad'>"
                 f"<b>Linking did not finish.</b> {escape(str(error))}</p><div class='card'>"
                 f"<p>{len(found['trials'])} of {found['total']} trials</p><ul>{items}</ul></div>")
-    return render(found, linked)
+    return render(found, linked).replace("</h2>", f"</h2>{dated}", 1)

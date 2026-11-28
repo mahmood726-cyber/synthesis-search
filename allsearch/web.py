@@ -196,10 +196,11 @@ def records_view(client, result):
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None):
     result = xray.xray(raw, known, client, title="Your search")
     listed = records_view(client, result)
+    limit = xray.date_limit(ovid.parse(raw))
     if words.strip():
-        listed = europepmc_view.section(client, result["query"], words.strip(), other) + listed
+        listed = europepmc_view.section(client, result["query"], words.strip(), other, limit) + listed
     if terms and any(v.strip() for v in terms.values()):
-        listed = studies_view.section(client, result["query"], terms, registry_client) + listed
+        listed = studies_view.section(client, result["query"], terms, registry_client, limit) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     back = "<p><a href='/'>Start a new search</a></p>"

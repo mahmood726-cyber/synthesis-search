@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from allsearch import eutils, europepmc, scoreboard_view, web
+from allsearch import eutils, europepmc, ovid, scoreboard_view, web, xray
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_ui import TEXT, call  # noqa: E402
@@ -73,3 +73,27 @@ def test_scoreboard_page(server, tmp_path, monkeypatch):
 def test_scoreboard_page_without_a_file(server, tmp_path, monkeypatch):
     monkeypatch.setattr(web, "SCOREBOARD", tmp_path / "none.json")
     assert "No readable scoreboard yet" in call(server, "/scoreboard")[1]
+
+
+def test_a_date_limit_is_applied_and_announced(server):
+    sent = []
+
+    def spy(params):
+        sent.append(params["query"])
+        return records(params)
+    server.europepmc = lambda: europepmc.EuropePMC(transport=spy, sleep=lambda _: None)
+    strategy = "\n".join([TEXT, "limit 6 to ed=19460101-20181119"])
+    _, html = call(server, "/run", {"strategy": strategy, "known": "", "europepmc": "asthma"})
+    assert sent == ["(asthma) AND (FIRST_PDATE:[1946-01-01 TO 2018-11-19])"]
+    assert "Same dates as your strategy" in html
+
+
+@pytest.mark.parametrize("lines,expected", [
+    (["a.ti.", "limit 1 to yr=2000-2010"], ("2000/01/01", "2010/12/31")),
+    (["a.ti.", "limit 1 to yr=2000-2010", "limit 2 to ed=20050101-20180101"],
+     ("2005/01/01", "2010/12/31")),
+    (["a.ti.", "limit 1 to yr=2000-2010", "1 or 2"], None),
+    (["a.ti."], None),
+])
+def test_date_limit(lines, expected):
+    assert xray.date_limit(ovid.parse(lines)) == expected

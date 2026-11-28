@@ -38,6 +38,15 @@ def factors(lines, final):
     return list(found)
 
 
+def date_limit(lines):
+    """(start, end) that every record of the final line must fall in, or None."""
+    ranges = [(node.start, node.end) for _, node, wanted in factors(lines, len(lines))
+              if wanted and isinstance(node, ovid.Dates)]
+    if not ranges:
+        return None
+    return max(start for start, _ in ranges), min(end for _, end in ranges)
+
+
 def _without(raw_lines, number, index, mesh):
     """The final query with one OR operand of one line removed."""
     lines = ovid.parse(raw_lines)
