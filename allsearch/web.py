@@ -1,0 +1,276 @@
+"""A page on this computer for trying a search.
+
+Paste an Ovid MEDLINE strategy, see how each line is translated or why it is
+refused, then run it on PubMed. It listens on 127.0.0.1 only, uses no scripts and
+keeps nothing.
+"""
+import json
+import threading
+from html import escape
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, quote_plus, urlsplit
+
+from . import eutils, inputs, lint, ovid, pubmed, report, xray
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
+MAX_BODY = 200_000
+MAX_LINES = 400
+MAX_PMIDS = 500
+SHOWN = 20  # records listed under a run
+LINK_LIMIT = 2000  # longer queries do not fit in a web address
+
+CSS = report.CSS + """
+textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
+border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace}
+label{display:block;font-weight:600;margin:14px 0 4px}
+button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 18px;
+font:600 .95rem system-ui,sans-serif;cursor:pointer;margin:12px 8px 0 0}
+button.second{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+tr.refused td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.big{font-size:1.15rem;font-weight:700}li{margin:5px 0}
+"""
+
+
+def examples():
+    try:
+        topics = json.loads(EXAMPLES.read_text(encoding="utf-8"))["topics"]
+        return {t["id"]: t for t in topics}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def page(body, strategy="", known=""):
+    links = []
+    for name, topic in examples().items():
+        links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
+    chooser = (f"<details class='card'><summary>Load an example strategy ({len(links)})</summary>"
+               f"<ul>{''.join(links)}</ul></details>") if links else ""
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
+            "style-src 'unsafe-inline'; form-action 'self'\">"
+            f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
+            "<h1>AllSearch</h1><p class='mut'>Try an Ovid MEDLINE strategy on PubMed. "
+            "Early test version: PubMed only, and not yet reliable for every strategy.</p>"
+            f"{chooser}<form method='post' action='/translate'>"
+            "<label for='s'>Search strategy, one line per row</label>"
+            f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
+            f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
+            "<label for='k'>Studies you know are relevant (PubMed IDs, one per row; optional)"
+            f"</label><textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea>"
+            "<button class='second' formaction='/translate'>Check the translation</button>"
+            "<button formaction='/run'>Run on PubMed</button>"
+            "<p class='mut'>Checking happens on this computer. Running sends the search to "
+            "NCBI and can take a minute.</p></form>"
+            f"{body}</main></body></html>")
+
+
+def problem(message):
+    return f"<div class='card bad'><p class='big'>Could not do that</p><p>{escape(message)}</p></div>"
+
+
+def _combines(node):
+    """Does this line only join earlier lines (and dates)?"""
+    return all(isinstance(n, (ovid.Ref, ovid.Bool, ovid.Not, ovid.Dates, ovid.UnsupportedLimit))
+               for n in ovid._walk(node))
+
+
+def translation(raw):
+    """Line by line: translated, translated with a difference, or refused."""
+    lines = ovid.parse(raw)
+    rows = []
+    for line in lines:
+        compiler = pubmed.Compiler(lines)
+        try:
+            query, why = compiler.query(line=line.number), ""
+        except pubmed.Untranslatable as error:
+            query, why = "", str(error)
+        notes = [n for n in compiler.notes if n.line == line.number]
+        rows.append({"number": line.number, "text": raw[line.number - 1], "query": query,
+                     "refused": why, "notes": notes,
+                     "combines": not line.error and _combines(line.node),
+                     "heading": not line.error and any(
+                         isinstance(n, ovid.Heading) for n in ovid._walk(line.node))})
+    return rows
+
+
+def translation_view(raw):
+    rows = translation(raw)
+    final = rows[-1]
+    refused = [r for r in rows if r["refused"]]
+    if final["query"]:
+        head = ("<p class='big good'>The strategy can be searched</p>"
+                + (f"<p class='warn'>{len(refused)} line(s) were refused but the final line does "
+                   "not depend on them.</p>" if refused else ""))
+    else:
+        head = ("<p class='big bad'>The strategy cannot be searched yet</p>"
+                f"<p>{escape(final['refused'])}</p>"
+                "<p class='mut'>Nothing is guessed: a line that is not understood stops the "
+                "search.</p>")
+    out = [f"<h2>Translation</h2><div class='card'>{head}</div>",
+           "<div class='card scroll'><table><tr><th>Line</th><th>Ovid</th><th>In PubMed</th></tr>"]
+    for r in rows:
+        if r["refused"]:
+            cell = f"<span class='tag bad'>Refused</span><p class='bad'>{escape(r['refused'])}</p>"
+        else:
+            differs = bool(r["notes"])
+            cell = (f"<span class='tag {'warn' if differs else 'good'}'>"
+                    f"{'Translated, differs' if differs else 'Translated'}</span>")
+            if r["combines"]:
+                cell += "<p class='mut'>Joins earlier lines</p>"
+            elif len(r["query"]) <= 220:
+                cell += f"<p><code>{escape(r['query'])}</code></p>"
+            else:
+                cell += (f"<details><summary>Show query</summary><code>{escape(r['query'])}"
+                         "</code></details>")
+            if r["heading"]:
+                cell += ("<p class='warn'>Subject heading: whether PubMed recognises it is "
+                         "checked only when you run the search.</p>")
+            cell += "".join(f"<p class='mut'>{escape(n.effect)}: {report._short(n.text)}</p>"
+                            for n in r["notes"])
+        out.append(f"<tr{' class=refused' if r['refused'] else ''}><td>{r['number']}</td>"
+                   f"<td><code>{report._short(r['text'])}</code></td><td>{cell}</td></tr>")
+    out.append("</table></div>")
+    faults = lint.lint(raw)
+    if faults:
+        out.append("<h2>Strategy faults</h2><div class='card'>" + "".join(
+            f"<p><span class='tag {'bad' if f['level'] == 'error' else 'warn'}'>"
+            f"{escape(f['level'])}</span> line {f['line']}: {escape(f['message'])}</p>"
+            for f in faults) + "</div>")
+    if final["query"]:
+        query = final["query"]
+        link = (f"<p><a href='https://pubmed.ncbi.nlm.nih.gov/?term={escape(quote_plus(query))}' "
+                "rel='noopener noreferrer'>Open this query in PubMed</a></p>"
+                if len(query) <= LINK_LIMIT else "")
+        out.append("<details class='card'><summary>The whole PubMed query</summary>"
+                   f"<p><code>{escape(query)}</code></p></details>{link}"
+                   "<p class='mut'>Running the search also asks NCBI's MeSH database about some "
+                   "headings, which can add terms to this query.</p>")
+    return "".join(out)
+
+
+def records_view(client, result):
+    """The first records PubMed returns, so there is something to read."""
+    try:
+        total, ids = client.search(result["query"], retmax=SHOWN)
+        details = client.describe(ids)
+    except eutils.PubMedError as error:
+        return f"<p class='warn'>The records could not be listed: {escape(str(error))}</p>"
+    items = "".join(
+        f"<li>{escape(details.get(p, {}).get('title') or 'Title unavailable')} "
+        f"<span class='mut'>{escape(details.get(p, {}).get('year', ''))}</span> "
+        f"{report._link(p)}</li>" for p in ids)
+    return (f"<h2>Records found</h2><div class='card'><p class='mut'>{len(ids)} of {total:,}, in "
+            f"the order PubMed returns them.</p><ol>{items}</ol></div>")
+
+
+def run_view(raw, known, client):
+    result = xray.xray(raw, known, client, title="Your search")
+    listed = records_view(client, result)
+    html = report.render(result)
+    back = "<p><a href='/'>Start a new search</a></p>"
+    return (html.replace("<main>", f"<main>{back}", 1)
+            .replace("<h2>How much these numbers can bear</h2>",
+                     f"{listed}<h2>How much these numbers can bear</h2>", 1))
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "AllSearch"
+    timeout = 30
+
+    def log_message(self, *args):  # searches are not written to the console
+        pass
+
+    def _send(self, html, status=200):
+        body = html.encode("utf-8", "replace")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "same-origin")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _local(self):
+        """Only this computer's own pages may use the server."""
+        port = self.server.server_address[1]
+        host = self.headers.get("Host", "")
+        if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+            return False
+        origin = self.headers.get("Origin")
+        if origin is not None and origin != f"http://{host}":
+            return False
+        return self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none") \
+            or self.command == "GET"
+
+    def do_GET(self):
+        if not self._local():
+            return self._send(page(problem("this address is not allowed")), 403)
+        url = urlsplit(self.path)
+        if url.path != "/":
+            return self._send(page(problem("there is no such page")), 404)
+        wanted = parse_qs(url.query).get("example", [""])[0]
+        topic = examples().get(wanted)
+        if not topic:
+            return self._send(page(""))
+        self._send(page("", "\n".join(topic["query_lines"]), "\n".join(topic["included"])))
+
+    def do_POST(self):
+        if not self._local():
+            return self._send(page(problem("this request did not come from this page")), 403)
+        if self.path not in ("/translate", "/run"):
+            return self._send(page(problem("there is no such page")), 404)
+        length = self.headers.get("Content-Length", "")
+        if not length.isdecimal() or int(length) > MAX_BODY:
+            return self._send(page(problem("the text sent is missing or too long")), 413)
+        form = parse_qs(self.rfile.read(int(length)).decode("utf-8", "replace"))
+        strategy = form.get("strategy", [""])[0]
+        known = form.get("known", [""])[0]
+        try:
+            raw = inputs.strategy_lines(strategy)
+            if len(raw) > MAX_LINES:
+                raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
+            if self.path == "/translate":
+                return self._send(page(translation_view(raw), strategy, known))
+            studies = inputs.pmids(known, "Known studies")
+            if len(studies) > MAX_PMIDS:
+                raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
+            if not translation(raw)[-1]["query"]:
+                return self._send(page(translation_view(raw), strategy, known))
+            if not self.server.busy.acquire(blocking=False):
+                raise ValueError("another search is still running; try again when it has finished")
+            try:
+                return self._send(run_view(raw, studies, self.server.client()))
+            finally:
+                self.server.busy.release()
+        except (ValueError, eutils.PubMedError, OSError) as error:
+            self._send(page(problem(str(error)), strategy, known), 200)
+        except Exception as error:  # a fault of ours: say so, and keep serving
+            self._send(page(problem(f"AllSearch failed ({type(error).__name__}: {error})"),
+                            strategy, known), 500)
+
+
+class Server(ThreadingHTTPServer):
+    # On Windows address reuse would let a second server share the port unnoticed.
+    allow_reuse_address = False
+    daemon_threads = True
+
+    def __init__(self, port=8000, client=eutils.PubMed):
+        super().__init__(("127.0.0.1", port), Handler)
+        self.client = client  # a new client, with its own request budget, per search
+        self.busy = threading.Lock()
+
+
+def serve(port=8000):
+    with Server(port) as server:
+        print(f"AllSearch is at http://127.0.0.1:{server.server_address[1]}/  (Ctrl+C stops it)",
+              flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+    return 0

@@ -3,14 +3,23 @@
 A free search across PubMed, trial registries, regional databases and other open
 sources, with results grouped by study. No Embase.
 
-**Status: early Phase 1. A command-line search X-ray works on PubMed. There is no
-search interface yet.**
+**Status: early Phase 1. A search X-ray works on PubMed, from the command line or from
+a test page on your own computer. It is not yet reliable for every strategy.**
 
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Held-out test of the translator (**fell short**): [docs/heldout-results.md](docs/heldout-results.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
+
+## Try it in your browser
+
+```
+python -m allsearch serve
+```
+
+Then open http://127.0.0.1:8000/. Paste a strategy (or load an example), check how each
+line is translated, and run it on PubMed. The page is only reachable from your computer.
 
 ## Search X-ray
 

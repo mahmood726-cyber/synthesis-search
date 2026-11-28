@@ -1,26 +1,18 @@
-"""Command line: lint, translate, xray, diff, benchmark."""
+"""Command line: serve, lint, translate, xray, diff, benchmark."""
 import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
-from . import diff, eutils, headings, lint, ovid, pubmed, report, stats, xray
+from . import diff, eutils, headings, inputs, lint, ovid, pubmed, report, stats, web, xray
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 
 
 def read_strategy(path):
-    """One strategy line per file line. Leading numbers like '1.' or '1 ' + tab are removed."""
-    lines = []
-    for raw in Path(path).read_text(encoding="utf-8-sig").splitlines():
-        text = re.sub(r"^\s*#?\d+[.)\t]\s*", "", raw).strip()
-        if text:
-            lines.append(text)
-    if not lines:
-        raise ValueError("the strategy file is empty")
-    return lines
+    return inputs.strategy_lines(Path(path).read_text(encoding="utf-8-sig"))
 
 
 def topic(name):
@@ -40,16 +32,7 @@ def load(args):
 
 
 def read_pmids(path):
-    """One PMID per line, optionally written 'PMID: 123'. Anything else is an error."""
-    out = []
-    for number, raw in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
-        text = re.sub(r"^\s*PMID\s*:?\s*", "", raw, flags=re.I).strip().rstrip(",;")
-        if not text:
-            continue
-        if not re.fullmatch(r"\d{1,9}", text):
-            raise ValueError(f"{path}, row {number}: not a PMID: {raw.strip()[:60]!r}")
-        out.append(text)
-    return out
+    return inputs.pmids(Path(path).read_text(encoding="utf-8-sig"), str(path))
 
 
 def run_benchmark(args):
@@ -112,6 +95,8 @@ def main(argv=None):
                              help="record the count for every line (one request each)")
             sub.add_argument("--budget", type=int, default=100)
             sub.add_argument("--out", default=ROOT / "reports" / "xray")
+    local = commands.add_parser("serve", help="open the search page on this computer")
+    local.add_argument("--port", type=int, default=8000)
     compare = commands.add_parser("diff", help="compare two saved X-ray runs")
     compare.add_argument("first")
     compare.add_argument("second")
@@ -121,6 +106,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
+        if args.command == "serve":
+            return web.serve(args.port)
         if args.command == "benchmark":
             return run_benchmark(args)
         if args.command == "diff":
