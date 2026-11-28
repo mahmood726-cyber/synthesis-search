@@ -61,3 +61,13 @@ that metadata or, failing that, from review titles, without using per-review cov
    models of human disease. *Not health:* everything else, such as software,
    engineering, education, ecology, agriculture or economics with no health question.
    *Unclear:* cannot be decided from the title; reported separately.
+
+2. **2026-11-28, a further look at the health studies in neither source.** Rules set
+   before any of those studies was looked at. Each is looked up on Crossref by DOI for
+   its title, type, year, journal and language. It is then searched by title in PubMed and
+   in Europe PMC. It counts as **present after all** in a source only if a returned
+   record's title is identical to the Crossref title once case, accents, punctuation and
+   spaces are removed, the title has at least 25 such characters, and the publication
+   years differ by no more than one when both are known. The figures in `coverage.md`
+   are not changed; this is reported beside them.
+
