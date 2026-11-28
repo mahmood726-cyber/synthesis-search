@@ -31,6 +31,30 @@ def _health(data):
             + _bars(health))
 
 
+def gaps(path):
+    """The saved look at the studies in neither source (scripts/gaps.py)."""
+    try:
+        summary = json.loads(path.read_text(encoding="utf-8"))["summary"]
+        rows = [("Different studies in neither source", summary["studies"]),
+                ("Present after all, found by title", summary["present_after_all"]),
+                ("Still not found", summary["still_not_found"]),
+                ("of these, unknown to Crossref", summary["no_crossref_record"])]
+        kinds = [(f"Crossref type: {name}", n) for name, n in summary["types"]]
+        journals = [(name, n) for name, n in summary["journals"][:5]]
+        tables = "".join(
+            f"<div class='card scroll'><table><tr><th>{title}</th><th class='n'>Studies</th></tr>"
+            + "".join(f"<tr><td>{escape(str(name))}</td><td class='n'>{int(n)}</td></tr>"
+                      for name, n in pairs) + "</table></div>"
+            for title, pairs in (("Health reviews", rows), ("Kind", kinds),
+                                 ("Where most were published", journals)))
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    return ("<h3>What is missing</h3>" + tables
+            + "<p class='mut'>Crossref's type does not separate conference abstracts from "
+              "journal articles. A different or translated title would hide a study that a "
+              "source does hold.</p>")
+
+
 def render(path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))

@@ -32,3 +32,25 @@ health, PubMed held 2,017 of 2,157 included studies (93.5%), Europe PMC alone ad
 - **"Neither" includes matching failures.** The method check missed 2.2% of studies known
   to be present, so some of the 6.2% are probably in these sources.
 - **Not yet examined:** what the 133 are.
+
+## What the 131 studies in neither source are
+
+Rules: [protocol](coverage-protocol.md), departure 2. Tables:
+[coverage-gaps.md](coverage-gaps.md). The grouping below into abstracts is a further
+observation made afterwards, from DOIs and titles.
+
+| Group | Studies |
+|---|---|
+| Present after all (same title and year) | 5 |
+| EULAR congress abstracts (DOI contains `eular`), most from one review (Webers_2022) | 37 |
+| Other titles beginning with an abstract number | 3 |
+| Conference proceedings papers (Crossref type) | 9 |
+| Book chapters (Crossref type) | 5 |
+| Other journal articles by Crossref type; some may also be abstracts | 65 |
+| Unknown to Crossref, including malformed identifiers in the data | 7 |
+
+- Crossref, which is free, has a record for 119 of the 126 still not found. This is close
+  to guaranteed, because they were looked up by the DOIs in the data. It does **not** show
+  that a search of Crossref would retrieve them.
+- One sampled journal article (a 1998 questionnaire validation) was searched again more
+  loosely and PubMed returned only later translations of it.

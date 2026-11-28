@@ -13,7 +13,7 @@ two by trial. It is not yet reliable for every strategy.**
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
 - Faults and limits: [docs/known-faults.md](docs/known-faults.md)
-- What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md) and [protocol](docs/coverage-protocol.md)
+- What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**): [docs/heldout-results.md](docs/heldout-results.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 

@@ -117,3 +117,17 @@ def test_coverage_is_shown_with_its_limits(server, tmp_path, monkeypatch):
     assert "Health reviews only" in html and "4 reviews classed" in html
     monkeypatch.setattr(web, "COVERAGE", tmp_path / "none.json")
     assert "Not measured yet" in call(server, "/scoreboard")[1]
+
+
+def test_what_is_missing_is_shown_and_escaped(server, tmp_path, monkeypatch):
+    summary = {"studies": 12, "present_after_all": 2, "still_not_found": 10,
+               "no_crossref_record": 1, "types": [["journal-article", 9]],
+               "journals": [["<i>Journal</i>", 4]]}
+    saved = tmp_path / "g.json"
+    saved.write_text(json.dumps({"summary": summary}), encoding="utf-8")
+    monkeypatch.setattr(web, "GAPS", saved)
+    _, html = call(server, "/scoreboard")
+    assert "What is missing" in html and "Crossref type: journal-article" in html
+    assert "<i>Journal" not in html and "&lt;i&gt;Journal" in html
+    monkeypatch.setattr(web, "GAPS", tmp_path / "none.json")
+    assert "What is missing" not in call(server, "/scoreboard")[1]

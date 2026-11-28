@@ -28,8 +28,9 @@ Four found in one day suggests there are others. A new unseen test is needed.
 - Three-letter stems are searched as three forms only and may lose records.
 - Study links between PubMed and ClinicalTrials.gov: accuracy not measured.
 - Coverage only ([coverage.md](coverage.md), [checks](coverage-checks.md)): in health
-  reviews Europe PMC added 0.3% beyond PubMed and 6.2% were in neither. What registries
-  and regional databases add is not measured.
+  reviews Europe PMC added 0.3% beyond PubMed and 6.2% were in neither. Of the 131 studies in neither,
+  at least 40 are conference abstracts ([checks](coverage-checks.md)). What registries,
+  regional databases and Crossref searching add is not measured.
 - No other search tool has been tested. Europe PMC was compared only on title words.
 - WHO ICTRP, regional databases and OpenAlex are not searched: access or reuse terms
   are unresolved (see [source-register.md](source-register.md)).

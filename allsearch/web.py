@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 SCOREBOARD = ROOT / "reports" / "scoreboard.json"
 COVERAGE = ROOT / "reports" / "coverage.json"
+GAPS = ROOT / "reports" / "coverage-gaps.json"
 MAX_BODY = 200_000
 MAX_LINES = 400
 MAX_PMIDS = 500
@@ -247,7 +248,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         if url.path == "/scoreboard":
             return self._send(page(scoreboard_view.render(SCOREBOARD)
-                                   + coverage_view.render(COVERAGE), form=False))
+                                   + coverage_view.render(COVERAGE)
+                                   + coverage_view.gaps(GAPS), form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]

@@ -1,0 +1,1962 @@
+{
+ "run_at": "2026-11-28 21:09 UTC",
+ "changed_since_coverage_run": [],
+ "summary": {
+  "instances": 133,
+  "studies": 131,
+  "present_after_all": 5,
+  "in_pubmed_by_title": 4,
+  "only_europepmc_by_title": 1,
+  "still_not_found": 126,
+  "no_crossref_record": 7,
+  "title_too_short_to_search": 1,
+  "types": [
+   [
+    "journal-article",
+    105
+   ],
+   [
+    "proceedings-article",
+    9
+   ],
+   [
+    "book-chapter",
+    5
+   ]
+  ],
+  "languages": [
+   [
+    "en",
+    95
+   ],
+   [
+    "not stated",
+    24
+   ]
+  ],
+  "decades": [
+   [
+    "1980s",
+    1
+   ],
+   [
+    "1990s",
+    3
+   ],
+   [
+    "2000s",
+    9
+   ],
+   [
+    "2010s",
+    58
+   ],
+   [
+    "2020s",
+    48
+   ]
+  ],
+  "journals": [
+   [
+    "Annals of the Rheumatic Diseases",
+    37
+   ],
+   [
+    "Lecture Notes in Computer Science",
+    4
+   ],
+   [
+    "Annals of Oncology",
+    3
+   ],
+   [
+    "Cognitive Therapy and Research",
+    3
+   ],
+   [
+    "Pediatric Rheumatology",
+    2
+   ],
+   [
+    "Psychological Trauma: Theory, Research, Practice, and Policy",
+    2
+   ],
+   [
+    "Journal of Radiotherapy in Practice",
+    2
+   ],
+   [
+    "European Journal of Physiotherapy",
+    2
+   ],
+   [
+    "2009 Virtual Rehabilitation International Conference",
+    2
+   ],
+   [
+    "Technology and Disability",
+    2
+   ],
+   [
+    "Counselling and Psychotherapy Research",
+    2
+   ],
+   [
+    "Rheumatology",
+    2
+   ],
+   [
+    "Rheumatology Science and Practice",
+    2
+   ],
+   [
+    "Progress in Neurotherapeutics and Neuropsychopharmacology",
+    1
+   ],
+   [
+    "Wound Medicine",
+    1
+   ]
+  ]
+ },
+ "studies": [
+  {
+   "pmid": "",
+   "doi": "10.1017/s1748232107000043",
+   "crossref": {
+    "title": "Tetrathiomolybdate versus Trientine in the Initial Treatment of Neurologic Wilson's Disease",
+    "type": "journal-article",
+    "journal": "Progress in Neurotherapeutics and Neuropsychopharmacology",
+    "language": "en",
+    "year": 2007
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Appenzeller-Herzog_2019"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.jvs.2014.03.262",
+   "crossref": {
+    "title": "Clinical and Cost-Effectiveness of Compression Hosiery Versus Compression Bandages in Treatment of Venous Leg Ulcers (Venous leg Ulcer Study IV, VenUS IV): A Randomised Controlled Trial",
+    "type": "journal-article",
+    "journal": "Journal of Vascular Surgery",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [
+    "24315520"
+   ],
+   "europepmc_by_title": [
+    "MED:24315520"
+   ],
+   "review": "Bakker-Jacobs_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.wndm.2014.08.002",
+   "crossref": {
+    "title": "A randomised trial to compare the performance of Oxyzyme® and Iodozyme® with standard care in the treatment of patients with venous and mixed venous/arterial ulceration",
+    "type": "journal-article",
+    "journal": "Wound Medicine",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bakker-Jacobs_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2017-eular.6166",
+   "crossref": {
+    "title": "THU0541 Role of IL-1 inhibition in adult onset still's disease (AOSD): a retrospective, observational multicentric study from the italian society of rheumatology study group on autoinflammatory diseases",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.20953/1817-7646-2021-6-24-37",
+   "crossref": {
+    "title": "Efficacy and safety of canakinumab therapy in patients with systemic juvenile idiopathic arthritis. Results of a retrospective cohort study",
+    "type": "journal-article",
+    "journal": "Voprosy praktičeskoj pediatrii",
+    "language": "",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.3329/bmrcb.v42i1.32005",
+   "crossref": {
+    "title": "Efficacy and Safety of Thalidomide as Adjunct Therapy in Refractory Systemic Juvenile Idiopathic Arthritis Patients",
+    "type": "journal-article",
+    "journal": "Bangladesh Medical Research Council Bulletin",
+    "language": "",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.32941/pediatri.600334",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1186/s12969-018-0265-6",
+   "crossref": {
+    "title": "Proceedings of the 25th European Paediatric Rheumatology Congress (PReS 2018)",
+    "type": "journal-article",
+    "journal": "Pediatric Rheumatology",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1186/s12969-020-00478-x",
+   "crossref": {
+    "title": "Proceedings of the 26th European Paediatric Rheumatology Congress (PReS 2020) - Late Breaking Abstracts",
+    "type": "journal-article",
+    "journal": "Pediatric Rheumatology",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bindoli_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037//1040-3590.10.1.64",
+   "crossref": {
+    "title": "Development and validation of the Satisfaction With Appearance Scale: Assessing body image among burn-injured patients.",
+    "type": "journal-article",
+    "journal": "Psychological Assessment",
+    "language": "en",
+    "year": 1998
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Boersma-van_Dam_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/a0028002",
+   "crossref": {
+    "title": "Confirmatory factor analysis and invariance of the Davidson Trauma Scale (DTS) in a longitudinal sample of burn patients.",
+    "type": "journal-article",
+    "journal": "Psychological Trauma: Theory, Research, Practice, and Policy",
+    "language": "en",
+    "year": 2013
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Boersma-van_Dam_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.5812/semj.83929",
+   "crossref": {
+    "title": "Carpal Tunnel Syndrome Treatment Using Ultrasound-Guided Versus Landmark-Guided Corticosteroid Injection: A Randomized Prospective Trial",
+    "type": "journal-article",
+    "journal": "Shiraz E-Medical Journal",
+    "language": "",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bosch_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.ejr.2018.01.005",
+   "crossref": {
+    "title": "Efficacy of ultrasonography-guided intra-articular steroid injection of the shoulder and excercising in patients with adhesive capsulitis: Glenohumeral versus subacromial approaches",
+    "type": "journal-article",
+    "journal": "The Egyptian Rheumatologist",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Bosch_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.ejmhg.2011.06.009",
+   "crossref": {
+    "title": "Serum interferon-alpha level in first degree relatives of systemic lupus erythematosus patients: Correlation with autoantibodies titers",
+    "type": "journal-article",
+    "journal": "Egyptian Journal of Medical Human Genetics",
+    "language": "en",
+    "year": 2011
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Burska_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2013-eular.959",
+   "crossref": {
+    "title": "THU0431 Delta Neutrophil Index for the Differential Diagnosis between Adult-Onset Still's Disease and Sepsis in the Early Phase",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2013
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "de_Matteis_2024b"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1002/art.28471",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "de_Matteis_2024b"
+  },
+  {
+   "pmid": "",
+   "doi": "10.36295/asro.2020.231440",
+   "crossref": {
+    "title": "Serum and Urine Levels of Cytokeratin-19 in Endometriosis",
+    "type": "journal-article",
+    "journal": "Annals of Tropical Medicine and Public Health",
+    "language": "",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Dolinska_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1017/s1460396919001055",
+   "crossref": {
+    "title": "Evaluation of physical and adhesive properties of enamel after a therapeutic dose of radiation and bonding of orthodontic metal brackets: an in vitro study",
+    "type": "journal-article",
+    "journal": "Journal of Radiotherapy in Practice",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Eggmann_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1017/s1460396921000492",
+   "crossref": {
+    "title": "Shear bond strength analysis and marginal gap evaluation of restoration–tooth interface of aesthetic restorations after simulated Co-60 gamma irradiation",
+    "type": "journal-article",
+    "journal": "Journal of Radiotherapy in Practice",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Eggmann_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.15517/ijds.2022.50665",
+   "crossref": {
+    "title": "How Does Radiotherapy Affect the Adhesion of Universal Adhesive to Enamel and Dentin? A Qualitative and Quantitative Analysis?",
+    "type": "journal-article",
+    "journal": "Odovtos - International Journal of Dental Sciences",
+    "language": "",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Eggmann_2023"
+  },
+  {
+   "pmid": "105545829",
+   "doi": "",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Farisogullari_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1177/1744987114529298",
+   "crossref": {
+    "title": "Effects of music relaxation video on pain and anxiety for women with gynaecological cancer receiving intracavitary brachytherapy: a randomised controlled trial",
+    "type": "journal-article",
+    "journal": "Journal of Research in Nursing",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Giesen_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.annonc.2021.08.1274",
+   "crossref": {
+    "title": "864MO Role of geriatric assessment in tailoring treatment of locally advanced head and neck cancer: The ELDERLY study",
+    "type": "journal-article",
+    "journal": "Annals of Oncology",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s1879-4068(19)31295-0",
+   "crossref": {
+    "title": "A NEW ONCOGERIATRIC CONSULTATION: PATIENT CHARACTERISTICS AND THE SUPPORT INSTALLED DEMONSTRATING ITS NEED!",
+    "type": "journal-article",
+    "journal": "Journal of Geriatric Oncology",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1200/jco.2018.36.15-suppl.e22028",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1182/blood-2018-99-117853",
+   "crossref": {
+    "title": "Geriatric Assessment in Older People with Myelodysplasia Is Predictive of Azacitidine Therapy Completion and Survival: A Prospective Interventional Study at the Royal Adelaide Hospital",
+    "type": "journal-article",
+    "journal": "Blood",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.annonc.2020.08.1047",
+   "crossref": {
+    "title": "932P Impact of geriatric assessment on the management of older head and neck cancer patients",
+    "type": "journal-article",
+    "journal": "Annals of Oncology",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1200/jco.2021.39.15_suppl.12039",
+   "crossref": {
+    "title": "Effect of a geriatric management unit on the outcomes of hospitalized older adults with cancer in Mexico.",
+    "type": "journal-article",
+    "journal": "Journal of Clinical Oncology",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1093/annonc/mdy444.022",
+   "crossref": {
+    "title": "CGA directed interventions in Asian geriatric oncology patients",
+    "type": "journal-article",
+    "journal": "Annals of Oncology",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Hamaker_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.1562",
+   "crossref": {
+    "title": "POS1044 EFFECT OF SECUKINUMAB VERSUS ADALIMUMAB ON ACR CORE COMPONENTS AND HEALTH-RELATED QUALITY OF LIFE IN PATIENTS WITH PSORIATIC ARTHRITIS: RESULTS FROM THE EXCEED STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Kerschbaumer_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2022-eular.536",
+   "crossref": {
+    "title": "OP0258 IZOKIBEP (ABY-035) IN PATIENTS WITH ACTIVE PSORIATIC ARTHRITIS – 16-WEEK RESULTS FROM A PHASE 2 STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Kerschbaumer_2024a"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2022-eular.4271",
+   "crossref": {
+    "title": "POS0323 RISK FACTORS FOR MAJOR CARDIOVASCULAR EVENTS (MACE) IN INFLAMMATORY ARTHRITIS: A TIME-DEPENDENT ANALYSIS ON INFLAMMATORY BURDEN, USE OF NSAIDs, STEROID AND DMARDs",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Kerschbaumer_2024b"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/a0033897",
+   "crossref": {
+    "title": "Cumulative risk for deliberate self-harm among treatment-seeking women with histories of childhood abuse.",
+    "type": "journal-article",
+    "journal": "Psychological Trauma: Theory, Research, Practice, and Policy",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/10911359.2021.1962777",
+   "crossref": {
+    "title": "The impact of COVID-19 on first responders' resilience and attachment",
+    "type": "journal-article",
+    "journal": "Journal of Human Behavior in the Social Environment",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.ejtd.2022.100259",
+   "crossref": {
+    "title": "The serial mediational role of attachment and emotion regulation in the relationship between early life adverse experiences and self-harm in a group of individuals engaging in self-harm who interact in self-harm focused online platforms",
+    "type": "journal-article",
+    "journal": "European Journal of Trauma &amp; Dissociation",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/pap0000222",
+   "crossref": {
+    "title": "Assessing mentalization: Development and preliminary validation of the Modes of Mentalization Scale.",
+    "type": "journal-article",
+    "journal": "Psychoanalytic Psychology",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1207/s15327795jra0803_5",
+   "crossref": {
+    "title": "Dysphoric Adolescents as Young Adults: A Prospective Study of the Psychological Sequelae of Depressed Mood in Adolescence",
+    "type": "journal-article",
+    "journal": "Journal of Research on Adolescence",
+    "language": "en",
+    "year": 1998
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s10608-009-9267-5",
+   "crossref": {
+    "title": "Adult Attachment Orientations, Depressive Symptoms, Anger, and Self-Directed Aggression by Psychiatric Patients",
+    "type": "journal-article",
+    "journal": "Cognitive Therapy and Research",
+    "language": "en",
+    "year": 2009
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s10804-019-09327-y",
+   "crossref": {
+    "title": "A Prediction Model for Separation Anxiety: The Role of Attachment Styles and Internalizing Symptoms in Italian Young Adults",
+    "type": "journal-article",
+    "journal": "Journal of Adult Development",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1177/0093854816683742",
+   "crossref": {
+    "title": "Attachment, Coping, and Suicidal Behavior in Male Prisoners",
+    "type": "journal-article",
+    "journal": "Criminal Justice and Behavior",
+    "language": "en",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.6092/2282-1619/mjcp-2418",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1590/0102.3772e33420",
+   "crossref": {
+    "title": "Searching for Psychological Predictors of Suicidal Ideation in University Students",
+    "type": "journal-article",
+    "journal": "Psicologia: Teoria e Pesquisa",
+    "language": "",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Maciel_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/13548509708400580",
+   "crossref": {
+    "title": "Patient education leaflets for people with rheumatoid arthritis: A controlled study",
+    "type": "journal-article",
+    "journal": "Psychology, Health &amp; Medicine",
+    "language": "en",
+    "year": 1997
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Marques_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1177/https",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Meijboom_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.2419",
+   "crossref": {
+    "title": "FRI0101 NON-MEDICAL SWITCHING FROM ORIGINATOR TO BIOSIMILAR ETANERCEPT – NO EVIDENCE FOR A RELEVANT NOCEBO EFFECT – A RETROSPECTIVE ANALYSIS OF REAL-LIFE DATA",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Meijboom_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/0169-5002(96)84286-3",
+   "crossref": {
+    "title": "Cyfra 21-1 as a biologic marker of non-small cell lung cancer: Evaluation of sensitivity, specificity, and prognostic role",
+    "type": "journal-article",
+    "journal": "Lung Cancer",
+    "language": "en",
+    "year": 1995
+   },
+   "pubmed_by_title": [
+    "7541742"
+   ],
+   "europepmc_by_title": [
+    "MED:7541742"
+   ],
+   "review": "Mohamed_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s12609-022-00455-1",
+   "crossref": {
+    "title": "Allostatic Load and Breast Cancer: a Systematic Review of the Literature",
+    "type": "journal-article",
+    "journal": "Current Breast Cancer Reports",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Monschau_2025"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/21679169.2021.1933586",
+   "crossref": {
+    "title": "Effects of physical activity changes induced by behaviour change interventions on inflammation and patient-centred outcomes in breast cancer survivors: a systematic review",
+    "type": "journal-article",
+    "journal": "European Journal of Physiotherapy",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Monschau_2025"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/21679169.2022.2052178",
+   "crossref": {
+    "title": "Effects of progressive neuromuscular training on pain, function, and balance in patients with knee osteoarthritis: a randomised controlled trial",
+    "type": "journal-article",
+    "journal": "European Journal of Physiotherapy",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Moseng_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1176/appi.ajp.164.6.922",
+   "crossref": {
+    "title": "Evaluating Three Treatments for Borderline Personality Disorder: A Multiwave Study",
+    "type": "journal-article",
+    "journal": "American Journal of Psychiatry",
+    "language": "en",
+    "year": 2007
+   },
+   "pubmed_by_title": [
+    "17541052"
+   ],
+   "europepmc_by_title": [
+    "MED:17541052"
+   ],
+   "review": "Oud_2018"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s0005-7894(01)80009-5",
+   "crossref": {
+    "title": "Efficacy of dialectical behavior therapy in women veterans with borderline personality disorder",
+    "type": "journal-article",
+    "journal": "Behavior Therapy",
+    "language": "en",
+    "year": 2001
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Oud_2018"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s1077-7229(00)80052-8",
+   "crossref": {
+    "title": "Naturalistic evaluation of dialectical behavior therapy-oriented treatment for borderline personality disorder",
+    "type": "journal-article",
+    "journal": "Cognitive and Behavioral Practice",
+    "language": "en",
+    "year": 2000
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Oud_2018"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1145/3374920.3374975",
+   "crossref": {
+    "title": "Designed Interactive Toys for Children with Cerebral Palsy",
+    "type": "proceedings-article",
+    "journal": "Proceedings of the Fourteenth International Conference on Tangible, Embedded, and Embodied Interaction",
+    "language": "",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/pahce.2011.5871877",
+   "crossref": {
+    "title": "A video game for an upper limb rehabilitation robotic system for children with cerebral palsy",
+    "type": "proceedings-article",
+    "journal": "2011 Pan American Health Care Exchanges",
+    "language": "",
+    "year": 2011
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/icvr.2017.8007472",
+   "crossref": {
+    "title": "The effects of haptic-virtual reality game therapy on brain-motor coordination for children with hemiplegia: A pilot study",
+    "type": "proceedings-article",
+    "journal": "2017 International Conference on Virtual Rehabilitation (ICVR)",
+    "language": "",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s10055-020-00481-3",
+   "crossref": {
+    "title": "Virtual body representation for rehabilitation influences on motor performance of cerebral palsy children",
+    "type": "journal-article",
+    "journal": "Virtual Reality",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/978-3-319-21070-4_15",
+   "crossref": {
+    "title": "Real-Time Static Gesture Recognition for Upper Extremity Rehabilitation Using the Leap Motion",
+    "type": "book-chapter",
+    "journal": "Lecture Notes in Computer Science",
+    "language": "en",
+    "year": 2015
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/icvr.2009.5174200",
+   "crossref": {
+    "title": "Eleven Months of home virtual reality telerehabilitation - Lessons learned",
+    "type": "proceedings-article",
+    "journal": "2009 Virtual Rehabilitation International Conference",
+    "language": "",
+    "year": 2009
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/icvr.2009.5174257",
+   "crossref": {
+    "title": "Virtual reality as adjunctive therapy for upper limb rehabilitation in cerebral palsy",
+    "type": "proceedings-article",
+    "journal": "2009 Virtual Rehabilitation International Conference",
+    "language": "",
+    "year": 2009
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.3233/tad-200319",
+   "crossref": {
+    "title": "A gaming system with haptic feedback to improve upper extremity function: A prospective case series",
+    "type": "journal-article",
+    "journal": "Technology and Disability",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/978-3-030-49282-3_33",
+   "crossref": {
+    "title": "Lego Robots in Puppet Play for Children with Cerebral Palsy",
+    "type": "book-chapter",
+    "journal": "Lecture Notes in Computer Science",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/978-3-319-46669-9_65",
+   "crossref": {
+    "title": "Assessing the Gaming Experience of an Applied Game for Rehabilitation of the Arm and Hand Function: A Feasibility Study",
+    "type": "book-chapter",
+    "journal": "Biosystems &amp; Biorobotics",
+    "language": "",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.3233/tad-2009-0277",
+   "crossref": {
+    "title": "The development of a home-based virtual reality therapy system to promote upper extremity movement for children with hemiplegic cerebral palsy",
+    "type": "journal-article",
+    "journal": "Technology and Disability",
+    "language": "",
+    "year": 2009
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1145/2835966.2836287",
+   "crossref": {
+    "title": "PhysiTable",
+    "type": "proceedings-article",
+    "journal": "Proceedings of the 7th International Conference on HCI, IndiaHCI 2015",
+    "language": "",
+    "year": 2015
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.6180/jase.202112_24(6).0007",
+   "crossref": null,
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1515/cdbme-2020-2008",
+   "crossref": {
+    "title": "Designing a tangible solution to encourage playful hand usage for children with cerebral palsy",
+    "type": "journal-article",
+    "journal": "Current Directions in Biomedical Engineering",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/978-3-319-60928-7_9",
+   "crossref": {
+    "title": "Virtual System for Upper Limbs Rehabilitation in Children",
+    "type": "book-chapter",
+    "journal": "Lecture Notes in Computer Science",
+    "language": "",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.3991/ijet.v15i09.13047",
+   "crossref": {
+    "title": "Toward Hand Functions Rehabilitation Using the Virtual World for Pre-school Children with Cerebral Palsy",
+    "type": "journal-article",
+    "journal": "International Journal of Emerging Technologies in Learning (iJET)",
+    "language": "",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.5014/ajot.2022.76s1-po211",
+   "crossref": {
+    "title": "Gaming for Function: Exploring the Feasibility and Efficacy of the MusicGloveⓇ on Hand Use and Motivation in Children With Hemiparetic Cerebral Palsy",
+    "type": "journal-article",
+    "journal": "The American Journal of Occupational Therapy",
+    "language": "en",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/978-3-642-33542-6_19",
+   "crossref": {
+    "title": "Design of Tangible Games for Children Undergoing Occupational and Physical Therapy",
+    "type": "book-chapter",
+    "journal": "Lecture Notes in Computer Science",
+    "language": "",
+    "year": 2012
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/icvr.2011.5971873",
+   "crossref": {
+    "title": "Serious gaming to improve bimanual coordination in children with spastic cerebral palsy",
+    "type": "proceedings-article",
+    "journal": "2011 International Conference on Virtual Rehabilitation",
+    "language": "",
+    "year": 2011
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1145/3531706.3536458",
+   "crossref": {
+    "title": "Interactive Story Box for Children with Cerebral Palsy",
+    "type": "proceedings-article",
+    "journal": "Companion of the 2022 ACM SIGCHI Symposium on Engineering Interactive Computing Systems",
+    "language": "",
+    "year": 2022
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Pinos-Cisneros_2023"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/10888438.2015.1108321",
+   "crossref": {
+    "title": "An Examination of an Intervention Program Designed to Enhance Reading and Spelling Through the Training of Morphological Decomposition in Word Recognition",
+    "type": "journal-article",
+    "journal": "Scientific Studies of Reading",
+    "language": "en",
+    "year": 2015
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s11145-012-9418-z",
+   "crossref": {
+    "title": "Four methods of identifying change in the context of a multiple component reading intervention for struggling middle school readers",
+    "type": "journal-article",
+    "journal": "Reading and Writing",
+    "language": "en",
+    "year": 2012
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.compedu.2020.103834",
+   "crossref": {
+    "title": "Evaluation of a digital game-based reading training for German children with reading disorder",
+    "type": "journal-article",
+    "journal": "Computers &amp; Education",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1109/isgs49501.2019.9047004",
+   "crossref": {
+    "title": "Effectiveness of “Maghzineh” Cognitive Video Game on Reading Performance of Students with Learning Disabilities in Reading",
+    "type": "proceedings-article",
+    "journal": "2019 International Serious Games Symposium (ISGS)",
+    "language": "",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1111/1467-8578.12278",
+   "crossref": {
+    "title": "Efficacy of a visuomotor‐based intervention for children with reading and spelling disabilities: a pilot study",
+    "type": "journal-article",
+    "journal": "British Journal of Special Education",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/10573569.2018.1515049",
+   "crossref": {
+    "title": "Effects of an Adaptive Phonological Training Program on Reading and Phonological Processing Skills in Arabic-Speaking Children With Dyslexia",
+    "type": "journal-article",
+    "journal": "Reading &amp; Writing Quarterly",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.jneuroling.2020.100904",
+   "crossref": {
+    "title": "Effects of computerized cognitive training for children with dyslexia: An ERP study",
+    "type": "journal-article",
+    "journal": "Journal of Neurolinguistics",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Toffalini_2021"
+  },
+  {
+   "pmid": "",
+   "doi": "10.5742/mewfm.2018.93293",
+   "crossref": {
+    "title": "The Effects of Group Cognitive Behavior Therapy (GCBT) on Suicidal Thoughts in Patients with Major Depression",
+    "type": "journal-article",
+    "journal": "World Family Medicine Journal/Middle East Journal of Family Medicine",
+    "language": "",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/14733140903337292",
+   "crossref": {
+    "title": "Group‐based problem‐solving therapy in self‐poisoning females: A pilot study",
+    "type": "journal-article",
+    "journal": "Counselling and Psychotherapy Research",
+    "language": "en",
+    "year": 2010
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.jcbs.2021.02.003",
+   "crossref": {
+    "title": "Acceptance and Commitment Therapy to Promote Recovery from suicidal crises: A Randomized Controlled Acceptability and Feasibility Trial of ACT for life",
+    "type": "journal-article",
+    "journal": "Journal of Contextual Behavioral Science",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s10608-007-9172-8",
+   "crossref": {
+    "title": "Efficacy of a Problem-Solving Therapy for Depression and Suicide Potential in Adolescents and Young Adults",
+    "type": "journal-article",
+    "journal": "Cognitive Therapy and Research",
+    "language": "en",
+    "year": 2007
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s0890-8567(14)60001-0",
+   "crossref": {
+    "title": "Randomized Trial of a Home-Based Family Intervention for Children Who Have Deliberately Poisoned Themselves",
+    "type": "journal-article",
+    "journal": "Journal of the American Academy of Child &amp; Adolescent Psychiatry",
+    "language": "en",
+    "year": 1998
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [
+    "MED:9585653"
+   ],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1002/capr.12339",
+   "crossref": {
+    "title": "How to heal their psychological wounds? Effectiveness of EMDR therapy on post‐traumatic stress symptoms, mind‐wandering and suicidal ideation in Iranian child abuse victims",
+    "type": "journal-article",
+    "journal": "Counselling and Psychotherapy Research",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s0005-7894(01)80009-5",
+   "crossref": {
+    "title": "Efficacy of dialectical behavior therapy in women veterans with borderline personality disorder",
+    "type": "journal-article",
+    "journal": "Behavior Therapy",
+    "language": "en",
+    "year": 2001
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s12671-018-0940-1",
+   "crossref": {
+    "title": "The Efficacy of Cognitively-Based Compassion Training for African American Suicide Attempters",
+    "type": "journal-article",
+    "journal": "Mindfulness",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/20786190.2014.980159",
+   "crossref": {
+    "title": "Effectiveness of a Buddy intervention support programme for suicidal behaviour in a primary care setting",
+    "type": "journal-article",
+    "journal": "South African Family Practice",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/h0085507",
+   "crossref": {
+    "title": "Effects of psychotherapeutic strategies in the treatment of suicide attempters.",
+    "type": "journal-article",
+    "journal": "Psychotherapy: Theory, Research, Practice, Training",
+    "language": "en",
+    "year": 1985
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/j.sbspro.2013.06.706",
+   "crossref": {
+    "title": "Effectiveness of Imagery Rescripting and Reprocessing Therapy on Suicidal Ideation in Individuals with Suicide Attempt History",
+    "type": "journal-article",
+    "journal": "Procedia - Social and Behavioral Sciences",
+    "language": "en",
+    "year": 2013
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/0022-006x.64.1.179",
+   "crossref": {
+    "title": "Effectiveness of an outpatient intervention targeting suicidal young adults: Preliminary results.",
+    "type": "journal-article",
+    "journal": "Journal of Consulting and Clinical Psychology",
+    "language": "en",
+    "year": 1996
+   },
+   "pubmed_by_title": [
+    "8907098"
+   ],
+   "europepmc_by_title": [
+    "MED:8907098"
+   ],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.4321/s0213-61632007000300001",
+   "crossref": {
+    "title": "RCT of Cognitive Behaviour Therapy in active suicidal ideation-as feasibility study in Sri Lanka",
+    "type": "journal-article",
+    "journal": "The European Journal of Psychiatry",
+    "language": "en",
+    "year": 2007
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/17439760.2021.1913636",
+   "crossref": {
+    "title": "The effect of combined sertraline and positive psychotherapy on hopelessness and suicidal ideation among patients with major depressive disorder: a randomized controlled trial",
+    "type": "journal-article",
+    "journal": "The Journal of Positive Psychology",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1007/s10608-019-10068-1",
+   "crossref": {
+    "title": "Cognitive Therapy for Suicide Prevention: A Randomized Pilot with Suicidal Youth Experiencing Homelessness",
+    "type": "journal-article",
+    "journal": "Cognitive Therapy and Research",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1037/h0101640",
+   "crossref": {
+    "title": "A comparative study of mode deactivation therapy (MDT) as an effective treatment of adolescents with suicidal and non-suicidal self-injury behaviors.",
+    "type": "journal-article",
+    "journal": "International Journal of Behavioral Consultation and Therapy",
+    "language": "en",
+    "year": 2014
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1016/s1077-7229(00)80052-8",
+   "crossref": {
+    "title": "Naturalistic evaluation of dialectical behavior therapy-oriented treatment for borderline personality disorder",
+    "type": "journal-article",
+    "journal": "Cognitive and Behavioral Practice",
+    "language": "en",
+    "year": 2000
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1080/14789949.2017.1301529",
+   "crossref": {
+    "title": "The WORSHIP II study: a pilot of psychodynamic interpersonal therapy with women offenders who self-harm",
+    "type": "journal-article",
+    "journal": "The Journal of Forensic Psychiatry &amp; Psychology",
+    "language": "en",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "van_Ballegooijen_2024"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.143",
+   "crossref": {
+    "title": "POS0900 SECUKINUMAB 150 MG PROVIDES SUSTAINED IMPROVEMENT IN SIGNS AND SYMPTOMS OF NON-RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS: 2-YEAR RESULTS FROM THE PREVENT STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2016-eular.2059",
+   "crossref": {
+    "title": "SAT0421 Reduction in Fatigue in Patients with Active Ankylosing Spondylitis: Results of Two Phase 3 Studies of Secukinumab",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.6633",
+   "crossref": {
+    "title": "OP0232 NETAKIMAB REDUCES THE DISEASE ACTIVITY OF RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS. RESULTS OF ASTERA STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.6791",
+   "crossref": {
+    "title": "FRI0391 NETAKIMAB IMPROVES PATIENT-RELATED OUTCOMES IN PATIENTS WITH RADIOLOGICAL AXIAL SPONDYLOARTHRITIS: RESULTS FROM RANDOMISED PHASE 3 TRIAL (ASTERA)",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.1237",
+   "crossref": {
+    "title": "FRI0420 IXEKIZUMAB SIGNIFICANTLY IMPROVES SELF-REPORTED OVERALL HEALTH IN PATIENTS WITH ACTIVE ANKYLOSING SPONDYLITIS/RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS: SF-36 RESULTS OF TWO PHASE 3 TRIALS",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.1969",
+   "crossref": {
+    "title": "FRI0286 IXEKIZUMAB TREATMENT IMPROVES FATIGUE, SPINAL PAIN, STIFFNESS, AND SLEEP IN PATIENTS WITH NON-RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.3136",
+   "crossref": {
+    "title": "AB0660 LONG-TERM CLINICAL OUTCOME OF ANTI-TNF TREATMENT IN PATIENTS WITH EARLY AXIAL SPONDYLOARTHRITIS: 10-YEAR DATA OF THE ETANERCEPT VS. SULFASALAZIN IN EARLY AXIAL SPONDYLOARTHRITIS TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.2209",
+   "crossref": {
+    "title": "POS0928 NETAKIMAB EFFICACY IN ANTI-TNF-NAIVE AND ANTI-TNF-EXPERIENCED PATIENTS WITH ACTIVE ANKYLOSING SPONDYLITIS: RESULTS OF SUBANALYSIS OF PHASE 3 ASTERA TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.1124",
+   "crossref": {
+    "title": "POS0912 LONG-TERM TREATMENT WITH IXEKIZUMAB IN PATIENTS WITH AXIAL SPONDYLOARTHRITIS: TWO-YEAR RESULTS FROM COAST-Y",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.598",
+   "crossref": {
+    "title": "OP0106 SECUKINUMAB 150 MG SIGNIFICANTLY IMPROVED SIGNS AND SYMPTOMS OF NON-RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS: 52-WEEK RESULTS FROM THE PHASE III PREVENT STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.4166",
+   "crossref": {
+    "title": "OP0104 THE IMPACT OF PERSISTENT INFLAMMATORY CHANGES ON PREVALENCE OF FATTY LESIONS IN PATIENTS WITH AXIAL SPONDYLOARTHRITIS TREATED WITH CERTOLIZUMAB PEGOL: 4-YEAR MRI RESULTS FROM RAPID-AXSPA",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.4201",
+   "crossref": {
+    "title": "SAT0370 TUMOUR NECROSIS FACTOR INHIBITOR THERAPY DOES NOT REDUCE THE INCIDENCE OF COMORBIDITIES AND EXTRA-ARTICULAR MANIFESTATIONS IN ANKYLOSING SPONDYLITIS: AN ANALYSIS OF THREE US CLAIMS DATABASES",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.4639",
+   "crossref": {
+    "title": "THU0388 UVEITIS IN AXIAL SPONDYLOARTHRITIS: FREQUENCY AND RELATIONSHIP TO BIOLOGICAL THERAPY. SINGLE CENTER UNIVERSITY STUDY OF 255 PATIENTS",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1093/rheumatology/kez107.077",
+   "crossref": {
+    "title": "261 Secukinumab 150 mg provides sustained improvements in the signs and symptoms of active ankylosing spondylitis with high retention rate: 4-year results from the Phase 3 trial, MEASURE 2",
+    "type": "journal-article",
+    "journal": "Rheumatology",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2016-eular.2308",
+   "crossref": {
+    "title": "SAT0410 Secukinumab Improves Physical Function and Quality of Life in Patients with Active Ankylosing Spondylitis: 2-Year Data from Measure 1, A Phase 3 Randomised Trial",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.299",
+   "crossref": {
+    "title": "AB0659 SECUKINUMAB PROVIDES SIGNIFICANT IMPROVEMENT OF SPINAL PAIN IN PATIENTS WITH AXIAL SPONDYLOARTHRITIS: RESULTS FROM THE 24-WEEK PHASE 3 SKIPPAIN STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2016-eular.2306",
+   "crossref": {
+    "title": "SAT0396 Secukinumab Provides Sustained Improvements in The Signs and Symptoms of Active Ankylosing Spondylitis: 2-Year Results from A Phase 3 Trial with Subcutaneous Loading and Maintenance Dosing (Measure 2)",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2017-eular.1856",
+   "crossref": {
+    "title": "AB0685 Secukinumab provides sustained improvements in work productivity and health related quality of life in patients with ankylosing spondylitis: long-term results from measure 1 and measure 2",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.7123",
+   "crossref": {
+    "title": "FRI0412 SPINAL AND SACROILIAC JOINTS INFLAMMATION IN PATIENTS WITH RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS TREATED WITH NETAKIMAB – 16-WEEKS RESULTS OF MULTICENTER, RANDOMIZED, DOUBLE-BLIND, PLACEBO-CONTROLLED PHASE III ASTERA STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2016-eular.1393",
+   "crossref": {
+    "title": "AB0663 Efficacy and Safety of Adalimumab in Patients with Axial Spondyloarthritis - An Investigator-Initiated Randomized Placebo-Controlled Trial",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2016
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2017-eular.4438",
+   "crossref": {
+    "title": "THU0354 Disease worsening and safety in patients switching from originator infliximab to biosimilar infliximab (CT-P13) in the randomized nor-switch-study: explorative analysis in SPA patients",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.6607",
+   "crossref": {
+    "title": "OP0231 DUAL NEUTRALISATION OF IL-17A AND IL-17F WITH BIMEKIZUMAB WAS ASSOCIATED WITH IMPROVEMENTS IN PATIENT-REPORTED AND QUALITY-OF-LIFE OUTCOMES IN PATIENTS WITH ACTIVE ANKYLOSING SPONDYLITIS: RESULTS FROM A PHASE 2B, RANDOMISED, DOUBLE-BLIND, PLACEBO-CONTROLLED, DOSE-RANGING STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1093/rheumatology/keaa111.277",
+   "crossref": {
+    "title": "P284 Certolizumab pegol-treated patients with non-radiographic axSpA demonstrate improvements in sleep quality and other patient reported outcomes",
+    "type": "journal-article",
+    "journal": "Rheumatology",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.1840",
+   "crossref": {
+    "title": "POS0919 BIMEKIZUMAB SHOWS SUSTAINED LONG-TERM IMPROVEMENTS IN PATIENT-REPORTED OUTCOMES AND QUALITY OF LIFE IN ANKYLOSING SPONDYLITIS: 3-YEAR RESULTS FROM A PHASE 2B STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.14412/1995-4484-2019-668-677",
+   "crossref": {
+    "title": "Efficacy and safety of a new original interleukin 17A inhibitor in the treatment of patients with active ankylosing spondylitis: results of a basic (BCD-085-3/AILAS) and extended (BCD-085-3ext/AILAS-II) phase II clinical trial",
+    "type": "journal-article",
+    "journal": "Rheumatology Science and Practice",
+    "language": "",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.2056",
+   "crossref": {
+    "title": "THU0384 IMPACT OF IXEKIZUMAB ON WORK PRODUCTIVITY IN NON-RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS PATIENTS: RESULTS FROM THE COAST-X TRIAL AT 52 WEEKS",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2017-eular.5325",
+   "crossref": {
+    "title": "THU0360 Improvements in sleep problems and pain in patients with active ankylosing spondylitis treated with intravenous golimumab: 28-week results of the phase iii go-alive trial",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2017
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.6888",
+   "crossref": {
+    "title": "OP0234 EFFICACY AND SAFETY OF BRODALUMAB, AN ANTI-INTERLEUKIN-17 RECEPTOR A MONOCLONAL ANTIBODY, IN PATIENTS WITH AXIAL SPONDYLOARTHRITIS: A 16 WEEK RESULTS OF A PHASE 3, MULTICENTER, RANDOMIZED, DOUBLE-BLIND, PLACEBO-CONTROLLED STUDY",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.3148",
+   "crossref": {
+    "title": "SAT0389 FREQUENCY OF DISEASE FLARES UNDER LONG-TERM ANTI-TNF THERAPY IN PATIENTS WITH EARLY AXIAL SPONDYLOARTHRITIS: RESULTS FROM THE ETANERCEPT VERSUS SULFASALAZINE IN EARLY AXIAL SPONDYLOARTHRITIS TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2019-eular.3433",
+   "crossref": {
+    "title": "FRI0413 EFFICACY, PHARMACOKINETICS, SAFETY AND IMMUNOGENICITY OF THE BIOSIMILAR HS016 IN COMPARISON WITH ADALIMUMAB IN CHINESE PATIENTS WITH ANKYLOSING SPONDYLITIS: A MULTICENTER, RANDOMIZED, DOUBLE-BLIND, PARALLEL-GROUP, PHASE 3 TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2019
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2018-eular.2641",
+   "crossref": {
+    "title": "OP0334 Efficacy and safety of continuing versus withdrawing adalimumab (ADA) in maintaining remission in patients with non-radiographic axial spondyloarthritis (NR-AXSPA)",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2018
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.47360/1995-4484-2020-376-386",
+   "crossref": {
+    "title": "Efficacy and safety of netakimab, anti-IL-17A monoclonal antibody, in patients with ankylosing spondylitis. Results of phase III international, multicenter, randomized double-blind clinical trial BCD-085-5/ASTERA",
+    "type": "journal-article",
+    "journal": "Rheumatology Science and Practice",
+    "language": "",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2020-eular.1322",
+   "crossref": {
+    "title": "OP0107 ETANERCEPT WITHDRAWAL AND RE-TREATMENT IN PATIENTS WITH INACTIVE NON-RADIOGRAPHIC AXIAL SPONDYLOARTHRITIS AT 24 WEEKS: RESULTS OF RE-EMBARK, AN OPEN-LABEL, PHASE IV TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2020
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.1033",
+   "crossref": {
+    "title": "POS0910 EVALUATION OF THE NONSTEROIDAL ANTI-INFLAMMATORY DRUG-SPARING EFFECT OF SECUKINUMAB IN PATIENTS WITH ANKYLOSING SPONDYLITIS: RESULTS OF THE MULTICENTER, RANDOMISED, DOUBLE-BLIND, PHASE IV ASTRUM-TRIAL",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.1136/annrheumdis-2021-eular.1354",
+   "crossref": {
+    "title": "OP0138 FEASIBILITY OF PROGRESSIVE ANTI-TNF TAPERING IN AXIAL SPONDYLOARTHRITIS PATIENTS IN LOW DISEASE ACTIVITY: RESULTS FROM THE MULTICENTER NON-INFERIORITY PROSPECTIVE RANDOMIZED CONTROLLED TRIAL SPACING",
+    "type": "journal-article",
+    "journal": "Annals of the Rheumatic Diseases",
+    "language": "en",
+    "year": 2021
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Webers_2022"
+  },
+  {
+   "pmid": "",
+   "doi": "10.15557/an.2015.0003",
+   "crossref": {
+    "title": "Wpływ obciążenia chorobami naczyniowymi na progresję łagodnych zaburzeń poznawczych do choroby Alzheimera",
+    "type": "journal-article",
+    "journal": "Aktualności Neurologiczne",
+    "language": "",
+    "year": 2015
+   },
+   "pubmed_by_title": [],
+   "europepmc_by_title": [],
+   "review": "Wolters_2018"
+  }
+ ]
+}
