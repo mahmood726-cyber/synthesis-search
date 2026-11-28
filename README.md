@@ -2,7 +2,7 @@
 
 A free search across PubMed, trial registries, regional databases and other open
 sources, with results grouped by study. No Embase and no paid sources. Today it covers
-PubMed and ClinicalTrials.gov only.
+PubMed, ClinicalTrials.gov and Europe PMC only.
 
 **Status: early Phase 1. A search X-ray works on PubMed, from the command line or from
 a test page on your own computer, which can also search ClinicalTrials.gov and group the
@@ -11,6 +11,8 @@ two by trial. It is not yet reliable for every strategy.**
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
+- Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
+- Faults and limits: [docs/known-faults.md](docs/known-faults.md)
 - Held-out test of the translator (**fell short**): [docs/heldout-results.md](docs/heldout-results.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
@@ -29,6 +31,14 @@ linked paper it did not retrieve, no linked paper found, and trials your PubMed 
 name that the registry search did not return. A link needs a recorded identifier: the
 registry lists the PubMed ID (background references excluded), or the PubMed record
 carries the trial number. Link accuracy has not been measured.
+
+Europe PMC takes its own words too. The page compares the first 100 records it returns
+with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
+`/scoreboard` shows the saved measurements.
+
+A three-letter stem such as `boy*`, which PubMed cannot truncate, is searched as `boy`,
+`boys` and `boyes` when the strategy would otherwise be refused. It is marked
+"may lose records".
 
 ## Search X-ray
 
@@ -67,6 +77,7 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
 | `reports/` | Dated preflight results |
 | `scripts/benchmark.py` | Freezes and scores a development benchmark |
+| `scripts/scoreboard.py` | Included studies found by the translated strategy and by title searches on PubMed and Europe PMC (off-peak) |
 | `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
 | `scripts/heldout.py` | One-time held-out score under the [protocol](docs/heldout-protocol.md); run on 2026-11-28 |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |

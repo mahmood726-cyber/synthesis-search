@@ -130,3 +130,10 @@ def test_a_heading_is_not_reported_as_checked(server):
     assert "checked only when you run" in html
     _, html = call(server, "/translate", {"strategy": "asthma.ti.", "known": ""})
     assert "checked only when you run" not in html
+
+
+def test_a_possible_loss_is_marked_on_both_pages(server):
+    _, html = call(server, "/translate", {"strategy": "boy*.ti.", "known": ""})
+    assert "may lose records" in html
+    _, html = call(server, "/run", {"strategy": "boy*.ti.", "known": ""})
+    assert "This translation may lose records" in html

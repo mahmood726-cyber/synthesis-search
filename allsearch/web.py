@@ -11,10 +11,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import eutils, inputs, lint, ovid, pubmed, registry, report, studies_view, xray
+from . import (eutils, europepmc, europepmc_view, inputs, lint, ovid, pubmed, registry,
+               report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
+SCOREBOARD = ROOT / "reports" / "scoreboard.json"
 MAX_BODY = 200_000
 MAX_LINES = 400
 MAX_PMIDS = 500
@@ -35,6 +37,9 @@ tr.refused td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
 .big{font-size:1.15rem;font-weight:700}li{margin:5px 0}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px;margin:18px 0 0}
 legend{font-weight:700;padding:0 6px}
+.row{display:grid;grid-template-columns:minmax(150px,2fr) 3fr minmax(90px,auto);gap:10px;
+align-items:center;margin:10px 0}.track{background:var(--line);border-radius:6px;height:18px}
+.fill{background:var(--accent);height:18px;border-radius:6px}.n{text-align:right}
 """
 
 
@@ -46,7 +51,7 @@ def examples():
         return {}
 
 
-def page(body, strategy="", known="", terms=None):
+def page(body, strategy="", known="", terms=None, words=""):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -59,14 +64,18 @@ def page(body, strategy="", known="", terms=None):
     trials = ("<fieldset><legend>ClinicalTrials.gov (optional)</legend><p class='mut'>The "
               "registry cannot read an Ovid strategy, so say here what to look for. Leave all "
               f"three empty to search PubMed only.</p>{fields}</fieldset>")
+    trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
+               "to search</label>"
+               f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
+               f"value='{escape(words)}'></fieldset>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
             "style-src 'unsafe-inline'; form-action 'self'\">"
             f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
-            "<h1>AllSearch</h1><p class='mut'>Search PubMed and ClinicalTrials.gov, grouped "
-            "by trial. Early test version: no other sources yet, and not yet reliable for every "
-            "strategy.</p>"
+            "<h1>AllSearch</h1><p class='mut'>Search PubMed, ClinicalTrials.gov and Europe PMC. "
+            "No Embase and no paid sources. Early test version: not yet reliable for every "
+            "strategy.</p><p><a href='/'>Search</a> · <a href='/scoreboard'>Scoreboard</a></p>"
             f"{chooser}<form method='post' action='/translate'>"
             "<label for='s'>Search strategy, one line per row</label>"
             f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
@@ -77,7 +86,8 @@ def page(body, strategy="", known="", terms=None):
             "<button class='second' formaction='/translate'>Check the translation</button>"
             "<button formaction='/run'>Run the search</button>"
             "<p class='mut'>Checking happens on this computer. Running sends the strategy to "
-            "NCBI, and any registry terms to ClinicalTrials.gov. It can take a minute.</p></form>"
+            "NCBI, registry terms to ClinicalTrials.gov, and Europe PMC words to Europe PMC. "
+            "It can take a minute.</p></form>"
             f"{body}</main></body></html>")
 
 
@@ -130,8 +140,10 @@ def translation_view(raw):
             cell = f"<span class='tag bad'>Refused</span><p class='bad'>{escape(r['refused'])}</p>"
         else:
             differs = bool(r["notes"])
-            cell = (f"<span class='tag {'warn' if differs else 'good'}'>"
-                    f"{'Translated, differs' if differs else 'Translated'}</span>")
+            tone, label = (("bad", "Translated, may lose records")
+                           if any(n.effect == "may lose records" for n in r["notes"]) else
+                           ("warn", "Translated, differs") if differs else ("good", "Translated"))
+            cell = f"<span class='tag {tone}'>{label}</span>"
             if r["combines"]:
                 cell += "<p class='mut'>Joins earlier lines</p>"
             elif len(r["query"]) <= 220:
@@ -180,9 +192,11 @@ def records_view(client, result):
             f"the order PubMed returns them.</p><ol>{items}</ol></div>")
 
 
-def run_view(raw, known, client, terms=None, registry_client=None):
+def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None):
     result = xray.xray(raw, known, client, title="Your search")
     listed = records_view(client, result)
+    if words.strip():
+        listed = europepmc_view.section(client, result["query"], words.strip(), other) + listed
     if terms and any(v.strip() for v in terms.values()):
         listed = studies_view.section(client, result["query"], terms, registry_client) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
@@ -228,6 +242,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self._local():
             return self._send(page(problem("this address is not allowed")), 403)
         url = urlsplit(self.path)
+        if url.path == "/scoreboard":
+            return self._send(page(scoreboard_view.render(SCOREBOARD)))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
@@ -249,8 +265,10 @@ class Handler(BaseHTTPRequestHandler):
         known = form.get("known", [""])[0]
         terms = {name: form.get(name, [""])[0] for name, _ in REGISTRY_FIELDS}
 
+        words = form.get("europepmc", [""])[0][:registry.MAX_FIELD]
+
         def shown(body, status=200):
-            self._send(page(body, strategy, known, terms), status)
+            self._send(page(body, strategy, known, terms, words), status)
 
         try:
             raw = inputs.strategy_lines(strategy)
@@ -267,7 +285,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
                 return self._send(run_view(raw, studies, self.server.client(), terms,
-                                           self.server.registry()))
+                                           self.server.registry(), words,
+                                           self.server.europepmc()))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -281,10 +300,12 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False
     daemon_threads = True
 
-    def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry):
+    def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
+                 europepmc_client=europepmc.EuropePMC):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
+        self.europepmc = europepmc_client
         self.busy = threading.Lock()
 
 

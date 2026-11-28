@@ -94,6 +94,11 @@ def render(r):
         out.append("<p class='warn'>Not found in PubMed at all: "
                    + ", ".join(_link(p) for p in known["not_in_pubmed"]) + "</p>")
 
+    losses = [n for n in r["notes"] if n["effect"] == "may lose records"]
+    if losses:
+        out.append("<div class='card bad'><b>This translation may lose records.</b>" + "".join(
+            f"<p>line {n['line']}: {escape(n['text'])}</p>" for n in losses) + "</div>")
+
     if r.get("unrecognised"):
         out.append("<h2>Terms PubMed does not recognise</h2><div class='card'>"
                    "<p>These add nothing as written. Check the spelling or the current subject "

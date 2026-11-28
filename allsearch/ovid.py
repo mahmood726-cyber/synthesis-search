@@ -14,12 +14,18 @@ TOKEN = re.compile(
     rf"""\s*(?:
     (?P<suffix>{SUFFIX}) |
     (?P<quoted>"[^"]*") |
-    (?P<slash>/(?:(?P<sub>[a-z]{{2}}(?:,[a-z]{{2}})*)(?![a-z]))?(?:\s*\[[^\]]*\])?) |
+    (?P<slash>/(?:(?P<sub>[a-z]{{2}}(?:,\s*(?!(?:or|and)\b)[a-z]{{2}}(?![a-z]))*)(?![a-z]))?(?:\s*\[[^\]]*\])?) |
     (?P<open>\() | (?P<close>\)) |
     (?P<word>(?:(?!{SUFFIX})[^\s()"/])+)
     )""", re.X)
 BOOLEAN = ("and", "or", "not")
 ADJ = re.compile(r"adj(\d*)$", re.I)
+
+
+# A line that only joins earlier lines, followed by the author's note in brackets.
+ANNOTATED = re.compile(
+    r"((?:or|and)\s*/\s*[\d,\-\s#]*\d|#?\d+(?:\s+(?:and|or|not)\s+#?\d+)*)\s*\[[^\[\]]*\]",
+    re.I)
 
 
 class StrategyError(ValueError):
@@ -171,6 +177,8 @@ class _Parser:
         words, quoted = [], False
         while (token := self.peek()) and token[0] in ("word", "quoted") and not _operator(token):
             quoted |= token[0] == "quoted"
+            if token[0] == "word" and ("[" in token[1] or "]" in token[1]):
+                raise StrategyError(f"square brackets not understood: {token[1]!r}")
             if token[0] == "word" and UNREAD_LABEL.search(token[1]):
                 raise StrategyError(f"field label not understood: {token[1]!r}")
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
@@ -201,7 +209,7 @@ class _Parser:
         name = name.lstrip("*").strip()
         if not name:
             raise StrategyError("subject heading has no name")
-        return Heading(name, explode, major, tuple(subheadings.split(",")) if subheadings else ())
+        return Heading(name, explode, major, tuple(s.strip() for s in subheadings.split(",")) if subheadings else ())
 
     def suffixed(self, node):
         token = self.peek()
@@ -270,6 +278,9 @@ def _combine(match, number):
 def parse_line(text, number):
     line = Line(number, text)
     stripped = text.strip().rstrip(";").strip()
+    if match := ANNOTATED.fullmatch(stripped):
+        stripped = match.group(1).strip()
+        line.notes.append("bracketed note ignored")
     try:
         if match := re.fullmatch(r"limit\s+#?(\d+)\s+to\s+(.+)", stripped, re.I):
             line.node = _limit(match, number)

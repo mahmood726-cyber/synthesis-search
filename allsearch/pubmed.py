@@ -2,7 +2,9 @@
 
 Rule: when PubMed cannot express something exactly, the translation should not
 lose records. Inside the wanted part of a search it widens; inside a NOT it
-narrows the exclusion. Every departure is recorded as a note.
+narrows the exclusion. One exception, always marked "may lose records": a
+three-letter stem that would otherwise stop the search is spelled out. Every
+departure is recorded as a note.
 """
 import itertools
 import math
@@ -30,7 +32,15 @@ SUBHEADINGS = {
     "pd": "pharmacology", "ph": "physiology", "pk": "pharmacokinetics",
     "pp": "physiopathology", "px": "psychology", "rh": "rehabilitation",
     "rt": "radiotherapy", "su": "surgery", "th": "therapy", "to": "toxicity",
-    "tu": "therapeutic use", "ur": "urine", "ve": "veterinary", "vi": "virology"}
+    "tu": "therapeutic use", "ur": "urine", "ve": "veterinary", "vi": "virology",
+    "ah": "anatomy and histology", "cf": "cerebrospinal fluid", "cl": "classification",
+    "cn": "congenital", "cy": "cytology", "eh": "ethnology", "em": "embryology",
+    "es": "ethics", "gd": "growth and development", "in": "injuries", 
+    "ip": "isolation and purification", "ir": "innervation", "lj": "legislation and jurisprudence",
+    "og": "organization and administration", "po": "poisoning", "ps": "parasitology",
+    "re": "radiation effects", "sd": "supply and distribution",
+    "sn": "statistics and numerical data", "st": "standards", "td": "trends",
+    "tm": "transmission", "tr": "transplantation"}
 
 
 class Untranslatable(ValueError):
@@ -40,7 +50,7 @@ class Untranslatable(ValueError):
 @dataclass(frozen=True)
 class Note:
     line: int
-    effect: str  # "may add records" | "may differ" | "exclusion narrowed"
+    effect: str  # "may add records" | "may differ" | "exclusion narrowed" | "may lose records"
     text: str
 
 
@@ -60,6 +70,7 @@ class Compiler:
         self.notes = {}
         self.variants = set()  # spellings we generated; PubMed need not know them
         self._cache = {}
+        self._widening = 0  # inside a part that may safely be left out
 
     def note(self, line, effect, text):
         self.notes[Note(line, effect, text)] = None
@@ -266,6 +277,15 @@ class Compiler:
                 return self.give_up(word, line, soft, failed, "wildcard inside a word")
             return f"{word}[{tag}]"
         stem, limit = match.groups()
+        if (len(stem) == MIN_STEM - 1 and stem.isalnum() and wanted and not soft
+                and not self._widening):
+            # Otherwise the search would be refused. Other endings are lost, and said so.
+            forms = [stem, stem + "s", stem + "es"]
+            self.variants.update(f.lower() for f in forms)
+            self.note(line, "may lose records",
+                      f"{word}: PubMed needs {MIN_STEM} letters before '*', so only "
+                      f"{', '.join(forms)} are searched")
+            return _join("OR", [f"{f}[{tag}]" for f in forms])
         if len(stem) < MIN_STEM:
             return self.give_up(word, line, soft, failed,
                                 f"fewer than {MIN_STEM} letters before the wildcard")
@@ -345,11 +365,14 @@ class Compiler:
         self.note(line, "may add records", f"adj{node.distance} widened to AND")
         parts = []
         for part in node.parts:
+            self._widening += 1
             try:
                 parts.append(self.compile(part, True, line))
             except Untranslatable as error:
                 self.note(line, "may add records", f"part of an adjacency left out ({error})")
                 parts.append(ALL)
+            finally:
+                self._widening -= 1
         return self.boolean("and", parts, line)
 
     @staticmethod

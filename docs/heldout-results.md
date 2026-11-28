@@ -77,6 +77,13 @@ subheading, and to refuse field labels and symbols it does not know. Measured ag
 CD006468 retrieved 3,795 of 3,874 original records (0.980) and 12 of 12 included studies;
 see `reports/fidelity-testing-after.json`. The scored result above is unchanged.
 
+Later the same day, three-letter stems were spelled out (marked "may lose records"),
+and a further silent fault was fixed: authors' notes such as `[Block A AND Block B]`
+had been searched as words. On these topics, now development material, 17 of 18
+translate, the median share is 0.9997, 16 of 17 reach 0.90 and 491 of 491 included
+studies are found. **This is not a pass:** the translator was changed after seeing them.
+Only a new unseen set can show whether it now meets the mark.
+
 ## What this shows
 
 Where the translator handled a strategy's syntax, it usually reproduced the original

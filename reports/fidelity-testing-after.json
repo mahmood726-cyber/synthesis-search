@@ -4,19 +4,19 @@
  "stopped": "",
  "totals": {
   "topics": 18,
-  "measured": 10,
-  "not_translated": 8,
+  "measured": 17,
+  "not_translated": 1,
   "not_finished": 0,
-  "median_share": 1.0,
+  "median_share": 0.9997125610807703,
   "lowest_share": 0.8825622775800712,
-  "median_share_untranslated_as_zero": 0.9310849591307687,
-  "share_of_topics_at_floor": 0.9,
-  "pooled_share": 0.9945900174060309,
-  "median_widening": 1.8651908801696713,
-  "included_found": 146,
-  "included": 146,
+  "median_share_untranslated_as_zero": 0.9996593526160055,
+  "share_of_topics_at_floor": 0.9411764705882353,
+  "pooled_share": 0.9963308872581721,
+  "median_widening": 1.9003544702638835,
+  "included_found": 491,
+  "included": 491,
   "included_interval": [
-   0.9750502238880523,
+   0.9925151592060042,
    1.0
   ]
  },
@@ -365,8 +365,58 @@
   {
    "id": "CD009069",
    "title": "Prophylactic vaccination against human papillomaviruses to prevent cervical cancer and its precursors",
-   "status": "not translated",
-   "reason": "line 3: 'HPV*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "ec7b78c84117e72ea3d9edde4213e12d1954694e396ba5e91b49dc89c5936329",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 2120,
+   "cutoff": "2017/05/05",
+   "records_to_cutoff": 2105,
+   "original": 1757,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1750,
+   "share": 0.9960159362549801,
+   "widening": 1.1980648833238474,
+   "lost": [
+    "47417",
+    "478639",
+    "6676174",
+    "7034531",
+    "12697882",
+    "21193120",
+    "25591912"
+   ],
+   "sampled": [
+    "47417",
+    "21193120",
+    "25591912",
+    "478639",
+    "7034531",
+    "6676174",
+    "12697882"
+   ],
+   "blocked_by": [
+    {
+     "line": 6,
+     "text": "or/1-5",
+     "wanted": true,
+     "pmids": [
+      "47417",
+      "478639",
+      "6676174",
+      "7034531",
+      "12697882",
+      "21193120",
+      "25591912"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 5,
+   "included_found": 5,
+   "notes": 19
   },
   {
    "id": "CD009642",
@@ -398,8 +448,104 @@
   {
    "id": "CD010038",
    "title": "Face\u2010to\u2010face interventions for informing or educating parents about early childhood vaccination",
-   "status": "not translated",
-   "reason": "line 11: 'boy*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "cbeeb784b0b975114d1232eaf673805286ca13978345de9ed2aa0ad9651d323c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 24488,
+   "cutoff": "2017/06/02",
+   "records_to_cutoff": 24366,
+   "original": 8867,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8852,
+   "share": 0.9983083342731476,
+   "widening": 2.7479418066989965,
+   "lost": [
+    "8927964",
+    "16226782",
+    "16544575",
+    "19807908",
+    "23909903",
+    "24152941",
+    "24269039",
+    "24927193",
+    "25668048",
+    "25902740",
+    "26177440",
+    "26435673",
+    "26637088",
+    "26878295",
+    "27148494"
+   ],
+   "sampled": [
+    "25902740",
+    "24269039",
+    "26637088",
+    "16226782",
+    "26435673",
+    "16544575",
+    "26878295",
+    "27148494",
+    "8927964",
+    "24152941",
+    "24927193",
+    "26177440",
+    "23909903",
+    "19807908",
+    "25668048"
+   ],
+   "blocked_by": [
+    {
+     "line": 6,
+     "text": "or/1-5",
+     "wanted": true,
+     "pmids": [
+      "24927193",
+      "25668048",
+      "26637088"
+     ]
+    },
+    {
+     "line": 12,
+     "text": "or/7-11",
+     "wanted": true,
+     "pmids": [
+      "16544575",
+      "19807908",
+      "23909903",
+      "24152941",
+      "25902740",
+      "26878295",
+      "27148494"
+     ]
+    },
+    {
+     "line": 40,
+     "text": "or/14-39",
+     "wanted": true,
+     "pmids": [
+      "8927964",
+      "24927193",
+      "26177440",
+      "26435673"
+     ]
+    },
+    {
+     "line": 50,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "16226782",
+      "24269039"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 63
   },
   {
    "id": "CD010239",
@@ -435,14 +581,90 @@
   {
    "id": "CD010753",
    "title": "Antidepressants for insomnia in adults",
-   "status": "not translated",
-   "reason": "line 13: 'TCA*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "ab81960681fd7de847d1c31ced3c58f2ecb428476ff7dc02034f85564388a031",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "antidepressive agents": [
+      "Antidepressive Agents, Second-Generation",
+      "Antidepressive Agents, Tricyclic"
+     ],
+     "neurotransmitter uptake inhibitors": [
+      "Adrenergic Uptake Inhibitors",
+      "Dopamine Uptake Inhibitors",
+      "GABA Uptake Inhibitors",
+      "Selective Serotonin Reuptake Inhibitors",
+      "Serotonin and Noradrenaline Reuptake Inhibitors"
+     ]
+    }
+   },
+   "records": 4862,
+   "cutoff": "2018/09/12",
+   "records_to_cutoff": 4825,
+   "original": 2539,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2538,
+   "share": 0.9996061441512406,
+   "widening": 1.9003544702638835,
+   "lost": [
+    "4086242"
+   ],
+   "sampled": [
+    "4086242"
+   ],
+   "blocked_by": [
+    {
+     "line": 15,
+     "text": "or/10-14",
+     "wanted": true,
+     "pmids": [
+      "4086242"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 20,
+   "included_found": 20,
+   "notes": 41
   },
   {
    "id": "CD011140",
    "title": "Implantable miniature telescope (IMT) for vision loss due to end\u2010stage age\u2010related macular degeneration",
-   "status": "not translated",
-   "reason": "line 31: 'IMT*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "62053037bc1af07756296f9933acc496fcc3724966d5d4ddd89a8062b193f0b3",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 342,
+   "cutoff": "2017/07/18",
+   "records_to_cutoff": 338,
+   "original": 289,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 288,
+   "share": 0.9965397923875432,
+   "widening": 1.1695501730103806,
+   "lost": [
+    "20865030"
+   ],
+   "sampled": [
+    "20865030"
+   ],
+   "blocked_by": [
+    {
+     "line": 35,
+     "text": "or/27-34",
+     "wanted": true,
+     "pmids": [
+      "20865030"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 0,
+   "included_found": 0,
+   "notes": 34
   },
   {
    "id": "CD011768",
@@ -506,14 +728,96 @@
   {
    "id": "CD011977",
    "title": "Blue\u2010light filtering intraocular lenses (IOLs) for protecting macular health",
-   "status": "not translated",
-   "reason": "line 19: 'IOL$': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "98d247164bbabee803ccc935280235f68134f5c30b2f298af8f3ff4ab8403a4c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 420,
+   "cutoff": "2017/07/06",
+   "records_to_cutoff": 411,
+   "original": 195,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 192,
+   "share": 0.9846153846153847,
+   "widening": 2.1076923076923078,
+   "lost": [
+    "1087839",
+    "18581789",
+    "19700536"
+   ],
+   "sampled": [
+    "19700536",
+    "18581789",
+    "1087839"
+   ],
+   "blocked_by": [
+    {
+     "line": 8,
+     "text": "or/1-7",
+     "wanted": true,
+     "pmids": [
+      "18581789"
+     ]
+    },
+    {
+     "line": 41,
+     "text": "27 or 40",
+     "wanted": true,
+     "pmids": [
+      "1087839",
+      "19700536"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 37,
+   "included_found": 37,
+   "notes": 51
   },
   {
    "id": "CD012069",
    "title": "Methylphenidate for attention deficit hyperactivity disorder (ADHD) in children and adolescents \u2013 assessment of adverse events in non\u2010randomised studies",
-   "status": "not translated",
-   "reason": "line 101: 'boy*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "a519656decb921a48fc797ed3a99ce8aebbe2ec605ba060641e8d3b977f8a0a2",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "carcinogens": [
+      "Carcinogens, Environmental",
+      "Peroxisome Proliferators"
+     ]
+    }
+   },
+   "records": 4182,
+   "cutoff": "2016/01/06",
+   "records_to_cutoff": 4182,
+   "original": 3479,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 3478,
+   "share": 0.9997125610807703,
+   "widening": 1.2020695602184537,
+   "lost": [
+    "23390434"
+   ],
+   "sampled": [
+    "23390434"
+   ],
+   "blocked_by": [
+    {
+     "line": 180,
+     "text": "104 or 179 [Efficacy OR Adverse events]",
+     "wanted": true,
+     "pmids": [
+      "23390434"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 245,
+   "included_found": 245,
+   "notes": 199
   },
   {
    "id": "CD012342",
@@ -586,8 +890,27 @@
   {
    "id": "CD012551",
    "title": "Non\u2010pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
-   "status": "not translated",
-   "reason": "line 7: 'CPP*': fewer than 4 letters before the wildcard"
+   "status": "run",
+   "query_sha256": "ec80dec1084290fbbb57266c8069fa3d8b536b3546de990d05b3d9ad31c9dd60",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9020,
+   "cutoff": "2017/04/08",
+   "records_to_cutoff": 8761,
+   "original": 591,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 591,
+   "share": 1.0,
+   "widening": 14.824027072758037,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 29,
+   "included_found": 29,
+   "notes": 32
   }
  ]
 }
