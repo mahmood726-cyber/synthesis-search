@@ -51,7 +51,7 @@ def examples():
         return {}
 
 
-def page(body, strategy="", known="", terms=None, words=""):
+def page(body, strategy="", known="", terms=None, words="", form=True):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -68,15 +68,7 @@ def page(body, strategy="", known="", terms=None, words=""):
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
                f"value='{escape(words)}'></fieldset>")
-    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
-            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-            "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
-            "style-src 'unsafe-inline'; form-action 'self'\">"
-            f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
-            "<h1>AllSearch</h1><p class='mut'>Search PubMed, ClinicalTrials.gov and Europe PMC. "
-            "No Embase and no paid sources. Early test version: not yet reliable for every "
-            "strategy.</p><p><a href='/'>Search</a> · <a href='/scoreboard'>Scoreboard</a></p>"
-            f"{chooser}<form method='post' action='/translate'>"
+    search = (f"{chooser}<form method='post' action='/translate'>"
             "<label for='s'>Search strategy, one line per row</label>"
             f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
             f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
@@ -87,7 +79,16 @@ def page(body, strategy="", known="", terms=None, words=""):
             "<button formaction='/run'>Run the search</button>"
             "<p class='mut'>Checking happens on this computer. Running sends the strategy to "
             "NCBI, registry terms to ClinicalTrials.gov, and Europe PMC words to Europe PMC. "
-            "It can take a minute.</p></form>"
+            "It can take a minute.</p></form>") if form else ""
+    return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
+            "style-src 'unsafe-inline'; form-action 'self'\">"
+            f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
+            "<h1>AllSearch</h1><p class='mut'>Search PubMed, ClinicalTrials.gov and Europe PMC. "
+            "No Embase and no paid sources. Early test version: not yet reliable for every "
+            "strategy.</p><p><a href='/'>Search</a> · <a href='/scoreboard'>Scoreboard</a></p>"
+            f"{search}"
             f"{body}</main></body></html>")
 
 
@@ -243,7 +244,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(problem("this address is not allowed")), 403)
         url = urlsplit(self.path)
         if url.path == "/scoreboard":
-            return self._send(page(scoreboard_view.render(SCOREBOARD)))
+            return self._send(page(scoreboard_view.render(SCOREBOARD), form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
