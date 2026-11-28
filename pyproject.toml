@@ -1,3 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+# zarr, if installed, adds a pytest plugin we do not use. On 2026-11-28 Windows
+# Application Control blocked a DLL it imports, which stopped every test run.
+addopts = "-p no:zarr"
