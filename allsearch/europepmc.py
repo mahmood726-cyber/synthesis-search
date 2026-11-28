@@ -9,6 +9,8 @@ URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/searchPOST"
 SITE = "https://europepmc.org/article/"
 MAX_BYTES = 20_000_000
 CHUNK = 100  # PMIDs checked per request
+DOI_CHUNK = 50
+MOST = 1000  # records one request can return
 
 
 class EuropePMCError(RuntimeError):
@@ -69,6 +71,17 @@ class EuropePMC:
             raise EuropePMCError(
                 f"Europe PMC reported {total} records but sent {len(results)} of the first {size}")
         return {"total": total, "results": results}
+
+    def dois(self, dois):
+        """Which of these DOIs (lower case) does some record carry?"""
+        dois, found = list(dois), set()
+        for start in range(0, len(dois), DOI_CHUNK):
+            chunk = dois[start:start + DOI_CHUNK]
+            out = self.search(" OR ".join(f'DOI:"{d}"' for d in chunk), size=MOST)
+            if out["total"] > MOST:
+                raise EuropePMCError("too many records for one DOI check")
+            found.update({r["doi"].lower() for r in out["results"]} & set(chunk))
+        return found
 
     def matching(self, query, pmids):
         """Which of these PubMed records does the query retrieve? None asks which exist."""

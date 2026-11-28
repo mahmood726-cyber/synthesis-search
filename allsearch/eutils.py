@@ -214,7 +214,7 @@ class PubMed:
         raise PubMedError(f"PubMed did not return PMID {pmid}")
 
     def describe(self, pmids, size=200):
-        """{pmid: {title, year, mesh, ncts}} for the records PubMed returns.
+        """{pmid: {title, year, mesh, ncts, dois}} for the records PubMed returns.
 
         ncts are the ClinicalTrials.gov numbers the record carries as secondary IDs.
         """
@@ -235,7 +235,13 @@ class PubMed:
                 ncts = [n.text.strip().upper() for bank in article.findall(".//DataBank")
                         if bank.findtext("DataBankName") == "ClinicalTrials.gov"
                         for n in bank.iter("AccessionNumber") if n.text]
+                # The record's own DOIs only: its reference list carries others.
+                dois = [e.text for e in article.findall(
+                    "./PubmedData/ArticleIdList/ArticleId[@IdType='doi']")]
+                dois += [e.text for e in article.findall(
+                    "./MedlineCitation/Article/ELocationID[@EIdType='doi']")]
                 out[pmid] = {"title": "".join(title.itertext()).strip()
                              if title is not None else "",
-                             "year": year or "", "mesh": mesh, "ncts": sorted(set(ncts))}
+                             "year": year or "", "mesh": mesh, "ncts": sorted(set(ncts)),
+                             "dois": sorted({d.strip().lower() for d in dois if d})}
         return out

@@ -1,0 +1,1685 @@
+{
+ "run_at": "2026-11-28 20:06 UTC",
+ "commit": "7efde4a37bed9e8d71f19421b90eae3485184c4d",
+ "reviews_in_data": 119,
+ "complete": true,
+ "not_finished": 0,
+ "stopped": "",
+ "totals": {
+  "reviews": 64,
+  "studies": 3919,
+  "cells": {
+   "both": 2548,
+   "only_pubmed": 0,
+   "only_europepmc": 174,
+   "neither": 1197
+  },
+  "rows_without_identifier": 125,
+  "included_rows": 4060,
+  "median_only_europepmc": 0.0,
+  "median_neither": 0.05690399137001079,
+  "check": {
+   "studies": 363,
+   "pubmed": 355,
+   "europepmc": 355
+  }
+ },
+ "reviews": [
+  {
+   "id": "Abgaz_2023",
+   "rows": 33,
+   "without": 19,
+   "studies": 14,
+   "key": "4cbfe0feee96a897cd076bbf5a123d4632cb4bb9746354130219a359ad1c0f56",
+   "status": "not eligible"
+  },
+  {
+   "id": "Adamo_2021",
+   "rows": 65,
+   "without": 23,
+   "studies": 42,
+   "key": "15f9b0abd7141b87e7aa40767e0ec0c922e215d4713041a9d54bd59319f6b817",
+   "status": "not eligible"
+  },
+  {
+   "id": "Ali_2024",
+   "rows": 113,
+   "without": 6,
+   "studies": 107,
+   "key": "198b9232dc5ffadc31b50f1fa8f47bb0bcfbef3704a2755ea8e7205df916b377",
+   "status": "run",
+   "cells": {
+    "both": 9,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 98
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Alunno_2020",
+   "rows": 4,
+   "without": 0,
+   "studies": 4,
+   "key": "b0295b7ce442f7a5b7da115b454f37bc755d8f5b7136af7c063755b346a9fd61",
+   "status": "run",
+   "cells": {
+    "both": 4,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Anmarkrud_2021",
+   "rows": 64,
+   "without": 0,
+   "studies": 64,
+   "key": "73b189848bd3c3b19269ab0d807402f52dd1fe71bbc76b33a9a4a867729f4203",
+   "status": "run",
+   "cells": {
+    "both": 3,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 61
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Aouad_2024",
+   "rows": 46,
+   "without": 0,
+   "studies": 46,
+   "key": "0600674433b889d5dfb1569e9a624d9519dd2f78ce152a968ec4dcd309ddc829",
+   "status": "run",
+   "cells": {
+    "both": 46,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 45,
+    "pubmed": 45,
+    "europepmc": 45
+   }
+  },
+  {
+   "id": "Appenzeller-Herzog_2019",
+   "rows": 26,
+   "without": 1,
+   "studies": 25,
+   "key": "efd85c5adb333f6caf2ebb80017654f71cc416c1d93ff3a9117204f807350be6",
+   "status": "run",
+   "cells": {
+    "both": 24,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 16,
+    "pubmed": 16,
+    "europepmc": 16
+   }
+  },
+  {
+   "id": "Attai_2022",
+   "rows": 267,
+   "without": 267,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Bakker-Jacobs_2022",
+   "rows": 22,
+   "without": 0,
+   "studies": 22,
+   "key": "7bde21f727beaf0e0c4530cea244691c45705206562300eaaee5f37501dc6817",
+   "status": "run",
+   "cells": {
+    "both": 20,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Bech_2019",
+   "rows": 49,
+   "without": 25,
+   "studies": 24,
+   "key": "5bc27ce7bacab60d67d2e9b63c6c2f07cd4802a3a1a3c08615080a945dbe915a",
+   "status": "not eligible"
+  },
+  {
+   "id": "Bindoli_2024a",
+   "rows": 115,
+   "without": 11,
+   "studies": 103,
+   "key": "876a8b99c38c55f5903d6509f47537ddf914dca383755e07006ba21e708a43ff",
+   "status": "run",
+   "cells": {
+    "both": 97,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 6
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Bindoli_2024b",
+   "rows": 12,
+   "without": 1,
+   "studies": 11,
+   "key": "56d26f094203bfebcf6edc5ccf2e6fdd02baaaac90e1b67b503f610b06a5a761",
+   "status": "run",
+   "cells": {
+    "both": 11,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Boersma-van_Dam_2024",
+   "rows": 104,
+   "without": 8,
+   "studies": 96,
+   "key": "98607135bcdd3789a03bbfb9b29b8c88db43205924b664ed755d02dd1521d4a3",
+   "status": "run",
+   "cells": {
+    "both": 94,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 90,
+    "pubmed": 90,
+    "europepmc": 90
+   }
+  },
+  {
+   "id": "Bos_2018",
+   "rows": 10,
+   "without": 1,
+   "studies": 9,
+   "key": "0827c7876cc857d6f7b5a1d711939f219b6f9323fe85cf60693f50291a8bd219",
+   "status": "run",
+   "cells": {
+    "both": 9,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 5,
+    "pubmed": 5,
+    "europepmc": 5
+   }
+  },
+  {
+   "id": "Bosch_2021",
+   "rows": 65,
+   "without": 6,
+   "studies": 59,
+   "key": "2cda698bb4fbfad88bda34790f762fcef9fa593a9292615493fb7a6e38e045aa",
+   "status": "run",
+   "cells": {
+    "both": 57,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Bosch_2023",
+   "rows": 37,
+   "without": 3,
+   "studies": 34,
+   "key": "a70da84c1184ae5dffef577884b0ed1eb934cac8de4705b8749c1932086bc140",
+   "status": "run",
+   "cells": {
+    "both": 34,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Brons_2024",
+   "rows": 39,
+   "without": 32,
+   "studies": 7,
+   "key": "f03e4ff85ae99a6a43ac78a496877fd49b2b49a59c094072bc2fc4b3bd7491bb",
+   "status": "not eligible"
+  },
+  {
+   "id": "Brouwer_2019",
+   "rows": 63,
+   "without": 13,
+   "studies": 50,
+   "key": "7f1fbaf0a40fb569266cf32c2da8913e90076c4d58915bbca8d1514519f26e64",
+   "status": "not eligible"
+  },
+  {
+   "id": "Burska_2023",
+   "rows": 276,
+   "without": 11,
+   "studies": 264,
+   "key": "05d73450bc3fad244f8ef7bc257831460e7834fd505d3669b7a4eee161c15b37",
+   "status": "run",
+   "cells": {
+    "both": 263,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Butink_2023",
+   "rows": 71,
+   "without": 25,
+   "studies": 46,
+   "key": "ede47fe278466546b166e3147fcc42f2597d14af8d11ebec5810d646d2b96709",
+   "status": "not eligible"
+  },
+  {
+   "id": "Chakraborty_2023",
+   "rows": 28,
+   "without": 28,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Chou_2003",
+   "rows": 15,
+   "without": 0,
+   "studies": 15,
+   "key": "e13c36c82a8d4bf54700bdd5e9e596a15c7fe20c9402e7bbc0217ad1f8c5cf64",
+   "status": "run",
+   "cells": {
+    "both": 15,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Chueca_2023",
+   "rows": 90,
+   "without": 38,
+   "studies": 52,
+   "key": "502493df3ad111c654f67800acb0d0f5664639a9ca422d1cdbc64ea6c47b9b49",
+   "status": "not eligible"
+  },
+  {
+   "id": "Cinquin_2018",
+   "rows": 27,
+   "without": 27,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Clarinval_2021",
+   "rows": 127,
+   "without": 127,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Clark_2021",
+   "rows": 5,
+   "without": 0,
+   "studies": 5,
+   "key": "91e3686799021757e3099a76a5ec71d6290f2ccf0001cb3a4b9e7afceeaf2fc6",
+   "status": "run",
+   "cells": {
+    "both": 5,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Cozim-Melges_2024",
+   "rows": 323,
+   "without": 13,
+   "studies": 310,
+   "key": "2dfeee071e2af73db985f6d212b4e279393febb459fe14a7cc2765ca6de5428a",
+   "status": "run",
+   "cells": {
+    "both": 28,
+    "only_pubmed": 0,
+    "only_europepmc": 139,
+    "neither": 143
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "de_Matteis_2024a",
+   "rows": 7,
+   "without": 0,
+   "studies": 7,
+   "key": "41b58cecca8f511d7ee23a8612dc30acb4b0fe63b6b8ac4d7301fa1fd9ccb141",
+   "status": "run",
+   "cells": {
+    "both": 7,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "de_Matteis_2024b",
+   "rows": 33,
+   "without": 2,
+   "studies": 31,
+   "key": "f41f0bdd948b1f6a23dd35854126c78e997d0e4e1942628f1d797ebd779b0228",
+   "status": "run",
+   "cells": {
+    "both": 29,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Deckers_2022",
+   "rows": 20,
+   "without": 20,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Demirkaya_2015",
+   "rows": 7,
+   "without": 1,
+   "studies": 6,
+   "key": "f1e1133d6c1fa515274daf3a8d753422b1bde8b710754efa468fb1020953f5f8",
+   "status": "not eligible"
+  },
+  {
+   "id": "Dolinska_2022",
+   "rows": 37,
+   "without": 0,
+   "studies": 37,
+   "key": "6383732352e659bdc07ab5caf1c331957ef55d4ab1a2dbce97761987c1456109",
+   "status": "run",
+   "cells": {
+    "both": 36,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 34,
+    "pubmed": 34,
+    "europepmc": 34
+   }
+  },
+  {
+   "id": "Donners_2021",
+   "rows": 15,
+   "without": 7,
+   "studies": 8,
+   "key": "e3166e74494f59f2637bef5e0284d9b8b6bf899957337a992af0abc151137813",
+   "status": "not eligible"
+  },
+  {
+   "id": "Dornauer_2023",
+   "rows": 13,
+   "without": 1,
+   "studies": 12,
+   "key": "59c2b465fa0b4f0d034049a05782a28229cddf6c41c61549b5be705f85c4b086",
+   "status": "run",
+   "cells": {
+    "both": 0,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 12
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Eggmann_2023",
+   "rows": 23,
+   "without": 0,
+   "studies": 23,
+   "key": "5419e66a0d366f48afb988876e05d0c258457ea04cbb6e58a2f8e5d907a60d8d",
+   "status": "run",
+   "cells": {
+    "both": 20,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 3
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Endedijk_2021",
+   "rows": 295,
+   "without": 6,
+   "studies": 289,
+   "key": "88055b2efb1fbb170319c9f9c5d9d18e4ab5cc9b8fdb08dbceadbd433a2cb313",
+   "status": "run",
+   "cells": {
+    "both": 113,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 176
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Erer_2015",
+   "rows": 2,
+   "without": 1,
+   "studies": 1,
+   "key": "ccacba7f805612dae745de36b52badec303affa7a648bc66a5002a5254e1257b",
+   "status": "not eligible"
+  },
+  {
+   "id": "Farisogullari_2023",
+   "rows": 94,
+   "without": 2,
+   "studies": 92,
+   "key": "25c3ef7d57b6b663004d4ad2793508c3653d96c3aef6d5671d4c3a0e19455701",
+   "status": "run",
+   "cells": {
+    "both": 91,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 62,
+    "pubmed": 54,
+    "europepmc": 54
+   }
+  },
+  {
+   "id": "Fejza_2023",
+   "rows": 47,
+   "without": 0,
+   "studies": 47,
+   "key": "f55947e2cc99640fb335a7fc1117b38ac21a848870fd1a83e9f95003f63125e3",
+   "status": "run",
+   "cells": {
+    "both": 47,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Ferreira_2022",
+   "rows": 13,
+   "without": 0,
+   "studies": 13,
+   "key": "4a73d5cb4bf71a4ab2f72eaa33f7a3b523677d87fb8d8455de5cbd21e49998d4",
+   "status": "run",
+   "cells": {
+    "both": 13,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Filges_2018",
+   "rows": 138,
+   "without": 138,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Filges_2022",
+   "rows": 28,
+   "without": 28,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Fong_2021",
+   "rows": 122,
+   "without": 122,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Giesen_2021",
+   "rows": 44,
+   "without": 3,
+   "studies": 41,
+   "key": "2995efa40a6485628dfa72a7b5357bfaea602adef6b2ae6f20b6cb10ab9b3f0f",
+   "status": "run",
+   "cells": {
+    "both": 40,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Greca_2023",
+   "rows": 79,
+   "without": 3,
+   "studies": 76,
+   "key": "d9c9849c1b6cb4571444a5deb9a391be88308064ab1f9f52cd0bbacdbd5f2272",
+   "status": "run",
+   "cells": {
+    "both": 0,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 76
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Hall_2011",
+   "rows": 104,
+   "without": 104,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Hamaker_2022",
+   "rows": 24,
+   "without": 0,
+   "studies": 24,
+   "key": "e087b91a1d42b5f4042608f0993b2413f8397bcc92afd6bf85352104e994705c",
+   "status": "run",
+   "cells": {
+    "both": 17,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 7
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Hanlon_2022",
+   "rows": 16,
+   "without": 16,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Harms_2024",
+   "rows": 71,
+   "without": 0,
+   "studies": 71,
+   "key": "a349e4f6c7a56947a8eb24329af82b1e93c3bc520926eead0f5e71722d6efadf",
+   "status": "run",
+   "cells": {
+    "both": 4,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 67
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Hilfiker_2017",
+   "rows": 2258,
+   "without": 827,
+   "studies": 1374,
+   "key": "cb879cda40f729f2758b58546171f639649ac3f093c11e20a499d053247a97e0",
+   "status": "not eligible"
+  },
+  {
+   "id": "Kapuka_2021",
+   "rows": 27,
+   "without": 1,
+   "studies": 26,
+   "key": "2c6511e813a610fa382e412f28175f32a7623998483354294557d4cf74551fa1",
+   "status": "run",
+   "cells": {
+    "both": 4,
+    "only_pubmed": 0,
+    "only_europepmc": 8,
+    "neither": 14
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Kerschbaumer_2022",
+   "rows": 43,
+   "without": 43,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Kerschbaumer_2024a",
+   "rows": 36,
+   "without": 0,
+   "studies": 36,
+   "key": "aefd268d4f0985b3a9cec2369996a4f313939cd58dc523c524abe0b3cd0560fa",
+   "status": "run",
+   "cells": {
+    "both": 34,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Kerschbaumer_2024b",
+   "rows": 20,
+   "without": 0,
+   "studies": 20,
+   "key": "402cab075f6e167c303b1adecc8dd75a67b0953951cfc5df6246e04ee52d2651",
+   "status": "run",
+   "cells": {
+    "both": 19,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Lauper_2021",
+   "rows": 211,
+   "without": 211,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Leenaars_2019",
+   "rows": 17,
+   "without": 0,
+   "studies": 17,
+   "key": "be6c7c43d20ab9892a1cbd4054dca8c0360ab194bc01c7a5f32de820d90d8667",
+   "status": "run",
+   "cells": {
+    "both": 16,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Leenaars_2020",
+   "rows": 784,
+   "without": 135,
+   "studies": 649,
+   "key": "4e4b781df2d92ec7a71290ef0e6b2787f4f20c75280de8ca2817f190a7e19727",
+   "status": "not eligible"
+  },
+  {
+   "id": "Lewowski_2021",
+   "rows": 46,
+   "without": 5,
+   "studies": 41,
+   "key": "a83a0e5d33066fc7998fc471b36f8d406bc92a6ca32b6f6bf6b987a3122d0faf",
+   "status": "not eligible"
+  },
+  {
+   "id": "Low_2023",
+   "rows": 80,
+   "without": 0,
+   "studies": 80,
+   "key": "60db34f5e213e9a5f3353e9b8872231e7032fc9f89ba035e6e4d83b98a157c2a",
+   "status": "run",
+   "cells": {
+    "both": 8,
+    "only_pubmed": 0,
+    "only_europepmc": 8,
+    "neither": 64
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Maciel_2024",
+   "rows": 60,
+   "without": 5,
+   "studies": 55,
+   "key": "756f5226ae1695ae4762797990b369f9dc3094fa9b9d103d4238b54fe34b6648",
+   "status": "run",
+   "cells": {
+    "both": 44,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 10
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Marques_2021",
+   "rows": 34,
+   "without": 0,
+   "studies": 34,
+   "key": "5ff4c38af3b8b909856a952dc38a2084bbcf623ed82df2d5be36bc20c6780cfc",
+   "status": "run",
+   "cells": {
+    "both": 33,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 26,
+    "pubmed": 26,
+    "europepmc": 26
+   }
+  },
+  {
+   "id": "Meijboom_2021",
+   "rows": 37,
+   "without": 3,
+   "studies": 34,
+   "key": "89f44f38e3d3eebda3da19eac2ae6db605366955d0963cec6adaa90e0ae8a7b3",
+   "status": "run",
+   "cells": {
+    "both": 32,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Mejean_2024",
+   "rows": 127,
+   "without": 3,
+   "studies": 124,
+   "key": "f8c21313f88e8ec9a6c6cc63edc3c118ca3f43d1b4a1d0c418af486844bf2f56",
+   "status": "run",
+   "cells": {
+    "both": 25,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 98
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Menon_2022",
+   "rows": 74,
+   "without": 0,
+   "studies": 74,
+   "key": "49d1ecf90bcc389537877c9dda4d16817c1c72b96afee33572532a18e8416b1d",
+   "status": "run",
+   "cells": {
+    "both": 74,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 74,
+    "pubmed": 74,
+    "europepmc": 74
+   }
+  },
+  {
+   "id": "Mohamed_2023",
+   "rows": 95,
+   "without": 2,
+   "studies": 93,
+   "key": "0753f0b2e92704d234ca3ff55a450a84cb7987b1d8f2285a24db4851955250a7",
+   "status": "run",
+   "cells": {
+    "both": 91,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 1
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Monschau_2025",
+   "rows": 72,
+   "without": 0,
+   "studies": 72,
+   "key": "45623f385d7d372d49d0bacd8d3ec9baff17a76aa371dad7693b41a4a5201294",
+   "status": "run",
+   "cells": {
+    "both": 70,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 2
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Moran_2020",
+   "rows": 142,
+   "without": 3,
+   "studies": 139,
+   "key": "b7b9b5fe94bcfae69121f9811ba5c32a1a1e02e62030e5245e42234552fae81e",
+   "status": "run",
+   "cells": {
+    "both": 51,
+    "only_pubmed": 0,
+    "only_europepmc": 10,
+    "neither": 78
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Moseng_2024",
+   "rows": 61,
+   "without": 1,
+   "studies": 60,
+   "key": "c620be52027275a70319e7e4324a1631a216f66c094896891e851d1377161304",
+   "status": "run",
+   "cells": {
+    "both": 59,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Muthu_2020",
+   "rows": 70,
+   "without": 0,
+   "studies": 70,
+   "key": "b0d5a26dd5bed8922845afeddabd22f054777681698f49853cf704b3758c12fb",
+   "status": "run",
+   "cells": {
+    "both": 70,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Nobrega-Dos_Santos_2023",
+   "rows": 23,
+   "without": 1,
+   "studies": 22,
+   "key": "adbc4dbe2a5392e267a612b4cc6a859188c35fec7d5f80f0812084bcdfe8ca8c",
+   "status": "run",
+   "cells": {
+    "both": 0,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 22
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Noetel_2021",
+   "rows": 29,
+   "without": 3,
+   "studies": 26,
+   "key": "8158342677fdd1d2b19cb1fd3f9d6b0ca9c9d4baa1e9f73b42f1970701c7f418",
+   "status": "not eligible"
+  },
+  {
+   "id": "Oliveira_2021",
+   "rows": 43,
+   "without": 1,
+   "studies": 42,
+   "key": "1a0542326e85a525d8c45f1b871fc19ce4e470185b942466990884aded4dfe89",
+   "status": "run",
+   "cells": {
+    "both": 17,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 25
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Oud_2018",
+   "rows": 20,
+   "without": 0,
+   "studies": 20,
+   "key": "f12e7805bf42cd2e3159387224ce7a51a009cb9468e46a7b3b858d098dd45cbe",
+   "status": "run",
+   "cells": {
+    "both": 17,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 3
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Parodis_2023a",
+   "rows": 112,
+   "without": 109,
+   "studies": 3,
+   "key": "f028c67585dc267e145bc404048c1aebabe5577f3f8038ea639631f31c2ff4cd",
+   "status": "not eligible"
+  },
+  {
+   "id": "Parodis_2023b",
+   "rows": 78,
+   "without": 72,
+   "studies": 6,
+   "key": "f21d114497091b1f8370a8c53769937dd05398a83d69519b5ee08aef5bc32a08",
+   "status": "not eligible"
+  },
+  {
+   "id": "Pijls_2017",
+   "rows": 23,
+   "without": 4,
+   "studies": 19,
+   "key": "01e31da1c4e07bcd08b7275a1b7655d9a86f3899bfad7c69b4485941a863d65c",
+   "status": "not eligible"
+  },
+  {
+   "id": "Pijls_2018",
+   "rows": 61,
+   "without": 8,
+   "studies": 53,
+   "key": "e9d15064fc4e537025e2fdf182dbdfb5293c5d707fed08cd00adcb409d5e8a38",
+   "status": "not eligible"
+  },
+  {
+   "id": "Pinos-Cisneros_2023",
+   "rows": 54,
+   "without": 3,
+   "studies": 51,
+   "key": "e633679e616f1d408af2fdcd160ee65532e6f8444ffa06226e0e231d9ab70d42",
+   "status": "run",
+   "cells": {
+    "both": 30,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 20
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Quevedo_2023",
+   "rows": 42,
+   "without": 28,
+   "studies": 14,
+   "key": "9233b9df8663b8b9f094c8bc997df5856d4cf9ca5be6439d9a91fa02c613150e",
+   "status": "not eligible"
+  },
+  {
+   "id": "Radjenovic_2013",
+   "rows": 48,
+   "without": 48,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Ramiro_2015",
+   "rows": 25,
+   "without": 25,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Rinne_2021",
+   "rows": 412,
+   "without": 412,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Roberts_2021",
+   "rows": 24,
+   "without": 0,
+   "studies": 24,
+   "key": "9f5d5aa92a465a5ea4efe1aaf2041870646853a31076fe2a575c5bd3953523b1",
+   "status": "run",
+   "cells": {
+    "both": 9,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 15
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Ruggeri_2019",
+   "rows": 40,
+   "without": 40,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Sanchez-Acedo_2023",
+   "rows": 61,
+   "without": 15,
+   "studies": 46,
+   "key": "ddf6207701354f7e7db247a0d97141994fc8d90f5ba3805b65ac602b78148168",
+   "status": "not eligible"
+  },
+  {
+   "id": "Sanchez-Alvarez_2023",
+   "rows": 133,
+   "without": 34,
+   "studies": 99,
+   "key": "d19bbdde31d72cddde294df9b9833e5f7480a756bd9f66f4464660387b395442",
+   "status": "not eligible"
+  },
+  {
+   "id": "Sanchez-Gomez_2024",
+   "rows": 22,
+   "without": 3,
+   "studies": 19,
+   "key": "10a7a44de56e4af1c554b4d458dda7d722060178f76147ea24f051b5ec49138d",
+   "status": "not eligible"
+  },
+  {
+   "id": "Santos_2018",
+   "rows": 64,
+   "without": 20,
+   "studies": 44,
+   "key": "be89eccf208a19b05619b74f1114ce712c5f641f4e1ad102ea72416d5b40563a",
+   "status": "not eligible"
+  },
+  {
+   "id": "Seghers_2022",
+   "rows": 28,
+   "without": 3,
+   "studies": 25,
+   "key": "9b5af5aab9c68200db78e37d2a00398404741a0407c98bccf5b0b89cfba30f6e",
+   "status": "not eligible"
+  },
+  {
+   "id": "Sep_2021",
+   "rows": 40,
+   "without": 0,
+   "studies": 40,
+   "key": "e674619f9922058011ea641bbcd9dbc593dd76063141469bd2af0a9b805797cc",
+   "status": "run",
+   "cells": {
+    "both": 40,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Sepriano_2020",
+   "rows": 43,
+   "without": 3,
+   "studies": 40,
+   "key": "d898046049849304a3a57267dd266244214172fd561770b012225fff3648c269",
+   "status": "run",
+   "cells": {
+    "both": 40,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Sepriano_2022",
+   "rows": 86,
+   "without": 1,
+   "studies": 85,
+   "key": "350cf61540adcc90ecfbbf27c0bf83f68367c8ac22fe173299a40d67e946e901",
+   "status": "run",
+   "cells": {
+    "both": 85,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Smid_2019",
+   "rows": 27,
+   "without": 17,
+   "studies": 10,
+   "key": "93195eaefb36ea985ad678b00dd48eeb7c5496392685c120ca7f9cba681b9145",
+   "status": "not eligible"
+  },
+  {
+   "id": "Taschner_2024",
+   "rows": 109,
+   "without": 109,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Tektonidou_2019",
+   "rows": 180,
+   "without": 54,
+   "studies": 126,
+   "key": "da1df58d7f37897b0c421a6a8029059ea27658deeb56dddfd4fa221a12a6ae1d",
+   "status": "not eligible"
+  },
+  {
+   "id": "Theobald_2021",
+   "rows": 35,
+   "without": 7,
+   "studies": 28,
+   "key": "d5b12a345066b5c5d5916bee81e81cc0e14965364634b8c37a4a5c7092709bb2",
+   "status": "not eligible"
+  },
+  {
+   "id": "Toffalini_2021",
+   "rows": 37,
+   "without": 0,
+   "studies": 37,
+   "key": "96dabc0b34653915e6417030e33774933d9465b9486f5045e0bc7798bb321ae3",
+   "status": "run",
+   "cells": {
+    "both": 30,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 7
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Tumkaya_2018",
+   "rows": 53,
+   "without": 2,
+   "studies": 51,
+   "key": "ec9723d56b7ba13995072ad690848a1127a7e1113b5b5499ac7164f4496def08",
+   "status": "run",
+   "cells": {
+    "both": 51,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "van_Ballegooijen_2024",
+   "rows": 184,
+   "without": 6,
+   "studies": 177,
+   "key": "b7ed1a1c1511192b1b16d398a61f617d9ad8bf4ca20c6acf687372ac78197301",
+   "status": "run",
+   "cells": {
+    "both": 156,
+    "only_pubmed": 0,
+    "only_europepmc": 3,
+    "neither": 18
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "van_de_Schoot_2025",
+   "rows": 173,
+   "without": 1,
+   "studies": 172,
+   "key": "d0d7846c070fea5e48ad39ec81f6fbfe29be974e4002ab744764a8cdb6bc4ba2",
+   "status": "run",
+   "cells": {
+    "both": 156,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 16
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "van_der_Valk_2021",
+   "rows": 93,
+   "without": 78,
+   "studies": 15,
+   "key": "e1ca20ad0914be951418b2679538cae65e83378cfbe0af1c06a7040d4cb0c680",
+   "status": "not eligible"
+  },
+  {
+   "id": "van_der_Waal_2022",
+   "rows": 33,
+   "without": 0,
+   "studies": 33,
+   "key": "56f3ac92ccdff2f2c6d1a9a1bb7173857ddf564041cde7470feb0f1bf1775b37",
+   "status": "run",
+   "cells": {
+    "both": 33,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 0
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "van_Dis_2019",
+   "rows": 73,
+   "without": 16,
+   "studies": 57,
+   "key": "f3c3fe7982948241ec006e71c7a5770929d57f2d436eb0a677716abc20a30cd4",
+   "status": "not eligible"
+  },
+  {
+   "id": "van_Heugten_Breurkes_2022",
+   "rows": 48,
+   "without": 1,
+   "studies": 47,
+   "key": "c45839d49ba710446c3c3102bdbfca3d2726107c04bedbe86bc069fa94f8c335",
+   "status": "run",
+   "cells": {
+    "both": 0,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 47
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "van_Hoorn_2020",
+   "rows": 38,
+   "without": 38,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Verdugo-Castro_2022",
+   "rows": 26,
+   "without": 0,
+   "studies": 26,
+   "key": "c9ddec512d516c327ed02c5d23b1459abcf727d1b8fc45ba6309693583f08c64",
+   "status": "run",
+   "cells": {
+    "both": 2,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 24
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Viguie_2020",
+   "rows": 329,
+   "without": 34,
+   "studies": 295,
+   "key": "cbdef04f557dedb863397a435c638e9544938fce14eedd3a49e42c4b214f8873",
+   "status": "not eligible"
+  },
+  {
+   "id": "Walker_2018",
+   "rows": 148,
+   "without": 148,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Ward_2020",
+   "rows": 27,
+   "without": 8,
+   "studies": 19,
+   "key": "ede88283aee7a8f3cb690f08c066f3f820bc2e338574aa612029415042d35826",
+   "status": "not eligible"
+  },
+  {
+   "id": "Wassenaar_2017",
+   "rows": 44,
+   "without": 44,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Webers_2022",
+   "rows": 145,
+   "without": 9,
+   "studies": 123,
+   "key": "d2ed6d88dcb3ab0e02546ed8957b8aafcb0043c76166690a287a6ea962a8e79d",
+   "status": "run",
+   "cells": {
+    "both": 88,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 35
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Wijnen_2024",
+   "rows": 7,
+   "without": 0,
+   "studies": 7,
+   "key": "675e0e4deca1f045aeced9bea6197e9c1ded761f23033b675a7ab4b92ecb997e",
+   "status": "run",
+   "cells": {
+    "both": 3,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 4
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Williamson_2023",
+   "rows": 13,
+   "without": 0,
+   "studies": 13,
+   "key": "c076d14c384c53d0e4a0daba1a16573d9ced55196e56efa754ff08be0623526d",
+   "status": "run",
+   "cells": {
+    "both": 2,
+    "only_pubmed": 0,
+    "only_europepmc": 1,
+    "neither": 10
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  },
+  {
+   "id": "Wolters_2018",
+   "rows": 19,
+   "without": 1,
+   "studies": 18,
+   "key": "1ec3f9358722b36117240688754fb90e85c17b47a22e701ee2dcb87c88be0f2f",
+   "status": "run",
+   "cells": {
+    "both": 17,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 1
+   },
+   "check": {
+    "studies": 11,
+    "pubmed": 11,
+    "europepmc": 11
+   }
+  },
+  {
+   "id": "Xu_2022",
+   "rows": 62,
+   "without": 13,
+   "studies": 49,
+   "key": "bf22299770b2f7a9c6667349d7595e002ab3a2d9d1894040b53d915fec6ddafd",
+   "status": "not eligible"
+  },
+  {
+   "id": "Zakeri-Nasrabadi_2023a",
+   "rows": 42,
+   "without": 42,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Zakeri-Nasrabadi_2023b",
+   "rows": 301,
+   "without": 301,
+   "studies": 0,
+   "key": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "status": "not eligible"
+  },
+  {
+   "id": "Zanframundo_2022",
+   "rows": 81,
+   "without": 10,
+   "studies": 71,
+   "key": "7119f3a80148fe2ac031c1f136819692b9d07e9ffc843adb07556319a7ea2204",
+   "status": "not eligible"
+  },
+  {
+   "id": "Zinsser_2022",
+   "rows": 20,
+   "without": 0,
+   "studies": 20,
+   "key": "d1327ce6e1cd52a7e4641f851138b2ca8f2dfd6f78eaf80def6d7c5298194037",
+   "status": "run",
+   "cells": {
+    "both": 6,
+    "only_pubmed": 0,
+    "only_europepmc": 0,
+    "neither": 14
+   },
+   "check": {
+    "studies": 0,
+    "pubmed": 0,
+    "europepmc": 0
+   }
+  }
+ ]
+}

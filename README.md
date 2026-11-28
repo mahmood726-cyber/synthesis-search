@@ -13,6 +13,7 @@ two by trial. It is not yet reliable for every strategy.**
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
 - Faults and limits: [docs/known-faults.md](docs/known-faults.md)
+- What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md) and [protocol](docs/coverage-protocol.md)
 - Held-out test of the translator (**fell short**): [docs/heldout-results.md](docs/heldout-results.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
@@ -81,6 +82,7 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
 | `scripts/heldout.py` | One-time held-out score under the [protocol](docs/heldout-protocol.md); run on 2026-11-28 |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
+| `scripts/coverage.py` | What PubMed and Europe PMC hold of studies that reviews included (needs the SYNERGY+ files, not kept here) |
 | `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 
 ## Run
@@ -110,3 +112,4 @@ purpose-built set.
 ## Attribution
 
 Benchmark data derive from [CLEF TAR](https://github.com/CLEF-TAR/tar), MIT licence.
+The coverage measurement uses [SYNERGY+](https://github.com/asreview/synergy-dataset), CC0.

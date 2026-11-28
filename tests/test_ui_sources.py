@@ -97,3 +97,18 @@ def test_a_date_limit_is_applied_and_announced(server):
 ])
 def test_date_limit(lines, expected):
     assert xray.date_limit(ovid.parse(lines)) == expected
+
+
+def test_coverage_is_shown_with_its_limits(server, tmp_path, monkeypatch):
+    data = {"complete": True, "not_finished": 0, "run_at": "<b>", "totals": {
+        "reviews": 2, "studies": 10, "rows_without_identifier": 3,
+        "cells": {"both": 6, "only_pubmed": 1, "only_europepmc": 2, "neither": 1},
+        "check": {"studies": 4, "pubmed": 3, "europepmc": 4}}}
+    saved = tmp_path / "c.json"
+    saved.write_text(json.dumps(data), encoding="utf-8")
+    monkeypatch.setattr(web, "COVERAGE", saved)
+    _, html = call(server, "/scoreboard")
+    assert "2 (20.0%)" in html and "not only health" in html and "75.0% in PubMed" in html
+    assert "<b><b>" not in html and "&lt;b&gt;" in html
+    monkeypatch.setattr(web, "COVERAGE", tmp_path / "none.json")
+    assert "Not measured yet" in call(server, "/scoreboard")[1]

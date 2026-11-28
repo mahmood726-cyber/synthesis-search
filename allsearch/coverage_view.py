@@ -1,0 +1,39 @@
+"""The saved coverage measurement (scripts/coverage.py) as a page section."""
+import json
+from html import escape
+
+LABELS = {"both": "Both PubMed and Europe PMC", "only_pubmed": "Only PubMed",
+          "only_europepmc": "Only Europe PMC (what it adds)",
+          "neither": "Neither (needs another source, or the match failed)"}
+HEADING = "<h2>What each source holds</h2>"
+
+
+def render(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        totals = data["totals"]
+        n, cells, check = totals["studies"], totals["cells"], totals["check"]
+        out = [HEADING]
+        if not data["complete"]:
+            out.append(f"<p class='card bad'><b>Incomplete run:</b> {data['not_finished']} "
+                       "review(s) are missing.</p>")
+        out.append(f"<p class='mut'>{totals['reviews']} systematic reviews, {n:,} studies they "
+                   f"included. <b>All subjects, not only health.</b> Run "
+                   f"{escape(data['run_at'])}.</p><div class='card'>")
+        for name, label in LABELS.items():
+            share = cells[name] / n if n else 0
+            out.append(f"<div class='row'><div>{label}</div><div class='track'><div class='fill' "
+                       f"style='width:{share * 100:.1f}%'></div></div><div class='n'>"
+                       f"{cells[name]:,} ({share:.1%})</div></div>")
+        recovery = (f"Looking up by DOI alone recovered {check['pubmed'] / check['studies']:.1%} "
+                    f"in PubMed and {check['europepmc'] / check['studies']:.1%} in Europe PMC of "
+                    f"{check['studies']:,} studies known to be there."
+                    if check["studies"] else "The matching could not be checked.")
+        out.append("</div><div class='card warn'><b>What this cannot show.</b> It shows whether "
+                   "a source holds a study, not whether your search would find it. "
+                   f"{totals['rows_without_identifier']:,} included rows had no identifier and "
+                   f"are left out, which probably flatters both sources. {recovery}</div>")
+    except (OSError, ValueError, KeyError, TypeError):
+        return (f"{HEADING}<p class='card'>Not measured yet. Run "
+                "<code>python scripts/coverage.py</code>.</p>")
+    return "".join(out)

@@ -11,12 +11,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import (eutils, europepmc, europepmc_view, inputs, lint, ovid, pubmed, registry,
+from . import (coverage_view, eutils, europepmc, europepmc_view, inputs, lint, ovid, pubmed, registry,
                report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 SCOREBOARD = ROOT / "reports" / "scoreboard.json"
+COVERAGE = ROOT / "reports" / "coverage.json"
 MAX_BODY = 200_000
 MAX_LINES = 400
 MAX_PMIDS = 500
@@ -245,7 +246,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(problem("this address is not allowed")), 403)
         url = urlsplit(self.path)
         if url.path == "/scoreboard":
-            return self._send(page(scoreboard_view.render(SCOREBOARD), form=False))
+            return self._send(page(scoreboard_view.render(SCOREBOARD)
+                                   + coverage_view.render(COVERAGE), form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
