@@ -23,7 +23,7 @@ reported.
 | Translator commit | `774990a` |
 | Pass mark agreed | 2026-11-28 |
 | Date frozen | 2026-11-28 |
-| Date run | |
+| Date run | 2026-11-28; fell short, see [heldout-results.md](heldout-results.md) |
 
 Nothing in `allsearch/` changes between the freeze and the run.
 `scripts/heldout.py` checks both entries above and that `allsearch/` matches the

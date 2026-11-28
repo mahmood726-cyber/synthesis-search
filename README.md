@@ -9,6 +9,7 @@ search interface yet.**
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
+- Held-out test of the translator (**fell short**): [docs/heldout-results.md](docs/heldout-results.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
 ## Search X-ray
@@ -49,7 +50,7 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | `reports/` | Dated preflight results |
 | `scripts/benchmark.py` | Freezes and scores a development benchmark |
 | `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
-| `scripts/heldout.py` | One-time held-out score; refuses to start until the [protocol](docs/heldout-protocol.md) is frozen |
+| `scripts/heldout.py` | One-time held-out score under the [protocol](docs/heldout-protocol.md); run on 2026-11-28 |
 | `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
 | `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 
