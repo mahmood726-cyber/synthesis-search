@@ -1,8 +1,8 @@
 """A page on this computer for trying a search.
 
 Paste an Ovid MEDLINE strategy, see how each line is translated or why it is
-refused, then run it on PubMed. It listens on 127.0.0.1 only, uses no scripts and
-keeps nothing.
+refused, then run it on PubMed, and on ClinicalTrials.gov if you give it terms.
+It listens on 127.0.0.1 only, uses no scripts and keeps nothing.
 """
 import json
 import threading
@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import eutils, inputs, lint, ovid, pubmed, report, xray
+from . import eutils, inputs, lint, ovid, pubmed, registry, report, studies_view, xray
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -20,9 +20,12 @@ MAX_LINES = 400
 MAX_PMIDS = 500
 SHOWN = 20  # records listed under a run
 LINK_LIMIT = 2000  # longer queries do not fit in a web address
+REGISTRY_FIELDS = (("condition", "Condition or disease"),
+                   ("intervention", "Intervention or treatment"),
+                   ("other", "Other words"))
 
 CSS = report.CSS + """
-textarea{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
+textarea,input{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
 border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace}
 label{display:block;font-weight:600;margin:14px 0 4px}
 button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 18px;
@@ -30,6 +33,8 @@ font:600 .95rem system-ui,sans-serif;cursor:pointer;margin:12px 8px 0 0}
 button.second{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 tr.refused td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
 .big{font-size:1.15rem;font-weight:700}li{margin:5px 0}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px;margin:18px 0 0}
+legend{font-weight:700;padding:0 6px}
 """
 
 
@@ -41,29 +46,38 @@ def examples():
         return {}
 
 
-def page(body, strategy="", known=""):
+def page(body, strategy="", known="", terms=None):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
     chooser = (f"<details class='card'><summary>Load an example strategy ({len(links)})</summary>"
                f"<ul>{''.join(links)}</ul></details>") if links else ""
+    fields = "".join(
+        f"<label for='{name}'>{label}</label><input id='{name}' name='{name}' "
+        f"maxlength='{registry.MAX_FIELD}' value='{escape((terms or {}).get(name, ''))}'>"
+        for name, label in REGISTRY_FIELDS)
+    trials = ("<fieldset><legend>ClinicalTrials.gov (optional)</legend><p class='mut'>The "
+              "registry cannot read an Ovid strategy, so say here what to look for. Leave all "
+              f"three empty to search PubMed only.</p>{fields}</fieldset>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
             "style-src 'unsafe-inline'; form-action 'self'\">"
             f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
-            "<h1>AllSearch</h1><p class='mut'>Try an Ovid MEDLINE strategy on PubMed. "
-            "Early test version: PubMed only, and not yet reliable for every strategy.</p>"
+            "<h1>AllSearch</h1><p class='mut'>Search PubMed and ClinicalTrials.gov, grouped "
+            "by trial. Early test version: no other sources yet, and not yet reliable for every "
+            "strategy.</p>"
             f"{chooser}<form method='post' action='/translate'>"
             "<label for='s'>Search strategy, one line per row</label>"
             f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
             f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
             "<label for='k'>Studies you know are relevant (PubMed IDs, one per row; optional)"
             f"</label><textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea>"
+            f"{trials}"
             "<button class='second' formaction='/translate'>Check the translation</button>"
-            "<button formaction='/run'>Run on PubMed</button>"
-            "<p class='mut'>Checking happens on this computer. Running sends the search to "
-            "NCBI and can take a minute.</p></form>"
+            "<button formaction='/run'>Run the search</button>"
+            "<p class='mut'>Checking happens on this computer. Running sends the strategy to "
+            "NCBI, and any registry terms to ClinicalTrials.gov. It can take a minute.</p></form>"
             f"{body}</main></body></html>")
 
 
@@ -166,9 +180,12 @@ def records_view(client, result):
             f"the order PubMed returns them.</p><ol>{items}</ol></div>")
 
 
-def run_view(raw, known, client):
+def run_view(raw, known, client, terms=None, registry_client=None):
     result = xray.xray(raw, known, client, title="Your search")
     listed = records_view(client, result)
+    if terms and any(v.strip() for v in terms.values()):
+        listed = studies_view.section(client, result["query"], terms, registry_client) + listed
+    result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     back = "<p><a href='/'>Start a new search</a></p>"
     return (html.replace("<main>", f"<main>{back}", 1)
@@ -230,28 +247,33 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(length)).decode("utf-8", "replace"))
         strategy = form.get("strategy", [""])[0]
         known = form.get("known", [""])[0]
+        terms = {name: form.get(name, [""])[0] for name, _ in REGISTRY_FIELDS}
+
+        def shown(body, status=200):
+            self._send(page(body, strategy, known, terms), status)
+
         try:
             raw = inputs.strategy_lines(strategy)
             if len(raw) > MAX_LINES:
                 raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
             if self.path == "/translate":
-                return self._send(page(translation_view(raw), strategy, known))
+                return shown(translation_view(raw))
             studies = inputs.pmids(known, "Known studies")
             if len(studies) > MAX_PMIDS:
                 raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
             if not translation(raw)[-1]["query"]:
-                return self._send(page(translation_view(raw), strategy, known))
+                return shown(translation_view(raw))
             if not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
-                return self._send(run_view(raw, studies, self.server.client()))
+                return self._send(run_view(raw, studies, self.server.client(), terms,
+                                           self.server.registry()))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
-            self._send(page(problem(str(error)), strategy, known), 200)
+            shown(problem(str(error)))
         except Exception as error:  # a fault of ours: say so, and keep serving
-            self._send(page(problem(f"AllSearch failed ({type(error).__name__}: {error})"),
-                            strategy, known), 500)
+            shown(problem(f"AllSearch failed ({type(error).__name__}: {error})"), 500)
 
 
 class Server(ThreadingHTTPServer):
@@ -259,9 +281,10 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False
     daemon_threads = True
 
-    def __init__(self, port=8000, client=eutils.PubMed):
+    def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
+        self.registry = registry_client
         self.busy = threading.Lock()
 
 

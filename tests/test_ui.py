@@ -43,7 +43,7 @@ def test_it_listens_only_on_this_computer(server):
 
 def test_front_page_has_the_form_and_no_scripts(server):
     status, html = call(server)
-    assert status == 200 and "Run on PubMed" in html and "<script" not in html
+    assert status == 200 and "Run the search" in html and "<script" not in html
     assert "default-src 'none'" in html
 
 

@@ -1,10 +1,12 @@
 # AllSearch (working name)
 
 A free search across PubMed, trial registries, regional databases and other open
-sources, with results grouped by study. No Embase.
+sources, with results grouped by study. No Embase and no paid sources. Today it covers
+PubMed and ClinicalTrials.gov only.
 
 **Status: early Phase 1. A search X-ray works on PubMed, from the command line or from
-a test page on your own computer. It is not yet reliable for every strategy.**
+a test page on your own computer, which can also search ClinicalTrials.gov and group the
+two by trial. It is not yet reliable for every strategy.**
 
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
@@ -20,6 +22,13 @@ python -m allsearch serve
 
 Then open http://127.0.0.1:8000/. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. The page is only reachable from your computer.
+
+To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
+strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
+linked paper it did not retrieve, no linked paper found, and trials your PubMed results
+name that the registry search did not return. A link needs a recorded identifier: the
+registry lists the PubMed ID (background references excluded), or the PubMed record
+carries the trial number. Link accuracy has not been measured.
 
 ## Search X-ray
 

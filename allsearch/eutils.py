@@ -213,22 +213,29 @@ class PubMed:
             raise PubMedError(f"no readable entry date for PMID {pmid}") from error
         raise PubMedError(f"PubMed did not return PMID {pmid}")
 
-    def describe(self, pmids):
-        """{pmid: {title, year, mesh}} for the records PubMed returns."""
-        if not pmids:
-            return {}
-        body = self._call("efetch.fcgi", {"id": ",".join(pmids), "retmode": "xml"})
-        try:
-            root = ET.fromstring(body)
-        except ET.ParseError as error:
-            raise PubMedError("PubMed record reply was not readable XML") from error
-        out = {}
-        for article in root.iter("PubmedArticle"):
-            pmid = article.findtext("./MedlineCitation/PMID")
-            title = article.find(".//ArticleTitle")
-            year = (article.findtext(".//PubDate/Year")
-                    or (article.findtext(".//PubDate/MedlineDate") or "")[:4])
-            mesh = [d.text for d in article.findall(".//MeshHeading/DescriptorName") if d.text]
-            out[pmid] = {"title": "".join(title.itertext()).strip() if title is not None else "",
-                         "year": year or "", "mesh": mesh}
+    def describe(self, pmids, size=200):
+        """{pmid: {title, year, mesh, ncts}} for the records PubMed returns.
+
+        ncts are the ClinicalTrials.gov numbers the record carries as secondary IDs.
+        """
+        pmids, out = list(pmids), {}
+        for start in range(0, len(pmids), size):
+            body = self._call("efetch.fcgi", {"id": ",".join(pmids[start:start + size]),
+                                              "retmode": "xml"})
+            try:
+                root = ET.fromstring(body)
+            except ET.ParseError as error:
+                raise PubMedError("PubMed record reply was not readable XML") from error
+            for article in root.iter("PubmedArticle"):
+                pmid = article.findtext("./MedlineCitation/PMID")
+                title = article.find(".//ArticleTitle")
+                year = (article.findtext(".//PubDate/Year")
+                        or (article.findtext(".//PubDate/MedlineDate") or "")[:4])
+                mesh = [d.text for d in article.findall(".//MeshHeading/DescriptorName") if d.text]
+                ncts = [n.text.strip().upper() for bank in article.findall(".//DataBank")
+                        if bank.findtext("DataBankName") == "ClinicalTrials.gov"
+                        for n in bank.iter("AccessionNumber") if n.text]
+                out[pmid] = {"title": "".join(title.itertext()).strip()
+                             if title is not None else "",
+                             "year": year or "", "mesh": mesh, "ncts": sorted(set(ncts))}
         return out
