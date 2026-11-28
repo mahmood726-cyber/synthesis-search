@@ -6,8 +6,10 @@ never guesses: a silently misread line would corrupt every count that follows.
 import re
 from dataclasses import dataclass, field
 
-FIELDS = "ti|ab|tw|mp|pt|fs|sh|af|kw|kf|ed"
-SUFFIX = rf"\.(?:{FIELDS})(?:,\s*(?:{FIELDS})(?![a-z]))*,?\.?(?=\s|\)|\(|$)"
+FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed"
+SUFFIX = rf"\.(?i:{FIELDS})(?:,\s*(?i:{FIELDS})(?![A-Za-z]))*,?\.?(?=\s|\)|\(|$)"
+# Looks like a field label but was not read as one.
+UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)
 TOKEN = re.compile(
     rf"""\s*(?:
     (?P<suffix>{SUFFIX}) |
@@ -169,6 +171,8 @@ class _Parser:
         words, quoted = [], False
         while (token := self.peek()) and token[0] in ("word", "quoted") and not _operator(token):
             quoted |= token[0] == "quoted"
+            if token[0] == "word" and UNREAD_LABEL.search(token[1]):
+                raise StrategyError(f"field label not understood: {token[1]!r}")
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
             self.take()
         if not words:
@@ -204,7 +208,8 @@ class _Parser:
         if not token or token[0] != "suffix":
             return node
         self.take()
-        names = tuple(n.strip() for n in token[1].strip(".,").split(",") if n.strip(" .,"))
+        names = tuple(n.strip().lower() for n in token[1].strip(".,").split(",")
+                      if n.strip(" .,"))
         return _apply_fields(node, tuple(n.strip(".") for n in names))
 
 
@@ -277,7 +282,10 @@ def parse_line(text, number):
             parser = _Parser(_tokens(stripped), number)
             node = parser.expression()
             if parser.peek() is not None:
-                raise StrategyError(f"unexpected {parser.peek()[1]!r}")
+                left = parser.peek()[1]
+                if re.fullmatch(r"\.?[a-z]{2}(?:,[a-z]{2})*\.", left, re.I):
+                    raise StrategyError(f"field label not understood: {left!r}")
+                raise StrategyError(f"unexpected {left!r}")
             nodes = list(_walk(node))
             bare = [n for n in nodes if isinstance(n, Term) and not n.fields]
             if bare and any(isinstance(n, Heading) for n in nodes):

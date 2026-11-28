@@ -70,6 +70,13 @@ development work, and these 18 topics can no longer serve as an unseen test.
 - **CD000996.** The lost records traced to a line fail line 13, the corticosteroid line.
   Not examined further.
 
+## Fixed afterwards (development, not a new score)
+
+On 2026-11-28 the translator was changed to read `:` as truncation and `.xs.` as a
+subheading, and to refuse field labels and symbols it does not know. Measured again,
+CD006468 retrieved 3,795 of 3,874 original records (0.980) and 12 of 12 included studies;
+see `reports/fidelity-testing-after.json`. The scored result above is unchanged.
+
 ## What this shows
 
 Where the translator handled a strategy's syntax, it usually reproduced the original

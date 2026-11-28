@@ -15,6 +15,7 @@ ALL = object()   # "cannot express; treat as everything" (wanted side)
 NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
 MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
+UNREADABLE = re.compile(r"[:=!@^|~\\<>;%]")  # not understood in a word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
 SUBHEADINGS = {
@@ -174,7 +175,10 @@ class Compiler:
             return f'"{text}"[pt]'
         if fields <= {"sh"}:
             return f'"{text}"[mh:noexp]'
-        if fields <= {"fs"}:
+        if fields <= {"fs", "xs"}:
+            if "xs" in fields:
+                self.note(line, "may differ", "exploded subheading searched with PubMed [sh], "
+                          "which includes narrower subheadings")
             name = SUBHEADINGS.get(text.lower(), text if len(text) > 2 else None)
             if not name:
                 raise Untranslatable(f"line {line}: unknown subheading code {text!r}")
@@ -185,7 +189,7 @@ class Compiler:
                 raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
             return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
                                    wanted, line)
-        if fields & {"pt", "sh", "fs", "ed"}:
+        if fields & {"pt", "sh", "fs", "xs", "ed"}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.
@@ -198,6 +202,7 @@ class Compiler:
         # PubMed reads a bracket outside quotes as query grouping: one such word
         # silently emptied most of a long OR.
         words = re.sub(r"[(){}]", " ", text).split()
+        words = [re.sub(r":(\d*)$", r"*\1", w) for w in words]  # Ovid ':' truncates
         if not words:
             return self.give_up(text, line, False, ALL if wanted else NONE, "no searchable word")
         text = " ".join(words)
@@ -243,6 +248,8 @@ class Compiler:
     def word(self, word, tag, wanted, line, soft=False):
         """One word, possibly with Ovid wildcards. soft: failure may be dropped."""
         failed = ALL if wanted else NONE
+        if UNREADABLE.search(word):
+            return self.give_up(word, line, soft, failed, "symbol not understood")
         if "?" in word or "#" in word:
             return self.wildcard(word, tag, wanted, line, soft)
         match = re.fullmatch(r"(.*?)[*$](\d*)", word)
