@@ -139,17 +139,65 @@ class PubMed:
                                            "retmax": 20, "retmode": "json"})
         try:
             ids = list(json.loads(body.decode("utf-8"), strict=False)["esearchresult"]["idlist"])
-            if not ids:
-                return None
-            body = self._call("esummary.fcgi", {"db": "mesh", "id": ",".join(ids),
-                                                "retmode": "json"})
-            result = json.loads(body.decode("utf-8"), strict=False)["result"]
-            matches = [result[u]["ds_meshterms"][0] for u in result["uids"]
-                       if result[u]["ds_recordtype"] == "descriptor"
-                       and wanted in (t.lower() for t in result[u]["ds_meshterms"])]
-        except (ValueError, KeyError, TypeError, IndexError) as error:
+        except (ValueError, KeyError, TypeError) as error:
             raise PubMedError("PubMed MeSH reply was not readable") from error
+        matches = [r["terms"][0] for r in self._mesh_records(ids)
+                   if wanted in (t.lower() for t in r["terms"])]
         return matches[0] if len(matches) == 1 else None
+
+    def narrower_drug_classes(self, names):
+        """{name: [headings]} for the names that have narrower drug-action headings.
+
+        MeSH tree D27 holds the headings PubMed can search as a pharmacological action.
+        """
+        wanted = sorted({n.strip().lower() for n in names})
+        if not wanted:
+            return {}
+        body = self._call("esearch.fcgi", {
+            "db": "mesh", "retmax": 500, "retmode": "json",
+            "term": " OR ".join(f'"{n}"[MeSH Terms]' for n in wanted)})
+        try:
+            ids = list(json.loads(body.decode("utf-8"), strict=False)["esearchresult"]["idlist"])
+        except (ValueError, KeyError, TypeError) as error:
+            raise PubMedError("PubMed MeSH reply was not readable") from error
+        records = self._mesh_records(ids)
+        out = {}
+        for name in wanted:
+            found = [r for r in records if name in (t.lower() for t in r["terms"])]
+            if len(found) != 1:
+                continue
+            below, seen, level = set(), set(), found[0]["drug_children"]
+            while level:
+                seen.update(level)
+                children = self._mesh_records(level)
+                below.update(c["terms"][0] for c in children)
+                level = sorted({k for c in children for k in c["drug_children"]} - seen)
+            if below:
+                out[name] = sorted(below)
+        return out
+
+    def _mesh_records(self, ids):
+        """The headings (not other kinds of MeSH record) among these ids."""
+        if not ids:
+            return []
+        body = self._call("esummary.fcgi", {"db": "mesh", "id": ",".join(ids),
+                                            "retmode": "json"})
+        try:
+            result = json.loads(body.decode("utf-8"), strict=False)["result"]
+            out = []
+            for uid in result["uids"]:
+                record = result[uid]
+                if record["ds_recordtype"] != "descriptor":
+                    continue
+                terms = list(record["ds_meshterms"])
+                if not terms:
+                    raise PubMedError("PubMed sent a MeSH heading without a name")
+                children = {str(child) for link in record.get("ds_idxlinks", [])
+                            if link["treenum"].startswith("D27.") for child in link["children"]}
+                out.append({"terms": terms, "drug_children": sorted(children)})
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            raise PubMedError("PubMed MeSH reply was not readable") from error
+        return out
 
     def entry_date(self, pmid):
         """The day a record entered PubMed, as YYYY/MM/DD."""

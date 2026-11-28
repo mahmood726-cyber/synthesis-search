@@ -61,9 +61,9 @@ def run_benchmark(args):
         row = {"id": item["id"], "title": item["title"],
                "original_records": item["original_result_count"]}
         try:
-            compiler, query, records, _, repairs = headings.search(
+            compiler, query, records, _, mesh = headings.search(
                 client, ovid.parse(item["query_lines"]))
-            row.update(records=records, notes=len(compiler.notes), repaired_headings=repairs)
+            row.update(records=records, notes=len(compiler.notes), mesh=mesh)
             known = client.matching(None, item["included"])
             found = client.matching(query, sorted(known, key=int))
             row.update(status="run", included=len(item["included"]), in_pubmed=len(known),

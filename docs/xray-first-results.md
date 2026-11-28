@@ -93,44 +93,55 @@ these two.
 
 ## Retrieval of the original results (2026-11-28)
 
-All 20 development topics, off-peak. Numbers: `reports/fidelity-dev.json` (second run,
-145 requests). The translator has been corrected using these topics, so expect lower
-figures on unseen ones.
+All 20 development topics, off-peak. Current numbers: `reports/fidelity-dev.json`. The
+translator was corrected using these topics, so expect lower figures on unseen ones.
 
-| Measure | First run | After heading repair |
+| Measure | First run | After three translator fixes |
 |---|---|---|
 | Topics translated and measured | 17 of 20 | 17 of 20 |
 | Median share of original records retrieved | 1.000 | 1.000 |
 | Median with untranslated topics as zero | 0.992 | 1.000 |
+| Topics retrieving at least 0.90 | 15 of 17 | 16 of 17 |
 | Lowest share | 0.188 (CD012347) | 0.193 (CD012347) |
-| Pooled share | 0.958 | 0.963 |
+| Pooled share | 0.958 | 0.966 |
 | Included studies retrieved | 260 of 263 | 261 of 263 |
 
-**Heading repair.** A heading PubMed reports as not found is now looked up in NCBI's MeSH
-database and searched under the one heading that lists it as a term. The report says so.
-CD010526 went from 499 to 652 of 652 original records, and CD008018 from 731 to 739 of
-739. Excluded headings are left as written.
+### Translator faults found and fixed
 
-**Losses the written strategy seems unable to explain.** Lost records from the first run
-were checked against their current PubMed XML with text patterns approximating the line
-that blocked them. This is an approximation, not an Ovid evaluation.
+| Fault | Fix | Effect |
+|---|---|---|
+| A heading PubMed does not recognise returned nothing | Looked up in NCBI's MeSH database and searched under the one heading that lists it as a term; the report says so | CD010526 499 to 652 of 652; CD008018 731 to 739 of 739 |
+| PubMed's `[pa]` did not include narrower drug classes | Narrower headings in the MeSH drug-action tree are searched as actions too | CD008170 lost 76, now 16 |
+| A word with brackets, `beta(2)gpi`, was sent unquoted; with it, a 119-part OR matched none of six test records that one of its parts matched | Brackets are removed from free-text words | CD008201 lost 69, now 31 |
 
-| Topic | Finding |
-|---|---|
-| CD010019 | 64 of 66 have no thrombosis or embolism term anywhere in the record; 63 are in Russian |
-| CD006715 | 10 of 13 have no heart term near a surgery term in any field checked; 2 match only in the reference list, 1 only in the journal name |
-| CD012347 | 666 of 892 have no line 2 term in title or keywords, which the strategy requires; 720 mention COPD, which the strategy never asks for |
+The third fault raised no error. Excluded headings are left as written.
 
-Either these result lists did not come from the strategies as written, or Ovid searched
-text that current PubMed records do not hold. We have not established which. Not yet
-examined: CD008170 (76 lost), CD008201 (69) and CD011436 (3).
+### Losses the written strategy seems unable to explain
+
+Lost records were checked against their current PubMed XML with text patterns
+approximating the line that blocked them. This is an approximation, not an Ovid
+evaluation.
+
+| Topic | Still lost | Finding |
+|---|---|---|
+| CD012347 | 886 | Of 892 lost in the first run, 666 had no line 2 term in title or keywords, which the strategy requires; 720 mentioned COPD, which the strategy never asks for |
+| CD010019 | 66 | 64 have no thrombosis or embolism term anywhere in the record; 63 are in Russian |
+| CD008201 | 31 | 20 have no line 40 term in title, abstract or MeSH, which the strategy requires |
+| CD006715 | 13 | 10 have no heart term near a surgery term in any field checked; 2 match only in the reference list, 1 only in the journal name |
+| CD011436 | 3 | The required child term appears only in the reference list |
+| CD008170 | 16 | Not examined since the drug-class fix |
+
+CD011436 and part of CD006715 suggest Ovid's `.af.` searched reference lists, which
+PubMed does not. For the rest, either the result lists did not come from the strategies
+as written, or Ovid searched text that current PubMed records do not hold. We have not
+established which.
 
 ## Where translation widens a search
 
 PubMed has no proximity search across all fields, so some adjacency becomes `AND`.
 CD006715 returns 845 records against 149 originally, and CD012120 1,995 against 169.
 
-CD012347 returns 111,870 against 1,098. Its strategy text has no term for the lung
+CD012347 returns 117,494 against 1,098. Its strategy text has no term for the lung
 disease named in the title, so the original set was probably restricted in some way the
 file does not show. This is an inference.
 

@@ -79,16 +79,15 @@ def run(data, originals, client, out):
                              f"{item['original_result_count']}")
         saved = earlier.get(name)
         try:
-            query, _ = pubmed.translate(item["query_lines"],
-                                        headings=(saved or {}).get("repaired_headings"))
+            query, _ = pubmed.translate(item["query_lines"], **(saved or {}).get("mesh", {}))
         except Exception as error:  # a translator crash is a result, not a stop
             reason = str(error) if isinstance(error, pubmed.Untranslatable) else \
                 f"translator error: {type(error).__name__}: {error}"
             rows[name] = {"id": name, "title": item["title"],
                           "status": "not translated", "reason": reason}
             continue
-        # Rows saved before headings were repaired have no record of it: redo them.
-        if (saved and "repaired_headings" in saved
+        # Rows saved before the MeSH look-ups have no record of them: redo those.
+        if (saved and "mesh" in saved
                 and saved["query_sha256"] == stats.digest([query])):
             rows[name] = saved
         else:

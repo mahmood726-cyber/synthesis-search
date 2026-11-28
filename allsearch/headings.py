@@ -1,8 +1,9 @@
-"""Subject headings PubMed does not recognise.
+"""What the translator needs to ask NCBI's MeSH database about headings.
 
 A strategy may name a heading by an entry term, which PubMed's [mh] does not
-accept. Those headings are looked up in NCBI's MeSH database and searched under
-the heading found. Only names PubMed itself reported are looked up.
+accept. Names PubMed itself reports are looked up and searched under the heading
+found. PubMed's [pa] does not include narrower drug classes, so those under each
+exploded heading are looked up too.
 """
 from . import ovid, pubmed
 
@@ -37,23 +38,34 @@ def reported(lines, warnings):
     return list(found.values())
 
 
-def search(client, lines, retmax=0):
-    """Run the final line, repairing unrecognised headings if possible.
+def exploded(lines):
+    """Headings the translator also searches as a pharmacological action."""
+    return sorted({pubmed.clean(node.name) for line in lines for node in _walk(line.node)
+                   if node.explode and not node.major and not node.subheadings})
 
-    Returns (compiler, query, count, ids, repairs).
+
+def search(client, lines, retmax=0):
+    """Run the final line, with what MeSH can add to the translation.
+
+    Returns (compiler, query, count, ids, mesh), where mesh holds the Compiler
+    arguments used: {"headings": ..., "classes": ...}.
     """
+    final = len(lines)
     compiler = pubmed.Compiler(lines)
-    query = compiler.query(line=len(lines))
+    query = compiler.query(line=final)
+    # Headings PubMed does not recognise are only known after a search.
     count, ids = client.search(query, retmax=retmax)
-    repairs = {}
+    mesh = {"headings": {}, "classes": {}}
     for name in reported(lines, client.warnings):
         heading = client.mesh_heading(name)
         if heading and heading.lower() != name.lower():
-            repairs[name.lower()] = heading
-    if repairs:
-        repaired = pubmed.Compiler(lines, headings=repairs)
-        text = repaired.query(line=len(lines))
+            mesh["headings"][name.lower()] = heading
+    searched = [mesh["headings"].get(n.lower(), n) for n in exploded(lines)]
+    mesh["classes"] = client.narrower_drug_classes(searched)
+    if mesh["headings"] or mesh["classes"]:
+        improved = pubmed.Compiler(lines, **mesh)
+        text = improved.query(line=final)
         if text != query:  # an excluded heading is left as written
-            compiler, query = repaired, text
+            compiler, query = improved, text
             count, ids = client.search(query, retmax=retmax)
-    return compiler, query, count, ids, repairs
+    return compiler, query, count, ids, mesh

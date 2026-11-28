@@ -38,13 +38,13 @@ def factors(lines, final):
     return list(found)
 
 
-def _without(raw_lines, number, index, repairs):
+def _without(raw_lines, number, index, mesh):
     """The final query with one OR operand of one line removed."""
     lines = ovid.parse(raw_lines)
     target = lines[number - 1]
     parts = target.node.parts[:index] + target.node.parts[index + 1:]
     target.node = parts[0] if len(parts) == 1 else ovid.Bool("or", parts)
-    return pubmed.Compiler(lines, repairs).query(line=len(lines))
+    return pubmed.Compiler(lines, **mesh).query(line=len(lines))
 
 
 def _label(raw_lines, node, number):
@@ -112,8 +112,8 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
         raise
     except eutils.PubMedError as error:
         report["database_note"] = str(error)
-    compiler, query, report["records"], ids, repairs = headings.search(client, lines, LIST_LIMIT)
-    report["query"], report["repaired_headings"] = query, repairs
+    compiler, query, report["records"], ids, mesh = headings.search(client, lines, LIST_LIMIT)
+    report["query"], report["repaired_headings"] = query, mesh["headings"]
     report["notes"] = [vars(n) for n in compiler.notes]
     saved = ids if len(ids) == report["records"] else None
     report["receipt"] = {
@@ -172,7 +172,7 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
                     continue
                 for index, operand in enumerate(node.parts):
                     number, text = _label(raw_lines, operand, block["line"])
-                    narrower = _without(raw_lines, block["line"], index, repairs)
+                    narrower = _without(raw_lines, block["line"], index, mesh)
                     records = client.search(narrower)[0]
                     kept = client.matching(narrower, sorted(found, key=int))
                     block["operands"].append({
@@ -184,7 +184,7 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
                 entry = {"line": line.number, "records": None, "note": ""}
                 try:
                     entry["records"] = client.search(
-                        pubmed.Compiler(lines, repairs).query(line=line.number))[0]
+                        pubmed.Compiler(lines, **mesh).query(line=line.number))[0]
                 except pubmed.Untranslatable as error:
                     entry["note"] = str(error)
                 report["receipt"]["line_counts"].append(entry)

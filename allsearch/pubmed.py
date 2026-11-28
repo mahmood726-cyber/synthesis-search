@@ -52,9 +52,10 @@ def _join(op, parts):
 
 
 class Compiler:
-    def __init__(self, lines, headings=None):
+    def __init__(self, lines, headings=None, classes=None):
         self.lines = {line.number: line for line in lines}
         self.headings = headings or {}  # lower-case name: MeSH heading to search
+        self.classes = classes or {}  # lower-case name: narrower drug-action headings
         self.notes = {}
         self.variants = set()  # spellings we generated; PubMed need not know them
         self._cache = {}
@@ -151,7 +152,13 @@ class Compiler:
                 action = f'"{name}"[pa]'
                 self.note(line, "may add records",
                           f"exp {name}/ also searched as a pharmacological action [pa]")
-                return f'("{name}"[{tag}] OR {action})'
+                narrower = self.classes.get(name.lower(), [])
+                if narrower:
+                    self.note(line, "may add records",
+                              f"exp {name}/ also searched as its narrower pharmacological "
+                              f"actions: {', '.join(narrower)}")
+                actions = [action] + [f'"{clean(n)}"[pa]' for n in narrower]
+                return _join("OR", [f'"{name}"[{tag}]'] + actions)
             return f'"{name}"[{tag}]'
         unknown = [s for s in node.subheadings if s not in SUBHEADINGS]
         if unknown:
@@ -188,7 +195,12 @@ class Compiler:
         tag = self.tag(fields, wanted, line)
         if tag is None:
             return NONE
-        words = text.split()
+        # PubMed reads a bracket outside quotes as query grouping: one such word
+        # silently emptied most of a long OR.
+        words = re.sub(r"[(){}]", " ", text).split()
+        if not words:
+            return self.give_up(text, line, False, ALL if wanted else NONE, "no searchable word")
+        text = " ".join(words)
         if len(words) == 1:
             return self.word(words[0], tag, wanted, line)
         has_wildcard = bool(re.search(r"[*$?#]", text))
@@ -348,8 +360,8 @@ class Compiler:
         return set().union(*(set(getattr(i, "fields", ())) for i in items))
 
 
-def translate(lines, final=None, headings=None):
+def translate(lines, final=None, headings=None, classes=None):
     """Return (query, notes) for a list of strategy line strings."""
-    compiler = Compiler(ovid.parse(lines), headings)
+    compiler = Compiler(ovid.parse(lines), headings, classes)
     query = compiler.query(line=final)
     return query, list(compiler.notes)

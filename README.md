@@ -35,7 +35,8 @@ count for every line.
 `--detail` measures what each part of an OR block contributes; it uses two requests per
 part. Runs stop at 100 PubMed requests (`--budget`) and then say the report is
 incomplete. Jobs over 100 requests are refused outside weekends and 9 PM-5 AM US
-Eastern time, following NCBI policy. Your strategy is sent to NCBI to be run. No email address is sent.
+Eastern time, following NCBI policy. Your strategy is sent to NCBI to be run,
+and some of its subject headings are looked up in NCBI's MeSH database. No email address is sent.
 
 ## What exists
 

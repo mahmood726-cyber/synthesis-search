@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -199,3 +200,10 @@ def test_drug_action_is_added_only_where_it_widens():
     assert "[pa]" not in query
     assert "[pa]" not in q("exp *Neoplasms/")
     assert "[pa]" not in q("exp Thrombosis/pc")
+
+
+@pytest.mark.parametrize("line", ['"beta(2)gpi".ti,ab.', '"beta(2)gpi".mp.', '"beta(2)gpi".ti.'])
+def test_brackets_inside_a_word_never_reach_pubmed_unquoted(line):
+    query, _ = pubmed.translate([line])
+    unquoted = re.sub(r'"[^"]*"', "", query)
+    assert "(2)" not in unquoted and "gpi" in query

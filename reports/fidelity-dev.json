@@ -10,7 +10,8 @@
   "median_share": 1.0,
   "lowest_share": 0.1930783242258652,
   "median_share_untranslated_as_zero": 1.0,
-  "pooled_share": 0.9631810513083463,
+  "share_of_topics_at_floor": 0.9411764705882353,
+  "pooled_share": 0.9664229713189322,
   "median_widening": 1.5379310344827586,
   "included_found": 261,
   "included": 263,
@@ -25,7 +26,10 @@
    "title": "Anti\u2010vascular endothelial growth factor for neovascular age\u2010related macular degeneration",
    "status": "run",
    "query_sha256": "2174e7986d09a5a1c1a23aa420ae101bc15f16003cea562c6573f570a103087b",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 6070,
    "cutoff": "2017/12/28",
    "records_to_cutoff": 6024,
@@ -47,7 +51,10 @@
    "title": "Iodine supplementation for the prevention of mortality and adverse neurodevelopmental outcomes in preterm infants",
    "status": "run",
    "query_sha256": "b96102c3d6befabf991dc11c020e60d8ff43942754a46e0c04be71edd83d0186",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 2152,
    "cutoff": "2017/10/28",
    "records_to_cutoff": 2125,
@@ -69,7 +76,10 @@
    "title": "Epidural analgesia for adults undergoing cardiac surgery with or without cardiopulmonary bypass",
    "status": "run",
    "query_sha256": "cf5900d0ac02aa6701a11d01e48f6b3007e1a964acef83cb1ce42a936db3eb09",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 845,
    "cutoff": "2018/07/18",
    "records_to_cutoff": 805,
@@ -145,9 +155,32 @@
    "id": "CD008018",
    "title": "Adjuvant gonadotropin\u2010releasing hormone analogues for the prevention of chemotherapy\u2010induced premature ovarian failure in premenopausal women",
    "status": "run",
-   "query_sha256": "f1a35e5e6a5a7055226bfa1568190decdaf31df58c56cd26ea6eed43f04945ed",
-   "repaired_headings": {
-    "ovarian failure, premature": "Primary Ovarian Insufficiency"
+   "query_sha256": "6812f73dce06561ec69816bb528d0adce84b30d28fcbcb82e29f8915173c76ca",
+   "mesh": {
+    "headings": {
+     "ovarian failure, premature": "Primary Ovarian Insufficiency"
+    },
+    "classes": {
+     "antineoplastic agents": [
+      "Angiogenesis Inhibitors",
+      "Antibiotics, Antineoplastic",
+      "Anticarcinogenic Agents",
+      "Antimetabolites, Antineoplastic",
+      "Antimitotic Agents",
+      "Antineoplastic Agents, Alkylating",
+      "Antineoplastic Agents, Hormonal",
+      "Antineoplastic Agents, Immunological",
+      "Antineoplastic Agents, Phytogenic",
+      "Immune Checkpoint Inhibitors",
+      "MTOR Inhibitors",
+      "Myeloablative Agonists",
+      "Poly(ADP-ribose) Polymerase Inhibitors",
+      "Topoisomerase I Inhibitors",
+      "Topoisomerase II Inhibitors",
+      "Topoisomerase Inhibitors",
+      "Tubulin Modulators"
+     ]
+    }
    },
    "records": 1345,
    "cutoff": "2018/08/22",
@@ -163,43 +196,50 @@
    "unexplained": [],
    "included": 13,
    "included_found": 13,
-   "notes": 23
+   "notes": 24
   },
   {
    "id": "CD008170",
    "title": "First\u2010line drugs inhibiting the renin angiotensin system versus other first\u2010line antihypertensive drug classes for hypertension",
    "status": "run",
-   "query_sha256": "fcf9d07bc23643a0c1404853adc395d0f025f3f7fe339c979be569134e0c1ae7",
-   "repaired_headings": {},
-   "records": 15770,
+   "query_sha256": "15f5cf7db5c2968346e8d7b5deed511cce2c2d368010ac01fbcfea59059e1149",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "adrenergic alpha antagonists": [
+      "Adrenergic alpha-1 Receptor Antagonists",
+      "Adrenergic alpha-2 Receptor Antagonists"
+     ],
+     "adrenergic beta-antagonists": [
+      "Adrenergic beta-1 Receptor Antagonists",
+      "Adrenergic beta-2 Receptor Antagonists",
+      "Adrenergic beta-3 Receptor Antagonists"
+     ],
+     "angiotensin receptor antagonists": [
+      "Angiotensin II Type 1 Receptor Blockers",
+      "Angiotensin II Type 2 Receptor Blockers"
+     ],
+     "angiotensin-converting enzyme inhibitors": [
+      "Vasopeptidase Inhibitors"
+     ]
+    }
+   },
+   "records": 15830,
    "cutoff": "2017/11/10",
-   "records_to_cutoff": 15749,
+   "records_to_cutoff": 15809,
    "original": 12320,
    "no_longer_in_pubmed": 1,
-   "retrieved": 12243,
-   "share": 0.9938306680737072,
-   "widening": 1.2784316908840003,
+   "retrieved": 12303,
+   "share": 0.9987011932786752,
+   "widening": 1.2833022160889682,
    "lost": [
     "2907",
     "3964",
     "10730",
-    "11088",
-    "16724",
     "19199",
-    "131398",
-    "282078",
-    "349100",
-    "391454",
-    "393505",
-    "513611",
     "587663",
-    "624143",
     "629266",
-    "707522",
-    "888141",
-    "1071604",
     "1128594",
-    "3621700",
     "4153317",
     "4362250",
     "6102595",
@@ -207,77 +247,26 @@
     "6776504",
     "6998681",
     "7013951",
-    "7018685",
-    "7352042",
-    "11288537",
-    "11460426",
-    "11474698",
-    "12014276",
-    "12043477",
-    "12219605",
-    "12387973",
-    "12387974",
-    "12583975",
-    "12583976",
-    "12589590",
-    "12627338",
-    "12643877",
-    "12732798",
-    "12806642",
-    "12958797",
-    "14601012",
-    "14712789",
-    "14744850",
-    "15257184",
-    "15288732",
-    "15322578",
-    "15347060",
-    "15364177",
-    "15366474",
-    "15587765",
-    "15785155",
-    "15832959",
-    "15841551",
-    "16640533",
-    "16877955",
-    "17592354",
-    "18350781",
-    "19039142",
-    "19115597",
-    "19501734",
-    "20541140",
-    "21122060",
-    "21697896",
-    "23283650",
-    "25102730",
-    "26012982",
-    "26118024",
-    "26407098",
     "27071591",
-    "27261929",
     "27340919"
    ],
    "sampled": [
-    "12589590",
-    "12958797",
     "19199",
-    "16877955",
-    "282078",
-    "12043477",
-    "23283650",
-    "624143",
     "6107938",
-    "11460426",
-    "7018685",
-    "25102730",
-    "14744850",
     "587663",
-    "16640533",
     "10730",
-    "26118024",
-    "7352042",
-    "19501734",
-    "15587765"
+    "27340919",
+    "2907",
+    "27071591",
+    "6102595",
+    "7013951",
+    "4362250",
+    "1128594",
+    "3964",
+    "4153317",
+    "6776504",
+    "629266",
+    "6998681"
    ],
    "blocked_by": [
     {
@@ -285,140 +274,113 @@
      "text": "6 or 11 or 15",
      "wanted": true,
      "pmids": [
+      "2907",
+      "3964",
       "10730",
       "19199",
-      "282078",
       "587663",
-      "624143",
+      "629266",
+      "1128594",
+      "4153317",
+      "4362250",
+      "6102595",
       "6107938",
-      "7018685",
-      "7352042",
-      "11460426",
-      "12043477",
-      "12589590",
-      "12958797",
-      "14744850",
-      "15587765",
-      "16640533",
-      "16877955",
-      "19501734",
-      "23283650",
-      "25102730",
-      "26118024"
+      "6776504",
+      "6998681",
+      "7013951",
+      "27071591"
+     ]
+    },
+    {
+     "line": 54,
+     "text": "or/46-53",
+     "wanted": true,
+     "pmids": [
+      "27340919"
      ]
     }
    ],
    "unexplained": [],
    "included": 81,
    "included_found": 81,
-   "notes": 76
+   "notes": 80
   },
   {
    "id": "CD008201",
    "title": "Interventions for implementation of thromboprophylaxis in hospitalized patients at risk for venous thromboembolism",
    "status": "run",
-   "query_sha256": "9ed2821f276665fa806a58421f36193e325c53aa5a5fa05d65316c706c693cb3",
-   "repaired_headings": {},
-   "records": 7658,
+   "query_sha256": "6ebfd351dbd8c4201f23deeca2047d57b881963fccd9cd2be5a0d325c633191e",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "anticoagulants": [
+      "Antithrombins",
+      "Factor Xa Inhibitors"
+     ]
+    }
+   },
+   "records": 7751,
    "cutoff": "2016/11/02",
-   "records_to_cutoff": 7532,
+   "records_to_cutoff": 7623,
    "original": 3574,
    "no_longer_in_pubmed": 0,
-   "retrieved": 3505,
-   "share": 0.980693900391718,
-   "widening": 2.1074426412982654,
+   "retrieved": 3543,
+   "share": 0.9913262451035255,
+   "widening": 2.1329043088975936,
    "lost": [
-    "1297297",
-    "8689796",
-    "8735503",
     "9229312",
-    "9362411",
-    "9761575",
-    "9768345",
-    "10370384",
-    "11197743",
-    "11557249",
-    "11869941",
     "12052268",
-    "12152960",
     "14700000",
     "14709265",
-    "15176958",
-    "15200993",
     "15507201",
-    "15771917",
     "16009532",
     "16145756",
     "17224480",
     "17291948",
     "17295287",
-    "17323033",
     "17473044",
-    "18022902",
-    "18301205",
-    "18361268",
-    "18670261",
-    "18696352",
     "19018734",
-    "19749995",
-    "19807334",
-    "21511327",
     "21734635",
-    "22267418",
-    "22505957",
     "22621713",
     "22647807",
     "22750768",
-    "22900528",
-    "23118625",
     "23123988",
     "23732637",
     "23993157",
-    "24239233",
-    "24520477",
-    "24588437",
     "24927193",
     "25222364",
     "25307456",
     "25558106",
-    "25631825",
-    "25755579",
     "25823263",
-    "25976279",
     "26081320",
     "26155620",
     "26271703",
     "26288203",
     "26642102",
     "26821410",
-    "26821415",
-    "26924901",
-    "27274510",
-    "27486276",
-    "27609736",
-    "27679745"
+    "26821415"
    ],
    "sampled": [
-    "25755579",
-    "11869941",
-    "27609736",
-    "19749995",
     "21734635",
     "22647807",
-    "15771917",
     "22750768",
     "26288203",
-    "18022902",
     "17291948",
-    "22505957",
-    "12152960",
     "26155620",
-    "8689796",
-    "9761575",
-    "17323033",
     "26081320",
     "25558106",
-    "22621713"
+    "22621713",
+    "26642102",
+    "23993157",
+    "17224480",
+    "23123988",
+    "16145756",
+    "26271703",
+    "19018734",
+    "17473044",
+    "9229312",
+    "24927193",
+    "14700000"
    ],
    "blocked_by": [
     {
@@ -426,40 +388,43 @@
      "text": "49 or 50",
      "wanted": true,
      "pmids": [
-      "8689796",
-      "9761575",
-      "11869941",
-      "12152960",
-      "15771917",
+      "9229312",
+      "14700000",
+      "16145756",
+      "17224480",
       "17291948",
-      "17323033",
-      "18022902",
-      "19749995",
+      "17473044",
+      "19018734",
       "21734635",
-      "22505957",
       "22621713",
       "22647807",
       "22750768",
+      "23123988",
+      "23993157",
+      "24927193",
       "25558106",
-      "25755579",
       "26081320",
       "26155620",
+      "26271703",
       "26288203",
-      "27609736"
+      "26642102"
      ]
     }
    ],
    "unexplained": [],
    "included": 8,
    "included_found": 8,
-   "notes": 87
+   "notes": 89
   },
   {
    "id": "CD010019",
    "title": "Outpatient versus inpatient treatment for acute pulmonary embolism",
    "status": "run",
    "query_sha256": "77aa9e74e9cf335609496f3e3eccf1d06f2ec14e70f9e92153316573d6c7ca96",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 1546,
    "cutoff": "2018/03/09",
    "records_to_cutoff": 1500,
@@ -597,7 +562,10 @@
    "title": "Non\u2010invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
    "status": "run",
    "query_sha256": "66689d7ddaa8fa83ca42bd37da19355a0be26bb3697463e940dad7974e0bda7a",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 58,
    "cutoff": "2017/06/10",
    "records_to_cutoff": 52,
@@ -619,8 +587,11 @@
    "title": "Dental cavity liners for Class I and Class II resin\u2010based composite restorations",
    "status": "run",
    "query_sha256": "6783c4683628bbc01ad1e51ff1b3e5af6616622cc0012cf7e58e5f27dc665aca",
-   "repaired_headings": {
-    "dental cavity liners": "Dental Cavity Lining"
+   "mesh": {
+    "headings": {
+     "dental cavity liners": "Dental Cavity Lining"
+    },
+    "classes": {}
    },
    "records": 1648,
    "cutoff": "2018/08/04",
@@ -643,8 +614,11 @@
    "title": "Intralesional treatment versus wide resection for central low\u2010grade chondrosarcoma of the long bones",
    "status": "run",
    "query_sha256": "f461fcdc530d8bdd2debfb95e499b8383b19b013f01a0e5de17804a9c1f84963",
-   "repaired_headings": {
-    "amputation": "Amputation, Surgical"
+   "mesh": {
+    "headings": {
+     "amputation": "Amputation, Surgical"
+    },
+    "classes": {}
    },
    "records": 426,
    "cutoff": "2018/02/14",
@@ -667,7 +641,10 @@
    "title": "Interventions for infantile seborrhoeic dermatitis (including cradle cap)",
    "status": "run",
    "query_sha256": "563875e4ceef7bdf1fd4c1c33780add1d206396c81997cd1f680708d7b13b725",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 72,
    "cutoff": "2016/06/11",
    "records_to_cutoff": 68,
@@ -689,7 +666,10 @@
    "title": "The use of ultrasound guidance for perioperative neuraxial and peripheral nerve blocks in children",
    "status": "run",
    "query_sha256": "da23d3149af38c8d06b4dd32ca572bce36125fd629d474641687e9cfa37afee2",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 503,
    "cutoff": "2017/04/06",
    "records_to_cutoff": 446,
@@ -729,8 +709,23 @@
    "id": "CD011571",
    "title": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
    "status": "run",
-   "query_sha256": "e8d710eeb603882607a4ee967726f5545c8caea01971630b2860a16bfd59e7e1",
-   "repaired_headings": {},
+   "query_sha256": "1c553e58b85fff336f979f4d224c99048ef862bbf2b9cafa48529ba2e1421066",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "anti-bacterial agents": [
+      "Antibiotics, Antitubercular",
+      "Antitreponemal Agents",
+      "Antitubercular Agents",
+      "First Generation Cephalosporins",
+      "Leprostatic Agents",
+      "Second Generation Cephalosporins",
+      "Third Generation Cephalosporins",
+      "beta Lactam Antibiotics",
+      "beta-Lactamase Inhibitors"
+     ]
+    }
+   },
    "records": 156,
    "cutoff": "2018/10/27",
    "records_to_cutoff": 154,
@@ -745,14 +740,17 @@
    "unexplained": [],
    "included": 6,
    "included_found": 6,
-   "notes": 12
+   "notes": 13
   },
   {
    "id": "CD012120",
    "title": "Physical exercise training for type 3 spinal muscular atrophy",
    "status": "run",
    "query_sha256": "2f2f7d96dade261f90f6b549b8c69d9f923006e6846752b140722d7a2de8b5ce",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 1995,
    "cutoff": "2017/09/08",
    "records_to_cutoff": 1869,
@@ -774,7 +772,10 @@
    "title": "Subfascial endoscopic perforator surgery (SEPS) for treating venous leg ulcers",
    "status": "run",
    "query_sha256": "2d523f02902f130e377f893980eee4c7ea03b266f88ca317129de80147c90da8",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 94,
    "cutoff": "2016/11/05",
    "records_to_cutoff": 90,
@@ -796,7 +797,10 @@
    "title": "Cyclodestructive procedures for refractory glaucoma",
    "status": "run",
    "query_sha256": "9d50e8c2a8014faefe4d6e50486ce3930fd62014389d6dccfde2aa250272c2e6",
-   "repaired_headings": {},
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
    "records": 2664,
    "cutoff": "2018/08/03",
    "records_to_cutoff": 2640,
@@ -817,12 +821,20 @@
    "id": "CD012347",
    "title": "Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease",
    "status": "run",
-   "query_sha256": "4371d3d9e10a8b8ca005605e89f95543b9a84b48130735b596ffa650cbf41fe2",
-   "repaired_headings": {
-    "eating disorders": "Feeding and Eating Disorders",
-    "depressive disorder, major": "Major Depressive Disorder",
-    "obsessive hoarding": "Hoarding Disorder",
-    "impulse control disorders": "Disruptive, Impulse Control, and Conduct Disorders"
+   "query_sha256": "423ac9016b7b8404cd95e88f9da8bc96deab7223c096c08b8c25e9bef79823ee",
+   "mesh": {
+    "headings": {
+     "eating disorders": "Feeding and Eating Disorders",
+     "depressive disorder, major": "Major Depressive Disorder",
+     "obsessive hoarding": "Hoarding Disorder",
+     "impulse control disorders": "Disruptive, Impulse Control, and Conduct Disorders"
+    },
+    "classes": {
+     "antidepressive agents": [
+      "Antidepressive Agents, Second-Generation",
+      "Antidepressive Agents, Tricyclic"
+     ]
+    }
    },
    "records": 117494,
    "cutoff": "2018/08/24",
@@ -1800,7 +1812,7 @@
    "unexplained": [],
    "included": 11,
    "included_found": 9,
-   "notes": 43
+   "notes": 44
   },
   {
    "id": "CD012521",

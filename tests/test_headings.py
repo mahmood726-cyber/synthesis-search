@@ -102,16 +102,61 @@ def test_only_reported_headings_are_looked_up():
     assert headings.reported(lines, warnings) == ["Dental cavity liners"]
 
 
+TREE = {  # uid: (name, narrower uids in the drug-action tree)
+    "1": ("Receptor Antagonists", ["2"]), "2": ("Type 1 Blockers", ["3"]),
+    "3": ("Deeper Blockers", [])}
+
+
+def tree(endpoint, params):
+    if endpoint == "esearch.fcgi":
+        ids = ["1"] if "receptor antagonists" in params["term"] else []
+        return json.dumps({"esearchresult": {"count": str(len(ids)), "idlist": ids}}).encode()
+    asked = params["id"].split(",")
+    result = {"uids": asked}
+    for uid in asked:
+        name, children = TREE[uid]
+        result[uid] = {"ds_recordtype": "descriptor", "ds_meshterms": [name], "ds_idxlinks": [
+            {"treenum": "D27.505.1", "children": [int(c) for c in children]},
+            {"treenum": "C14.1", "children": [999]}]}
+    return json.dumps({"result": result}).encode()
+
+
+def test_narrower_drug_classes_are_collected_from_the_drug_tree_only():
+    found = eutils.PubMed(transport=tree, sleep=lambda _: None).narrower_drug_classes(
+        ["Receptor Antagonists", "Asthma"])
+    assert found == {"receptor antagonists": ["Deeper Blockers", "Type 1 Blockers"]}
+
+
+def test_no_exploded_headings_means_no_lookup():
+    assert eutils.PubMed(transport=None, polite=False).narrower_drug_classes([]) == {}
+
+
+def test_narrower_classes_are_searched_as_actions():
+    classes = {"receptor antagonists": ["Type 1 Blockers"]}
+    query, notes = pubmed.translate(["exp Receptor Antagonists/"], classes=classes)
+    assert '"Type 1 Blockers"[pa]' in query
+    assert any("Type 1 Blockers" in n.text for n in notes)
+    unexploded, _ = pubmed.translate(["Receptor Antagonists/"], classes=classes)
+    assert "Type 1 Blockers" not in unexploded
+
+
+def test_excluded_headings_get_no_extra_classes():
+    compiler = pubmed.Compiler(
+        ovid.parse(["asthma.ti.", "exp Receptor Antagonists/", "1 not 2"]),
+        classes={"receptor antagonists": ["Type 1 Blockers"]})
+    assert "Type 1 Blockers" not in compiler.query()
+
+
 def test_measure_repairs_and_records_it():
     result = fidelity.measure(STRATEGY, ["1", "2"], client())
     assert result["share"] == 1.0
-    assert result["repaired_headings"] == {"dental cavity liners": "Dental Cavity Lining"}
+    assert result["mesh"]["headings"] == {"dental cavity liners": "Dental Cavity Lining"}
     assert result["query_sha256"] != fidelity.stats.digest([OLD])
 
 
 def test_unresolved_heading_stays_as_written():
     result = fidelity.measure(STRATEGY, ["1", "2"], client({}))
-    assert result["share"] == 0.0 and result["repaired_headings"] == {}
+    assert result["share"] == 0.0 and result["mesh"] == {"headings": {}, "classes": {}}
 
 
 def test_xray_still_flags_the_heading_and_shows_the_repair():
@@ -131,7 +176,7 @@ def test_saved_rows_from_before_the_repair_are_measured_again(tmp_path):
     script.run(data, originals, again, out)
     assert again.used == 0                       # a repaired row is reused
     saved = json.loads(out.read_text(encoding="utf-8"))
-    del saved["topics"][0]["repaired_headings"]  # as written by the earlier version
+    del saved["topics"][0]["mesh"]  # as written by the earlier version
     out.write_text(json.dumps(saved), encoding="utf-8")
     older = client()
     script.run(data, originals, older, out)

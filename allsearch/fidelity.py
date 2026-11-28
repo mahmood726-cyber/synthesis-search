@@ -36,7 +36,7 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
         raise ValueError("included studies must lie inside the original result set")
     lines = ovid.parse(raw_lines)
     final = len(lines)
-    compiler, query, records, ids, repairs = headings.search(client, lines, xray.LIST_LIMIT)
+    compiler, query, records, ids, mesh = headings.search(client, lines, xray.LIST_LIMIT)
     if len(ids) == records:
         found = original & set(ids)
     else:
@@ -63,7 +63,7 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
                                    "wanted": wanted, "pmids": sorted(blocked, key=int)})
     return {
         "query_sha256": stats.digest([query]),
-        "repaired_headings": repairs,
+        "mesh": mesh,
         "records": records,
         "cutoff": cutoff,
         "records_to_cutoff": until,
