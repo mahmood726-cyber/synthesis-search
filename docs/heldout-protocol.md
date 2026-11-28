@@ -1,8 +1,8 @@
 # Held-out test of the translator: protocol
 
-Draft, written 2026-11-27 before any retrieval result on the development set and before
-the Testing topics were read. It becomes final when the translator commit is entered
-below. Changes after that are listed under Departures.
+Drafted 2026-11-27, before any retrieval result on the development set. Final from
+2026-11-28, when the translator commit was entered below, before the Testing topics were
+read. Later changes are listed under Departures.
 
 ## Question
 
@@ -20,9 +20,9 @@ reported.
 
 | Item | Value |
 |---|---|
-| Translator commit | not yet frozen |
+| Translator commit | `774990a` |
 | Pass mark agreed | 2026-11-28 |
-| Date frozen | |
+| Date frozen | 2026-11-28 |
 | Date run | |
 
 Nothing in `allsearch/` changes between the freeze and the run.
@@ -64,6 +64,8 @@ condition 16 of 17 measured development topics reach 0.90.
 - Strategies come from one group of Cochrane reviews of about the same period.
 - Agreement with the original result is not accuracy against all relevant studies.
 - PubMed today differs from MEDLINE on Ovid at the time of the search.
+- The translator asks NCBI's MeSH database about some headings while it runs, so a
+  later change to MeSH could change a translation. Each result row records the answers.
 - The search date is estimated from the newest record in the original result.
 
 ## Departures
