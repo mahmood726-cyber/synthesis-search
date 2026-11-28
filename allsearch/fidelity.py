@@ -3,7 +3,7 @@
 Recall of included studies can look complete while a translation loses much of the
 original result, so this measures the whole result set.
 """
-from . import eutils, ovid, pubmed, stats, xray
+from . import eutils, headings, ovid, pubmed, stats, xray
 
 CHUNK = 500  # PMIDs checked per request
 SAMPLE = 20  # lost records traced back to a strategy line
@@ -35,10 +35,8 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
     if not included <= original:
         raise ValueError("included studies must lie inside the original result set")
     lines = ovid.parse(raw_lines)
-    compiler = pubmed.Compiler(lines)
     final = len(lines)
-    query = compiler.query(line=final)
-    records, ids = client.search(query, retmax=xray.LIST_LIMIT)
+    compiler, query, records, ids, repairs = headings.search(client, lines, xray.LIST_LIMIT)
     if len(ids) == records:
         found = original & set(ids)
     else:
@@ -65,6 +63,7 @@ def measure(raw_lines, original, client, included=(), sample=SAMPLE):
                                    "wanted": wanted, "pmids": sorted(blocked, key=int)})
     return {
         "query_sha256": stats.digest([query]),
+        "repaired_headings": repairs,
         "records": records,
         "cutoff": cutoff,
         "records_to_cutoff": until,

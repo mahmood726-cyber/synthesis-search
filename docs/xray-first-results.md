@@ -91,6 +91,40 @@ So included-study recall is too weak to validate a translator on its own. Retrie
 the original result set must be measured for every topic; so far it has been checked for
 these two.
 
+## Retrieval of the original results (2026-11-28)
+
+All 20 development topics, off-peak. Numbers: `reports/fidelity-dev.json` (second run,
+145 requests). The translator has been corrected using these topics, so expect lower
+figures on unseen ones.
+
+| Measure | First run | After heading repair |
+|---|---|---|
+| Topics translated and measured | 17 of 20 | 17 of 20 |
+| Median share of original records retrieved | 1.000 | 1.000 |
+| Median with untranslated topics as zero | 0.992 | 1.000 |
+| Lowest share | 0.188 (CD012347) | 0.193 (CD012347) |
+| Pooled share | 0.958 | 0.963 |
+| Included studies retrieved | 260 of 263 | 261 of 263 |
+
+**Heading repair.** A heading PubMed reports as not found is now looked up in NCBI's MeSH
+database and searched under the one heading that lists it as a term. The report says so.
+CD010526 went from 499 to 652 of 652 original records, and CD008018 from 731 to 739 of
+739. Excluded headings are left as written.
+
+**Losses the written strategy seems unable to explain.** Lost records from the first run
+were checked against their current PubMed XML with text patterns approximating the line
+that blocked them. This is an approximation, not an Ovid evaluation.
+
+| Topic | Finding |
+|---|---|
+| CD010019 | 64 of 66 have no thrombosis or embolism term anywhere in the record; 63 are in Russian |
+| CD006715 | 10 of 13 have no heart term near a surgery term in any field checked; 2 match only in the reference list, 1 only in the journal name |
+| CD012347 | 666 of 892 have no line 2 term in title or keywords, which the strategy requires; 720 mention COPD, which the strategy never asks for |
+
+Either these result lists did not come from the strategies as written, or Ovid searched
+text that current PubMed records do not hold. We have not established which. Not yet
+examined: CD008170 (76 lost), CD008201 (69) and CD011436 (3).
+
 ## Where translation widens a search
 
 PubMed has no proximity search across all fields, so some adjacency becomes `AND`.

@@ -1,7 +1,7 @@
 """Search X-ray: what a strategy catches, why it misses, and what each part costs."""
 import datetime as dt
 
-from . import __version__, eutils, lint, ovid, pubmed, stats
+from . import __version__, eutils, headings, lint, ovid, pubmed, stats
 
 LIST_LIMIT = 10_000  # most PMIDs one PubMed search will return
 
@@ -38,13 +38,13 @@ def factors(lines, final):
     return list(found)
 
 
-def _without(raw_lines, number, index):
+def _without(raw_lines, number, index, repairs):
     """The final query with one OR operand of one line removed."""
     lines = ovid.parse(raw_lines)
     target = lines[number - 1]
     parts = target.node.parts[:index] + target.node.parts[index + 1:]
     target.node = parts[0] if len(parts) == 1 else ovid.Bool("or", parts)
-    return pubmed.Compiler(lines).query(line=len(lines))
+    return pubmed.Compiler(lines, repairs).query(line=len(lines))
 
 
 def _label(raw_lines, node, number):
@@ -96,14 +96,12 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
     if set(seeds) & set(held_out):
         raise ValueError("a study cannot be both a tuning study and a held-back study")
     lines = ovid.parse(raw_lines)
-    compiler = pubmed.Compiler(lines)
     final = len(lines)
-    query = compiler.query(line=final)
+    pubmed.Compiler(lines).query(line=final)  # fail before any request if untranslatable
     report = {
         "title": title, "source": "PubMed",
         "run_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "strategy": list(raw_lines), "query": query,
-        "notes": [vars(n) for n in compiler.notes],
+        "strategy": list(raw_lines),
         "lint": lint.lint(raw_lines),
         "status": "complete", "incomplete_reason": "",
     }
@@ -114,7 +112,9 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
         raise
     except eutils.PubMedError as error:
         report["database_note"] = str(error)
-    report["records"], ids = client.search(query, retmax=LIST_LIMIT)
+    compiler, query, report["records"], ids, repairs = headings.search(client, lines, LIST_LIMIT)
+    report["query"], report["repaired_headings"] = query, repairs
+    report["notes"] = [vars(n) for n in compiler.notes]
     saved = ids if len(ids) == report["records"] else None
     report["receipt"] = {
         "tool_version": __version__, "database": database,
@@ -172,7 +172,7 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
                     continue
                 for index, operand in enumerate(node.parts):
                     number, text = _label(raw_lines, operand, block["line"])
-                    narrower = _without(raw_lines, block["line"], index)
+                    narrower = _without(raw_lines, block["line"], index, repairs)
                     records = client.search(narrower)[0]
                     kept = client.matching(narrower, sorted(found, key=int))
                     block["operands"].append({
@@ -184,7 +184,7 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
                 entry = {"line": line.number, "records": None, "note": ""}
                 try:
                     entry["records"] = client.search(
-                        pubmed.Compiler(lines).query(line=line.number))[0]
+                        pubmed.Compiler(lines, repairs).query(line=line.number))[0]
                 except pubmed.Untranslatable as error:
                     entry["note"] = str(error)
                 report["receipt"]["line_counts"].append(entry)

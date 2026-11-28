@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from . import diff, eutils, lint, pubmed, report, stats, xray
+from . import diff, eutils, headings, lint, ovid, pubmed, report, stats, xray
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -61,8 +61,9 @@ def run_benchmark(args):
         row = {"id": item["id"], "title": item["title"],
                "original_records": item["original_result_count"]}
         try:
-            query, notes = pubmed.translate(item["query_lines"])
-            row.update(records=client.search(query)[0], notes=len(notes))
+            compiler, query, records, _, repairs = headings.search(
+                client, ovid.parse(item["query_lines"]))
+            row.update(records=records, notes=len(compiler.notes), repaired_headings=repairs)
             known = client.matching(None, item["included"])
             found = client.matching(query, sorted(known, key=int))
             row.update(status="run", included=len(item["included"]), in_pubmed=len(known),

@@ -43,7 +43,7 @@ class Note:
     text: str
 
 
-def _clean(text):
+def clean(text):
     return re.sub(r'[\[\]"]', " ", text).strip()
 
 
@@ -52,8 +52,9 @@ def _join(op, parts):
 
 
 class Compiler:
-    def __init__(self, lines):
+    def __init__(self, lines, headings=None):
         self.lines = {line.number: line for line in lines}
+        self.headings = headings or {}  # lower-case name: MeSH heading to search
         self.notes = {}
         self.variants = set()  # spellings we generated; PubMed need not know them
         self._cache = {}
@@ -137,7 +138,12 @@ class Compiler:
         tag = "majr" if node.major else "mh"
         if not node.explode:
             tag += ":noexp"
-        name = _clean(node.name)
+        name = clean(node.name)
+        found = self.headings.get(name.lower()) if wanted else None
+        if found:
+            self.note(line, "may add records",
+                      f"{name}/ is not a heading PubMed recognises; searched as {found}/")
+            name = found
         if not node.subheadings:
             if wanted and node.explode and not node.major:
                 # Without drugs indexed by their action, translated drug-class
@@ -156,7 +162,7 @@ class Compiler:
 
     def term(self, node, wanted, line):
         fields = set(node.fields) or {"mp"}
-        text = _clean(node.text)
+        text = clean(node.text)
         if fields <= {"pt"}:
             return f'"{text}"[pt]'
         if fields <= {"sh"}:
@@ -342,8 +348,8 @@ class Compiler:
         return set().union(*(set(getattr(i, "fields", ())) for i in items))
 
 
-def translate(lines, final=None):
+def translate(lines, final=None, headings=None):
     """Return (query, notes) for a list of strategy line strings."""
-    compiler = Compiler(ovid.parse(lines))
+    compiler = Compiler(ovid.parse(lines), headings)
     query = compiler.query(line=final)
     return query, list(compiler.notes)

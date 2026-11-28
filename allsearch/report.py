@@ -99,7 +99,11 @@ def render(r):
                    "<p>These add nothing as written. Check the spelling or the current subject "
                    "heading.</p>" + "".join(
                        f"<span class='tag warn'><code>{escape(v)}</code></span>"
-                       for v in r["unrecognised"]) + "</div>")
+                       for v in r["unrecognised"])
+                   + "".join(f"<p class='warn'>{escape(old)} was searched as the MeSH heading "
+                             f"{escape(new)}. The figures here include that change.</p>"
+                             for old, new in r.get("repaired_headings", {}).items())
+                   + "</div>")
 
     out.append("<h2>Why studies were missed</h2>")
     if not r["missed"]:

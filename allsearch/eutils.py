@@ -76,7 +76,7 @@ class PubMed:
             self.used += 1
             self.sleep(self.delay)
             try:
-                body = self.transport(endpoint, dict(params, db="pubmed", tool=TOOL))
+                body = self.transport(endpoint, {"db": "pubmed", **params, "tool": TOOL})
             except urllib.error.HTTPError as error:
                 if error.code != 429 and error.code < 500:
                     raise PubMedError(f"PubMed returned HTTP {error.code}") from error
@@ -131,6 +131,25 @@ class PubMed:
                 raise PubMedError("PubMed returned an inconsistent PMID check")
             found |= set(ids)
         return found
+
+    def mesh_heading(self, name):
+        """The one MeSH heading that lists this name among its terms, or None."""
+        wanted = name.strip().lower()
+        body = self._call("esearch.fcgi", {"db": "mesh", "term": f'"{wanted}"[MeSH Terms]',
+                                           "retmax": 20, "retmode": "json"})
+        try:
+            ids = list(json.loads(body.decode("utf-8"), strict=False)["esearchresult"]["idlist"])
+            if not ids:
+                return None
+            body = self._call("esummary.fcgi", {"db": "mesh", "id": ",".join(ids),
+                                                "retmode": "json"})
+            result = json.loads(body.decode("utf-8"), strict=False)["result"]
+            matches = [result[u]["ds_meshterms"][0] for u in result["uids"]
+                       if result[u]["ds_recordtype"] == "descriptor"
+                       and wanted in (t.lower() for t in result[u]["ds_meshterms"])]
+        except (ValueError, KeyError, TypeError, IndexError) as error:
+            raise PubMedError("PubMed MeSH reply was not readable") from error
+        return matches[0] if len(matches) == 1 else None
 
     def entry_date(self, pmid):
         """The day a record entered PubMed, as YYYY/MM/DD."""

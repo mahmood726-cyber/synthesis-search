@@ -72,16 +72,19 @@ def run(data, originals, client, out):
         if len(pids) != item["original_result_count"]:
             raise ValueError(f"{name}: {len(pids)} original PMIDs, benchmark says "
                              f"{item['original_result_count']}")
+        saved = earlier.get(name)
         try:
-            query, _ = pubmed.translate(item["query_lines"])
+            query, _ = pubmed.translate(item["query_lines"],
+                                        headings=(saved or {}).get("repaired_headings"))
         except Exception as error:  # a translator crash is a result, not a stop
             reason = str(error) if isinstance(error, pubmed.Untranslatable) else \
                 f"translator error: {type(error).__name__}: {error}"
             rows[name] = {"id": name, "title": item["title"],
                           "status": "not translated", "reason": reason}
             continue
-        saved = earlier.get(name)
-        if saved and saved["query_sha256"] == stats.digest([query]):
+        # Rows saved before headings were repaired have no record of it: redo them.
+        if (saved and "repaired_headings" in saved
+                and saved["query_sha256"] == stats.digest([query])):
             rows[name] = saved
         else:
             waiting.append((item, pids))
