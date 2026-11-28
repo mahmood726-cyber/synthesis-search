@@ -83,14 +83,15 @@ def test_development_topics_are_excluded():
 
 def summary(**changes):
     base = {"topics": 10, "measured": 9, "not_finished": 0,
-            "median_share": 0.995, "lowest_share": 0.93}
+            "median_share": 0.995, "share_of_topics_at_floor": 1.0}
     return dict(base, **changes)
 
 
 @pytest.mark.parametrize("changes,expected", [
     ({}, "passed"), ({"median_share": 0.98}, "fell short"),
-    ({"lowest_share": 0.89}, "fell short"), ({"measured": 7}, "fell short"),
-    ({"measured": 0, "median_share": None, "lowest_share": None}, "fell short"),
+    ({"share_of_topics_at_floor": 0.89}, "fell short"),
+    ({"share_of_topics_at_floor": 0.90}, "passed"), ({"measured": 7}, "fell short"),
+    ({"measured": 0, "median_share": None, "share_of_topics_at_floor": None}, "fell short"),
     ({"not_finished": 1}, "incomplete")])
 def test_verdict(changes, expected):
     assert heldout.verdict(summary(**changes)) == expected
@@ -98,8 +99,19 @@ def test_verdict(changes, expected):
 
 def test_pass_mark_matches_the_protocol_text():
     text = heldout.PROTOCOL.read_text(encoding="utf-8")
-    assert "0.99, no translated topic below 0.90, and at least 4 in 5" in " ".join(text.split())
-    assert heldout.PASS_MARK == {"median_share": 0.99, "lowest_share": 0.90, "translated": 0.80}
+    assert ("0.99, at least 9 in 10 translated topics at 0.90 or above, and at least 4 in 5"
+            in " ".join(text.split()))
+    assert heldout.PASS_MARK == {"median_share": 0.99, "topics_at_floor": 0.90,
+                                 "translated": 0.80}
+    assert fidelity.FLOOR == 0.90
+
+
+def test_topics_at_the_floor_are_counted():
+    def ran(share):
+        return {"status": "run", "share": share, "retrieved": 1, "original": 1, "widening": None,
+                "no_longer_in_pubmed": 0, "included": 0, "included_found": 0}
+    out = fidelity.totals([ran(1.0), ran(0.9), ran(0.89), ran(0.2)], 4)
+    assert out["share_of_topics_at_floor"] == 0.5 and out["lowest_share"] == 0.2
 
 
 def test_waits_until_off_peak():

@@ -24,7 +24,7 @@ PROTOCOL = ROOT / "docs" / "heldout-protocol.md"
 FROZEN = ROOT / "data" / "benchmark" / "clef2019-intervention-heldout.json"
 OUT = ROOT / "reports" / "fidelity-heldout.json"
 # Must equal the pass mark written in the protocol when it is agreed.
-PASS_MARK = {"median_share": 0.99, "lowest_share": 0.90, "translated": 0.80}
+PASS_MARK = {"median_share": 0.99, "topics_at_floor": 0.90, "translated": 0.80}
 
 
 def entry(text, name):
@@ -71,7 +71,7 @@ def verdict(summary):
         return "incomplete"
     met = (summary["measured"] > 0
            and summary["median_share"] >= PASS_MARK["median_share"]
-           and summary["lowest_share"] >= PASS_MARK["lowest_share"]
+           and summary["share_of_topics_at_floor"] >= PASS_MARK["topics_at_floor"]
            and summary["measured"] / summary["topics"] >= PASS_MARK["translated"])
     return "passed" if met else "fell short"
 

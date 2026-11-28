@@ -20,6 +20,9 @@ import benchmark  # noqa: E402
 from allsearch import eutils, fidelity, pubmed, stats  # noqa: E402
 
 
+FLOOR = 0.90  # share of original records a topic should reach (pass mark)
+
+
 def totals(rows, topics):
     ran = [r for r in rows if r["status"] == "run" and r["share"] is not None]
     shares = [r["share"] for r in ran]
@@ -38,6 +41,8 @@ def totals(rows, topics):
         "lowest_share": min(shares) if shares else None,
         "median_share_untranslated_as_zero":
             statistics.median(shares + [0.0] * refused) if shares or refused else None,
+        "share_of_topics_at_floor":
+            sum(s >= FLOOR for s in shares) / len(shares) if shares else None,
         "pooled_share": retrieved / available if available else None,
         "median_widening": statistics.median(widenings) if widenings else None,
         "included_found": found,
