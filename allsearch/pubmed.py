@@ -334,7 +334,8 @@ class Compiler:
     @staticmethod
     def short_stem(words):
         """A phrase with plain end truncation, its shortest stem three letters long."""
-        if not all(re.fullmatch(r"[^*$?#:=!@^|~\<>;%∗]+[*$]?", w) for w in words):
+        if not all(re.fullmatch(r"[^*$?#]+[*$]?", w) and not UNREADABLE.search(w)
+                   for w in words):
             return False
         stems = [len(w) - 1 for w in words if w[-1] in "*$"]
         return bool(stems) and min(stems) == MIN_STEM - 1

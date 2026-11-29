@@ -39,6 +39,12 @@ COMMAND = re.compile(
     r"|\.\.[a-z].*|dedup\b[^./]*|use\s+[a-z]{3,6}", re.I)
 
 
+# A pasted title above a strategy would shift every line reference.
+HEADING_LINE = re.compile(
+    r"(?:ovid\b[^./]*|medline\s+(?:ovid|all|and|in-process|<)[^./]*|database\s*:.*"
+    r"|(?:medline(?:\s*\(ovid\))?\s+)?search\s+strategy\b[^./]*)", re.I)
+
+
 class StrategyError(ValueError):
     pass
 
@@ -309,6 +315,10 @@ def parse_line(text, number):
                 raise StrategyError(f"refers to line {target}, which is not an earlier line")
             line.node = Ref(target)
             line.notes.append("removal of duplicates not needed: PubMed lists a record once")
+        elif HEADING_LINE.fullmatch(stripped):
+            raise StrategyError(
+                "this looks like a heading, not a search line: remove it, because it "
+                "would change which lines the numbers refer to")
         elif stripped.endswith("?") and len(stripped.split()) >= 4:
             raise StrategyError("this looks like a question, not an Ovid search line")
         elif COMMAND.fullmatch(stripped):

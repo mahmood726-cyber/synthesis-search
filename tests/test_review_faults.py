@@ -74,6 +74,19 @@ def test_every_benchmark_strategy_survives_reading_numbered_or_not():
     assert checked >= 60
 
 
+@pytest.mark.parametrize("title", [
+    "Ovid MEDLINE ALL", "Ovid MEDLINE(R) 1946 to Present", "MEDLINE (Ovid) search strategy",
+    "Database: Ovid MEDLINE", "Search strategy", "MEDLINE ALL <1946 to November 2026>"])
+def test_a_pasted_title_is_refused_even_without_line_numbers(title):
+    with pytest.raises(pubmed.Untranslatable, match="heading"):
+        translate(title, "asthma.ti.", "child.ti.", "1 and 2")
+
+
+@pytest.mark.parametrize("line", ["medline.tw.", "ovid*.ti.", "search strategy.ti,ab.", "medline"])
+def test_those_words_are_still_searchable(line):
+    assert not ovid.parse([line])[0].error
+
+
 def test_a_question_is_not_a_search_line():
     line = ovid.parse(["Does aspirin prevent stroke in older adults?"])[0]
     assert "question" in line.error
