@@ -1,6 +1,13 @@
 """Read what a person types or saves: a strategy and a list of PMIDs."""
 import re
 
+from . import ovid
+
+# A bullet copied from a document in front of a line.
+BULLET = re.compile(r"^[\u2022\u25aa\u25e6\u2023\u00b7\u25cf-]\s+")
+# A result count at the end of a line: "(1,234)", or digits after a space or tab.
+COUNT = re.compile(r"\s\(?(?:\d{1,3}(?:,\d{3})+|\d+)\)?$")
+
 # A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\S.*)")
 # "1.exp Asthma/" or "3.1 or 2". Digits after the dot are otherwise a decimal.
@@ -15,7 +22,7 @@ def _numbered(line, position):
     match = NUMBER.fullmatch(line)
     if match:
         plain = match["mark"].isspace() and "\t" not in match["mark"]
-        if plain and JOINS.match(match["rest"]):
+        if match["mark"].isspace() and JOINS.match(match["rest"]):
             return None
         return int(match["n"]), match["rest"], bool(match["hash"]) or not plain
     match = TIGHT.fullmatch(line)
@@ -31,9 +38,14 @@ def strategy_lines(text):
     carries its own position. Anything that looks numbered but does not fit is refused:
     guessing would combine the wrong lines.
     """
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    lines = [BULLET.sub("", ovid.normalise(line).strip()).strip() for line in text.splitlines()]
+    lines = [line for line in lines if line]
     if not lines:
         raise ValueError("the strategy is empty")
+    if len(lines) > 1 and all(COUNT.search(line) for line in lines):
+        raise ValueError(
+            "every line ends with a number: these look like Ovid's result counts. Remove "
+            "the number at the end of each line.")
     found = [_numbered(line, position) for position, line in enumerate(lines, 1)]
     fits = [f is not None and f[0] == position for position, f in enumerate(found, 1)]
     if all(fits):

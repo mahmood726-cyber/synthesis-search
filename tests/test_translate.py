@@ -98,9 +98,9 @@ def test_empty_strategy():
         ovid.parse([])
 
 
-def test_broken_line_that_is_not_used_does_not_block():
-    assert q("1 or 1", "aaaa.ti.", ) == "aaaa[ti]"
-    assert pubmed.translate(["junk (", "aaaa.ti."])[0] == "aaaa[ti]"
+def test_a_line_that_cannot_be_read_stops_the_search_even_if_unused():
+    with pytest.raises(pubmed.Untranslatable, match="line 1 cannot be read"):
+        pubmed.translate(["junk.zz.", "aaaa.ti.", "2 or 2"])
 
 
 # ---- recall-safe rules ------------------------------------------------

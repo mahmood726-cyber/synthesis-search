@@ -127,7 +127,6 @@ def translation(raw):
 def translation_view(raw):
     rows = translation(raw)
     final = rows[-1]
-    refused = [r for r in rows if r["refused"]]
     faults = lint.lint(raw)
     left_out = lint.unused(faults)
     if final["query"] and left_out:
@@ -135,9 +134,7 @@ def translation_view(raw):
                 "<p>The last line never uses line(s) "
                 f"{', '.join(map(str, left_out))}.</p>")
     elif final["query"]:
-        head = ("<p class='big good'>The strategy can be searched</p>"
-                + (f"<p class='warn'>{len(refused)} line(s) were refused but the final line does "
-                   "not depend on them.</p>" if refused else ""))
+        head = "<p class='big good'>The strategy can be searched</p>"
     else:
         head = ("<p class='big bad'>The strategy cannot be searched yet</p>"
                 f"<p>{escape(final['refused'])}</p>"

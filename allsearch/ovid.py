@@ -4,6 +4,7 @@ Anything the parser does not understand raises StrategyError for that line. It
 never guesses: a silently misread line would corrupt every count that follows.
 """
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw"
@@ -14,12 +15,18 @@ UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)
 GLUED = re.compile(
     rf"\.(?:{FIELDS})(?:,[a-z]{{2,5}})*[.,]|\.[a-z]{{2}}(?:,[a-z]{{2,5}})+[.,]*$"
     r"|\.[a-z]{2}\.[.,]+$", re.I)
-CURLY = str.maketrans({"\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'"})
+# Typing and copying put these where Ovid has plain quotes and hyphens.
+PLAIN = str.maketrans({
+    "\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'", "\u2010": "-",
+    "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-"})
+# Ovid's own note of what .mp. covers, copied along with the line.
+MP_NOTE = re.compile(r"\s*\[mp=[^\[\]]*\]", re.I)
+PAGE_LINE = re.compile(r"page\s+\d+(?:\s+of\s+\d+)?", re.I)
 TOKEN = re.compile(
     rf"""\s*(?:
     (?P<suffix>{SUFFIX}) |
     (?P<quoted>"[^"]*") |
-    (?P<slash>/(?:(?P<sub>[a-z]{{2}}(?:,\s*(?!(?:or|and)\b)[a-z]{{2}}(?![a-z]))*)(?![a-z]))?(?:\s*\[[^\]]*\])?) |
+    (?P<slash>/(?:(?P<sub>(?i:[a-z]{{2}}(?:,\s*(?!(?:or|and)\b)[a-z]{{2}}(?![a-z]))*))(?![A-Za-z]))?(?:\s*\[[^\]]*\])?) |
     (?P<open>\() | (?P<close>\)) |
     (?P<word>(?:(?!{SUFFIX})[^\s()"/])+)
     )""", re.X)
@@ -47,6 +54,15 @@ HEADING_LINE = re.compile(
 
 class StrategyError(ValueError):
     pass
+
+
+def normalise(text):
+    """Undo what copying does to characters; invisible ones are removed.
+
+    Tabs are kept, because they can separate a line number from its line.
+    """
+    text = unicodedata.normalize("NFKC", text).translate(PLAIN)
+    return "".join(c for c in text if unicodedata.category(c) != "Cf")
 
 
 @dataclass(frozen=True)
@@ -229,7 +245,8 @@ class _Parser:
         name = name.lstrip("*").strip()
         if not name:
             raise StrategyError("subject heading has no name")
-        return Heading(name, explode, major, tuple(s.strip() for s in subheadings.split(",")) if subheadings else ())
+        codes = tuple(s.strip().lower() for s in subheadings.split(",")) if subheadings else ()
+        return Heading(name, explode, major, codes)
 
     def suffixed(self, node):
         token = self.peek()
@@ -295,9 +312,23 @@ def _combine(match, number):
     return Bool(op, tuple(Ref(r) for r in refs))
 
 
+def _unpaired(text):
+    """Is any bracket outside quotation marks without its partner?"""
+    depth = 0
+    for char in re.sub(r'"[^"]*"', "", text):
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        if depth < 0:
+            return True
+    return depth != 0
+
+
 def parse_line(text, number):
     line = Line(number, text)
-    stripped = text.translate(CURLY).strip().rstrip(";").strip()
+    stripped = " ".join(normalise(text).split()).rstrip(";").strip()
+    if MP_NOTE.search(stripped):
+        stripped = MP_NOTE.sub("", stripped).strip()
+        line.notes.append("Ovid's [mp=...] explanation ignored")
+    stripped = re.sub(r"(?<=[\d\")])\.$", "", stripped)  # "1 and 2." joins lines 1 and 2
     if match := ANNOTATED.fullmatch(stripped):
         stripped = match.group(1).strip()
         line.notes.append("bracketed note ignored")
@@ -319,6 +350,14 @@ def parse_line(text, number):
             raise StrategyError(
                 "this looks like a heading, not a search line: remove it, because it "
                 "would change which lines the numbers refer to")
+        elif PAGE_LINE.fullmatch(stripped) or (
+                re.fullmatch(r"#?\d+", stripped) and not line.notes):
+            raise StrategyError(
+                "this looks like a page number, not a search line: remove it, because "
+                "it would change which lines the numbers refer to")
+        elif _unpaired(stripped):
+            raise StrategyError(
+                "a bracket has no partner: the line may be cut short or wrapped onto two")
         elif stripped.endswith("?") and len(stripped.split()) >= 4:
             raise StrategyError("this looks like a question, not an Ovid search line")
         elif COMMAND.fullmatch(stripped):
@@ -346,4 +385,17 @@ def parse_line(text, number):
 def parse(lines):
     if not lines:
         raise StrategyError("empty strategy")
-    return [parse_line(text, number) for number, text in enumerate(lines, 1)]
+    parsed = [parse_line(text, number) for number, text in enumerate(lines, 1)]
+    if len(parsed) > 1:
+        last = parsed[-1]
+        unread = next((line for line in parsed[:-1] if line.error), None)
+        if unread and not last.error:
+            # An unread line may mean lines were split or added, so numbers cannot be
+            # trusted even where the last line seems not to need it.
+            last.node, last.error = None, (
+                f"not searched because line {unread.number} cannot be read: {unread.error}")
+        elif not last.error and not any(isinstance(n, Ref) for n in _walk(last.node)):
+            last.node, last.error = None, (
+                "the last line does not join any earlier line, so the other lines would be "
+                "ignored: a strategy ends with a line such as '1 and 2'")
+    return parsed

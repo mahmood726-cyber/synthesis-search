@@ -61,12 +61,21 @@ def test_text_that_starts_with_digits_is_left_alone(lines):
     assert read("\n".join(lines)) == lines
 
 
+def outcome(lines):
+    try:
+        return pubmed.translate(lines)[0]
+    except pubmed.Untranslatable:
+        return "refused"
+
+
 def test_every_benchmark_strategy_survives_reading_numbered_or_not():
     checked = 0
     for path in sorted((ROOT / "data" / "benchmark").glob("clef2019-*.json")):
         for topic in json.loads(path.read_text(encoding="utf-8"))["topics"]:
-            lines = [line.strip() for line in topic["query_lines"]]
-            assert read("\n".join(lines)) == lines, topic["id"]
+            original = [line.strip() for line in topic["query_lines"]]
+            lines = [ovid.normalise(line).strip() for line in original]
+            assert read("\n".join(original)) == lines, topic["id"]
+            assert outcome(lines) == outcome(original), topic["id"]
             for form in ("{} {}", "{}. {}"):
                 numbered = "\n".join(form.format(n, line) for n, line in enumerate(lines, 1))
                 assert read(numbered) == lines, (topic["id"], form)
@@ -256,7 +265,7 @@ def test_a_registry_that_repeats_a_page_does_not_loop():
 # ---- what the pages say -------------------------------------------------
 
 def test_unused_lines_stop_the_page_saying_all_is_well():
-    html = web.translation_view(["asthma.ti.", "child.ti.", "steroid*.ti."])
+    html = web.translation_view(["asthma.ti.", "child.ti.", "steroid*.ti.", "1 and 2"])
     assert "Only part of this strategy" in html and "can be searched</p>" not in html
     assert "can be searched</p>" in web.translation_view(["asthma.ti."])
 
