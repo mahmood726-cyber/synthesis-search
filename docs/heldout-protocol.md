@@ -70,4 +70,13 @@ condition 16 of 17 measured development topics reach 0.90.
 
 ## Departures
 
-None.
+None were recorded at the time. Found on 2026-11-29, after the run:
+
+1. **Two of the 18 topics were not unseen.** On 2026-11-27 at 19:15 UTC, while the
+   collection was first being examined, the start of the topic files CD000996 and
+   CD001261, including their whole search strategies, was displayed in the working
+   session. The first translator commit (`91c529c`) followed at 19:55 UTC. The statement
+   above that the Testing topics had not been read is wrong for these two. No wording
+   peculiar to them was found in the code or tests, but their influence on the translator
+   cannot be ruled out. Without them the verdict is the same; see
+   [heldout-results.md](heldout-results.md).

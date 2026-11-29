@@ -3,6 +3,8 @@
 2026-11-27, PubMed, 20 development strategies (CLEF TAR 2019, Training, Intervention).
 The translator was corrected while looking at these topics, so these figures describe
 development data and will be optimistic. The Testing topics have not been read.
+*Correction, 2026-11-29: two of them had been displayed in the working session; see
+[heldout-results.md](heldout-results.md#correction-two-topics-had-been-seen).*
 
 ## Translation and recall
 

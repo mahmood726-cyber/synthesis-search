@@ -1,8 +1,12 @@
 # Held-out test of the translator: result
 
 Run once on 2026-11-28, off-peak, with translator commit `774990a`, under the
-[protocol](heldout-protocol.md). No interruption and no departures. 111 PubMed requests.
+[protocol](heldout-protocol.md). No interruption. 111 PubMed requests.
 Numbers: `reports/fidelity-heldout.json`.
+
+**Correction, 2026-11-29:** two of the 18 topics had been displayed before the translator
+was written, so only 16 were unseen. The verdict is the same without them
+([below](#correction-two-topics-had-been-seen)).
 
 ## Verdict: fell short
 
@@ -83,6 +87,26 @@ had been searched as words. On these topics, now development material, 17 of 18
 translate, the median share is 0.9997, 16 of 17 reach 0.90 and 491 of 491 included
 studies are found. **This is not a pass:** the translator was changed after seeing them.
 Only a new unseen set can show whether it now meets the mark.
+
+## Correction: two topics had been seen
+
+On 2026-11-27, 40 minutes before the translator was first committed, the whole search
+strategies of CD000996 and CD001261 were displayed in the working session. This was
+found on 2026-11-29 by searching the saved sessions. The recalculation below was made
+after the results were known.
+
+| Measure | As run, 18 topics | Without the two, 16 topics |
+|---|---|---|
+| Translated | 10 of 18 | 8 of 16 |
+| Translated topics at 0.90 or above | 8 of 10 | 7 of 8 |
+| Median share | 1.000 | 1.000 |
+| Median with untranslated topics as zero | 0.510 | 0.068 |
+| Lowest share | 0.137 | 0.137 |
+| Pooled share | 0.841 | 0.836 |
+| Median widening | 1.87 | 2.55 |
+| Included studies retrieved | 145 of 146 | 117 of 118 (0.954 to 1.000) |
+
+It fell short on the same two conditions either way.
 
 ## What this shows
 
