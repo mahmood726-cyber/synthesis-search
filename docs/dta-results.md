@@ -98,6 +98,32 @@ out, can no longer serve as an unseen test.
   saying so. The pass mark has no limit on widening, so this topic counts as a success
   under it; it should not be read as one.
 
+## Fixed afterwards (development, not a new score)
+
+Later on 2026-11-29 the translator was changed (`354ee22`): the Ovid command
+`remove duplicates from` now keeps the line it names, other commands are refused, missing
+and retired subheadings are read (retired ones searched as PubMed itself rewrites them;
+`du` on a heading searches the heading alone), and `.rn.`, `.ot.` and `.hw.` are read.
+Measured again on the same 32 topics, reusing rows whose query had not changed (72
+requests; `reports/fidelity-dta-after.json`):
+
+| Measure | Scored run | After the fixes |
+|---|---|---|
+| Topics translated | 24 of 32 | 27 of 32 |
+| Median share | 0.9998 | 0.9999 |
+| Translated topics at 0.90 or above | 23 of 24 | 27 of 27 |
+| Lowest share | 0.000 | 0.996 |
+| Included studies retrieved | 528 of 529 | 665 of 665 |
+
+**This is not a pass.** The translator was changed after seeing these strategies. Only
+the 39 sealed topics, or other unseen material, can show whether it now meets the mark.
+
+Still refused: `du.fs.`, which has nothing safe to widen to (CD008782); a wildcard in
+`V?Q` (CD011053); `CT*` (CD011686); a field list written with spaces (CD012768); and a
+strategy file with a stray bracket on line 2 (CD009044), which was hidden while its last
+line was misread. CD010173 now translates but returns 11 times the original number of
+records. The short-stem widening in CD009694 is unchanged.
+
 ## What this shows
 
 Where a strategy was translated and nothing in it was misread, the original result was

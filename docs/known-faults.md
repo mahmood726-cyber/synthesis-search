@@ -20,17 +20,20 @@ Each raised no error and changed results.
 | PubMed's drug-class search left out narrower classes | CD008170 |
 | `:` truncation and `.xs.` searched as words | CD006468 |
 | Authors' notes in square brackets searched as words: 196 included studies lost | CD012069 |
+| `remove duplicates from` searched as words: all original records lost | CD009044 |
 
-Four found in one day suggested there were others. The second unseen test found one.
+Four found in one day suggested there were others, and the second unseen test found one.
+There may be more.
 
 ## Open
 
-- **Silent:** the Ovid command `remove duplicates from` is searched as words and the search
-  returns nothing useful (CD009044).
 - A short stem inside a phrase (`brain dea*`) is dropped, which can widen a search
-  hundreds of times; it is noted, but nothing limits it (CD009694).
-- In the second test, 8 of 32 strategies were refused: subheadings `du`, `ra`, `ri`, `us`;
-  fields `.rn`, `.tw,ot.`, `.ti,ab,hw.`, `.ti. ab .`; the stem `CT*`.
+  hundreds of times; it is noted, but nothing limits it (CD009694). Another translation
+  returns 11 times the original number of records (CD010173).
+- Refused in the second test's strategies after the fixes: `du.fs.`, `V?Q`, `CT*`,
+  `.ti. ab .`, and one strategy file with a stray bracket.
+- The second test's pass mark has not been met on unseen strategies. 39 topics are sealed
+  for a retest.
 - Four development strategies are refused (see the scoreboard).
 - Three-letter stems are searched as three forms only and may lose records.
 - Study links between PubMed and ClinicalTrials.gov: accuracy not measured.
