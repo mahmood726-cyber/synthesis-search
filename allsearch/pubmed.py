@@ -41,6 +41,16 @@ SUBHEADINGS = {
     "re": "radiation effects", "sd": "supply and distribution",
     "sn": "statistics and numerical data", "st": "standards", "td": "trends",
     "tm": "transmission", "tr": "transplantation"}
+SUBHEADINGS.update({
+    "aa": "analogs and derivatives", "bi": "biosynthesis", "bs": "blood supply",
+    "ch": "chemistry", "cs": "chemical synthesis", "is": "instrumentation",
+    "sc": "secondary", "ul": "ultrastructure"})
+# Retired subheadings, searched as what PubMed itself rewrites their names to:
+# radiography, radionuclide imaging, ultrasonography, secretion and utilization.
+RENAMED = {"ra": "diagnostic imaging", "ri": "diagnostic imaging", "us": "diagnostic imaging",
+           "se": "metabolism", "ut": "statistics and numerical data"}
+SUBHEADINGS.update(RENAMED)
+RETIRED = {"du": "diagnostic use"}  # no current subheading takes its place
 
 
 class Untranslatable(ValueError):
@@ -172,10 +182,24 @@ class Compiler:
                 actions = [action] + [f'"{clean(n)}"[pa]' for n in narrower]
                 return _join("OR", [f'"{name}"[{tag}]'] + actions)
             return f'"{name}"[{tag}]'
-        unknown = [s for s in node.subheadings if s not in SUBHEADINGS]
+        unknown = [s for s in node.subheadings if s not in SUBHEADINGS and s not in RETIRED]
         if unknown:
             raise Untranslatable(f"line {line}: unknown subheading code {unknown}")
-        return _join("OR", [f'"{name}/{SUBHEADINGS[s]}"[{tag}]' for s in node.subheadings])
+        old = [s for s in node.subheadings if s in RENAMED or s in RETIRED]
+        if old and not wanted:
+            self.note(line, "exclusion narrowed",
+                      f"excluded {name}/ with a retired subheading left out")
+            return NONE
+        if any(s in RETIRED for s in old):
+            self.note(line, "may add records",
+                      f"{name}/: 'diagnostic use' is retired, so the heading is searched "
+                      "with any subheading")
+            return f'"{name}"[{tag}]'
+        for code in old:
+            self.note(line, "may add records",
+                      f"{name}/: retired subheading {code} searched as {RENAMED[code]}")
+        searched = dict.fromkeys(SUBHEADINGS[s] for s in node.subheadings)
+        return _join("OR", [f'"{name}/{s}"[{tag}]' for s in searched])
 
     # ---- free text -----------------------------------------------------
 
@@ -193,14 +217,23 @@ class Compiler:
             name = SUBHEADINGS.get(text.lower(), text if len(text) > 2 else None)
             if not name:
                 raise Untranslatable(f"line {line}: unknown subheading code {text!r}")
+            if text.lower() in RENAMED:
+                if not wanted:
+                    self.note(line, "exclusion narrowed",
+                              f"excluded retired subheading left out: {text}")
+                    return NONE
+                self.note(line, "may add records",
+                          f"retired subheading {text} searched as {name}")
             return f'"{name}"[sh]'
+        if fields <= {"rn"}:
+            return self.substance(text, wanted, line)
         if fields <= {"ed"}:
             year = re.fullmatch(r"(\d{4})[*$]?", text)
             if not year:
                 raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
             return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
                                    wanted, line)
-        if fields & {"pt", "sh", "fs", "xs", "ed"}:
+        if fields & {"pt", "sh", "fs", "xs", "ed", "rn"}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.
@@ -245,11 +278,26 @@ class Compiler:
         if fields & {"mp", "af"}:
             self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]")
             return "all"
+        if fields & {"ot", "hw"}:
+            self.note(line, "may differ", "Ovid original title and heading word fields "
+                      "searched in PubMed [all]")
+            return "all"
         if fields <= {"kw", "kf"}:
             self.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]")
             return "ot"
         self.note(line, "may add records", "title/abstract/keyword fields searched in PubMed [tiab]")
         return "tiab"
+
+    def substance(self, text, wanted, line):
+        """Ovid .rn.: a registry number or a substance name."""
+        if not wanted:
+            self.note(line, "exclusion narrowed", f"excluded .rn. term left out: {text}")
+            return NONE
+        if re.search(r"[*$?#]", text):
+            raise Untranslatable(f"line {line}: {text!r}: wildcard in a .rn. term")
+        self.note(line, "may differ", f"{text}.rn. searched as registry number, substance "
+                  "name or subject heading")
+        return _join("OR", [f'"{text}"[{tag}]' for tag in ("rn", "nm", "mh:noexp")])
 
     @staticmethod
     def _stems_ok(words):

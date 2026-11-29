@@ -61,7 +61,7 @@ def test_translation_shows_each_line(server):
 
 def test_a_refused_line_is_shown_with_its_reason(server):
     status, html = call(server, "/translate",
-                        {"strategy": "asthma.ti.\nheparin.hw.\n1 or 2", "known": ""})
+                        {"strategy": "asthma.ti.\nheparin.in.\n1 or 2", "known": ""})
     assert "cannot be searched" in html and "field label not understood" in html
     assert "class=refused" in html
 
@@ -75,7 +75,7 @@ def test_run_reports_recall_and_lists_records(server):
 
 def test_a_refused_strategy_is_not_sent_to_pubmed(server):
     server.client = lambda: pytest.fail("PubMed must not be called")
-    status, html = call(server, "/run", {"strategy": "heparin.hw.", "known": ""})
+    status, html = call(server, "/run", {"strategy": "heparin.in.", "known": ""})
     assert status == 200 and "cannot be searched" in html
 
 

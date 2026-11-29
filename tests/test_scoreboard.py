@@ -77,7 +77,7 @@ def pubmed():
 
 
 def test_arms_are_scored_and_a_refusal_counts_as_zero(tmp_path):
-    topics = [topic("A", ["asthma.ti."], ["1", "2", "999"]), topic("B", ["x.hw."], ["2"])]
+    topics = [topic("A", ["asthma.ti."], ["1", "2", "999"]), topic("B", ["x.in."], ["2"])]
     result = scoreboard.run(topics, pubmed(), epmc(), tmp_path / "s.json")
     assert result["complete"]
     first, second = result["topics"]

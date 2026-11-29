@@ -6,7 +6,7 @@ never guesses: a silently misread line would corrupt every count that follows.
 import re
 from dataclasses import dataclass, field
 
-FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed"
+FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw"
 SUFFIX = rf"\.(?i:{FIELDS})(?:,\s*(?i:{FIELDS})(?![A-Za-z]))*,?\.?(?=\s|\)|\(|$)"
 # Looks like a field label but was not read as one.
 UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)
@@ -26,6 +26,12 @@ ADJ = re.compile(r"adj(\d*)$", re.I)
 ANNOTATED = re.compile(
     r"((?:or|and)\s*/\s*[\d,\-\s#]*\d|#?\d+(?:\s+(?:and|or|not)\s+#?\d+)*)\s*\[[^\[\]]*\]",
     re.I)
+# Duplicate removal changes nothing in PubMed, which lists each record once.
+DEDUPLICATE = re.compile(r"remove\s+duplicates\s+from\s+#?(\d+)", re.I)
+# Other Ovid commands. Searched as words, one of these silently emptied a search.
+COMMAND = re.compile(
+    r"(?:remove|limit|sort|rank|purge|keep|from)\s[^./]*\d[^./]*"
+    r"|\.\.[a-z].*|dedup\b[^./]*|use\s+[a-z]{3,6}", re.I)
 
 
 class StrategyError(ValueError):
@@ -289,6 +295,14 @@ def parse_line(text, number):
         elif match := re.fullmatch(r"(or|and)\s+(\d+\s*-\s*\d+)", stripped, re.I):
             line.node = _combine(match, number)
             line.notes.append("non-standard range syntax read as a line range")
+        elif match := DEDUPLICATE.fullmatch(stripped):
+            target = int(match.group(1))
+            if not 1 <= target < number:
+                raise StrategyError(f"refers to line {target}, which is not an earlier line")
+            line.node = Ref(target)
+            line.notes.append("removal of duplicates not needed: PubMed lists a record once")
+        elif COMMAND.fullmatch(stripped):
+            raise StrategyError(f"Ovid command not understood: {stripped[:40]!r}")
         else:
             parser = _Parser(_tokens(stripped), number)
             node = parser.expression()
