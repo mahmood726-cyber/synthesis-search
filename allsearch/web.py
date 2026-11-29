@@ -4,6 +4,7 @@ Paste an Ovid MEDLINE strategy, see how each line is translated or why it is
 refused, then run it on PubMed, and on ClinicalTrials.gov if you give it terms.
 It listens on 127.0.0.1 only, uses no scripts and keeps nothing.
 """
+import datetime as dt
 import json
 import threading
 from html import escape
@@ -11,8 +12,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import (coverage_view, eutils, europepmc, europepmc_view, inputs, lint, ovid, pubmed, registry,
-               report, scoreboard_view, studies_view, xray)
+from . import (coverage_view, eutils, europepmc, europepmc_view, export, inputs, lint, ovid,
+               pubmed, registry, report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -199,7 +200,26 @@ def records_view(client, result):
             f"the order PubMed returns them.</p><ol>{items}</ol></div>")
 
 
-def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None):
+def download_card(typed, records):
+    """Buttons that save every record, or why that cannot be done."""
+    if not records:
+        return ""
+    if records > export.MOST:
+        return (f"<div class='card'><b>Download</b><p class='warn'>{records:,} records is more "
+                f"than the {export.MOST:,} PubMed hands out for one search. Narrow the search, "
+                "or split it by date and download each part.</p></div>")
+    return ("<form class='card' method='post' action='/export'>"
+            "<b>Take the records to your screening tool</b>"
+            f"<textarea name='strategy' hidden>\n{escape(typed)}</textarea>"
+            "<p><button name='format' value='nbib'>Download all records (PubMed .nbib)</button> "
+            "<button name='format' value='pmids'>PubMed IDs only (.txt)</button></p>"
+            "<p class='mut'>PubMed records only. The search is run again for the download, so "
+            "the number can differ if PubMed has changed. All records are saved, or none.</p>"
+            "</form>")
+
+
+def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
+             typed=None):
     result = xray.xray(raw, known, client, title="Your search")
     listed = records_view(client, result)
     limit = xray.date_limit(ovid.parse(raw))
@@ -210,6 +230,7 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     back = "<p><a href='/'>Start a new search</a></p>"
+    back += download_card("\n".join(raw) if typed is None else typed, result["records"])
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",
                      f"{listed}<h2>How much these numbers can bear</h2>", 1))
@@ -233,6 +254,28 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "same-origin")
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_file(self, text, name):
+        body = text.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Disposition", f'attachment; filename="{name}"')
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _download(self, raw, form):
+        """The file of records for a strategy: its name holds only a date and a count."""
+        if not self.server.busy.acquire(blocking=False):
+            raise ValueError("another search is still running; try again when it has finished")
+        try:
+            text, count = export.export(self.server.client(), raw, form)
+        finally:
+            self.server.busy.release()
+        today = dt.date.today().isoformat()
+        self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
 
     def _local(self):
         """Only this computer's own pages may use the server."""
@@ -265,7 +308,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local():
             return self._send(page(problem("this request did not come from this page")), 403)
-        if self.path not in ("/translate", "/run"):
+        if self.path not in ("/translate", "/run", "/export"):
             return self._send(page(problem("there is no such page")), 404)
         length = self.headers.get("Content-Length", "")
         if not length.isdecimal() or int(length) > MAX_BODY:
@@ -286,6 +329,10 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
             if self.path == "/translate":
                 return shown(translation_view(raw))
+            if self.path == "/export":
+                if not translation(raw)[-1]["query"]:
+                    return shown(translation_view(raw))
+                return self._download(raw, form.get("format", [""])[0])
             studies = inputs.pmids(known, "Known studies")
             if len(studies) > MAX_PMIDS:
                 raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
@@ -296,7 +343,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 return self._send(run_view(raw, studies, self.server.client(), terms,
                                            self.server.registry(), words,
-                                           self.server.europepmc()))
+                                           self.server.europepmc(), typed=strategy))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:

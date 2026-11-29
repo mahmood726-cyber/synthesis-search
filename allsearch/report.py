@@ -4,6 +4,8 @@ from html import escape
 from . import lint, stats
 
 CSS = """
+button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 16px;
+font:600 .95rem system-ui,sans-serif;cursor:pointer;margin:0 8px 6px 0}
 :root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mut:#5b6775;--line:#dde2e8;
 --good:#0f7a4f;--bad:#b3261e;--warn:#8a5a00;--accent:#2357c6}
 @media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#19212a;--ink:#e7ecf2;

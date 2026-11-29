@@ -1,11 +1,12 @@
-"""Command line: serve, lint, translate, xray, diff, benchmark."""
+"""Command line: serve, lint, translate, xray, export, diff, benchmark."""
 import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
-from . import diff, eutils, headings, inputs, lint, ovid, pubmed, report, stats, web, xray
+from . import (diff, eutils, export, headings, inputs, lint, ovid, pubmed, report, stats,
+               web, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -95,6 +96,13 @@ def main(argv=None):
                              help="record the count for every line (one request each)")
             sub.add_argument("--budget", type=int, default=100)
             sub.add_argument("--out", default=ROOT / "reports" / "xray")
+    saver = commands.add_parser("export", help="save every PubMed record of a strategy")
+    source = saver.add_mutually_exclusive_group(required=True)
+    source.add_argument("--strategy", help="text file, one Ovid line per row")
+    source.add_argument("--topic", help="development benchmark topic id")
+    saver.add_argument("--out", required=True, help="new file to write")
+    saver.add_argument("--format", choices=sorted(export.FORMATS), default="nbib")
+    saver.add_argument("--budget", type=int, default=100)
     local = commands.add_parser("serve", help="open the search page on this computer")
     local.add_argument("--port", type=int, default=8000)
     compare = commands.add_parser("diff", help="compare two saved X-ray runs")
@@ -116,6 +124,15 @@ def main(argv=None):
             print(diff.diff(first, second))
             return 0
         lines, seeds, title = load(args)
+        if args.command == "export":
+            out = Path(args.out)
+            if out.exists():
+                raise ValueError(f"{out} already exists; give a new file name")
+            text, count = export.export(eutils.PubMed(budget=args.budget), lines, args.format)
+            with open(out, "x", encoding="utf-8", newline="\n") as handle:
+                handle.write(text)
+            print(f"saved {count:,} records to {out}")
+            return 0
         if args.command == "lint":
             findings = lint.lint(lines)
             for f in findings:

@@ -7,6 +7,7 @@ past that at other times. No email address is sent.
 import datetime as dt
 import http.client
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -253,3 +254,22 @@ class PubMed:
                              "year": year or "", "mesh": mesh, "ncts": sorted(set(ncts)),
                              "dois": sorted({d.strip().lower() for d in dois if d})}
         return out
+
+    def medline(self, pmids, size=200):
+        """Every one of these records in PubMed's MEDLINE text format (.nbib)."""
+        pmids, parts = [str(p) for p in pmids], []
+        for start in range(0, len(pmids), size):
+            chunk = pmids[start:start + size]
+            body = self._call("efetch.fcgi", {"id": ",".join(chunk), "rettype": "medline",
+                                              "retmode": "text"})
+            try:
+                text = body.decode("utf-8")
+            except UnicodeDecodeError as error:
+                raise PubMedError("PubMed records were not readable text") from error
+            sent = re.findall(r"^PMID- (\d+)\s*$", text, re.M)
+            if sorted(sent) != sorted(chunk):
+                missing = len(set(chunk) - set(sent))
+                raise PubMedError(f"PubMed did not send exactly the records asked for "
+                                  f"({missing} missing of {len(chunk)}); nothing was saved")
+            parts.append(text.strip("\r\n").replace("\r\n", "\n"))
+        return "\n\n".join(parts) + "\n" if parts else ""

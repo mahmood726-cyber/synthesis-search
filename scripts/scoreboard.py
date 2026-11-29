@@ -23,8 +23,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
+import fidelity  # noqa: E402  (scripts/fidelity.py)
 from allsearch import eutils, europepmc, headings, ovid, pubmed, stats  # noqa: E402
 
 TOPIC_FILES = ("clef2019-intervention-dev.json", "clef2019-intervention-heldout.json")
@@ -120,7 +121,12 @@ def markdown(result):
     t = result["totals"]
     lines = ["# Scoreboard", "",
              f"Run {result['run_at']}. Made by `scripts/scoreboard.py`; numbers in "
-             "`reports/scoreboard.json`.", "",
+             "`reports/scoreboard.json`. Code: "
+             f"{result.get('code_commit', 'not recorded')}. Topics whose translation had not "
+             "changed are reused from earlier runs.", "",
+             "These strategies were used to correct the translator. For the tests on unseen "
+             "ones, both of which fell short, see [heldout-results.md](heldout-results.md) "
+             "and [dta-results.md](dta-results.md).", "",
              f"{t['topics']} Cochrane review topics (CLEF TAR 2019), {t['included']} included "
              "studies in PubMed.", "",
              "| Way of searching | Searched | Included studies found | Share (95% interval) "
@@ -187,7 +193,8 @@ def _save(out, rows, topics, stopped):
     done = sum(r["status"] == "run" for r in rows)
     result = {"run_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
               "complete": done == len(topics), "not_finished": len(topics) - done,
-              "stopped": stopped, "totals": totals(rows), "topics": rows}
+              "stopped": stopped, "code_commit": fidelity.code_commit(),
+              "totals": totals(rows), "topics": rows}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     return result
