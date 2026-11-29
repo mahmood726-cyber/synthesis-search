@@ -15,7 +15,7 @@ two by trial. It is not yet reliable for every strategy.**
 - Faults and limits: [docs/known-faults.md](docs/known-faults.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
-- Next translator test, a draft not yet agreed or run: [docs/dta-protocol.md](docs/dta-protocol.md)
+- Second translator test, on diagnostic-accuracy strategies: [protocol](docs/dta-protocol.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
 ## Try it in your browser

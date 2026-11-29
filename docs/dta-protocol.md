@@ -1,7 +1,8 @@
 # Second held-out test of the translator: protocol
 
-**Draft, 2026-11-29. Not agreed, not run.** No diagnostic-accuracy topic file has been
-opened. Nothing runs until both blank rows under Freeze are filled.
+Drafted 2026-11-29. The pass mark and rules were agreed and the translator frozen the
+same day, before the run. A check of the saved working sessions on this computer found no
+diagnostic-accuracy topic file displayed. Later changes are listed under Departures.
 
 ## Question
 
@@ -33,8 +34,8 @@ Every topic left out is listed with the step that removed it.
 
 | Item | Value |
 |---|---|
-| Translator commit | |
-| Pass mark agreed | |
+| Translator commit | `265b2b4` |
+| Pass mark agreed | 2026-11-29 |
 | Date run | |
 
 Nothing in `allsearch/` changes between the freeze and the run. The script checks this,
@@ -49,7 +50,7 @@ and refuses to score a second time once a run has finished.
 | Also | Included studies retrieved, with an exact interval. Studies cluster within topics, so the interval is optimistic |
 | Also | Widening: translated records up to the estimated search date, divided by original records |
 
-Proposed pass mark, **the same three conditions as the first test**: median share at least
+Pass mark, **the same three conditions as the first test**: median share at least
 0.99, at least 9 in 10 translated topics at 0.90 or above, and at least 4 in 5 eligible
 topics translated. A translation marked "may lose records" counts as translated. Falling
 short is reported as falling short.
