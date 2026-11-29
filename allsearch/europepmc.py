@@ -1,4 +1,5 @@
 """Europe PMC search (free, no key). Fails closed. See data/sources.json for terms."""
+import http.client
 import json
 import time
 import urllib.error
@@ -42,7 +43,7 @@ class EuropePMC:
                     raise EuropePMCError(
                         f"Europe PMC refused the search (HTTP {error.code})") from error
                 problem = f"HTTP {error.code}"
-            except (OSError, TimeoutError) as error:
+            except (OSError, TimeoutError, http.client.HTTPException) as error:
                 problem = f"{type(error).__name__}: {error}"
             else:
                 if len(body) > MAX_BYTES:

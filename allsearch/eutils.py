@@ -5,6 +5,7 @@ NCBI asks that jobs of more than 100 requests run at weekends or between 9 PM an
 past that at other times. No email address is sent.
 """
 import datetime as dt
+import http.client
 import json
 import time
 import urllib.error
@@ -81,7 +82,7 @@ class PubMed:
                 if error.code != 429 and error.code < 500:
                     raise PubMedError(f"PubMed returned HTTP {error.code}") from error
                 problem = f"HTTP {error.code}"
-            except (OSError, TimeoutError) as error:
+            except (OSError, TimeoutError, http.client.HTTPException) as error:
                 problem = f"{type(error).__name__}: {error}"
             else:
                 if len(body) > MAX_BYTES:
@@ -92,7 +93,12 @@ class PubMed:
 
     def search(self, term, retmax=0):
         """Return (count, [pmid]). Records any phrases PubMed says it ignored."""
-        body = self._call("esearch.fcgi", {"term": term, "retmax": retmax, "retmode": "json"})
+        for attempt in range(self.retries):
+            body = self._call("esearch.fcgi",
+                              {"term": term, "retmax": retmax, "retmode": "json"})
+            if b"Search Backend failed" not in body or attempt == self.retries - 1:
+                break
+            self.sleep(2 ** attempt)  # a temporary fault sent inside a normal reply
         try:
             result = json.loads(body.decode("utf-8"), strict=False)["esearchresult"]
             if "ERROR" in result:
@@ -226,6 +232,8 @@ class PubMed:
                 root = ET.fromstring(body)
             except ET.ParseError as error:
                 raise PubMedError("PubMed record reply was not readable XML") from error
+            if root.tag != "PubmedArticleSet" or root.find(".//ERROR") is not None:
+                raise PubMedError("PubMed sent an error instead of the records")
             for article in root.iter("PubmedArticle"):
                 pmid = article.findtext("./MedlineCitation/PMID")
                 title = article.find(".//ArticleTitle")

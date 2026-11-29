@@ -1,17 +1,55 @@
 """Read what a person types or saves: a strategy and a list of PMIDs."""
 import re
 
+# A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
+NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\S.*)")
+# "1.exp Asthma/" or "3.1 or 2". Digits after the dot are otherwise a decimal.
+TIGHT = re.compile(r"(?P<n>\d{1,4})[.)]"
+                   r"(?P<rest>[A-Za-z(*\"'].*|\d+(?:\s+(?:and|or|not)\s+\d+)+)", re.I)
+# "1 or 2" joins two lines; it is not line 1 holding "or 2".
+JOINS = re.compile(r"(?:and|or|not|adj\d*)\s+#?\d+(?![\d-])", re.I)
+
+
+def _numbered(line, position):
+    """(number, rest, marked) if the line starts with what may be its number, else None."""
+    match = NUMBER.fullmatch(line)
+    if match:
+        plain = match["mark"].isspace() and "\t" not in match["mark"]
+        if plain and JOINS.match(match["rest"]):
+            return None
+        return int(match["n"]), match["rest"], bool(match["hash"]) or not plain
+    match = TIGHT.fullmatch(line)
+    if match and int(match["n"]) == position:
+        return position, match["rest"], False
+    return None
+
 
 def strategy_lines(text):
-    """One strategy line per text line. Leading numbers like '1.' or '1)' are removed."""
-    lines = []
-    for raw in text.splitlines():
-        line = re.sub(r"^\s*#?\d+[.)\t]\s*", "", raw).strip()
-        if line:
-            lines.append(line)
+    """One strategy line per text line, with typed line numbers checked and removed.
+
+    Strategies refer to lines by number, so numbers are removed only when every line
+    carries its own position. Anything that looks numbered but does not fit is refused:
+    guessing would combine the wrong lines.
+    """
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
     if not lines:
         raise ValueError("the strategy is empty")
-    return lines
+    found = [_numbered(line, position) for position, line in enumerate(lines, 1)]
+    fits = [f is not None and f[0] == position for position, f in enumerate(found, 1)]
+    if all(fits):
+        return [f[1].strip() for f in found]
+    present = [f for f in found if f is not None]
+    meant = any(f[2] for f in present) or (len(present) > 1 and 2 * len(present) > len(lines))
+    if not meant:
+        return lines
+    position = fits.index(False) + 1
+    line, number = lines[position - 1], found[position - 1]
+    what = ("has no line number although other lines do" if number is None
+            else f"is numbered {number[0]}")
+    raise ValueError(
+        f"line numbers do not fit: text line {position} ({line[:40]!r}) {what}. Number every "
+        "line 1, 2, 3 with nothing missing, or remove all the numbers. A heading, or a line "
+        "wrapped onto two, causes this.")
 
 
 def pmids(text, where="the PMID list"):

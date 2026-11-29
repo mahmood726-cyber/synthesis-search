@@ -8,6 +8,7 @@ import argparse
 import datetime as dt
 import json
 import statistics
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -67,9 +68,22 @@ def previous(path, commit):
     return {r["id"]: r for r in saved["topics"] if r["status"] == "run"}
 
 
+def code_commit():
+    """The commit that is running, marked if the translator differs from it."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    head = git("rev-parse", "--short", "HEAD")
+    if head.returncode != 0 or not head.stdout.strip():
+        return "unknown"
+    changed = git("status", "--porcelain", "--", "allsearch", "scripts").stdout.strip()
+    return head.stdout.strip() + (" with uncommitted changes" if changed else "")
+
+
 def run(data, originals, client, out):
     """Measure every topic not already finished, saving the file after each one."""
     earlier = previous(out, data["commit"])
+    made = {"code_commit": code_commit(),
+            "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     rows, waiting, stopped = {}, [], ""
     for item in data["topics"]:
         name = item["id"]
@@ -97,6 +111,8 @@ def run(data, originals, client, out):
         ordered = [rows[t["id"]] for t in data["topics"] if t["id"] in rows]
         summary = totals(ordered, len(data["topics"]))
         result = {"commit": data["commit"], "split": data["split"], "stopped": stopped,
+                  "run": dict(made, requests=client.used, reused=len(earlier),
+                              warnings=sorted(f"{k}: {v}" for k, v in client.warnings)),
                   "totals": summary, "topics": ordered}
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")

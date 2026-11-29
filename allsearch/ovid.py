@@ -10,6 +10,11 @@ FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw"
 SUFFIX = rf"\.(?i:{FIELDS})(?:,\s*(?i:{FIELDS})(?![A-Za-z]))*,?\.?(?=\s|\)|\(|$)"
 # Looks like a field label but was not read as one.
 UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)
+# A field label stuck to other text: typing or copying damage.
+GLUED = re.compile(
+    rf"\.(?:{FIELDS})(?:,[a-z]{{2,5}})*[.,]|\.[a-z]{{2}}(?:,[a-z]{{2,5}})+[.,]*$"
+    r"|\.[a-z]{2}\.[.,]+$", re.I)
+CURLY = str.maketrans({"\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'"})
 TOKEN = re.compile(
     rf"""\s*(?:
     (?P<suffix>{SUFFIX}) |
@@ -158,6 +163,8 @@ class _Parser:
         parts, distance = [self.operand()], 0
         while _operator(self.peek()) == "adj":
             size = ADJ.match(self.take()[1]).group(1)
+            if size and int(size) == 0:
+                raise StrategyError("adj0 has no meaning here: use adj1 for neighbouring words")
             distance = max(distance, int(size or 1))
             parts.append(self.operand())
         if len(parts) == 1:
@@ -185,7 +192,8 @@ class _Parser:
             quoted |= token[0] == "quoted"
             if token[0] == "word" and ("[" in token[1] or "]" in token[1]):
                 raise StrategyError(f"square brackets not understood: {token[1]!r}")
-            if token[0] == "word" and UNREAD_LABEL.search(token[1]):
+            if token[0] == "word" and (UNREAD_LABEL.search(token[1])
+                                       or GLUED.search(token[1])):
                 raise StrategyError(f"field label not understood: {token[1]!r}")
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
             self.take()
@@ -283,7 +291,7 @@ def _combine(match, number):
 
 def parse_line(text, number):
     line = Line(number, text)
-    stripped = text.strip().rstrip(";").strip()
+    stripped = text.translate(CURLY).strip().rstrip(";").strip()
     if match := ANNOTATED.fullmatch(stripped):
         stripped = match.group(1).strip()
         line.notes.append("bracketed note ignored")
@@ -301,6 +309,8 @@ def parse_line(text, number):
                 raise StrategyError(f"refers to line {target}, which is not an earlier line")
             line.node = Ref(target)
             line.notes.append("removal of duplicates not needed: PubMed lists a record once")
+        elif stripped.endswith("?") and len(stripped.split()) >= 4:
+            raise StrategyError("this looks like a question, not an Ovid search line")
         elif COMMAND.fullmatch(stripped):
             raise StrategyError(f"Ovid command not understood: {stripped[:40]!r}")
         else:

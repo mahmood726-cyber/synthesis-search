@@ -145,13 +145,18 @@ def markdown(result):
     n, cells, check = t["studies"], t["cells"], t["check"]
     labels = {"both": "Both PubMed and Europe PMC", "only_pubmed": "Only PubMed",
               "only_europepmc": "Only Europe PMC", "neither": "Neither"}
+    left = [r for r in result.get("reviews", []) if r["status"] == "not eligible"]
     lines = ["# What each source holds", "",
              f"Run {result['run_at']}. Rules: [coverage-protocol.md](coverage-protocol.md). "
              "Numbers: `reports/coverage.json`.", "",
              f"{t['reviews']} eligible reviews of {result['reviews_in_data']} in the data, "
              f"**all subjects, not only health**. {n:,} included studies; "
              f"{t['rows_without_identifier']:,} included rows had no identifier and are left "
-             "out.", "", "| Held by | Studies | Share |", "|---|---|---|"]
+             "out.", "",
+             f"**Not measured:** {len(left)} reviews, with "
+             f"{sum(r['rows'] for r in left):,} included rows, fell below the protocol's rule "
+             "that 90% of rows carry an identifier. The figures below describe the others.",
+             "", "| Held by | Studies | Share |", "|---|---|---|"]
     lines += [f"| {labels[c]} | {cells[c]:,} | {_share(cells[c], n)} |" for c in CELLS]
     classed = result.get("by_class")
     if classed:
@@ -161,7 +166,7 @@ def markdown(result):
               f"{check['studies']:,} studies had both identifiers and were held by PubMed. "
               f"Looking them up by DOI alone found {_share(check['pubmed'], check['studies'])} "
               f"in PubMed and {_share(check['europepmc'], check['studies'])} in Europe PMC. "
-              "Studies with a DOI but no PubMed ID are missed at about the same rate.", "",
+              "How often a study with only a DOI is missed has not been measured.", "",
               "## Limits", "",
               "- Coverage, not search success: it says a source could be found to hold a "
               "study, not that a search would retrieve it.",

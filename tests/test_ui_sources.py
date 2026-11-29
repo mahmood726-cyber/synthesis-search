@@ -82,7 +82,7 @@ def test_a_date_limit_is_applied_and_announced(server):
         sent.append(params["query"])
         return records(params)
     server.europepmc = lambda: europepmc.EuropePMC(transport=spy, sleep=lambda _: None)
-    strategy = "\n".join([TEXT, "limit 6 to ed=19460101-20181119"])
+    strategy = "\n".join([TEXT, "7. limit 6 to ed=19460101-20181119"])
     _, html = call(server, "/run", {"strategy": strategy, "known": "", "europepmc": "asthma"})
     assert sent == ["(asthma) AND (FIRST_PDATE:[1946-01-01 TO 2018-11-19])"]
     assert "Same dates as your strategy" in html

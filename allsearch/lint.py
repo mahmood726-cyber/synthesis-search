@@ -4,6 +4,9 @@ from collections import Counter
 from . import ovid
 
 
+UNUSED = "line is never used by the final line"
+
+
 def references(node):
     return [n.line for n in ovid._walk(node) if isinstance(n, ovid.Ref)] if node else []
 
@@ -17,6 +20,11 @@ def reachable(lines, final):
             seen.add(number)
             queue.extend(references(table[number].node))
     return seen
+
+
+def unused(findings):
+    """The line numbers the final line never reaches."""
+    return [f["line"] for f in findings if f["message"] == UNUSED]
 
 
 def lint(raw_lines):
@@ -49,5 +57,5 @@ def lint(raw_lines):
         used = reachable(lines, len(lines))
         for line in lines:
             if line.number not in used:
-                add(line.number, "warning", "line is never used by the final line")
+                add(line.number, "warning", UNUSED)
     return sorted(findings, key=lambda f: (f["line"], f["level"]))

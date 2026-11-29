@@ -127,15 +127,20 @@ def translation_view(raw):
     rows = translation(raw)
     final = rows[-1]
     refused = [r for r in rows if r["refused"]]
-    if final["query"]:
+    faults = lint.lint(raw)
+    left_out = lint.unused(faults)
+    if final["query"] and left_out:
+        head = ("<p class='big bad'>Only part of this strategy would be searched</p>"
+                "<p>The last line never uses line(s) "
+                f"{', '.join(map(str, left_out))}.</p>")
+    elif final["query"]:
         head = ("<p class='big good'>The strategy can be searched</p>"
                 + (f"<p class='warn'>{len(refused)} line(s) were refused but the final line does "
                    "not depend on them.</p>" if refused else ""))
     else:
         head = ("<p class='big bad'>The strategy cannot be searched yet</p>"
                 f"<p>{escape(final['refused'])}</p>"
-                "<p class='mut'>Nothing is guessed: a line that is not understood stops the "
-                "search.</p>")
+                "<p class='mut'>A line that is not understood stops the search.</p>")
     out = [f"<h2>Translation</h2><div class='card'>{head}</div>",
            "<div class='card scroll'><table><tr><th>Line</th><th>Ovid</th><th>In PubMed</th></tr>"]
     for r in rows:
@@ -162,7 +167,6 @@ def translation_view(raw):
         out.append(f"<tr{' class=refused' if r['refused'] else ''}><td>{r['number']}</td>"
                    f"<td><code>{report._short(r['text'])}</code></td><td>{cell}</td></tr>")
     out.append("</table></div>")
-    faults = lint.lint(raw)
     if faults:
         out.append("<h2>Strategy faults</h2><div class='card'>" + "".join(
             f"<p><span class='tag {'bad' if f['level'] == 'error' else 'warn'}'>"

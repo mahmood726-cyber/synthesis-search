@@ -17,7 +17,7 @@ ALL = object()   # "cannot express; treat as everything" (wanted side)
 NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
 MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
-UNREADABLE = re.compile(r"[:=!@^|~\\<>;%]")  # not understood in a word
+UNREADABLE = re.compile(r"[:=!@^|~\\<>;%\u2217]")  # not understood in a word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
 SUBHEADINGS = {
@@ -198,6 +198,11 @@ class Compiler:
         for code in old:
             self.note(line, "may add records",
                       f"{name}/: retired subheading {code} searched as {RENAMED[code]}")
+        if not wanted and tag in ("mh", "majr"):
+            # PubMed would also take in narrower subheadings and so exclude too much.
+            self.note(line, "exclusion narrowed",
+                      f"excluded exp {name}/ with a subheading: narrower headings kept")
+            tag += ":noexp"
         searched = dict.fromkeys(SUBHEADINGS[s] for s in node.subheadings)
         return _join("OR", [f'"{name}/{s}"[{tag}]' for s in searched])
 
@@ -207,6 +212,20 @@ class Compiler:
         fields = set(node.fields) or {"mp"}
         text = clean(node.text)
         if fields <= {"pt"}:
+            text = re.sub(r"(?<=\w{4})\$$", "*", text)
+            if re.search(r"[?#$]|\*(?!$)", text):
+                raise Untranslatable(f"line {line}: {text!r}: wildcard not understood in .pt.")
+        if fields <= {"sh", "fs", "xs"}:
+            codes = fields <= {"fs", "xs"} and "," in text
+            if re.search(r"[*$?#]", text) or codes:
+                raise Untranslatable(
+                    f"line {line}: {text!r}: a wildcard or a list is not understood in "
+                    f".{'/'.join(sorted(fields))}.")
+        if fields <= {"pt"}:
+            if not wanted:
+                return f'"{text}"[pt:noexp]'
+            self.note(line, "may add records",
+                      "PubMed [pt] also includes narrower publication types")
             return f'"{text}"[pt]'
         if fields <= {"sh"}:
             return f'"{text}"[mh:noexp]'
@@ -224,6 +243,11 @@ class Compiler:
                     return NONE
                 self.note(line, "may add records",
                           f"retired subheading {text} searched as {name}")
+            if "xs" in fields:
+                return f'"{name}"[sh]'
+            if not wanted:
+                return f'"{name}"[sh:noexp]'
+            self.note(line, "may add records", "PubMed [sh] also includes narrower subheadings")
             return f'"{name}"[sh]'
         if fields <= {"rn"}:
             return self.substance(text, wanted, line)
@@ -325,6 +349,10 @@ class Compiler:
                 return self.give_up(word, line, soft, failed, "wildcard inside a word")
             return f"{word}[{tag}]"
         stem, limit = match.groups()
+        if stem[:1] in ("*", "$"):  # Ovid has no left truncation: a slip in the strategy
+            self.note(line, "may differ", f"{word}: wildcard before the word ignored")
+            stem = stem.lstrip("*$")
+            word = word.lstrip("*$")
         if (len(stem) == MIN_STEM - 1 and stem.isalnum() and wanted and not soft
                 and not self._widening):
             # Otherwise the search would be refused. Other endings are lost, and said so.
@@ -337,8 +365,12 @@ class Compiler:
         if len(stem) < MIN_STEM:
             return self.give_up(word, line, soft, failed,
                                 f"fewer than {MIN_STEM} letters before the wildcard")
+        if re.search(r"[*$]", stem):
+            return self.give_up(word, line, soft, failed, "wildcard inside a word")
         if limit:
             if not wanted:
+                self.note(line, "exclusion narrowed",
+                          f"excluded limited truncation left out: {word}")
                 return NONE
             self.note(line, "may add records", f"limited truncation widened: {word}")
         return f"{stem}*[{tag}]"
@@ -393,7 +425,8 @@ class Compiler:
         fields = [self._fields(p) for p in node.parts]
         plain = all(choices) and len({frozenset(f) for f in fields}) == 1
         tag = None
-        if plain and fields[0] and not fields[0] & {"mp", "af"}:
+        # Proximity searches title and abstract only, so no other field may be dropped.
+        if plain and fields[0] and fields[0] <= {"ti", "ab", "tw", "kf", "kw"}:
             tag = "ti" if fields[0] == {"ti"} else "tiab" if fields[0] & {"ab", "tw", "ti"} else None
         if not wanted:
             if tag == "ti" and node.distance == 1:
@@ -406,10 +439,16 @@ class Compiler:
         for choice in choices:
             combos *= len(choice) if choice else 0
         if tag and 0 < combos <= 25:
-            gap = node.distance - 1
+            # Ovid allows the gap between each pair of words; PubMed counts them together.
+            gap = (node.distance - 1) * (len(choices) - 1)
             self.note(line, "may add records", f"adj{node.distance} searched as proximity ~{gap}")
-            return _join("OR", [f'"{" ".join(c)}"[{tag}:~{gap}]'
-                                for c in itertools.product(*choices)])
+            found = [f'"{" ".join(c)}"[{tag}:~{gap}]' for c in itertools.product(*choices)]
+            if fields[0] & {"kf", "kw"}:
+                self.note(line, "may add records",
+                          "keywords have no proximity search: also searched with AND")
+                found.append(_join("AND", [_join("OR", [f"{w}[ot]" for w in choice])
+                                           for choice in choices]))
+            return _join("OR", found)
         self.note(line, "may add records", f"adj{node.distance} widened to AND")
         parts = []
         for part in node.parts:

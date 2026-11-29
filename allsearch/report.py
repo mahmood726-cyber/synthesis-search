@@ -1,7 +1,7 @@
 """Render an X-ray as one self-contained HTML page (no scripts, no outside files)."""
 from html import escape
 
-from . import stats
+from . import lint, stats
 
 CSS = """
 :root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--mut:#5b6775;--line:#dde2e8;
@@ -84,20 +84,25 @@ def render(r):
         f"<div class='tile'><span class='mut'>Records to screen</span><b>{r['records']:,}</b></div>"
         f"<div class='tile'><span class='mut'>Known studies found</span><b class='{tone}'>{shown}</b>"
         f"<span class='mut'>{_range(known.get('interval'))}</span></div>"
-        f"<div class='tile'><span class='mut'>Known studies missed</span><b>{known['in_pubmed'] - len(known['found'])}</b></div>"
+        "<div class='tile'><span class='mut'>Known studies missed</span><b>"
+        f"{'not tested' if recall is None else known['in_pubmed'] - len(known['found'])}</b></div>"
         f"<div class='tile'><span class='mut'>Strategy faults</span><b>{errors} errors, "
         f"{len(r['lint']) - errors} warnings</b></div></div>")
     out.append("<p class='mut'>Finding every known study does not show the search is complete: "
                "studies nobody knows about, and studies outside PubMed, are not counted.</p>")
+    left_out = lint.unused(r["lint"])
+    if left_out:
+        out.append("<div class='card bad'><b>Part of this strategy was not searched.</b><p>The "
+                   f"last line never uses line(s) {', '.join(map(str, left_out))}.</p></div>")
+    losses = [n for n in r["notes"] if n["effect"] == "may lose records"]
+    if losses:
+        out.append("<div class='card bad'><b>This translation may lose records.</b>" + "".join(
+            f"<p>line {n['line']}: {escape(n['text'])}</p>" for n in losses) + "</div>")
     out.append(_test_section(r))
     if known["not_in_pubmed"]:
         out.append("<p class='warn'>Not found in PubMed at all: "
                    + ", ".join(_link(p) for p in known["not_in_pubmed"]) + "</p>")
 
-    losses = [n for n in r["notes"] if n["effect"] == "may lose records"]
-    if losses:
-        out.append("<div class='card bad'><b>This translation may lose records.</b>" + "".join(
-            f"<p>line {n['line']}: {escape(n['text'])}</p>" for n in losses) + "</div>")
 
     if r.get("unrecognised"):
         out.append("<h2>Terms PubMed does not recognise</h2><div class='card'>"
@@ -111,7 +116,10 @@ def render(r):
                    + "</div>")
 
     out.append("<h2>Why studies were missed</h2>")
-    if not r["missed"]:
+    if recall is None:
+        out.append("<p class='card'>No known study in PubMed was given, so misses could not be "
+                   "looked for.</p>")
+    elif not r["missed"]:
         out.append("<p class='card'>No known study in PubMed was missed.</p>")
     texts = {b["line"]: b for b in r["blocks"]}
     for study in r["missed"]:
@@ -176,7 +184,7 @@ def render(r):
     receipt = r.get("receipt")
     if receipt:
         database = receipt["database"]
-        saved = (f"{len(receipt['result_ids']):,} PMIDs saved with this run"
+        saved = (f"{len(receipt['result_ids']):,} PMIDs in this receipt"
                  if receipt["result_ids"] is not None
                  else "result list not saved (more than 10,000 records)")
         rows = "".join(

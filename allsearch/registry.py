@@ -4,6 +4,7 @@ The registry does not read Ovid strategies, so it is searched with its own
 condition, intervention and free-text fields. What is sent is reported exactly.
 Records are reduced to the fields below; see data/sources.json for the terms.
 """
+import http.client
 import json
 import re
 import time
@@ -79,7 +80,7 @@ class Registry:
                         f"ClinicalTrials.gov refused the search (HTTP {error.code}); check "
                         "brackets and AND/OR in the registry fields") from error
                 problem = f"HTTP {error.code}"
-            except (OSError, TimeoutError) as error:
+            except (OSError, TimeoutError, http.client.HTTPException) as error:
                 problem = f"{type(error).__name__}: {error}"
             else:
                 if len(body) > MAX_BYTES:
@@ -105,7 +106,7 @@ class Registry:
             raise RegistryError("the registry did not say how current its data are")
         params = dict(sent, fields="|".join(FIELDS), pageSize=min(PAGE, limit),
                       countTotal="true")
-        trials, total = {}, None
+        trials, total, tokens = {}, None, set()
         while len(trials) < limit:
             data = self._get("studies", params)
             try:
@@ -121,6 +122,9 @@ class Registry:
             token = data.get("nextPageToken")
             if not token or not data["studies"]:
                 break
+            if token in tokens:
+                raise RegistryError("the registry repeated a page of results")
+            tokens.add(token)
             params = dict(params, pageToken=token)
         if len(trials) < min(total, limit):
             raise RegistryError(
