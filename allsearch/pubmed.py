@@ -2,8 +2,9 @@
 
 Rule: when PubMed cannot express something exactly, the translation should not
 lose records. Inside the wanted part of a search it widens; inside a NOT it
-narrows the exclusion. One exception, always marked "may lose records": a
-three-letter stem that would otherwise stop the search is spelled out. Every
+narrows the exclusion. Two exceptions, always marked "may lose records": a
+three-letter stem that would otherwise stop the search is spelled out, and a
+phrase holding such a stem is searched exactly instead of dropping the word. Every
 departure is recorded as a note.
 """
 import itertools
@@ -283,6 +284,13 @@ class Compiler:
                 return NONE
             self.note(line, "exclusion narrowed", f"excluded phrase searched exactly: {text}")
             return f'"{text.replace("$", "*")}"[{tag}]'
+        if self.short_stem(words):
+            # Dropping the stem searched "brain dea*" as "brain": hundreds of times too wide.
+            phrase = text.replace("$", "*")
+            self.note(line, "may lose records",
+                      f"{text}: searched as PubMed's exact phrase, because it cannot truncate "
+                      f"{MIN_STEM - 1} letters on their own")
+            return f'"{phrase}"[{tag}]'
         if not has_wildcard and tag in ("ti", "tiab"):
             self.note(line, "may add records", f"phrase searched as adjacent words, any order: {text}")
             return f'"{text}"[{tag}:~0]'
@@ -322,6 +330,14 @@ class Compiler:
         self.note(line, "may differ", f"{text}.rn. searched as registry number, substance "
                   "name or subject heading")
         return _join("OR", [f'"{text}"[{tag}]' for tag in ("rn", "nm", "mh:noexp")])
+
+    @staticmethod
+    def short_stem(words):
+        """A phrase with plain end truncation, its shortest stem three letters long."""
+        if not all(re.fullmatch(r"[^*$?#:=!@^|~\<>;%∗]+[*$]?", w) for w in words):
+            return False
+        stems = [len(w) - 1 for w in words if w[-1] in "*$"]
+        return bool(stems) and min(stems) == MIN_STEM - 1
 
     @staticmethod
     def _stems_ok(words):

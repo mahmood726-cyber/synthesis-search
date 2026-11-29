@@ -30,8 +30,8 @@ def test_two_letters_or_fewer_still_refuse(line):
 
 
 def test_where_leaving_the_word_out_only_widens_it_is_still_left_out():
-    for line in ("(boy* adj3 school*).tw.", "((boy* or girls) adj3 school*).tw.",
-                 "boy* school*.tw."):
+    # A phrase with such a stem is now searched exactly (test_short_phrases.py).
+    for line in ("(boy* adj3 school*).tw.", "((boy* or girls) adj3 school*).tw."):
         query, loss = translate(line)
         assert "boys" not in query and "school*" in query and not loss
 
