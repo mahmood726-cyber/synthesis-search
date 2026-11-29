@@ -67,20 +67,38 @@ def _git(repo, *args):
     return done.stdout.decode("utf-8", "replace")
 
 
-def original_results(repo, commit, split=SPLIT):
+def topic_paths(paths, only=None):
+    """Topic files in a listing; with `only`, just those named, so others stay unopened."""
+    return [p for p in sorted(paths) if "/topics/" in p
+            and (only is None or p.rsplit("/", 1)[-1] in only)]
+
+
+def read_topics(repo, commit, paths, unreadable=None):
+    """Parse topic files. With `unreadable`, a bad file is listed there instead of fatal."""
+    topics = []
+    for path in paths:
+        text = _git(repo, "cat-file", "blob", f"{commit}:{path}")
+        try:
+            topics.append(parse_topic(text))
+        except ValueError as error:
+            if unreadable is None:
+                raise
+            unreadable.append({"id": path.rsplit("/", 1)[-1], "reason": str(error)})
+    return topics
+
+
+def original_results(repo, commit, split=SPLIT, only=None):
     """{topic: [PMIDs the original search retrieved]}, read at a fixed commit."""
     paths = _git(repo, "ls-tree", "-r", "--name-only", commit, split).splitlines()
-    topics = [parse_topic(_git(repo, "cat-file", "blob", f"{commit}:{p}"))
-              for p in sorted(paths) if "/topics/" in p]
+    topics = read_topics(repo, commit, topic_paths(paths, only))
     return {t["id"]: list(dict.fromkeys(t["pids"])) for t in topics}
 
 
-def build(repo, split=SPLIT, ref="HEAD", role="development"):
+def build(repo, split=SPLIT, ref="HEAD", role="development", only=None, unreadable=None):
     """Freeze one split. Outside development, stray relevant PMIDs are counted, not fatal."""
     commit = _git(repo, "rev-parse", ref).strip()
     paths = _git(repo, "ls-tree", "-r", "--name-only", commit, split).splitlines()
-    topics = [parse_topic(_git(repo, "cat-file", "blob", f"{commit}:{p}"))
-              for p in sorted(paths) if "/topics/" in p]
+    topics = read_topics(repo, commit, topic_paths(paths, only), unreadable)
     judged = {}
     for key, suffix in QRELS.items():
         matches = [p for p in paths if p.endswith(suffix)]
