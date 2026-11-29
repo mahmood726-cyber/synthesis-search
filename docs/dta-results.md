@@ -40,6 +40,14 @@ optimistic, and it says nothing about the 8 untranslated topics. The two tests u
 different kinds of review and different translator versions, so the columns do not
 measure improvement on the same material.
 
+## Repeated strategies
+
+Noticed in the review of 2026-11-29: CD011975 and CD011984 have identical strategies and
+CD012599 differs from them by one line, so the topics are not independent. Counting only
+one of the three (a recalculation made after the results were known), 22 of 30 topics
+translated, 21 of 22 reached 0.90 and 481 of 482 included studies were found. The verdict
+is the same. The sealed topics may hold further repeats.
+
 ## By topic
 
 | Topic | Share | Original records lost | Included found | Widening |
@@ -126,6 +134,6 @@ records. The short-stem widening in CD009694 is unchanged.
 
 ## What this shows
 
-Where a strategy was translated and nothing in it was misread, the original result was
-almost always reproduced. Two things remain: too many strategies are refused (a quarter
-here), and the translator can still misread a line without saying so.
+23 of 24 translated strategies reproduced at least 90% of the original result; the other
+lost all of it without a refusal. Too many strategies are refused (a quarter here), and
+the translator can misread a line without saying so.

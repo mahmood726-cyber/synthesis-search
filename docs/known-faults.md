@@ -21,20 +21,25 @@ Each raised no error and changed results.
 | `:` truncation and `.xs.` searched as words | CD006468 |
 | Authors' notes in square brackets searched as words: 196 included studies lost | CD012069 |
 | `remove duplicates from` searched as words: all original records lost | CD009044 |
+| Numbered strategies searched as words, or combined by shifted line numbers | [review](review-2026-11-29.md) |
+| Other misreadings: wildcards sent as text, damaged field labels, adjacency dropping fields, exclusions grown by PubMed | [review](review-2026-11-29.md) |
 
-Four found in one day suggested there were others, and the second unseen test found one.
-There may be more.
+Each round of looking has found more: the second unseen test found one, and a review
+found several. There are probably others.
 
 ## Open
 
-- A short stem inside a phrase (`brain dea*`) is dropped, which can widen a search
-  hundreds of times; it is noted, but nothing limits it (CD009694). Another translation
-  returns 11 times the original number of records (CD010173).
+- Some translations are still far too broad: about 105 times the original (CD012347)
+  and 11 times (CD010173, CD012120). Nothing limits breadth.
+- A phrase holding a three-letter stem is searched as PubMed's exact phrase and may lose
+  records (1 seen, CD008803). If PubMed does not know the phrase it returns nothing for
+  it; the report lists such phrases.
 - Refused in the second test's strategies after the fixes: `du.fs.`, `V?Q`, `CT*`,
   `.ti. ab .`, and one strategy file with a stray bracket.
 - The second test's pass mark has not been met on unseen strategies. 39 topics are sealed
   for a retest.
-- Four development strategies are refused (see the scoreboard).
+- The saved scoreboard counts four refused strategies; one (CD010558) has since become
+  translatable. The scoreboard has not been rerun.
 - Three-letter stems are searched as three forms only and may lose records.
 - Study links between PubMed and ClinicalTrials.gov: accuracy not measured.
 - Coverage only ([coverage.md](coverage.md), [checks](coverage-checks.md)): in health

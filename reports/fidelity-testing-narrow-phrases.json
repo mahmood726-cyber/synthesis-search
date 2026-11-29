@@ -1,0 +1,1015 @@
+{
+ "commit": "dbc13d02bb3e2f8ebc90e62ff47f5eb591e5ca20",
+ "split": "2019-TAR/Task2/Testing/Intervention",
+ "stopped": "",
+ "run": {
+  "code_commit": "26745ab",
+  "at": "2026-11-29 12:53 UTC",
+  "requests": 44,
+  "reused": 18,
+  "warnings": [
+   "outputmessages: Restrictions achieved. start and count adjusted to 0, 9999",
+   "phrasesnotfound: i",
+   "phrasesnotfound: randomi-ation",
+   "phrasesnotfound: randomiaation",
+   "phrasesnotfound: randomibation",
+   "phrasesnotfound: randomication",
+   "phrasesnotfound: randomidation",
+   "phrasesnotfound: randomieation",
+   "phrasesnotfound: randomifation",
+   "phrasesnotfound: randomigation",
+   "phrasesnotfound: randomihation",
+   "phrasesnotfound: randomiiation",
+   "phrasesnotfound: randomijation",
+   "phrasesnotfound: randomikation",
+   "phrasesnotfound: randomilation",
+   "phrasesnotfound: randomimation",
+   "phrasesnotfound: randomination",
+   "phrasesnotfound: randomioation",
+   "phrasesnotfound: randomipation",
+   "phrasesnotfound: randomiqation",
+   "phrasesnotfound: randomiration",
+   "phrasesnotfound: randomitation",
+   "phrasesnotfound: randomiuation",
+   "phrasesnotfound: randomivation",
+   "phrasesnotfound: randomiwation",
+   "phrasesnotfound: randomixation",
+   "phrasesnotfound: randomiyation",
+   "phrasesnotfound: somati-ation",
+   "phrasesnotfound: somatiaation",
+   "phrasesnotfound: somatibation",
+   "phrasesnotfound: somatication",
+   "phrasesnotfound: somatidation",
+   "phrasesnotfound: somatieation",
+   "phrasesnotfound: somatifation",
+   "phrasesnotfound: somatigation",
+   "phrasesnotfound: somatihation",
+   "phrasesnotfound: somatiiation",
+   "phrasesnotfound: somatijation",
+   "phrasesnotfound: somatikation",
+   "phrasesnotfound: somatilation",
+   "phrasesnotfound: somatimation",
+   "phrasesnotfound: somatination",
+   "phrasesnotfound: somatioation",
+   "phrasesnotfound: somatipation",
+   "phrasesnotfound: somatiqation",
+   "phrasesnotfound: somatiration",
+   "phrasesnotfound: somatitation",
+   "phrasesnotfound: somatiuation",
+   "phrasesnotfound: somativation",
+   "phrasesnotfound: somatiwation",
+   "phrasesnotfound: somatixation",
+   "phrasesnotfound: somatiyation",
+   "quotedphrasesnotfound: \"Asymptomatic Diseases\"[pa]",
+   "quotedphrasesnotfound: \"Infant, Newborn\"[pa]",
+   "quotedphrasesnotfound: \"Pelvic Pain\"[pa]",
+   "quotedphrasesnotfound: \"Prostatitis\"[pa]",
+   "quotedphrasesnotfound: \"Thyroid Hormones\"[pa]",
+   "quotedphrasesnotfound: \"clinical trial, phase ii\"[mh:noexp]",
+   "quotedphrasesnotfound: \"clinical trial, phase iii\"[mh:noexp]",
+   "quotedphrasesnotfound: \"clinical trial, phase iv\"[mh:noexp]",
+   "quotedphrasesnotfound: \"depressive disorder, major\"[mh:noexp]",
+   "quotedphrasesnotfound: \"dextrothyroxine\"[pa]",
+   "quotedphrasesnotfound: \"diiodotyrosine\"[pa]",
+   "quotedphrasesnotfound: \"eating disorders\"[mh:noexp]",
+   "quotedphrasesnotfound: \"impulse control disorders\"[mh:noexp]",
+   "quotedphrasesnotfound: \"monoiodotyrosine\"[pa]",
+   "quotedphrasesnotfound: \"obsessive hoarding\"[mh:noexp]",
+   "quotedphrasesnotfound: \"pragmatic clinical trial\"[mh:noexp]",
+   "quotedphrasesnotfound: \"randomized controlled trial\"[mh:noexp]",
+   "quotedphrasesnotfound: \"thyroid (usp)\"[pa]",
+   "quotedphrasesnotfound: \"thyronines\"[pa]",
+   "quotedphrasesnotfound: \"thyroxine\"[pa]"
+  ]
+ },
+ "totals": {
+  "topics": 18,
+  "measured": 18,
+  "not_translated": 0,
+  "not_finished": 0,
+  "median_share": 0.9997471102347083,
+  "lowest_share": 0.8825622775800712,
+  "median_share_untranslated_as_zero": 0.9997471102347083,
+  "share_of_topics_at_floor": 0.9444444444444444,
+  "pooled_share": 0.9965780468544354,
+  "median_widening": 1.5751772351319417,
+  "included_found": 501,
+  "included": 501,
+  "included_interval": [
+   0.9926640078758429,
+   1.0
+  ]
+ },
+ "topics": [
+  {
+   "id": "CD000996",
+   "title": "Inhaled corticosteroids for bronchiectasis",
+   "status": "run",
+   "query_sha256": "daf859cfee9bbd80d1d44136b0e9ff30370f1d58dc3a4d4c9f5054567abed479",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 265,
+   "cutoff": "2017/03/16",
+   "records_to_cutoff": 259,
+   "original": 281,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 248,
+   "share": 0.8825622775800712,
+   "widening": 0.9217081850533808,
+   "lost": [
+    "1763005",
+    "2548426",
+    "2709164",
+    "4006557",
+    "4209914",
+    "5269924",
+    "8367756",
+    "8466099",
+    "8695990",
+    "9157669",
+    "9742863",
+    "10998853",
+    "12477240",
+    "12486380",
+    "12805557",
+    "12817067",
+    "16295752",
+    "16369404",
+    "16636525",
+    "16802778",
+    "17035461",
+    "18846804",
+    "19953044",
+    "19996193",
+    "20089343",
+    "20304184",
+    "20720607",
+    "22396571",
+    "22449688",
+    "22847639",
+    "22855546",
+    "23734824",
+    "26008663"
+   ],
+   "sampled": [
+    "4209914",
+    "22449688",
+    "16369404",
+    "1763005",
+    "4006557",
+    "8367756",
+    "12817067",
+    "26008663",
+    "22855546",
+    "19953044",
+    "12805557",
+    "23734824",
+    "16636525",
+    "19996193",
+    "8695990",
+    "9742863",
+    "17035461",
+    "20720607",
+    "12477240",
+    "8466099"
+   ],
+   "blocked_by": [
+    {
+     "line": 13,
+     "text": "(4 OR 5 OR 6 OR 7 OR 8 OR 9 OR 10 OR 11 OR 12 OR 12)",
+     "wanted": true,
+     "pmids": [
+      "1763005",
+      "4006557",
+      "4209914",
+      "8367756",
+      "8466099",
+      "8695990",
+      "9742863",
+      "12477240",
+      "12805557",
+      "12817067",
+      "16369404",
+      "16636525",
+      "17035461",
+      "19953044",
+      "19996193",
+      "20720607",
+      "22449688",
+      "22855546",
+      "23734824",
+      "26008663"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 6,
+   "included_found": 6,
+   "notes": 13
+  },
+  {
+   "id": "CD001261",
+   "title": "Vaccines for preventing typhoid fever",
+   "status": "run",
+   "query_sha256": "46533c8d166516ada17f177ce46c6989c43fff449890c9d6139bd2442077b053",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 632,
+   "cutoff": "2017/07/29",
+   "records_to_cutoff": 618,
+   "original": 571,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 571,
+   "share": 1.0,
+   "widening": 1.0823117338003503,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 22,
+   "included_found": 22,
+   "notes": 9
+  },
+  {
+   "id": "CD004414",
+   "title": "Interventions for preventing occupational irritant hand dermatitis",
+   "status": "run",
+   "query_sha256": "8a28c6f0a3cbc1cbc96cc360cb021e1587315cc10c9d2cb393a6654a3880f077",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 426,
+   "cutoff": "2016/10/07",
+   "records_to_cutoff": 420,
+   "original": 336,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 336,
+   "share": 1.0,
+   "widening": 1.25,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 7,
+   "included_found": 7,
+   "notes": 7
+  },
+  {
+   "id": "CD006468",
+   "title": "Anticoagulation for people with cancer and central venous catheters",
+   "status": "run",
+   "query_sha256": "99bf086e99b0e3dda860dc7ad421c830c56085ba2f99b05b278766c5b052eb7a",
+   "mesh": {
+    "headings": {
+     "human": "Humans"
+    },
+    "classes": {}
+   },
+   "records": 4059,
+   "cutoff": "2018/04/23",
+   "records_to_cutoff": 4040,
+   "original": 3874,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 3795,
+   "share": 0.9796076406814662,
+   "widening": 1.0428497676819823,
+   "lost": [
+    "1708834",
+    "2170526",
+    "2696344",
+    "2732751",
+    "3131285",
+    "6708058",
+    "7508267",
+    "7581481",
+    "7844173",
+    "7929408",
+    "8195703",
+    "8792669",
+    "9167275",
+    "9351910",
+    "9525110",
+    "10478826",
+    "10552623",
+    "11079473",
+    "11156396",
+    "11499898",
+    "12049815",
+    "12467237",
+    "12924926",
+    "12926059",
+    "15100158",
+    "15225733",
+    "15241554",
+    "15646793",
+    "15766592",
+    "16203076",
+    "16426572",
+    "16793260",
+    "17191904",
+    "17268815",
+    "17607767",
+    "17669606",
+    "17765351",
+    "17999461",
+    "18262213",
+    "19070354",
+    "19168569",
+    "19172232",
+    "19322800",
+    "19352538",
+    "19447200",
+    "20151196",
+    "20677319",
+    "20686250",
+    "21700210",
+    "22086394",
+    "22728368",
+    "22730224",
+    "23458409",
+    "23466248",
+    "23934255",
+    "24618086",
+    "24721833",
+    "24825300",
+    "25088398",
+    "25096971",
+    "25432160",
+    "25525355",
+    "26205366",
+    "26476401",
+    "26542964",
+    "26681454",
+    "27296282",
+    "27387402",
+    "27432761",
+    "27902870",
+    "28123155",
+    "28168604",
+    "28198103",
+    "28325086",
+    "28353647",
+    "29025661",
+    "29216566",
+    "29305325",
+    "29491264"
+   ],
+   "sampled": [
+    "29491264",
+    "27902870",
+    "25525355",
+    "19168569",
+    "19172232",
+    "27387402",
+    "16793260",
+    "15766592",
+    "17765351",
+    "19070354",
+    "9351910",
+    "21700210",
+    "24721833",
+    "10478826",
+    "25096971",
+    "12467237",
+    "17669606",
+    "9167275",
+    "12049815",
+    "6708058"
+   ],
+   "blocked_by": [
+    {
+     "line": 17,
+     "text": "clinical trial.pt. OR random:.tw. OR tu.xs.",
+     "wanted": true,
+     "pmids": [
+      "6708058",
+      "9167275",
+      "9351910",
+      "10478826",
+      "12049815",
+      "12467237",
+      "15766592",
+      "16793260",
+      "17669606",
+      "17765351",
+      "19070354",
+      "19168569",
+      "19172232",
+      "21700210",
+      "24721833",
+      "25096971",
+      "25525355",
+      "27387402",
+      "27902870",
+      "29491264"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 12,
+   "included_found": 12,
+   "notes": 14
+  },
+  {
+   "id": "CD007867",
+   "title": "Prescribed hypocaloric nutrition support for critically\u2010ill adults",
+   "status": "run",
+   "query_sha256": "322accf736a030af7407fc0b9972362d48e11414da41ca16fa1723a256a0521d",
+   "mesh": {
+    "headings": {
+     "intensive care": "Critical Care"
+    },
+    "classes": {}
+   },
+   "records": 2404,
+   "cutoff": "2017/03/14",
+   "records_to_cutoff": 2339,
+   "original": 943,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 943,
+   "share": 1.0,
+   "widening": 2.4803817603393425,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 17
+  },
+  {
+   "id": "CD009069",
+   "title": "Prophylactic vaccination against human papillomaviruses to prevent cervical cancer and its precursors",
+   "status": "run",
+   "query_sha256": "ec7b78c84117e72ea3d9edde4213e12d1954694e396ba5e91b49dc89c5936329",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 2120,
+   "cutoff": "2017/05/05",
+   "records_to_cutoff": 2105,
+   "original": 1757,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1750,
+   "share": 0.9960159362549801,
+   "widening": 1.1980648833238474,
+   "lost": [
+    "47417",
+    "478639",
+    "6676174",
+    "7034531",
+    "12697882",
+    "21193120",
+    "25591912"
+   ],
+   "sampled": [
+    "47417",
+    "21193120",
+    "25591912",
+    "478639",
+    "7034531",
+    "6676174",
+    "12697882"
+   ],
+   "blocked_by": [
+    {
+     "line": 6,
+     "text": "or/1-5",
+     "wanted": true,
+     "pmids": [
+      "47417",
+      "478639",
+      "6676174",
+      "7034531",
+      "12697882",
+      "21193120",
+      "25591912"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 5,
+   "included_found": 5,
+   "notes": 19
+  },
+  {
+   "id": "CD009642",
+   "title": "Continuous intravenous perioperative lidocaine infusion for postoperative pain and recovery in adults",
+   "status": "run",
+   "query_sha256": "a6cce810e61974367ba3c4af7c73f660ed1095a1ec2fd0a7dc7abb23280c48d1",
+   "mesh": {
+    "headings": {
+     "pain, postoperative": "Postoperative Pain"
+    },
+    "classes": {}
+   },
+   "records": 2418,
+   "cutoff": "2016/11/03",
+   "records_to_cutoff": 2394,
+   "original": 1922,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1922,
+   "share": 1.0,
+   "widening": 1.2455775234131112,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 50,
+   "included_found": 50,
+   "notes": 9
+  },
+  {
+   "id": "CD010038",
+   "title": "Face\u2010to\u2010face interventions for informing or educating parents about early childhood vaccination",
+   "status": "run",
+   "query_sha256": "cbeeb784b0b975114d1232eaf673805286ca13978345de9ed2aa0ad9651d323c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 24488,
+   "cutoff": "2017/06/02",
+   "records_to_cutoff": 24366,
+   "original": 8867,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8852,
+   "share": 0.9983083342731476,
+   "widening": 2.7479418066989965,
+   "lost": [
+    "8927964",
+    "16226782",
+    "16544575",
+    "19807908",
+    "23909903",
+    "24152941",
+    "24269039",
+    "24927193",
+    "25668048",
+    "25902740",
+    "26177440",
+    "26435673",
+    "26637088",
+    "26878295",
+    "27148494"
+   ],
+   "sampled": [
+    "25902740",
+    "24269039",
+    "26637088",
+    "16226782",
+    "26435673",
+    "16544575",
+    "26878295",
+    "27148494",
+    "8927964",
+    "24152941",
+    "24927193",
+    "26177440",
+    "23909903",
+    "19807908",
+    "25668048"
+   ],
+   "blocked_by": [
+    {
+     "line": 6,
+     "text": "or/1-5",
+     "wanted": true,
+     "pmids": [
+      "24927193",
+      "25668048",
+      "26637088"
+     ]
+    },
+    {
+     "line": 12,
+     "text": "or/7-11",
+     "wanted": true,
+     "pmids": [
+      "16544575",
+      "19807908",
+      "23909903",
+      "24152941",
+      "25902740",
+      "26878295",
+      "27148494"
+     ]
+    },
+    {
+     "line": 40,
+     "text": "or/14-39",
+     "wanted": true,
+     "pmids": [
+      "8927964",
+      "24927193",
+      "26177440",
+      "26435673"
+     ]
+    },
+    {
+     "line": 50,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "16226782",
+      "24269039"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 63
+  },
+  {
+   "id": "CD010239",
+   "title": "Lower versus higher oxygen concentrations titrated to target oxygen saturations during resuscitation of preterm infants at birth",
+   "status": "run",
+   "query_sha256": "b5f16f880abeb5eb056a5d381a94aad3cc9c420beba6a5b43ccf10b1cb13912f",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 1430,
+   "cutoff": "2017/02/10",
+   "records_to_cutoff": 1386,
+   "original": 224,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 224,
+   "share": 1.0,
+   "widening": 6.1875,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 10,
+   "included_found": 10,
+   "notes": 9
+  },
+  {
+   "id": "CD010558",
+   "title": "Psychological therapies for treatment\u2010resistant depression in adults",
+   "status": "run",
+   "query_sha256": "4ce99d18ef915f7794883e105da99c345e5a94dc2723cde460b8b40c009a9184",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 12122,
+   "cutoff": "2017/03/30",
+   "records_to_cutoff": 12015,
+   "original": 2815,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2815,
+   "share": 1.0,
+   "widening": 4.268206039076377,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 10,
+   "included_found": 10,
+   "notes": 32
+  },
+  {
+   "id": "CD010753",
+   "title": "Antidepressants for insomnia in adults",
+   "status": "run",
+   "query_sha256": "ab81960681fd7de847d1c31ced3c58f2ecb428476ff7dc02034f85564388a031",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "antidepressive agents": [
+      "Antidepressive Agents, Second-Generation",
+      "Antidepressive Agents, Tricyclic"
+     ],
+     "neurotransmitter uptake inhibitors": [
+      "Adrenergic Uptake Inhibitors",
+      "Dopamine Uptake Inhibitors",
+      "GABA Uptake Inhibitors",
+      "Selective Serotonin Reuptake Inhibitors",
+      "Serotonin and Noradrenaline Reuptake Inhibitors"
+     ]
+    }
+   },
+   "records": 4862,
+   "cutoff": "2018/09/12",
+   "records_to_cutoff": 4825,
+   "original": 2539,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2538,
+   "share": 0.9996061441512406,
+   "widening": 1.9003544702638835,
+   "lost": [
+    "4086242"
+   ],
+   "sampled": [
+    "4086242"
+   ],
+   "blocked_by": [
+    {
+     "line": 15,
+     "text": "or/10-14",
+     "wanted": true,
+     "pmids": [
+      "4086242"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 20,
+   "included_found": 20,
+   "notes": 41
+  },
+  {
+   "id": "CD011140",
+   "title": "Implantable miniature telescope (IMT) for vision loss due to end\u2010stage age\u2010related macular degeneration",
+   "status": "run",
+   "query_sha256": "62053037bc1af07756296f9933acc496fcc3724966d5d4ddd89a8062b193f0b3",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 342,
+   "cutoff": "2017/07/18",
+   "records_to_cutoff": 338,
+   "original": 289,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 288,
+   "share": 0.9965397923875432,
+   "widening": 1.1695501730103806,
+   "lost": [
+    "20865030"
+   ],
+   "sampled": [
+    "20865030"
+   ],
+   "blocked_by": [
+    {
+     "line": 35,
+     "text": "or/27-34",
+     "wanted": true,
+     "pmids": [
+      "20865030"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 0,
+   "included_found": 0,
+   "notes": 34
+  },
+  {
+   "id": "CD011768",
+   "title": "Educational interventions for improving primary caregiver complementary feeding practices for children aged 24 months and under",
+   "status": "run",
+   "query_sha256": "b33c9c47a1744fea081e230fa3228300edfac102236f2faf081db09ff139a15a",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 24192,
+   "cutoff": "2017/10/07",
+   "records_to_cutoff": 24067,
+   "original": 9160,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 9158,
+   "share": 0.9997816593886463,
+   "widening": 2.6274017467248907,
+   "lost": [
+    "2141811",
+    "17977497"
+   ],
+   "sampled": [
+    "2141811",
+    "17977497"
+   ],
+   "blocked_by": [
+    {
+     "line": 11,
+     "text": "or/1-10",
+     "wanted": true,
+     "pmids": [
+      "2141811",
+      "17977497"
+     ]
+    },
+    {
+     "line": 12,
+     "text": "(class$ or counsel$ or demonstrat$ or educat$ or instruct$ or intervention$ or program$ or teach$ or train$).tw.",
+     "wanted": true,
+     "pmids": [
+      "2141811",
+      "17977497"
+     ]
+    },
+    {
+     "line": 13,
+     "text": "(random$ or trial$ or control$ or group$ or placebo$).tw.",
+     "wanted": true,
+     "pmids": [
+      "2141811",
+      "17977497"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 25,
+   "included_found": 25,
+   "notes": 27
+  },
+  {
+   "id": "CD011977",
+   "title": "Blue\u2010light filtering intraocular lenses (IOLs) for protecting macular health",
+   "status": "run",
+   "query_sha256": "98d247164bbabee803ccc935280235f68134f5c30b2f298af8f3ff4ab8403a4c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 420,
+   "cutoff": "2017/07/06",
+   "records_to_cutoff": 411,
+   "original": 195,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 192,
+   "share": 0.9846153846153847,
+   "widening": 2.1076923076923078,
+   "lost": [
+    "1087839",
+    "18581789",
+    "19700536"
+   ],
+   "sampled": [
+    "19700536",
+    "18581789",
+    "1087839"
+   ],
+   "blocked_by": [
+    {
+     "line": 8,
+     "text": "or/1-7",
+     "wanted": true,
+     "pmids": [
+      "18581789"
+     ]
+    },
+    {
+     "line": 41,
+     "text": "27 or 40",
+     "wanted": true,
+     "pmids": [
+      "1087839",
+      "19700536"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 37,
+   "included_found": 37,
+   "notes": 51
+  },
+  {
+   "id": "CD012069",
+   "title": "Methylphenidate for attention deficit hyperactivity disorder (ADHD) in children and adolescents \u2013 assessment of adverse events in non\u2010randomised studies",
+   "status": "run",
+   "query_sha256": "a519656decb921a48fc797ed3a99ce8aebbe2ec605ba060641e8d3b977f8a0a2",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "carcinogens": [
+      "Carcinogens, Environmental",
+      "Peroxisome Proliferators"
+     ]
+    }
+   },
+   "records": 4182,
+   "cutoff": "2016/01/06",
+   "records_to_cutoff": 4182,
+   "original": 3479,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 3478,
+   "share": 0.9997125610807703,
+   "widening": 1.2020695602184537,
+   "lost": [
+    "23390434"
+   ],
+   "sampled": [
+    "23390434"
+   ],
+   "blocked_by": [
+    {
+     "line": 180,
+     "text": "104 or 179 [Efficacy OR Adverse events]",
+     "wanted": true,
+     "pmids": [
+      "23390434"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 245,
+   "included_found": 245,
+   "notes": 199
+  },
+  {
+   "id": "CD012342",
+   "title": "Comparison of a therapeutic\u2010only versus prophylactic platelet transfusion policy for people with congenital or acquired bone marrow failure disorders",
+   "status": "run",
+   "query_sha256": "168dc3340cdbb9212b5a9b901749a1360ca0f0c74a5be4d29066a352827af5ab",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9943,
+   "cutoff": "2017/09/15",
+   "records_to_cutoff": 9898,
+   "original": 2353,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2353,
+   "share": 1.0,
+   "widening": 4.2065448363790905,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 0,
+   "included_found": 0,
+   "notes": 95
+  },
+  {
+   "id": "CD012455",
+   "title": "Melatonin for the promotion of sleep in adults in the intensive care unit",
+   "status": "run",
+   "query_sha256": "b5c43d1e375bedc3767584a284d65ae30bd9797d453c2c20da4b74582eb3881d",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "hypnotics and sedatives": [
+      "Orexin Receptor Antagonists",
+      "Sleep Aids, Pharmaceutical"
+     ]
+    }
+   },
+   "records": 4520,
+   "cutoff": "2017/09/09",
+   "records_to_cutoff": 4499,
+   "original": 1593,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1592,
+   "share": 0.9993722536095417,
+   "widening": 2.8242310106716886,
+   "lost": [
+    "18191669"
+   ],
+   "sampled": [
+    "18191669"
+   ],
+   "blocked_by": [
+    {
+     "line": 3,
+     "text": "((randomized controlled trial or controlled clinical trial).pt. or randomi*.ab. or placebo.ab. or clinical trials as topic.sh. or randomly.ab. or trial.ti.) not (animals not (humans and animals)).sh.",
+     "wanted": true,
+     "pmids": [
+      "18191669"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 5,
+   "included_found": 5,
+   "notes": 10
+  },
+  {
+   "id": "CD012551",
+   "title": "Non\u2010pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
+   "status": "run",
+   "query_sha256": "004550604c093c5f5ec9285a1056a5746af6b4290c8ceef311c452fafa8e266b",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 678,
+   "cutoff": "2017/04/08",
+   "records_to_cutoff": 665,
+   "original": 591,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 591,
+   "share": 1.0,
+   "widening": 1.125211505922166,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 29,
+   "included_found": 29,
+   "notes": 33
+  }
+ ]
+}

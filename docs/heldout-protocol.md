@@ -1,6 +1,7 @@
 # Held-out test of the translator: protocol
 
-Drafted 2026-11-27, before any retrieval result on the development set. Final from
+Drafted 2026-11-27, before any retrieval result on the development set (not true: see
+Departures). Final from
 2026-11-28, when the translator commit was entered below, before the Testing topics were
 read. Later changes are listed under Departures.
 
@@ -80,3 +81,8 @@ None were recorded at the time. Found on 2026-11-29, after the run:
    peculiar to them was found in the code or tests, but their influence on the translator
    cannot be ruled out. Without them the verdict is the same; see
    [heldout-results.md](heldout-results.md).
+2. **The drafting statement was wrong.** The introduction says the protocol was drafted
+   before any retrieval result on the development set. Commit `91c529c` (2026-11-27
+   19:55 UTC) already recorded original records retrieved for two development topics and
+   included studies found; the protocol first appears in `724ce6a` (22:02 UTC). Only the
+   retrieval run over all development topics came after the draft.

@@ -1,0 +1,1391 @@
+{
+ "commit": "dbc13d02bb3e2f8ebc90e62ff47f5eb591e5ca20",
+ "split": "2019-TAR/Task2 DTA, scored half",
+ "stopped": "",
+ "run": {
+  "code_commit": "20ef52b",
+  "at": "2026-11-29 12:49 UTC",
+  "requests": 102,
+  "reused": 27,
+  "warnings": [
+   "outputmessages: No items found.",
+   "outputmessages: Restrictions achieved. start and count adjusted to 0, 9999",
+   "phrasesnotfound: aleuk-emic",
+   "phrasesnotfound: aleukbemic",
+   "phrasesnotfound: aleukcemic",
+   "phrasesnotfound: aleukdemic",
+   "phrasesnotfound: aleukeemic",
+   "phrasesnotfound: aleukfemic",
+   "phrasesnotfound: aleukgemic",
+   "phrasesnotfound: aleukhemic",
+   "phrasesnotfound: aleukiemic",
+   "phrasesnotfound: aleukjemic",
+   "phrasesnotfound: aleukkemic",
+   "phrasesnotfound: aleuklemic",
+   "phrasesnotfound: aleukmemic",
+   "phrasesnotfound: aleuknemic",
+   "phrasesnotfound: aleukoemic",
+   "phrasesnotfound: aleukpemic",
+   "phrasesnotfound: aleukqemic",
+   "phrasesnotfound: aleukremic",
+   "phrasesnotfound: aleuksemic",
+   "phrasesnotfound: aleuktemic",
+   "phrasesnotfound: aleukuemic",
+   "phrasesnotfound: aleukvemic",
+   "phrasesnotfound: aleukwemic",
+   "phrasesnotfound: aleukxemic",
+   "phrasesnotfound: aleukyemic",
+   "phrasesnotfound: aleukzemic",
+   "phrasesnotfound: an-emia",
+   "phrasesnotfound: anbemia",
+   "phrasesnotfound: ancemia",
+   "phrasesnotfound: aneemia",
+   "phrasesnotfound: anfemia",
+   "phrasesnotfound: angemia",
+   "phrasesnotfound: anhemia",
+   "phrasesnotfound: aniemia",
+   "phrasesnotfound: anjemia",
+   "phrasesnotfound: ankemia",
+   "phrasesnotfound: anlemia",
+   "phrasesnotfound: anmemia",
+   "phrasesnotfound: annemia",
+   "phrasesnotfound: anoemia",
+   "phrasesnotfound: anpemia",
+   "phrasesnotfound: anqemia",
+   "phrasesnotfound: anremia",
+   "phrasesnotfound: ansemia",
+   "phrasesnotfound: antemia",
+   "phrasesnotfound: anuemia",
+   "phrasesnotfound: anvemia",
+   "phrasesnotfound: anwemia",
+   "phrasesnotfound: anxemia",
+   "phrasesnotfound: anyemia",
+   "phrasesnotfound: anzemia",
+   "phrasesnotfound: leuk-emi*",
+   "phrasesnotfound: leukbemi*",
+   "phrasesnotfound: leukcemi*",
+   "phrasesnotfound: leukdemi*",
+   "phrasesnotfound: leukeemi*",
+   "phrasesnotfound: leukfemi*",
+   "phrasesnotfound: leukgemi*",
+   "phrasesnotfound: leukhemi*",
+   "phrasesnotfound: leukjemi*",
+   "phrasesnotfound: leukkemi*",
+   "phrasesnotfound: leuklemi*",
+   "phrasesnotfound: leukmemi*",
+   "phrasesnotfound: leuknemi*",
+   "phrasesnotfound: leukpemi*",
+   "phrasesnotfound: leukqemi*",
+   "phrasesnotfound: leukremi*",
+   "phrasesnotfound: leuksemi*",
+   "phrasesnotfound: leuktemi*",
+   "phrasesnotfound: leukuemi*",
+   "phrasesnotfound: leukvemi*",
+   "phrasesnotfound: leukwemi*",
+   "phrasesnotfound: leukxemi*",
+   "phrasesnotfound: leukyemi*",
+   "phrasesnotfound: leukzemi*",
+   "phrasesnotfound: no",
+   "phrasesnotfound: non-leuk-emic",
+   "phrasesnotfound: non-leukbemic",
+   "phrasesnotfound: non-leukcemic",
+   "phrasesnotfound: non-leukdemic",
+   "phrasesnotfound: non-leukeemic",
+   "phrasesnotfound: non-leukfemic",
+   "phrasesnotfound: non-leukgemic",
+   "phrasesnotfound: non-leukhemic",
+   "phrasesnotfound: non-leukiemic",
+   "phrasesnotfound: non-leukjemic",
+   "phrasesnotfound: non-leukkemic",
+   "phrasesnotfound: non-leuklemic",
+   "phrasesnotfound: non-leukmemic",
+   "phrasesnotfound: non-leuknemic",
+   "phrasesnotfound: non-leukoemic",
+   "phrasesnotfound: non-leukpemic",
+   "phrasesnotfound: non-leukqemic",
+   "phrasesnotfound: non-leukremic",
+   "phrasesnotfound: non-leuksemic",
+   "phrasesnotfound: non-leuktemic",
+   "phrasesnotfound: non-leukuemic",
+   "phrasesnotfound: non-leukvemic",
+   "phrasesnotfound: non-leukwemic",
+   "phrasesnotfound: non-leukxemic",
+   "phrasesnotfound: non-leukyemic",
+   "phrasesnotfound: non-leukzemic",
+   "phrasesnotfound: nonleuk-emic",
+   "phrasesnotfound: nonleukbemic",
+   "phrasesnotfound: nonleukcemic",
+   "phrasesnotfound: nonleukdemic",
+   "phrasesnotfound: nonleukeemic",
+   "phrasesnotfound: nonleukfemic",
+   "phrasesnotfound: nonleukgemic",
+   "phrasesnotfound: nonleukhemic",
+   "phrasesnotfound: nonleukiemic",
+   "phrasesnotfound: nonleukjemic",
+   "phrasesnotfound: nonleukkemic",
+   "phrasesnotfound: nonleuklemic",
+   "phrasesnotfound: nonleukmemic",
+   "phrasesnotfound: nonleuknemic",
+   "phrasesnotfound: nonleukoemic",
+   "phrasesnotfound: nonleukpemic",
+   "phrasesnotfound: nonleukqemic",
+   "phrasesnotfound: nonleukremic",
+   "phrasesnotfound: nonleuksemic",
+   "phrasesnotfound: nonleuktemic",
+   "phrasesnotfound: nonleukuemic",
+   "phrasesnotfound: nonleukvemic",
+   "phrasesnotfound: nonleukwemic",
+   "phrasesnotfound: nonleukxemic",
+   "phrasesnotfound: nonleukyemic",
+   "phrasesnotfound: nonleukzemic",
+   "phrasesnotfound: thrombocytop-eni*",
+   "phrasesnotfound: thrombocytopbeni*",
+   "phrasesnotfound: thrombocytopceni*",
+   "phrasesnotfound: thrombocytopdeni*",
+   "phrasesnotfound: thrombocytopeeni*",
+   "phrasesnotfound: thrombocytopfeni*",
+   "phrasesnotfound: thrombocytopgeni*",
+   "phrasesnotfound: thrombocytopieni*",
+   "phrasesnotfound: thrombocytopjeni*",
+   "phrasesnotfound: thrombocytopkeni*",
+   "phrasesnotfound: thrombocytopleni*",
+   "phrasesnotfound: thrombocytopmeni*",
+   "phrasesnotfound: thrombocytopneni*",
+   "phrasesnotfound: thrombocytoppeni*",
+   "phrasesnotfound: thrombocytopqeni*",
+   "phrasesnotfound: thrombocytopreni*",
+   "phrasesnotfound: thrombocytopseni*",
+   "phrasesnotfound: thrombocytopteni*",
+   "phrasesnotfound: thrombocytopueni*",
+   "phrasesnotfound: thrombocytopveni*",
+   "phrasesnotfound: thrombocytopweni*",
+   "phrasesnotfound: thrombocytopxeni*",
+   "phrasesnotfound: thrombocytopyeni*",
+   "phrasesnotfound: thrombocytopzeni*",
+   "phrasesnotfound: tolu-dine",
+   "phrasesnotfound: toluadine",
+   "phrasesnotfound: tolubdine",
+   "phrasesnotfound: tolucdine",
+   "phrasesnotfound: toluddine",
+   "phrasesnotfound: tolufdine",
+   "phrasesnotfound: tolugdine",
+   "phrasesnotfound: toluhdine",
+   "phrasesnotfound: tolujdine",
+   "phrasesnotfound: tolukdine",
+   "phrasesnotfound: tolumdine",
+   "phrasesnotfound: tolundine",
+   "phrasesnotfound: toluodine",
+   "phrasesnotfound: tolupdine",
+   "phrasesnotfound: toluqdine",
+   "phrasesnotfound: tolurdine",
+   "phrasesnotfound: tolusdine",
+   "phrasesnotfound: tolutdine",
+   "phrasesnotfound: toluudine",
+   "phrasesnotfound: toluvdine",
+   "phrasesnotfound: toluwdine",
+   "phrasesnotfound: toluxdine",
+   "phrasesnotfound: toluydine",
+   "phrasesnotfound: toluzdine",
+   "phrasesnotfound: utili-ation",
+   "phrasesnotfound: utiliaation",
+   "phrasesnotfound: utilibation",
+   "phrasesnotfound: utilication",
+   "phrasesnotfound: utilidation",
+   "phrasesnotfound: utilieation",
+   "phrasesnotfound: utilifation",
+   "phrasesnotfound: utilihation",
+   "phrasesnotfound: utiliiation",
+   "phrasesnotfound: utilijation",
+   "phrasesnotfound: utilikation",
+   "phrasesnotfound: utililation",
+   "phrasesnotfound: utilimation",
+   "phrasesnotfound: utilination",
+   "phrasesnotfound: utilioation",
+   "phrasesnotfound: utilipation",
+   "phrasesnotfound: utiliqation",
+   "phrasesnotfound: utiliration",
+   "phrasesnotfound: utilitation",
+   "phrasesnotfound: utiliuation",
+   "phrasesnotfound: utilivation",
+   "phrasesnotfound: utiliwation",
+   "phrasesnotfound: utilixation",
+   "phrasesnotfound: utiliyation",
+   "phrasesnotfound: visuali-ation",
+   "phrasesnotfound: visualiaation",
+   "phrasesnotfound: visualibation",
+   "phrasesnotfound: visualication",
+   "phrasesnotfound: visualidation",
+   "phrasesnotfound: visualieation",
+   "phrasesnotfound: visualifation",
+   "phrasesnotfound: visualigation",
+   "phrasesnotfound: visualihation",
+   "phrasesnotfound: visualiiation",
+   "phrasesnotfound: visualijation",
+   "phrasesnotfound: visualikation",
+   "phrasesnotfound: visualilation",
+   "phrasesnotfound: visualimation",
+   "phrasesnotfound: visualination",
+   "phrasesnotfound: visualioation",
+   "phrasesnotfound: visualipation",
+   "phrasesnotfound: visualiqation",
+   "phrasesnotfound: visualiration",
+   "phrasesnotfound: visualitation",
+   "phrasesnotfound: visualiuation",
+   "phrasesnotfound: visualivation",
+   "phrasesnotfound: visualiwation",
+   "phrasesnotfound: visualixation",
+   "phrasesnotfound: visualiyation",
+   "quotedphrasesnotfound: \"Bone Marrow Diseases\"[pa]",
+   "quotedphrasesnotfound: \"CLINICAL TRIALS AS TOPIC\"[pa]",
+   "quotedphrasesnotfound: \"COHORT STUDIES\"[pa]",
+   "quotedphrasesnotfound: \"Hematologic Neoplasms\"[pa]",
+   "quotedphrasesnotfound: \"Leukemia\"[pa]",
+   "quotedphrasesnotfound: \"META-ANALYSIS\"[mh:noexp]",
+   "quotedphrasesnotfound: \"Mouth\"[pa]",
+   "quotedphrasesnotfound: \"OBSERVATIONAL STUDY\"[mh:noexp]",
+   "quotedphrasesnotfound: \"Oral candidiasis/diagnosis\"[mh:noexp]",
+   "quotedphrasesnotfound: \"RANDOMIZED CONTROLLED TRIALS\"[mh:noexp]",
+   "quotedphrasesnotfound: \"Randomized Controlled Trials as Topic\"[pa]",
+   "quotedphrasesnotfound: \"Thrombocytopenia\"[pa]",
+   "quotedphrasesnotfound: \"Tumor Markers, Biological/analysis\"[mh:noexp]",
+   "quotedphrasesnotfound: \"animals\"[pa]",
+   "quotedphrasesnotfound: \"case report\"[mh:noexp]",
+   "quotedphrasesnotfound: \"comment\"[mh:noexp]",
+   "quotedphrasesnotfound: \"editorial\"[mh:noexp]",
+   "quotedphrasesnotfound: \"glaucoma\"[pa]",
+   "quotedphrasesnotfound: \"historical article\"[mh]",
+   "quotedphrasesnotfound: \"human experimentation\"[pa]",
+   "quotedphrasesnotfound: \"humans\"[pa]",
+   "quotedphrasesnotfound: \"intraocular pressure\"[pa]",
+   "quotedphrasesnotfound: \"letter\"[mh:noexp]",
+   "quotedphrasesnotfound: \"news\"[mh:noexp]",
+   "quotedphrasesnotfound: \"ocular hypertension\"[pa]",
+   "quotedphrasesnotfound: \"randomized controlled trial\"[mh]",
+   "quotedphrasesnotfound: \"randomized controlled trial\"[pa]"
+  ]
+ },
+ "totals": {
+  "topics": 32,
+  "measured": 27,
+  "not_translated": 5,
+  "not_finished": 0,
+  "median_share": 0.9998535871156662,
+  "lowest_share": 0.9958018471872376,
+  "median_share_untranslated_as_zero": 0.9997779161530667,
+  "share_of_topics_at_floor": 1.0,
+  "pooled_share": 0.9995132965779164,
+  "median_widening": 1.371645129224652,
+  "included_found": 665,
+  "included": 665,
+  "included_interval": [
+   0.9944681700839859,
+   1.0
+  ]
+ },
+ "topics": [
+  {
+   "id": "CD008759",
+   "title": "Platelet count, spleen length, and platelet count-to-spleen length ratio for the diagnosis of oesophageal varices in people with chronic liver disease or portal vein thrombosis",
+   "status": "run",
+   "query_sha256": "bdeec489a4473f2b931d10c42896d6a0190e69abcddf9881902a13fb47aed87e",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 1283,
+   "cutoff": "2016/03/05",
+   "records_to_cutoff": 1265,
+   "original": 932,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 932,
+   "share": 1.0,
+   "widening": 1.3572961373390557,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 42,
+   "included_found": 42,
+   "notes": 11
+  },
+  {
+   "id": "CD008782",
+   "title": "Plasma and cerebrospinal fluid amyloid beta for the diagnosis of Alzheimer's disease dementia and other dementias in people with mild cognitive impairment (MCI)",
+   "status": "not translated",
+   "reason": "line 44: unknown subheading code 'du'"
+  },
+  {
+   "id": "CD008803",
+   "title": "Optic nerve head and fibre layer imaging for diagnosing glaucoma",
+   "status": "run",
+   "query_sha256": "05ed8bbe7f146d618e788261517c008f5bba03e9eed03b849f13b15f5199fe6c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 22103,
+   "cutoff": "2015/01/29",
+   "records_to_cutoff": 7072,
+   "original": 5220,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5218,
+   "share": 0.9996168582375479,
+   "widening": 1.3547892720306514,
+   "lost": [
+    "18581792",
+    "24395872"
+   ],
+   "sampled": [
+    "24395872",
+    "18581792"
+   ],
+   "blocked_by": [
+    {
+     "line": 34,
+     "text": "or/18-33",
+     "wanted": true,
+     "pmids": [
+      "18581792"
+     ]
+    },
+    {
+     "line": 40,
+     "text": "case reports.pt.",
+     "wanted": false,
+     "pmids": [
+      "24395872"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 99,
+   "included_found": 99,
+   "notes": 41
+  },
+  {
+   "id": "CD008874",
+   "title": "Airway physical examination tests for detection of difficult airway management in apparently normal adult patients",
+   "status": "run",
+   "query_sha256": "40a12555dad5dfaae399213ea4ba25769dd191036936008bc7e2eb1c972c6533",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 10492,
+   "cutoff": "2016/09/15",
+   "records_to_cutoff": 10303,
+   "original": 2382,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2372,
+   "share": 0.9958018471872376,
+   "widening": 4.325356842989085,
+   "lost": [
+    "16246268",
+    "16297466",
+    "16388893",
+    "17360113",
+    "20031386",
+    "21530222",
+    "22007870",
+    "22451658",
+    "25265064",
+    "26586566"
+   ],
+   "sampled": [
+    "20031386",
+    "21530222",
+    "16297466",
+    "25265064",
+    "22007870",
+    "16246268",
+    "26586566",
+    "16388893",
+    "17360113",
+    "22451658"
+   ],
+   "blocked_by": [
+    {
+     "line": 5,
+     "text": "3 or 4",
+     "wanted": true,
+     "pmids": [
+      "16246268",
+      "16297466",
+      "16388893",
+      "17360113",
+      "20031386",
+      "21530222",
+      "22007870",
+      "22451658",
+      "25265064",
+      "26586566"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 110,
+   "included_found": 110,
+   "notes": 26
+  },
+  {
+   "id": "CD008892",
+   "title": "Rapid diagnostic tests for typhoid and paratyphoid (enteric) fever",
+   "status": "run",
+   "query_sha256": "a370b6312d910f255ab76ce67ecf132e68ad3b895873c2f18a55b60d7c863cf0",
+   "mesh": {
+    "headings": {
+     "serodiagnosis": "Serologic Tests"
+    },
+    "classes": {}
+   },
+   "records": 2227,
+   "cutoff": "2015/12/09",
+   "records_to_cutoff": 2215,
+   "original": 1499,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1499,
+   "share": 1.0,
+   "widening": 1.4776517678452301,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 30,
+   "included_found": 30,
+   "notes": 35
+  },
+  {
+   "id": "CD009044",
+   "title": "Diagnostic tests for autism spectrum disorder (ASD) in preschool children",
+   "status": "not translated",
+   "reason": "line 2: unexpected '('"
+  },
+  {
+   "id": "CD009135",
+   "title": "Rapid tests for the diagnosis of visceral leishmaniasis in patients with suspected disease",
+   "status": "run",
+   "query_sha256": "67a4ad91047228de5eb302e22ce60a791cc0f8a50ad86ac20884167be99b9d4b",
+   "mesh": {
+    "headings": {
+     "serological tests": "Serologic Tests"
+    },
+    "classes": {}
+   },
+   "records": 2866,
+   "cutoff": "2013/11/29",
+   "records_to_cutoff": 1565,
+   "original": 791,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 791,
+   "share": 1.0,
+   "widening": 1.9785082174462705,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 19,
+   "included_found": 19,
+   "notes": 31
+  },
+  {
+   "id": "CD009551",
+   "title": "Polymerase chain reaction blood tests for the diagnosis of invasive aspergillosis in immunocompromised people",
+   "status": "run",
+   "query_sha256": "a717a0386ecc079a9589c91f8472cf39e208ae90442cc5e8ef5993b2f623a9c9",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 3780,
+   "cutoff": "2015/06/13",
+   "records_to_cutoff": 2035,
+   "original": 1911,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1911,
+   "share": 1.0,
+   "widening": 1.064887493458922,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 16,
+   "included_found": 16,
+   "notes": 12
+  },
+  {
+   "id": "CD009591",
+   "title": "Imaging modalities for the non-invasive diagnosis of endometriosis",
+   "status": "run",
+   "query_sha256": "8a1cab1ba4912ddc3d6c32b68ffcc37cec76d6f0ac884ea4fc63e1059f3d7428",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 19270,
+   "cutoff": "2015/04/18",
+   "records_to_cutoff": 8619,
+   "original": 7990,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 7988,
+   "share": 0.9997496871088861,
+   "widening": 1.078723404255319,
+   "lost": [
+    "23883464",
+    "24107826"
+   ],
+   "sampled": [
+    "24107826",
+    "23883464"
+   ],
+   "blocked_by": [
+    {
+     "line": 7,
+     "text": "or/5-6",
+     "wanted": true,
+     "pmids": [
+      "23883464",
+      "24107826"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 41,
+   "included_found": 41,
+   "notes": 9
+  },
+  {
+   "id": "CD009647",
+   "title": "Clinical symptoms, signs and tests for identification of impending and current water-loss dehydration in older people",
+   "status": "run",
+   "query_sha256": "66f0fde2749f7b48c40064cbe4ef55527be28424fbf0df291425a6f488fbc243",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 19428,
+   "cutoff": "2013/04/20",
+   "records_to_cutoff": 7898,
+   "original": 2785,
+   "no_longer_in_pubmed": 1,
+   "retrieved": 2784,
+   "share": 1.0,
+   "widening": 2.8369252873563218,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 17,
+   "included_found": 17,
+   "notes": 77
+  },
+  {
+   "id": "CD009694",
+   "title": "Computed tomography (CT) angiography for confirmation of the clinical diagnosis of brain death",
+   "status": "run",
+   "query_sha256": "5092eee63a7d2fc029c608575702f5681c2dcb93226b0a3cf94035b3d3a93251",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 62047,
+   "cutoff": "2012/04/12",
+   "records_to_cutoff": 60635,
+   "original": 161,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 161,
+   "share": 1.0,
+   "widening": 376.6149068322981,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 14
+  },
+  {
+   "id": "CD010173",
+   "title": "Clinical assessment to screen for the detection of oral cavity cancer and potentially malignant disorders in apparently healthy adults",
+   "status": "run",
+   "query_sha256": "37a21dc44cc1502c641174e3ddb44995507390432e9667f9a7a51a45df61b50a",
+   "mesh": {
+    "headings": {
+     "oral candidiasis": "Candidiasis, Oral",
+     "tumor markers, biological": "Biomarkers, Tumor"
+    },
+    "classes": {}
+   },
+   "records": 135900,
+   "cutoff": "2014/02/19",
+   "records_to_cutoff": 62598,
+   "original": 5495,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5495,
+   "share": 1.0,
+   "widening": 11.391810737033667,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 10,
+   "included_found": 10,
+   "notes": 68
+  },
+  {
+   "id": "CD010213",
+   "title": "Imaging modalities for characterising focal pancreatic lesions",
+   "status": "run",
+   "query_sha256": "b023b9e525bfcca6f6b7207d10e73031e03878f9e30ef60e105fb2a769ba902c",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 21275,
+   "cutoff": "2016/06/10",
+   "records_to_cutoff": 21162,
+   "original": 15198,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 15191,
+   "share": 0.9995394130806685,
+   "widening": 1.3924200552704302,
+   "lost": [
+    "2483968",
+    "3325516",
+    "6632197",
+    "9462948",
+    "10829532",
+    "23294976",
+    "25563310"
+   ],
+   "sampled": [
+    "2483968",
+    "3325516",
+    "10829532",
+    "9462948",
+    "23294976",
+    "6632197",
+    "25563310"
+   ],
+   "blocked_by": [
+    {
+     "line": 26,
+     "text": "11 or 22 or 25",
+     "wanted": true,
+     "pmids": [
+      "2483968",
+      "3325516",
+      "6632197",
+      "9462948",
+      "10829532",
+      "23294976",
+      "25563310"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 33,
+   "included_found": 33,
+   "notes": 15
+  },
+  {
+   "id": "CD010438",
+   "title": "Thromboelastography (TEG) and rotational thromboelastometry (ROTEM) for trauma-induced coagulopathy in adult trauma patients with bleeding",
+   "status": "run",
+   "query_sha256": "bff1969b9bc430bee59b4496f2e90a5e0a79946e85a697ce73be149672b15754",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 17253,
+   "cutoff": "2013/03/01",
+   "records_to_cutoff": 4671,
+   "original": 3241,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 3240,
+   "share": 0.9996914532551682,
+   "widening": 1.441221845109534,
+   "lost": [
+    "7512376"
+   ],
+   "sampled": [
+    "7512376"
+   ],
+   "blocked_by": [
+    {
+     "line": 4,
+     "text": "1 or 2 or 3",
+     "wanted": true,
+     "pmids": [
+      "7512376"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 2,
+   "included_found": 2,
+   "notes": 5
+  },
+  {
+   "id": "CD010633",
+   "title": "Dopamine transporter imaging for the diagnosis of dementia with Lewy bodies",
+   "status": "run",
+   "query_sha256": "5b482ba7b71d83baaa920c5b5e5432e61884c2ca5f54060c63876c9194a0ab47",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 3284,
+   "cutoff": "2013/02/15",
+   "records_to_cutoff": 1697,
+   "original": 1573,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1573,
+   "share": 1.0,
+   "widening": 1.0788302606484426,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 3,
+   "included_found": 3,
+   "notes": 41
+  },
+  {
+   "id": "CD010680",
+   "title": "Ankle brachial index for the diagnosis of lower limb peripheral arterial disease",
+   "status": "run",
+   "query_sha256": "87b2929bc1aaceed9fb46f89d2187bebdb9d29f17e4a16a3e43371f7782152fa",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 23080,
+   "cutoff": "2012/12/11",
+   "records_to_cutoff": 22909,
+   "original": 8405,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8385,
+   "share": 0.9976204640095181,
+   "widening": 2.725639500297442,
+   "lost": [
+    "4466993",
+    "8383016",
+    "9286504",
+    "9617439",
+    "9641340",
+    "9865667",
+    "10327778",
+    "10672857",
+    "11112001",
+    "11243022",
+    "11260249",
+    "12204510",
+    "12724620",
+    "15332219",
+    "15907416",
+    "17588300",
+    "18285562",
+    "19435957",
+    "20096732",
+    "22534523"
+   ],
+   "sampled": [
+    "20096732",
+    "9641340",
+    "11243022",
+    "18285562",
+    "10327778",
+    "4466993",
+    "17588300",
+    "9617439",
+    "8383016",
+    "11112001",
+    "9286504",
+    "12724620",
+    "9865667",
+    "11260249",
+    "15332219",
+    "22534523",
+    "12204510",
+    "10672857",
+    "15907416",
+    "19435957"
+   ],
+   "blocked_by": [
+    {
+     "line": 24,
+     "text": "17 or 23",
+     "wanted": true,
+     "pmids": [
+      "9865667",
+      "10327778",
+      "11243022",
+      "12204510",
+      "15332219",
+      "17588300",
+      "18285562",
+      "19435957",
+      "22534523"
+     ]
+    },
+    {
+     "line": 45,
+     "text": "or/25-44",
+     "wanted": true,
+     "pmids": [
+      "4466993",
+      "8383016",
+      "9286504",
+      "9617439",
+      "9641340",
+      "10672857",
+      "11112001",
+      "11260249",
+      "12724620",
+      "15907416",
+      "20096732"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 0,
+   "included_found": 0,
+   "notes": 47
+  },
+  {
+   "id": "CD010705",
+   "title": "The diagnostic accuracy of the GenoType\u00ae MTBDRsl assay for the detection of resistance to second-line anti-tuberculosis drugs",
+   "status": "run",
+   "query_sha256": "a56add4ef1f33ba72e3a1b757cd80756dbc1ff1809d05249ad92127142759f86",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 616,
+   "cutoff": "2014/01/17",
+   "records_to_cutoff": 132,
+   "original": 114,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 114,
+   "share": 1.0,
+   "widening": 1.1578947368421053,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 18,
+   "included_found": 18,
+   "notes": 9
+  },
+  {
+   "id": "CD010864",
+   "title": "D-dimer test for excluding the diagnosis of pulmonary embolism",
+   "status": "run",
+   "query_sha256": "e596a185841ee97607b91fe486dc3077ca779a24524eda73b4578f102ad5ee42",
+   "mesh": {
+    "headings": {
+     "biological markers": "Biomarkers"
+    },
+    "classes": {}
+   },
+   "records": 3240,
+   "cutoff": "2013/10/08",
+   "records_to_cutoff": 3192,
+   "original": 2505,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2502,
+   "share": 0.9988023952095808,
+   "widening": 1.274251497005988,
+   "lost": [
+    "49650",
+    "5481516",
+    "8394069"
+   ],
+   "sampled": [
+    "8394069",
+    "49650",
+    "5481516"
+   ],
+   "blocked_by": [
+    {
+     "line": 7,
+     "text": "or/1-6",
+     "wanted": true,
+     "pmids": [
+      "8394069"
+     ]
+    },
+    {
+     "line": 45,
+     "text": "or/8-44",
+     "wanted": true,
+     "pmids": [
+      "49650",
+      "5481516"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 3,
+   "included_found": 3,
+   "notes": 57
+  },
+  {
+   "id": "CD011053",
+   "title": "Imaging for the exclusion of pulmonary embolism in pregnancy",
+   "status": "not translated",
+   "reason": "line 68: 'V?Q': wildcard cannot be expressed"
+  },
+  {
+   "id": "CD011126",
+   "title": "Three-dimensional saline infusion sonography compared to two-dimensional saline infusion sonography for the diagnosis of focal intracavitary lesions",
+   "status": "run",
+   "query_sha256": "c587bec8b08a1864d4e563f9f9e95da6dcafa2f377c09a47892b31f773dc9cfa",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 12847,
+   "cutoff": "2016/01/13",
+   "records_to_cutoff": 12733,
+   "original": 6000,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5999,
+   "share": 0.9998333333333334,
+   "widening": 2.1221666666666668,
+   "lost": [
+    "20707958"
+   ],
+   "sampled": [
+    "20707958"
+   ],
+   "blocked_by": [
+    {
+     "line": 121,
+     "text": "119 or 120",
+     "wanted": true,
+     "pmids": [
+      "20707958"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 184
+  },
+  {
+   "id": "CD011134",
+   "title": "Blood CEA levels for detecting recurrent colorectal cancer",
+   "status": "run",
+   "query_sha256": "25499ecaf9a097fc3f5ff72000d6803114aceaa7b68cd1a20b859cfe0345ccda",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 4550,
+   "cutoff": "2014/01/24",
+   "records_to_cutoff": 2570,
+   "original": 1938,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1938,
+   "share": 1.0,
+   "widening": 1.326109391124871,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 48,
+   "included_found": 48,
+   "notes": 72
+  },
+  {
+   "id": "CD011431",
+   "title": "Rapid diagnostic tests for diagnosing uncomplicated non-falciparum or Plasmodium vivax malaria in endemic countries",
+   "status": "run",
+   "query_sha256": "1d8d5435d46ca193716cb7aa47be56b17a03a61635fff2915ae142a658e08b36",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "reagent kits, diagnostic": [
+      "Reagent Strips"
+     ]
+    }
+   },
+   "records": 1418,
+   "cutoff": "2013/11/01",
+   "records_to_cutoff": 1393,
+   "original": 1182,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1182,
+   "share": 1.0,
+   "widening": 1.1785109983079527,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 26,
+   "included_found": 26,
+   "notes": 7
+  },
+  {
+   "id": "CD011515",
+   "title": "Diagnostic accuracy of different imaging modalities following computed tomography (CT) scanning for assessing the resectability with curative intent in pancreatic and periampullary cancer",
+   "status": "run",
+   "query_sha256": "ce13b592b4e4b05270c8bdfdd345ced4dfa20371052f2d6d537da0d2c91132dc",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9006,
+   "cutoff": "2015/09/30",
+   "records_to_cutoff": 8937,
+   "original": 7244,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 7243,
+   "share": 0.9998619547211486,
+   "widening": 1.2337106570955274,
+   "lost": [
+    "11347319"
+   ],
+   "sampled": [
+    "11347319"
+   ],
+   "blocked_by": [
+    {
+     "line": 30,
+     "text": "20 or 21 or 22 or 29",
+     "wanted": true,
+     "pmids": [
+      "11347319"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 1,
+   "included_found": 1,
+   "notes": 22
+  },
+  {
+   "id": "CD011686",
+   "title": "Triage tools for detecting cervical spine injury in pediatric trauma patients",
+   "status": "not translated",
+   "reason": "line 22: 'CT*': fewer than 4 letters before the wildcard"
+  },
+  {
+   "id": "CD011975",
+   "title": "First trimester serum tests for Down's syndrome screening",
+   "status": "run",
+   "query_sha256": "13c883fe49b6776722ecc3a714174cfad6d56ff60c8709a299f87a9b3dcda2c9",
+   "mesh": {
+    "headings": {
+     "animal": "Animals"
+    },
+    "classes": {}
+   },
+   "records": 22018,
+   "cutoff": "2011/08/31",
+   "records_to_cutoff": 11536,
+   "original": 8186,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8183,
+   "share": 0.9996335206450037,
+   "widening": 1.4092352797459076,
+   "lost": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "sampled": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "blocked_by": [
+    {
+     "line": 50,
+     "text": "or/1-41",
+     "wanted": true,
+     "pmids": [
+      "16650361"
+     ]
+    },
+    {
+     "line": 51,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "15937584",
+      "16100637",
+      "16650361"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 60,
+   "included_found": 60,
+   "notes": 65
+  },
+  {
+   "id": "CD011984",
+   "title": "Urine tests for Down's syndrome screening",
+   "status": "run",
+   "query_sha256": "13c883fe49b6776722ecc3a714174cfad6d56ff60c8709a299f87a9b3dcda2c9",
+   "mesh": {
+    "headings": {
+     "animal": "Animals"
+    },
+    "classes": {}
+   },
+   "records": 22018,
+   "cutoff": "2011/08/19",
+   "records_to_cutoff": 11523,
+   "original": 8180,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8177,
+   "share": 0.9996332518337409,
+   "widening": 1.408679706601467,
+   "lost": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "sampled": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "blocked_by": [
+    {
+     "line": 50,
+     "text": "or/1-41",
+     "wanted": true,
+     "pmids": [
+      "16650361"
+     ]
+    },
+    {
+     "line": 51,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "15937584",
+      "16100637",
+      "16650361"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 28,
+   "included_found": 28,
+   "notes": 65
+  },
+  {
+   "id": "CD012010",
+   "title": "Serum amylase and lipase and urinary trypsinogen and amylase for diagnosis of acute pancreatitis",
+   "status": "run",
+   "query_sha256": "c8509c184a647a16ea39e3aa72427bdeb7d770ab957b72f25bc36a5a584efea3",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9136,
+   "cutoff": "2017/02/26",
+   "records_to_cutoff": 9103,
+   "original": 6830,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 6829,
+   "share": 0.9998535871156662,
+   "widening": 1.332796486090776,
+   "lost": [
+    "2756275"
+   ],
+   "sampled": [
+    "2756275"
+   ],
+   "blocked_by": [
+    {
+     "line": 16,
+     "text": "9 or 10 or 11 or 12 or 13 or 14 or 15",
+     "wanted": true,
+     "pmids": [
+      "2756275"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 8,
+   "included_found": 8,
+   "notes": 21
+  },
+  {
+   "id": "CD012019",
+   "title": "Urinary biomarkers for the non-invasive diagnosis of endometriosis",
+   "status": "run",
+   "query_sha256": "acf5abdb953d0ab311fc7a1503de976ec4b3af5c804e0d3ea368719821d65d3b",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 20915,
+   "cutoff": "2015/09/03",
+   "records_to_cutoff": 11131,
+   "original": 10317,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 10315,
+   "share": 0.9998061451972473,
+   "widening": 1.0788989047203645,
+   "lost": [
+    "23847114",
+    "25908657"
+   ],
+   "sampled": [
+    "23847114",
+    "25908657"
+   ],
+   "blocked_by": [
+    {
+     "line": 104,
+     "text": "102 or 103",
+     "wanted": true,
+     "pmids": [
+      "23847114",
+      "25908657"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 1,
+   "included_found": 1,
+   "notes": 168
+  },
+  {
+   "id": "CD012233",
+   "title": "Transabdominal ultrasound and endoscopic ultrasound for diagnosis of gallbladder polyps",
+   "status": "run",
+   "query_sha256": "ed33e608332ae342c5f45d9de716ad8ba2532c58e0b2b112ed44ccb624978b59",
+   "mesh": {
+    "headings": {
+     "gallbladder neoplasm": "Gallbladder Neoplasms"
+    },
+    "classes": {}
+   },
+   "records": 500,
+   "cutoff": "2018/03/09",
+   "records_to_cutoff": 493,
+   "original": 472,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 472,
+   "share": 1.0,
+   "widening": 1.0444915254237288,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 20
+  },
+  {
+   "id": "CD012567",
+   "title": "Positron emission tomography (PET) and magnetic resonance imaging (MRI) for assessing tumour resectability in advanced epithelial ovarian/fallopian tube/primary peritoneal cancer",
+   "status": "run",
+   "query_sha256": "5a8a9cd2e3d13d14ec67eeefa5b48ea1245727611ea48f399c6b394460a0fdbc",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9575,
+   "cutoff": "2017/01/13",
+   "records_to_cutoff": 9487,
+   "original": 6735,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 6733,
+   "share": 0.9997030438010394,
+   "widening": 1.408611729769859,
+   "lost": [
+    "22669161",
+    "25124575"
+   ],
+   "sampled": [
+    "22669161",
+    "25124575"
+   ],
+   "blocked_by": [
+    {
+     "line": 21,
+     "text": "6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+     "wanted": true,
+     "pmids": [
+      "22669161",
+      "25124575"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 4,
+   "included_found": 4,
+   "notes": 26
+  },
+  {
+   "id": "CD012599",
+   "title": "First and second trimester serum tests with and without first trimester ultrasound tests for Down's syndrome screening",
+   "status": "run",
+   "query_sha256": "723de9e52d3fe24c5cee8ff7dba98b067955546d6c3cc25db2a0210321766b54",
+   "mesh": {
+    "headings": {
+     "animal": "Animals"
+    },
+    "classes": {}
+   },
+   "records": 11072,
+   "cutoff": "2011/07/29",
+   "records_to_cutoff": 11039,
+   "original": 8048,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 8045,
+   "share": 0.9996272365805169,
+   "widening": 1.371645129224652,
+   "lost": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "sampled": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "blocked_by": [
+    {
+     "line": 50,
+     "text": "or/1-41",
+     "wanted": true,
+     "pmids": [
+      "16650361"
+     ]
+    },
+    {
+     "line": 51,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "15937584",
+      "16100637",
+      "16650361"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 19,
+   "included_found": 19,
+   "notes": 66
+  },
+  {
+   "id": "CD012768",
+   "title": "Xpert\u00ae MTB/RIF assay for extrapulmonary tuberculosis and rifampicin resistance",
+   "status": "not translated",
+   "reason": "line 3: unexpected 'ab'"
+  }
+ ]
+}

@@ -12,7 +12,8 @@ two by trial. It is not yet reliable for every strategy.**
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
-- Faults and limits: [docs/known-faults.md](docs/known-faults.md)
+- Faults and limits: [docs/known-faults.md](docs/known-faults.md), and the latest
+  [review](docs/review-2026-11-29.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
 - Second translator test, on diagnostic-accuracy strategies (**fell short**: translated 24 of 32): [docs/dta-results.md](docs/dta-results.md), [protocol](docs/dta-protocol.md)
@@ -39,8 +40,11 @@ with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
 `/scoreboard` shows the saved measurements.
 
 A three-letter stem such as `boy*`, which PubMed cannot truncate, is searched as `boy`,
-`boys` and `boyes` when the strategy would otherwise be refused. It is marked
-"may lose records".
+`boys` and `boyes` when the strategy would otherwise be refused; inside a phrase such as
+`brain dea*`, the phrase is searched exactly. Both are marked "may lose records".
+
+Line numbers may be typed with a strategy, but must run 1, 2, 3 with nothing missing.
+Otherwise the strategy is refused, because lines refer to each other by number.
 
 ## Search X-ray
 

@@ -29,9 +29,9 @@ Treat a search as an instrument that has to pass tests before anyone relies on i
 | 4 Price | Show what each part adds to the screening pile and what only it finds | Built, PubMed |
 | 5 Repair | Propose changes, each with its measured gain and cost; the person decides | Not built (shown once by hand) |
 | 6 Translate | Write one strategy for every source without silently losing records | PubMed only |
-| 7 Look elsewhere | Search by independent routes (citations, meaning, registries) and show what each alone finds | Not built |
-| 8 Account | Give a receipt: every source, exact query, date, and what was not searched | Not built |
-| 9 Report studies | One card per study, including trials with no linked publication | Not built |
+| 7 Look elsewhere | Search by independent routes (citations, meaning, registries) and show what each alone finds | Registry and Europe PMC compared; citations and meaning not built |
+| 8 Account | Give a receipt: every source, exact query, date, and what was not searched | PubMed only |
+| 9 Report studies | One card per study, including trials with no linked publication | Trials grouped with linked papers; accuracy not measured |
 | 10 Stay current | Rerun and say what is new | Not built |
 
 ## Rules that keep it honest
@@ -59,7 +59,8 @@ aim is one tool that does all of it, openly, with its own error rates published.
 1. **Audit.** Run the X-ray on a random sample of published strategies, protocol fixed
    in advance: how often are there broken lines, unrecognised terms, or included studies
    the strategy cannot retrieve?
-2. **Translator accuracy.** Score on the held-out CLEF Testing topics, once.
+2. **Translator accuracy.** Score on unseen strategies, once. Done twice; fell short both
+   times.
 3. **Randomised comparison.** Reviewers improve a strategy with or without the tool.
    Outcomes: recall on studies hidden from both groups, records to screen, time.
 

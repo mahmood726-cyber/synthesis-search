@@ -51,5 +51,9 @@ No included study was lost by any change. Largest effects:
 that a translation should not lose records, so it would have to be marked "may lose
 records". PubMed reported some quoted phrases as not found in these runs; such a phrase
 returns nothing, and how often that would drop records on other strategies is not known.
-The changes were not tried in combination. Nothing is adopted yet: the silent faults in
-the [review](review-2026-11-29.md) come first.
+The changes were not tried in combination. Nothing was adopted in this experiment.
+
+**Adopted later the same day** (`26745ab`), after the silent faults in the
+[review](review-2026-11-29.md) were fixed: `short` only. Measured again on the seen
+strategies (`reports/fidelity-*-narrow-phrases.json`): CD009694 376.6 to 1.89, CD012551
+14.8 to 1.13, one record newly lost (CD008803), no included study lost.
