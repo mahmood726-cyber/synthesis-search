@@ -87,6 +87,9 @@ def _pmids(values):
     return out
 
 
+SPARE = 10  # requests kept back from line counting
+
+
 def _recall(found, total):
     interval = stats.exact_interval(found, total)
     return {"recall": found / total if total else None,
@@ -191,11 +194,15 @@ def xray(raw_lines, seeds, client=None, detail=False, title="Search strategy",
         if line_counts:
             for line in lines:
                 entry = {"line": line.number, "records": None, "note": ""}
-                try:
-                    entry["records"] = client.search(
-                        pubmed.Compiler(lines, **mesh).query(line=line.number))[0]
-                except pubmed.Untranslatable as error:
-                    entry["note"] = str(error)
+                if client.budget - client.used <= SPARE:
+                    # Keep enough requests to finish the rest of the page.
+                    entry["note"] = "not counted: the request limit is nearly reached"
+                else:
+                    try:
+                        entry["records"] = client.search(
+                            pubmed.Compiler(lines, **mesh).query(line=line.number))[0]
+                    except pubmed.Untranslatable as error:
+                        entry["note"] = str(error)
                 report["receipt"]["line_counts"].append(entry)
     except eutils.BudgetExhausted as error:
         report["status"], report["incomplete_reason"] = "partial", str(error)

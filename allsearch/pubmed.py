@@ -18,6 +18,7 @@ ALL = object()   # "cannot express; treat as everything" (wanted side)
 NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
 MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
+MAX_QUERY = 1_000_000  # characters
 UNREADABLE = re.compile(r"[:=!@^|~\\<>;%\u2217]")  # not understood in a word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
@@ -70,7 +71,12 @@ def clean(text):
 
 
 def _join(op, parts):
-    return parts[0] if len(parts) == 1 else "(" + f" {op} ".join(parts) + ")"
+    if len(parts) == 1:
+        return parts[0]
+    # Lines that repeat earlier lines can double the query at every step.
+    if sum(map(len, parts)) > MAX_QUERY:
+        raise Untranslatable("the query would be too long: lines repeat one another")
+    return "(" + f" {op} ".join(parts) + ")"
 
 
 class Compiler:
@@ -117,7 +123,10 @@ class Compiler:
                 return NONE
             if keep is NONE:
                 return NONE
-            return f"({'all[sb]' if keep is ALL else keep} NOT {drop})"
+            kept = "all[sb]" if keep is ALL else keep
+            if len(kept) + len(drop) > MAX_QUERY:
+                raise Untranslatable("the query would be too long: lines repeat one another")
+            return f"({kept} NOT {drop})"
         if isinstance(node, ovid.Term):
             return self.term(node, wanted, line)
         if isinstance(node, ovid.Heading):

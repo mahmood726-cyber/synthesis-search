@@ -57,8 +57,10 @@ def link(pubmed, query, trials, named_limit=NAMED_LIMIT):
         found = [{"pmid": p, "evidence": sorted(e), "retrieved": p in inside}
                  for p, e in links[trial["nct"]].items()]
         found.sort(key=lambda f: (not f["retrieved"], -len(f["evidence"]), -int(f["pmid"])))
+        results = [f for f in found if EVIDENCE["RESULT"] in f["evidence"]]
+        missed = bool(results) and not any(f["retrieved"] for f in results)
         name = ("no_paper" if not found else
-                "retrieved" if found[0]["retrieved"] else "not_retrieved")
+                "not_retrieved" if missed or not found[0]["retrieved"] else "retrieved")
         groups[name].append(dict(trial, papers=found))
     return {"groups": groups, "papers": papers, "other_trials": others,
             "named_total": named_total, "named_read": len(named_ids)}

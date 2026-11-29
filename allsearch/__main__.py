@@ -144,6 +144,8 @@ def main(argv=None):
             print(query)
             for note in notes:
                 print(f"line {note.line}: {note.effect}: {note.text}", file=sys.stderr)
+            for f in lint.lint(lines):
+                print(f"line {f['line']}: {f['level']}: {f['message']}", file=sys.stderr)
             return 0
         held = read_pmids(args.holdout) if args.holdout else []
         if args.hold_back is not None:

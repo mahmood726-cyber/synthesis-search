@@ -7,9 +7,11 @@ from . import eutils, registry, report, studies
 PAPERS_SHOWN = 6
 GROUPS = (
     ("not_retrieved", "Linked paper your PubMed search did not retrieve", "bad", True,
-     "Worth a look. The paper may fall outside your filters, or your search may miss it."),
+     "Worth a look: your search retrieved no linked paper, or missed every paper the "
+     "registry names as the trial's results. A paper may fall outside your filters."),
     ("retrieved", "Linked paper your PubMed search retrieved", "good", False,
-     "Registry entry and paper belong to the same trial."),
+     "The links come from identifiers the sources record; their accuracy has not been "
+     "measured."),
     ("no_paper", "No linked paper found", "warn", False,
      "This does not mean unpublished: neither source records a link."),
 )

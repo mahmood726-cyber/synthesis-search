@@ -322,8 +322,23 @@ def _unpaired(text):
     return depth != 0
 
 
+MAX_LINE = 10_000  # characters; the longest saved strategy line has about 2,000
+MAX_DEPTH = 60  # brackets inside brackets
+
+
+def _depth(text):
+    depth = deepest = 0
+    for char in text:
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        deepest = max(deepest, depth)
+    return deepest
+
+
 def parse_line(text, number):
     line = Line(number, text)
+    if len(text) > MAX_LINE or _depth(text) > MAX_DEPTH:
+        line.error = "the line is too long or its brackets are nested too deeply"
+        return line
     stripped = " ".join(normalise(text).split()).rstrip(";").strip()
     if MP_NOTE.search(stripped):
         stripped = MP_NOTE.sub("", stripped).strip()

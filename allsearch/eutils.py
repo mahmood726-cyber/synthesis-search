@@ -144,10 +144,9 @@ class PubMed:
         wanted = name.strip().lower()
         body = self._call("esearch.fcgi", {"db": "mesh", "term": f'"{wanted}"[MeSH Terms]',
                                            "retmax": 20, "retmode": "json"})
-        try:
-            ids = list(json.loads(body.decode("utf-8"), strict=False)["esearchresult"]["idlist"])
-        except (ValueError, KeyError, TypeError) as error:
-            raise PubMedError("PubMed MeSH reply was not readable") from error
+        ids, complete = self._mesh_ids(body)
+        if not complete:
+            return None  # too many to know that only one lists this name
         matches = [r["terms"][0] for r in self._mesh_records(ids)
                    if wanted in (t.lower() for t in r["terms"])]
         return matches[0] if len(matches) == 1 else None
@@ -163,10 +162,9 @@ class PubMed:
         body = self._call("esearch.fcgi", {
             "db": "mesh", "retmax": 500, "retmode": "json",
             "term": " OR ".join(f'"{n}"[MeSH Terms]' for n in wanted)})
-        try:
-            ids = list(json.loads(body.decode("utf-8"), strict=False)["esearchresult"]["idlist"])
-        except (ValueError, KeyError, TypeError) as error:
-            raise PubMedError("PubMed MeSH reply was not readable") from error
+        ids, complete = self._mesh_ids(body)
+        if not complete:
+            raise PubMedError("too many MeSH records to list: narrower drug classes unknown")
         records = self._mesh_records(ids)
         out = {}
         for name in wanted:
@@ -182,6 +180,16 @@ class PubMed:
             if below:
                 out[name] = sorted(below)
         return out
+
+    @staticmethod
+    def _mesh_ids(body):
+        """(identifiers, whether that is all of them) from a MeSH search reply."""
+        try:
+            result = json.loads(body.decode("utf-8"), strict=False)["esearchresult"]
+            ids = list(result["idlist"])
+            return ids, int(result.get("count", len(ids))) <= len(ids)
+        except (ValueError, KeyError, TypeError) as error:
+            raise PubMedError("PubMed MeSH reply was not readable") from error
 
     def _mesh_records(self, ids):
         """The headings (not other kinds of MeSH record) among these ids."""

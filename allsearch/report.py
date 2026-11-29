@@ -65,6 +65,20 @@ def _test_section(r):
     return "".join(out)
 
 
+def _line_counts(r):
+    counts = (r.get("receipt") or {}).get("line_counts")
+    if not counts:
+        return ""
+    rows = "".join(
+        f"<tr><td>{c['line']}</td><td><code>{_short(r['strategy'][c['line'] - 1], 140)}</code>"
+        f"</td><td class='n'>{'-' if c['records'] is None else format(c['records'], ',')}</td>"
+        f"<td>{escape(c['note'])}</td></tr>" for c in counts)
+    return ("<h2>Records for each line</h2><div class='card scroll'><table><tr><th>Line</th>"
+            "<th>Strategy line</th><th class='n'>PubMed records</th><th></th></tr>"
+            f"{rows}</table><p class='mut'>PubMed's counts today. Ovid's will differ: PubMed "
+            "is searched differently and has newer records.</p></div>")
+
+
 def render(r):
     known = r["known"]
     recall = known["recall"]
@@ -117,6 +131,7 @@ def render(r):
                              for old, new in r.get("repaired_headings", {}).items())
                    + "</div>")
 
+    out.append(_line_counts(r))
     out.append("<h2>Why studies were missed</h2>")
     if recall is None:
         out.append("<p class='card'>No known study in PubMed was given, so misses could not be "
@@ -189,19 +204,13 @@ def render(r):
         saved = (f"{len(receipt['result_ids']):,} PMIDs in this receipt"
                  if receipt["result_ids"] is not None
                  else "result list not saved (more than 10,000 records)")
-        rows = "".join(
-            f"<tr><td>{c['line']}</td><td class='n'>"
-            f"{'-' if c['records'] is None else format(c['records'], ',')}</td>"
-            f"<td>{escape(c['note'])}</td></tr>" for c in receipt["line_counts"])
-        table = ("<div class='scroll'><table><tr><th>Line</th><th class='n'>Records</th><th></th>"
-                 f"</tr>{rows}</table></div>") if rows else ""
         out.append(
             "<details class='card'><summary>Receipt</summary>"
             f"<p>PubMed build <code>{escape(database['build'] or 'not recorded')}</code>, last "
             f"updated {escape(database['last_update'] or 'not recorded')}</p><p>{saved}</p>"
             f"<p>Strategy <code>{escape(receipt['strategy_sha256'][:16])}</code> · query "
             f"<code>{escape(receipt['query_sha256'][:16])}</code> · results <code>"
-            f"{escape((receipt['result_sha256'] or 'not recorded')[:16])}</code></p>{table}"
+            f"{escape((receipt['result_sha256'] or 'not recorded')[:16])}</code></p>"
             "</details>")
     out.append(f"<p class='mut'>{r['requests']} requests to PubMed. Source: National Library of "
                "Medicine. Results change as PubMed is updated.</p></main></body></html>")

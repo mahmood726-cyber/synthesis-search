@@ -43,6 +43,7 @@ legend{font-weight:700;padding:0 6px}
 .row{display:grid;grid-template-columns:minmax(150px,2fr) 3fr minmax(90px,auto);gap:10px;
 align-items:center;margin:10px 0}.track{background:var(--line);border-radius:6px;height:18px}
 .fill{background:var(--accent);height:18px;border-radius:6px}.n{text-align:right}
+label.check{font-weight:400}label.check input{width:auto;margin-right:6px}
 """
 
 
@@ -54,7 +55,21 @@ def examples():
         return {}
 
 
-def page(body, strategy="", known="", terms=None, words="", form=True):
+GUIDE = (
+    "<details class='card'><summary>New here? What to paste and what you get</summary><ul>"
+    "<li>Paste an <b>Ovid MEDLINE search strategy</b>: the numbered list of search lines "
+    "printed in a systematic review's appendix. A question in plain English will not work."
+    "</li><li><b>Check the translation</b> shows, line by line, what would be sent to PubMed, "
+    "and why any line is refused. Nothing leaves your computer.</li>"
+    "<li><b>Known studies</b> are papers you already know belong in the review, given by "
+    "their PubMed ID (the number after PMID on a PubMed page). The report says which the "
+    "search misses and which line excludes them.</li>"
+    "<li><b>Run the search</b>, then download the records for your screening tool.</li>"
+    "<li>PubMed does not search quite like Ovid. Read the notes beside each line. This is "
+    "an early test version: it does not replace a trained searcher.</li></ul></details>")
+
+
+def page(body, strategy="", known="", terms=None, words="", form=True, counts=False):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -71,13 +86,16 @@ def page(body, strategy="", known="", terms=None, words="", form=True):
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
                f"value='{escape(words)}'></fieldset>")
-    search = (f"{chooser}<form method='post' action='/translate'>"
+    search = (f"{GUIDE}{chooser}<form method='post' action='/translate'>"
             "<label for='s'>Search strategy, one line per row</label>"
             f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
             f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
             "<label for='k'>Studies you know are relevant (PubMed IDs, one per row; optional)"
             f"</label><textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea>"
             f"{trials}"
+            "<label class='check'><input type='checkbox' name='counts' value='1'"
+            f"{' checked' if counts else ''}>Count the records for every line, to compare "
+            "with Ovid (one more request per line; slower)</label>"
             "<button class='second' formaction='/translate'>Check the translation</button>"
             "<button formaction='/run'>Run the search</button>"
             "<p class='mut'>Checking happens on this computer. Running sends the strategy to "
@@ -216,8 +234,8 @@ def download_card(typed, records):
 
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
-             typed=None):
-    result = xray.xray(raw, known, client, title="Your search")
+             typed=None, line_counts=False):
+    result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
     listed = records_view(client, result)
     limit = xray.date_limit(ovid.parse(raw))
     if words.strip():
@@ -318,8 +336,10 @@ class Handler(BaseHTTPRequestHandler):
 
         words = form.get("europepmc", [""])[0][:registry.MAX_FIELD]
 
+        counts = form.get("counts", [""])[0] == "1"
+
         def shown(body, status=200):
-            self._send(page(body, strategy, known, terms, words), status)
+            self._send(page(body, strategy, known, terms, words, counts=counts), status)
 
         try:
             raw = inputs.strategy_lines(strategy)
@@ -341,7 +361,8 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 return self._send(run_view(raw, studies, self.server.client(), terms,
                                            self.server.registry(), words,
-                                           self.server.europepmc(), typed=strategy))
+                                           self.server.europepmc(), typed=strategy,
+                                           line_counts=counts))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:

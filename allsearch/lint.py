@@ -41,6 +41,11 @@ def lint(raw_lines):
             continue
         for note in line.notes:
             add(line.number, "warning", note)
+        node = line.node
+        if isinstance(node, ovid.Term) and not node.fields and len(node.text.split()) >= 6 \
+                and '"' not in line.text:
+            add(line.number, "warning", "searched as separate words in all fields: is this a "
+                                        "search line, or a question or sentence?")
         for node in ovid._walk(line.node):
             if isinstance(node, ovid.Bool):
                 for part, times in Counter(node.parts).items():
