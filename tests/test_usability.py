@@ -1,10 +1,11 @@
 """Line counts on the page, trial grouping, guidance, and bounds on hostile input."""
 import json
+import re
 import time
 
 import pytest
 
-from allsearch import eutils, lint, ovid, pubmed, studies, web, xray
+from allsearch import eutils, lint, ovid, pubmed, report, studies, web, xray
 from test_ui import call, server  # noqa: F401  (pytest fixture)
 from test_xray import STRATEGY, client
 
@@ -88,3 +89,27 @@ def test_an_incomplete_mesh_list_is_not_trusted():
     assert mesh(50).mesh_heading("x") is None
     with pytest.raises(eutils.PubMedError, match="too many"):
         mesh(900).narrower_drug_classes(["x"])
+
+def test_the_results_page_leads_back_to_the_same_search(server):  # noqa: F811
+    form = {"strategy": chr(10).join(STRATEGY), "known": chr(10).join(["1", "2"]), "counts": "1",
+            "condition": "", "europepmc": ""}
+    _, results = call(server, "/run", form)
+    assert "Change this search" in results
+    back = results.split("action='/translate'")[1].split("</form>")[0]
+    kept = {name: value.lstrip() for name, value in
+            re.findall(r"<textarea name='([a-z]+)' hidden>(.*?)</textarea>", back, re.S)}
+    assert kept["strategy"].split() == " ".join(STRATEGY).split()
+    assert kept["known"].split() == ["1", "2"] and kept["counts"] == "1"
+    _, again = call(server, "/translate", kept)
+    assert "value='1' checked" in again and STRATEGY[0] in again
+
+
+def test_an_untested_search_says_so_and_counts_read_properly():
+    untested = report.render(xray.xray(STRATEGY, [], client()))
+    assert "has not been tested" in untested and "held back" not in untested
+    assert "0 errors, 0 warnings" in untested
+
+
+def test_one_of_something_is_singular():
+    assert report._many(1, "warning") == "1 warning"
+    assert report._many(0, "warning") == "0 warnings"

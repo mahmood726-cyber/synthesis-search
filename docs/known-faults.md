@@ -23,11 +23,18 @@ Each raised no error and changed results.
 | `remove duplicates from` searched as words: all original records lost | CD009044 |
 | Numbered strategies searched as words, or combined by shifted line numbers | [review](review-2026-11-29.md) |
 | Other misreadings: wildcards sent as text, damaged field labels, adjacency dropping fields, exclusions grown by PubMed | [review](review-2026-11-29.md) |
+| Copying damage: invisible characters, bullets, long dashes, page numbers, wrapped lines, footers | [testing](testing.md) |
 
 Each round of looking has found more: the second unseen test found one, and a review
 found several. There are probably others.
 
 ## Open
+
+- Refused although Ovid accepts it: any strategy with one unreadable line, even an unused
+  one; headings containing "and" or "or" without quotation marks; wildcards such as
+  `wom#n`.
+- `labo?r` is searched as `labo*`, and a phrase such as `heart failure.mp.` as separate
+  words: both wider than Ovid.
 
 - Some translations are still far too broad: about 105 times the original (CD012347)
   and 11 times (CD010173, CD012120). Nothing limits breadth.

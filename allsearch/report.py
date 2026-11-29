@@ -46,6 +46,10 @@ def _range(interval):
 def _test_section(r):
     held = r.get("held_out")
     out = ["<h2>How much these numbers can bear</h2><div class='card'>"]
+    if not held and r["known"]["recall"] is None:
+        return out[0] + ("<p>No known studies were given, so this search has not been tested. "
+                         "The record count alone does not show whether it finds what it "
+                         "should.</p></div>")
     if held:
         out.append(f"<p><b>Held-back studies: {held['found']} of {held['in_pubmed']} found.</b> "
                    f"{_range(held['interval'])}.</p>")
@@ -63,6 +67,10 @@ def _test_section(r):
                f"{stats.needed_without_a_miss()} independent known studies must all be found. "
                "Intervals assume independent studies and are optimistic.</p></div>")
     return "".join(out)
+
+
+def _many(count, word):
+    return f"{count} {word}{'' if count == 1 else 's'}"
 
 
 def _line_counts(r):
@@ -102,8 +110,9 @@ def render(r):
         f"<span class='mut'>{_range(known.get('interval'))}</span></div>"
         "<div class='tile'><span class='mut'>Known studies missed</span><b>"
         f"{'not tested' if recall is None else known['in_pubmed'] - len(known['found'])}</b></div>"
-        f"<div class='tile'><span class='mut'>Strategy faults</span><b>{errors} errors, "
-        f"{len(r['lint']) - errors} warnings</b></div></div>")
+        f"<div class='tile'><span class='mut'>Strategy faults</span><b>"
+        f"{_many(errors, 'error')}, {_many(len(r['lint']) - errors, 'warning')}"
+        "</b></div></div>")
     out.append("<p class='mut'>Finding every known study does not show the search is complete: "
                "studies nobody knows about, and studies outside PubMed, are not counted.</p>")
     left_out = lint.unused(r["lint"])

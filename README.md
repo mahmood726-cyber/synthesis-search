@@ -48,7 +48,10 @@ A three-letter stem such as `boy*`, which PubMed cannot truncate, is searched as
 `brain dea*`, the phrase is searched exactly. Both are marked "may lose records".
 
 Line numbers may be typed with a strategy, but must run 1, 2, 3 with nothing missing.
-Otherwise the strategy is refused, because lines refer to each other by number.
+Every line must be readable and the last line must join earlier ones. Otherwise the
+strategy is refused, because lines refer to each other by number and a split or added line
+would combine the wrong ones. Tick "count the records for every line" to compare with
+Ovid's line counts. See [testing](docs/testing.md).
 
 ## Search X-ray
 

@@ -233,6 +233,16 @@ def download_card(typed, records):
             "</form>")
 
 
+def edit_form(typed, known, terms, words, counts):
+    """A way back to the search form with everything still in it."""
+    kept = [("strategy", typed), ("known", "\n".join(known)), ("europepmc", words)]
+    kept += list((terms or {}).items()) + [("counts", "1" if counts else "")]
+    fields = "".join(f"<textarea name='{escape(name)}' hidden>\n{escape(value)}</textarea>"
+                     for name, value in kept if value)
+    return (f"<form method='post' action='/translate'>{fields}<p><button>Change this search"
+            "</button> <a href='/'>Start a new search</a></p></form>")
+
+
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
              typed=None, line_counts=False):
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
@@ -244,9 +254,9 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         listed = studies_view.section(client, result["query"], terms, registry_client, limit) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
-    back = "<p><a href='/'>Start a new search</a></p>"
-    listed = download_card("\n".join(raw) if typed is None else typed,
-                           result["records"]) + listed
+    typed = "\n".join(raw) if typed is None else typed
+    back = edit_form(typed, known, terms, words, line_counts)
+    listed = download_card(typed, result["records"]) + listed
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",
                      f"{listed}<h2>How much these numbers can bear</h2>", 1))
@@ -332,9 +342,9 @@ class Handler(BaseHTTPRequestHandler):
         form = parse_qs(self.rfile.read(int(length)).decode("utf-8", "replace"))
         strategy = form.get("strategy", [""])[0]
         known = form.get("known", [""])[0]
-        terms = {name: form.get(name, [""])[0] for name, _ in REGISTRY_FIELDS}
+        terms = {name: form.get(name, [""])[0].strip("\r\n") for name, _ in REGISTRY_FIELDS}
 
-        words = form.get("europepmc", [""])[0][:registry.MAX_FIELD]
+        words = form.get("europepmc", [""])[0].strip("\r\n")[:registry.MAX_FIELD]
 
         counts = form.get("counts", [""])[0] == "1"
 
