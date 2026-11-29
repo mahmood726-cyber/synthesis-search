@@ -37,7 +37,11 @@ carries the trial number. Link accuracy has not been measured.
 
 Europe PMC takes its own words too. The page compares the first 100 records it returns
 with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
-`/scoreboard` shows the saved measurements.
+`/scoreboard` shows the saved measurements, beginning with the two unseen tests.
+
+A finished run can save every PubMed record in PubMed's own `.nbib` format, which
+screening tools commonly accept (import into particular tools has not been tested), or as
+a list of PubMed IDs. All records are saved, or none; one search can give at most 10,000.
 
 A three-letter stem such as `boy*`, which PubMed cannot truncate, is searched as `boy`,
 `boys` and `boyes` when the strategy would otherwise be refused; inside a phrase such as
@@ -59,6 +63,7 @@ python -m allsearch xray --strategy my-search.txt --seeds known-pmids.txt --deta
 python -m allsearch xray --topic CD010526 --detail
 python -m allsearch xray --strategy my-search.txt --seeds known-pmids.txt --hold-back 0.3
 python -m allsearch diff first-run.json second-run.json
+python -m allsearch export --strategy my-search.txt --out records.nbib
 ```
 
 **Hold some known studies back.** Use `--holdout test-pmids.txt` or `--hold-back 0.3`.

@@ -1,23 +1,24 @@
 {
- "run_at": "2026-11-28 14:00 UTC",
+ "run_at": "2026-11-29 13:04 UTC",
  "complete": true,
  "not_finished": 0,
  "stopped": "",
+ "code_commit": "1702001",
  "totals": {
   "topics": 35,
   "included": 787,
   "arms": {
    "translation": {
-    "searched": 31,
-    "found": 752,
-    "share": 0.9555273189326556,
+    "searched": 32,
+    "found": 762,
+    "share": 0.9682337992376112,
     "interval": [
-     0.9386893377395917,
-     0.9688307710289237
+     0.9534623912619982,
+     0.9793392350274888
     ],
     "median_topic_share": 1.0,
-    "topics_complete": 30,
-    "median_records": 2120
+    "topics_complete": 31,
+    "median_records": 1884.0
    },
    "pubmed_title": {
     "searched": 35,
@@ -76,14 +77,6 @@
     "best_other": 8,
     "included": 19,
     "why": "line 18: range 11-77 refers to lines that are not earlier lines"
-   },
-   {
-    "id": "CD010558",
-    "title": "Psychological therapies for treatment\u2010resistant depression in adults",
-    "ours": 0,
-    "best_other": 4,
-    "included": 10,
-    "why": "line 12: field label not understood: 'double-blind*.ti,ab,kf,hw.'"
    }
   ]
  },
@@ -236,14 +229,14 @@
    "id": "CD005253",
    "title": "Iodine supplementation for the prevention of mortality and adverse neurodevelopmental outcomes in preterm infants",
    "status": "run",
-   "key": "133fd2eb2e316e4af1b6a9405e49fc935f74ac9b3a62d50fcdfa53f0e2facb25",
+   "key": "5c8b6abe825acbdc119afc1bfca2ade971ed18a9d3bad5640e0620fc751691eb",
    "words": "iodine AND supplementation AND prevention AND mortality AND adverse AND neurodevelopmental AND outcomes AND preterm AND infants",
    "included": 3,
    "original_records": 2014,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 2152,
+     "records": 2140,
      "found": [
       "10952698",
       "24576827",
@@ -899,14 +892,14 @@
    "id": "CD012347",
    "title": "Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease",
    "status": "run",
-   "key": "76b3cff1302405d73a0b185544074e8a547294de88e38ffdbf3ff989539bbecf",
+   "key": "80169d3e158eb21e4b60c0a5eb36738435ecfde26ad085a750d64927d1f00865",
    "words": "psychological AND therapies AND treatment AND depression AND chronic AND obstructive AND pulmonary AND disease",
    "included": 11,
    "original_records": 1098,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 117494,
+     "records": 117400,
      "found": [
       "12917854",
       "16790039",
@@ -934,7 +927,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 49952,
+     "records": 49974,
      "found": [
       "11352373",
       "12917854",
@@ -1470,16 +1463,26 @@
    "id": "CD010558",
    "title": "Psychological therapies for treatment\u2010resistant depression in adults",
    "status": "run",
-   "key": "f74c7f8b671544ad9bb1a62e76bbdeff9bc3ba06734a72e68f06caf67f726427",
+   "key": "4eac8dd301d1eecc34335fada58797d16c7d3f07a6577df0f6fa3d217ccde4d6",
    "words": "psychological AND therapies AND treatment AND resistant AND depression AND adults",
    "included": 10,
    "original_records": 2815,
    "arms": {
     "translation": {
-     "status": "refused",
-     "reason": "line 12: field label not understood: 'double-blind*.ti,ab,kf,hw.'",
-     "found": [],
-     "records": null
+     "status": "run",
+     "records": 12122,
+     "found": [
+      "18277222",
+      "19232571",
+      "22101205",
+      "23219570",
+      "23851972",
+      "24262818",
+      "24824481",
+      "25335963",
+      "25527998",
+      "26799332"
+     ]
     },
     "pubmed_title": {
      "status": "run",
@@ -1491,7 +1494,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 52958,
+     "records": 52979,
      "found": [
       "18277222",
       "19232571",
@@ -2013,7 +2016,7 @@
    "id": "CD012342",
    "title": "Comparison of a therapeutic\u2010only versus prophylactic platelet transfusion policy for people with congenital or acquired bone marrow failure disorders",
    "status": "run",
-   "key": "cb5e822fdac09720a332d3d49c9aa9c94c18132543cb29278206ccd4f87e0a52",
+   "key": "6ce1e76c7de1e02eaf63eb33bd9f40688f05a0048ff0e04fb8847c81ec1971cb",
    "words": "comparison AND therapeutic AND only AND prophylactic AND platelet AND transfusion AND policy AND people AND congenital AND acquired AND bone AND marrow AND failure AND disorders",
    "included": 0,
    "original_records": 2353,
@@ -2075,14 +2078,14 @@
    "id": "CD012551",
    "title": "Non\u2010pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
    "status": "run",
-   "key": "c8b4647171f9fc4147b5c61c8e9a8488232038011b09f8e2053061f2d892529c",
+   "key": "9072c25e079224716f908929588ea2d44b2b3b2bd82aae14ea74c9fecaa7374c",
    "words": "non AND pharmacological AND interventions AND treating AND chronic AND prostatitis AND pelvic AND pain AND syndrome",
    "included": 29,
    "original_records": 591,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 9020,
+     "records": 678,
      "found": [
       "8456052",
       "8996381",
@@ -2122,7 +2125,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 720,
+     "records": 722,
      "found": [],
      "holds": 29
     }

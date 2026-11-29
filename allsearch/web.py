@@ -230,7 +230,8 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     back = "<p><a href='/'>Start a new search</a></p>"
-    back += download_card("\n".join(raw) if typed is None else typed, result["records"])
+    listed = download_card("\n".join(raw) if typed is None else typed,
+                           result["records"]) + listed
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",
                      f"{listed}<h2>How much these numbers can bear</h2>", 1))

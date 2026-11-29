@@ -114,6 +114,12 @@ def test_the_command_line_will_not_overwrite_a_file(tmp_path, monkeypatch, capsy
     assert cli.main(args) == 2 and out.read_text(encoding="utf-8") == "keep me"
 
 
+def test_the_results_page_offers_the_download(server):
+    status, html = call(server, "/run", {"strategy": "asthma.ti.", "known": ""})
+    assert status == 200 and "action='/export'" in html
+    assert html.index("Records to screen") < html.index("action='/export'")
+
+
 # ---- the scoreboard page -------------------------------------------------
 
 def test_the_page_pass_mark_is_the_agreed_one():
@@ -127,6 +133,12 @@ def test_the_scoreboard_page_shows_both_failed_tests_and_the_reference():
     assert "10 of 18" in html and "24 of 32" in html
     assert "had been seen before the run" in html and "gave no refusal" in html
     assert "found all, by construction" in html
+
+
+@pytest.mark.parametrize("share,shown", [
+    (1, "100%"), (0.99983, "99.98%"), (0.999999, "99.99%"), (0.1372, "13.72%"), (0, "0.00%")])
+def test_a_share_short_of_everything_never_reads_as_all(share, shown):
+    assert scoreboard_view.percent(share) == shown
 
 
 def test_a_missing_test_result_is_said_not_hidden(tmp_path):

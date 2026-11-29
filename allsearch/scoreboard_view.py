@@ -1,5 +1,6 @@
 """The saved scoreboard (scripts/scoreboard.py) as a page section."""
 import json
+import math
 import statistics
 from html import escape
 
@@ -15,6 +16,11 @@ UNSEEN = (
      "Found afterwards: 2 of its 18 strategies had been seen before the run. The verdict "
      "is the same without them."),
     ("fidelity-dta.json", "29 November 2026, diagnostic-accuracy reviews", ""))
+
+
+def percent(share):
+    """Rounded down, so that a share short of everything never reads as 100%."""
+    return "100%" if share >= 1 else f"{math.floor(share * 10_000) / 100:.2f}%"
 
 
 def _cell(text, met):
@@ -39,8 +45,8 @@ def unseen(folder):
             continue
         verdict = "Passed" if all(met) else "Fell short"
         rows.append(f"<tr><td>{escape(label)}</td>" + _cell(f"{done} of {total}", met[2])
-                    + _cell(f"{floor} of {done}", met[1]) + _cell(f"{median:.1%}", met[0])
-                    + f"<td class='n'>{lowest:.1%}</td><td><b>{verdict}</b></td></tr>")
+                    + _cell(f"{floor} of {done}", met[1]) + _cell(percent(median), met[0])
+                    + f"<td class='n'>{percent(lowest)}</td><td><b>{verdict}</b></td></tr>")
         if note:
             notes.append(f"{label}: {note}")
         if lowest == 0:
