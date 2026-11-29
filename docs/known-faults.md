@@ -1,12 +1,13 @@
 # Faults and limits
 
-Kept so that nothing found is forgotten. State on 2026-11-28.
+Kept so that nothing found is forgotten. State on 2026-11-29.
 
 ## Measured
 
 | What | Result | Where |
 |---|---|---|
 | Unseen test of the translator (scored once) | Fell short: 10 of 18 topics translated; 8 of 10 at 0.90 or above | [heldout-results.md](heldout-results.md) |
+| Second unseen test, diagnostic-accuracy strategies (scored once) | Fell short: 24 of 32 topics translated; 23 of 24 at 0.90 or above | [dta-results.md](dta-results.md) |
 | Included studies found, 35 development topics | 752 of 787; the original searches found all | [scoreboard.md](scoreboard.md) |
 
 ## Silent faults found and fixed
@@ -20,10 +21,16 @@ Each raised no error and changed results.
 | `:` truncation and `.xs.` searched as words | CD006468 |
 | Authors' notes in square brackets searched as words: 196 included studies lost | CD012069 |
 
-Four found in one day suggests there are others. A new unseen test is needed.
+Four found in one day suggested there were others. The second unseen test found one.
 
 ## Open
 
+- **Silent:** the Ovid command `remove duplicates from` is searched as words and the search
+  returns nothing useful (CD009044).
+- A short stem inside a phrase (`brain dea*`) is dropped, which can widen a search
+  hundreds of times; it is noted, but nothing limits it (CD009694).
+- In the second test, 8 of 32 strategies were refused: subheadings `du`, `ra`, `ri`, `us`;
+  fields `.rn`, `.tw,ot.`, `.ti,ab,hw.`, `.ti. ab .`; the stem `CT*`.
 - Four development strategies are refused (see the scoreboard).
 - Three-letter stems are searched as three forms only and may lose records.
 - Study links between PubMed and ClinicalTrials.gov: accuracy not measured.

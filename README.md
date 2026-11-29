@@ -15,7 +15,7 @@ two by trial. It is not yet reliable for every strategy.**
 - Faults and limits: [docs/known-faults.md](docs/known-faults.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
-- Second translator test, on diagnostic-accuracy strategies: [protocol](docs/dta-protocol.md)
+- Second translator test, on diagnostic-accuracy strategies (**fell short**: translated 24 of 32): [docs/dta-results.md](docs/dta-results.md), [protocol](docs/dta-protocol.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
 
 ## Try it in your browser
@@ -82,7 +82,8 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | `scripts/scoreboard.py` | Included studies found by the translated strategy and by title searches on PubMed and Europe PMC (off-peak) |
 | `scripts/fidelity.py` | Checks how much of each original result the translation retrieves (off-peak) |
 | `scripts/heldout.py` | One-time held-out score under the [protocol](docs/heldout-protocol.md); run on 2026-11-28 |
-| `data/benchmark/` | 20 Cochrane intervention search strategies with their relevant PMIDs |
+| `scripts/heldout_dta.py` | Second held-out score, run on 2026-11-29; `scripts/exposure.py` leaves out topics already displayed |
+| `data/benchmark/` | Cochrane search strategies with their relevant PMIDs: 20 intervention (development) and the two held-out sets |
 | `scripts/coverage.py` | What PubMed and Europe PMC hold of studies that reviews included (needs the SYNERGY+ files, not kept here) |
 | `docs/permission-letters.md` | Draft letters to source owners (none sent) |
 

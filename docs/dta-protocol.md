@@ -36,7 +36,7 @@ Every topic left out is listed with the step that removed it.
 |---|---|
 | Translator commit | `265b2b4` |
 | Pass mark agreed | 2026-11-29 |
-| Date run | |
+| Date run | 2026-11-29; fell short, see [dta-results.md](dta-results.md) |
 
 Nothing in `allsearch/` changes between the freeze and the run. The script checks this,
 and refuses to score a second time once a run has finished.
