@@ -39,6 +39,14 @@ def test_headers_and_notes_around_a_numbered_strategy_are_left_out():
     assert cardiology.read_article(article(body))["medline"][0]["lines"] == STRATEGY
 
 
+def test_one_block_with_two_databases_gives_the_medline_one():
+    longer = [*STRATEGY, "6 animals/", "7 5 not 6"]
+    text = chr(0x2028).join(["MEDLINE Ovid", *STRATEGY, "Embase Ovid", *longer])
+    body = f"<sec><title>Appendix 1. Search strategy</title><p>{text}</p></sec>"
+    found = cardiology.read_article(article(body))
+    assert [m["lines"] for m in found["medline"]] == [STRATEGY]
+
+
 def test_other_databases_and_prose_are_not_taken():
     body = ("<sec><title>CINAHL</title><p>" + chr(0x2028).join(STRATEGY) + "</p></sec>"
             "<sec><title>Methods</title><p>We searched MEDLINE.</p><p>The strategy is in "

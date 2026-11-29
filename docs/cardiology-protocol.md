@@ -39,4 +39,7 @@ Article text is held in memory only. Extracted strategy lines and PubMed IDs are
 
 ## Corrections to the extractor
 
-None yet.
+1. 2026-11-29, after the first run: a block holding several databases' strategies under
+   typed headings gave only its longest one, so a MEDLINE strategy could be missed. Each
+   numbered run is now read with the heading above it. First results:
+   `reports/cardiology-first.json`.

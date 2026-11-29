@@ -116,24 +116,35 @@ def blocks(root):
                 yield label(element), lines
 
 
-def strategy_part(lines):
-    """The lines that are the strategy: a run numbered 1, 2, 3, else first to last mark."""
-    best, run = [], []
-    for line in lines:
+def strategy_parts(lines):
+    """[(lines before it, strategy)]: every run numbered 1, 2, 3; else first to last mark.
+
+    A single block can hold one database's strategy after another, each under a typed
+    heading, so each run keeps the unnumbered lines that came before it.
+    """
+    runs, run, start = [], [], 0
+    for position, line in enumerate(lines):
         found = NUMBERED.match(line)
-        if found and int(found.group(1)) == len(run) + 1:
+        number = int(found.group(1)) if found else None
+        if number == len(run) + 1:
+            start = position if not run else start
             run.append(line)
-        elif found and int(found.group(1)) == 1:
-            run = [line]
-        else:
-            run = []
-        if len(run) > len(best):
-            best = list(run)
-    if len(best) >= 4:
-        return best
+            continue
+        if run:
+            runs.append((start, run))
+        run, start = ([line], position) if number == 1 else ([], 0)
+    if run:
+        runs.append((start, run))
+    parts, end = [], 0
+    for start, run in runs:
+        if len(run) >= 4:
+            parts.append((lines[end:start], run))
+        end = start + len(run)
+    if parts:
+        return parts
     marked = [i for i, line in enumerate(lines)
               if heldout_dta.OVID_MARK.search(line) or JOIN.match(line)]
-    return lines[marked[0]:marked[-1] + 1] if marked else []
+    return [(lines[:marked[0]], lines[marked[0]:marked[-1] + 1])] if marked else []
 
 
 def looks_ovid(lines):
@@ -160,14 +171,15 @@ def read_article(raw):
     root = ET.fromstring(raw)
     medline, unlabelled = [], 0
     for labels, lines in blocks(root):
-        part = strategy_part(lines)
-        if not looks_ovid(part):
-            continue
-        name = database(labels)
-        if name == "medline":
-            medline.append({"labels": labels[:3], "lines": part})
-        elif not name:
-            unlabelled += 1
+        for before, part in strategy_parts(lines):
+            if not looks_ovid(part):
+                continue
+            # The nearest typed heading in the block, then the article's own headings.
+            name = database(list(reversed(before)) + labels)
+            if name == "medline":
+                medline.append({"labels": before[-2:] + labels[:3], "lines": part})
+            elif not name:
+                unlabelled += 1
     text = words(root)
     included = set()
     for refs in root.iter("ref-list"):
