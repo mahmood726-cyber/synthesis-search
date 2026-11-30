@@ -37,6 +37,20 @@ after looking, with the translator unchanged; such corrections are listed below.
 Article text is held in memory only. Extracted strategy lines and PubMed IDs are kept in
 `data/raw/`, which git ignores. Saved results hold identifiers and counts.
 
+## Added 2026-11-30: supplementary search files of the Cochrane reviews
+
+Written before any supplementary file was downloaded. The user approved the download.
+
+- **Material:** the search-strategy file of each of the 13 Cochrane reviews in set A whose
+  main text points to a supplement, from the PMC open-access datasets.
+- **Pilot:** PMC13656298, first by the same fixed hash, is used to write the reader for
+  these files and is left out. 12 are measured.
+- **Translator:** commit `e885a6c`, unchanged until the first results are recorded.
+- **Recorded:** the same as for the main text: whether an Ovid MEDLINE strategy is found,
+  translated or refused with the reason, and the PubMed record count. No pass mark.
+- Downloaded files are kept in `data/external/`, which git ignores, treated as untrusted
+  and only read.
+
 ## Corrections to the extractor
 
 1. 2026-11-29, after the first run: a block holding several databases' strategies under

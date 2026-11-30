@@ -87,7 +87,7 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | File | Purpose |
 |---|---|
 | `allsearch/` | Strategy parser, PubMed translator, fault checks, X-ray, report |
-| `data/sources.json` | Access route and rules for 43 sources; the only place these are recorded |
+| `data/sources.json` | Access route and rules for 44 sources; the only place these are recorded |
 | `scripts/register.py` | Validates the register and renders [docs/source-register.md](docs/source-register.md) |
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
 | `reports/` | Dated preflight results |
