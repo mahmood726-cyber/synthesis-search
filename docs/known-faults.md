@@ -35,7 +35,8 @@ found several. There are probably others.
   strategies are headed "not as it is written".
 - Common limits (`english language`, `humans`, a single year) are not translated, and
   PubMed strategies cannot be pasted.
-- No other free tool has been compared; the plan is in the
+- No other free tool has been properly compared: one strategy has been tried on the
+  [OpenAlex website](openalex-first-look.md). The plan is in the
   [second review](review-2026-11-30.md).
 - `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
   returned 7 times Ovid's count. The exact search is close to Ovid but is not yet checked
@@ -68,6 +69,7 @@ found several. There are probably others.
   reviews Europe PMC added 0.3% beyond PubMed and 6.2% were in neither. Of the 131 studies in neither,
   at least 40 are conference abstracts ([checks](coverage-checks.md)). What registries,
   regional databases and Crossref searching add is not measured.
-- No other search tool has been tested. Europe PMC was compared only on title words.
+- Besides that one OpenAlex strategy, no other search tool has been tested. Europe PMC
+  was compared only on title words.
 - WHO ICTRP, regional databases and OpenAlex are not searched: access or reuse terms
   are unresolved (see [source-register.md](source-register.md)).
