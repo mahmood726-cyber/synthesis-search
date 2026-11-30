@@ -20,6 +20,17 @@ PLAIN = str.maketrans({
     "\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'", "\u2010": "-",
     "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
     "\u2217": "*"})  # typesetting prints Ovid's truncation mark this way
+# A field label that is no Ovid label ("asthma.tiab.") was searched as a word.
+MISTYPED = re.compile(r"\.[a-z]{2,10}(?:[,&][a-z]{2,10})+\.?$|\.[a-z]{2,10}\.$"
+                      r"|\.(?:tiab|title|abstract|abs|mesh)$", re.I)
+PUBMED_TAG = re.compile(r"\[(?:tiab|ti|mh|mesh|majr|pt|tw|all|au|dp|sh|nm|ot|pa|la)\b", re.I)
+# EBSCO and Cochrane Library forms, in capitals as those services print them.
+OTHER_DATABASE = re.compile(
+    r"(?:^|[\s(])(?:TI|AB|MH|SU|TX|TS)\s+[\w\"(]|\s(?:NEAR|NEXT)(?:/\d+)?\s")
+# "AND#" or "or*": an operator with a stray mark was searched as a word.
+DAMAGED_OPERATOR = re.compile(r"(?:and|or|not)[#?*$:]+", re.I)
+QUESTION = re.compile(r"(?:is|are|does|do|can|could|should|would|how|what|which|why|has|have)"
+                      r"(?:\s+\S+){3,}", re.I)
 # Ovid's own note of what .mp. covers, copied along with the line.
 MP_NOTE = re.compile(r"\s*\[mp=[^\[\]]*\]", re.I)
 PAGE_LINE = re.compile(r"page\s+\d+(?:\s+of\s+\d+)?", re.I)
@@ -57,6 +68,10 @@ HEADING_LINE = re.compile(
 SPLIT_HEADING = re.compile(
     r"(?P<before>(?:exp\s+)?\*?)\s*(?P<name>[^\"()./*]+?)\s*"
     r"(?P<after>/(?:\s*[a-z]{2}(?:\s*,\s*[a-z]{2})*)?)", re.I)
+
+
+SLASH_IN_TEXT = ("a '/' here is read as the end of a subject heading, inside text: if it is "
+                 "part of a word, put that word in quotation marks")
 
 
 class StrategyError(ValueError):
@@ -232,15 +247,24 @@ class _Parser:
             node = self.expression()
             closing = self.take()
             if closing is None or closing[0] != "close":
+                if any(isinstance(n, Heading) for n in _walk(node)):
+                    raise StrategyError(SLASH_IN_TEXT)
                 raise StrategyError("bracket is not closed")
             return self.suffixed(node)
         words, quoted = [], False
         while (token := self.peek()) and token[0] in ("word", "quoted") and not _operator(token):
             quoted |= token[0] == "quoted"
+            if token[0] == "word" and DAMAGED_OPERATOR.fullmatch(token[1]):
+                raise StrategyError(f"operator not understood: {token[1]!r}")
+            if token[0] == "word" and PUBMED_TAG.search(token[1]):
+                raise StrategyError(
+                    f"this looks like PubMed syntax, which is not read here ({token[1]!r}): "
+                    "paste the Ovid MEDLINE strategy")
             if token[0] == "word" and ("[" in token[1] or "]" in token[1]):
                 raise StrategyError(f"square brackets not understood: {token[1]!r}")
             if token[0] == "word" and (UNREAD_LABEL.search(token[1])
-                                       or GLUED.search(token[1])):
+                                       or GLUED.search(token[1])
+                                       or MISTYPED.search(token[1])):
                 raise StrategyError(f"field label not understood: {token[1]!r}")
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
             self.take()
@@ -248,13 +272,18 @@ class _Parser:
             raise StrategyError(f"expected a term, found {token[1] if token else 'nothing'!r}")
         if self.peek() and self.peek()[0] == "slash":
             return self.heading(words, self.take()[2])
+        if len(words) > 1 and words[0].lower() == "limit" and re.fullmatch(r"#?\d+", words[1]):
+            raise StrategyError("'limit' must be on a line of its own")
         if words[0].lower() == "exp":
             raise StrategyError("'exp' used without a subject heading '/'")
         if len(words) == 1 and not quoted and re.fullmatch(r"#?\d+", words[0]):
             if not (self.peek() and self.peek()[0] == "suffix"):
                 reference = int(words[0].lstrip("#"))
                 if not 1 <= reference < self.number:
-                    raise StrategyError(f"refers to line {reference}, which is not an earlier line")
+                    year = (' If it is a year, use a line such as limit 1 to yr="2020 - 2022".'
+                            if 1800 <= reference <= 2100 else "")
+                    raise StrategyError(
+                        f"refers to line {reference}, which is not an earlier line.{year}")
                 return Ref(reference)
         text = " ".join(w for w in words if w)
         if not text:
@@ -294,7 +323,7 @@ def _apply_fields(node, fields):
     if isinstance(node, Not):
         return Not(_apply_fields(node.keep, fields), _apply_fields(node.drop, fields))
     if isinstance(node, Heading):
-        return node
+        raise StrategyError(SLASH_IN_TEXT)
     raise StrategyError("a field label cannot be applied to line numbers")
 
 
@@ -399,6 +428,12 @@ def parse_line(text, number):
             raise StrategyError(
                 "a bracket has no partner: the line may be cut short or wrapped onto two")
         elif stripped.endswith("?") and len(stripped.split()) >= 4:
+            raise StrategyError("this looks like a question, not an Ovid search line")
+        elif not re.search(SUFFIX, stripped) and OTHER_DATABASE.search(stripped):
+            raise StrategyError("this looks like another database's syntax: paste an Ovid "
+                                "MEDLINE strategy")
+        elif (QUESTION.fullmatch(stripped) and not re.search(SUFFIX, stripped)
+                and not re.search(r'[/"]', stripped)):
             raise StrategyError("this looks like a question, not an Ovid search line")
         elif COMMAND.fullmatch(stripped):
             raise StrategyError(f"Ovid command not understood: {stripped[:40]!r}")

@@ -9,6 +9,9 @@ BULLET = re.compile(r"^[\u2022\u25aa\u25e6\u2023\u00b7\u25cf-]\s+")
 COUNT = re.compile(r"\s\(?(?:\d{1,3}(?:,\d{3})+|\d+)\)?$")
 # The form journals print. On every line it can only be a count, so it is removed.
 PRINTED_COUNT = re.compile(r"\s+\(\s*(?:\d{1,3}(?:,\d{3})+|\d+)\s*\)$")
+# Ovid's results table copied whole: number, tab, line, tab, count.
+TABBED_ROW = re.compile(r"#?\d+[.)]?\t.+\t\s*(?:\d{1,3}(?:,\d{3})+|\d+)")
+TABBED_COUNT = re.compile(r"\t\s*(?:\d{1,3}(?:,\d{3})+|\d+)$")
 
 # A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\S.*)")
@@ -39,11 +42,21 @@ def _typed(text):
     return [line for line in lines if line]
 
 
+def _count_form(lines):
+    """The pattern of the counts on every line, or None if these are not all counts."""
+    if len(lines) < 2:
+        return None
+    if all(PRINTED_COUNT.search(line) for line in lines):
+        return PRINTED_COUNT
+    if all(TABBED_ROW.fullmatch(line) for line in lines):
+        return TABBED_COUNT
+    return None
+
+
 def counts_removed(text):
-    """How many lines had a printed result count that strategy_lines takes off."""
+    """How many lines had a result count that strategy_lines takes off."""
     lines = _typed(text)
-    printed = len(lines) > 1 and all(PRINTED_COUNT.search(line) for line in lines)
-    return len(lines) if printed else 0
+    return len(lines) if _count_form(lines) else 0
 
 
 def _without_notes(lines):
@@ -70,8 +83,8 @@ def strategy_lines(text):
     if not lines:
         raise ValueError("the strategy is empty")
     lines = _without_notes(lines)
-    if counts_removed(text):
-        lines = [PRINTED_COUNT.sub("", line) for line in lines]
+    if form := _count_form(_typed(text)):
+        lines = [form.sub("", line) for line in lines]
     if len(lines) > 1 and all(COUNT.search(line) for line in lines):
         raise ValueError(
             "every line ends with a number: these look like Ovid's result counts. Remove "

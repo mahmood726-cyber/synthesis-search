@@ -66,6 +66,7 @@ class Note:
     line: int
     effect: str  # "may add records" | "may differ" | "exclusion narrowed" | "may lose records"
     text: str
+    dropped: bool = False  # something written in the strategy is not searched
 
 
 def clean(text):
@@ -92,8 +93,8 @@ class Compiler:
         self._widening = 0  # inside a part that may safely be left out
         self.compact = False  # widen truncated spellings: the query would be too large
 
-    def note(self, line, effect, text):
-        self.notes[Note(line, effect, text)] = None
+    def note(self, line, effect, text, dropped=False):
+        self.notes[Note(line, effect, text, dropped)] = None
 
     def query(self, node=None, line=None, wanted=True):
         """PubMed text for a line number or a node. Fails if nothing remains."""
@@ -131,6 +132,8 @@ class Compiler:
             keep = self.compile(node.keep, wanted, line)
             drop = self.compile(node.drop, not wanted, line)
             if drop is NONE:
+                self.note(line, "may add records", "nothing is excluded on this line: the "
+                          "exclusion could not be expressed in PubMed", dropped=True)
                 return keep
             if drop is ALL:
                 return NONE
@@ -149,11 +152,17 @@ class Compiler:
         if isinstance(node, ovid.Dates):
             if node.field == "ed":
                 return self.entry_date(node.start, node.end, wanted, line)
+            if not wanted:
+                # A wider publication date inside NOT would remove records Ovid keeps.
+                self.note(line, "exclusion narrowed", "excluded publication-year limit left "
+                          "out: PubMed's publication date may take in more than Ovid's year",
+                          dropped=True)
+                return NONE
             return f'("{node.start}"[dp] : "{node.end}"[dp])'
         if isinstance(node, ovid.UnsupportedLimit):
             child = self.compile(node.child, wanted, line)
             effect = "may add records" if wanted else "exclusion narrowed"
-            self.note(line, effect, f"limit not translated: {node.text}")
+            self.note(line, effect, f"limit not translated: {node.text}", dropped=True)
             return child if wanted else NONE
         raise Untranslatable(f"line {line}: unknown node {type(node).__name__}")
 
@@ -177,7 +186,8 @@ class Compiler:
             return neutral
         if len(kept) < len([p for p in parts]) and any(p is neutral for p in parts):
             self.note(line, "may add records" if neutral is ALL else "exclusion narrowed",
-                      f"a part of this {op.upper()} could not be expressed and was left out")
+                      f"a part of this {op.upper()} could not be expressed and was left out",
+                      dropped=True)
         return _join(op.upper(), kept)
 
     def heading(self, node, wanted, line):
@@ -211,7 +221,7 @@ class Compiler:
         old = [s for s in node.subheadings if s in RENAMED or s in RETIRED]
         if old and not wanted:
             self.note(line, "exclusion narrowed",
-                      f"excluded {name}/ with a retired subheading left out")
+                      f"excluded {name}/ with a retired subheading left out", dropped=True)
             return NONE
         if any(s in RETIRED for s in old):
             self.note(line, "may add records",
@@ -262,7 +272,7 @@ class Compiler:
             if text.lower() in RENAMED:
                 if not wanted:
                     self.note(line, "exclusion narrowed",
-                              f"excluded retired subheading left out: {text}")
+                              f"excluded retired subheading left out: {text}", dropped=True)
                     return NONE
                 self.note(line, "may add records",
                           f"retired subheading {text} searched as {name}")
@@ -304,7 +314,8 @@ class Compiler:
         has_wildcard = bool(re.search(r"[*$?#]", text))
         if not wanted:
             if re.search(r"[?#]", text) or not self._stems_ok(words):
-                self.note(line, "exclusion narrowed", f"excluded phrase left out: {text}")
+                self.note(line, "exclusion narrowed", f"excluded phrase left out: {text}",
+                          dropped=True)
                 return NONE
             self.note(line, "exclusion narrowed", f"excluded phrase searched exactly: {text}")
             return f'"{text.replace("$", "*")}"[{tag}]'
@@ -319,6 +330,9 @@ class Compiler:
             self.note(line, "may add records", f"phrase searched as adjacent words, any order: {text}")
             return f'"{text}"[{tag}:~0]'
         self.note(line, "may add records", f"phrase searched as separate words joined by AND: {text}")
+        if any(w.lower() == "a" for w in words[1:]):
+            self.note(line, "may add records", f"{text}: the letter 'a' is left out, because "
+                      "PubMed does not search it on its own", dropped=True)
         parts = [self.word(w, tag, True, line, soft=True) for w in words
                  if w.lower() not in STOPWORDS]
         return self.boolean("and", parts or [ALL], line)
@@ -329,7 +343,8 @@ class Compiler:
         if not wanted:
             # Every other PubMed field is at least as wide as the Ovid one, so
             # excluding on it could remove records the original keeps.
-            self.note(line, "exclusion narrowed", "excluded term in a wider PubMed field left out")
+            self.note(line, "exclusion narrowed", "excluded term in a wider PubMed field left "
+                      "out", dropped=True)
             return None
         if fields & {"mp", "af"}:
             self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]")
@@ -347,7 +362,8 @@ class Compiler:
     def author(self, text, wanted, line):
         """Ovid .au.: a person or a group named as author."""
         if not wanted:
-            self.note(line, "exclusion narrowed", f"excluded .au. term left out: {text}")
+            self.note(line, "exclusion narrowed", f"excluded .au. term left out: {text}",
+                      dropped=True)
             return NONE
         if re.search(r"[*$?#]", text):
             raise Untranslatable(f"line {line}: {text!r}: wildcard in an .au. term")
@@ -357,7 +373,8 @@ class Compiler:
     def substance(self, text, wanted, line):
         """Ovid .rn.: a registry number or a substance name."""
         if not wanted:
-            self.note(line, "exclusion narrowed", f"excluded .rn. term left out: {text}")
+            self.note(line, "exclusion narrowed", f"excluded .rn. term left out: {text}",
+                      dropped=True)
             return NONE
         if re.search(r"[*$?#]", text):
             raise Untranslatable(f"line {line}: {text!r}: wildcard in a .rn. term")
@@ -421,7 +438,7 @@ class Compiler:
         if limit:
             if not wanted:
                 self.note(line, "exclusion narrowed",
-                          f"excluded limited truncation left out: {word}")
+                          f"excluded limited truncation left out: {word}", dropped=True)
                 return NONE
             self.note(line, "may add records", f"limited truncation widened: {word}")
         return f"{stem}*[{tag}]"
@@ -429,7 +446,7 @@ class Compiler:
     def give_up(self, word, line, soft, failed, reason):
         if soft or failed is NONE:
             effect = "may add records" if failed is ALL else "exclusion narrowed"
-            self.note(line, effect, f"{word} left out: {reason}")
+            self.note(line, effect, f"{word} left out: {reason}", dropped=True)
             return failed
         raise Untranslatable(f"line {line}: {word!r}: {reason}")
 
@@ -492,7 +509,7 @@ class Compiler:
                 phrases = [f'"{" ".join(c)}"[ti]' for c in itertools.product(*choices)]
                 self.note(line, "exclusion narrowed", "excluded adjacency searched as exact phrase")
                 return _join("OR", phrases)
-            self.note(line, "exclusion narrowed", "excluded adjacency left out")
+            self.note(line, "exclusion narrowed", "excluded adjacency left out", dropped=True)
             return NONE
         combos = 1
         for choice in choices:
@@ -515,7 +532,8 @@ class Compiler:
             try:
                 parts.append(self.compile(part, True, line))
             except Untranslatable as error:
-                self.note(line, "may add records", f"part of an adjacency left out ({error})")
+                self.note(line, "may add records", f"part of an adjacency left out ({error})",
+                          dropped=True)
                 parts.append(ALL)
             finally:
                 self._widening -= 1

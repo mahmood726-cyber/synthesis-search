@@ -13,7 +13,8 @@ two by trial. It is not yet reliable for every strategy.**
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
 - Faults and limits: [docs/known-faults.md](docs/known-faults.md), and the latest
-  [review](docs/review-2026-11-29.md)
+  [review](docs/review-2026-11-29.md); the second review and the plan are in
+  [review-2026-11-30](docs/review-2026-11-30.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
 - Second translator test, on diagnostic-accuracy strategies (**fell short**: translated 24 of 32): [docs/dta-results.md](docs/dta-results.md), [protocol](docs/dta-protocol.md)

@@ -23,6 +23,7 @@ Each raised no error and changed results.
 | `remove duplicates from` searched as words: all original records lost | CD009044 |
 | Numbered strategies searched as words, or combined by shifted line numbers | [review](review-2026-11-29.md) |
 | Other misreadings: wildcards sent as text, damaged field labels, adjacency dropping fields, exclusions grown by PubMed | [review](review-2026-11-29.md) |
+| Exclusions and whole concepts left out with no warning on the page; mistyped field labels, other databases' syntax and unpunctuated questions searched as words; slashes read as headings | [second review](review-2026-11-30.md) |
 | Copying damage: invisible characters, bullets, long dashes, page numbers, wrapped lines, footers | [testing](testing.md) |
 
 Each round of looking has found more: the second unseen test found one, and a review
@@ -30,6 +31,12 @@ found several. There are probably others.
 
 ## Open
 
+- Something written in a strategy is often not searched: 30 of 63 translatable benchmark
+  strategies are headed "not as it is written".
+- Common limits (`english language`, `humans`, a single year) are not translated, and
+  PubMed strategies cannot be pasted.
+- No other free tool has been compared; the plan is in the
+  [second review](review-2026-11-30.md).
 - `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
   returned 7 times Ovid's count. The exact search is close to Ovid but is not yet checked
   for lost records ([cardiology look](cardiology-look.md)).

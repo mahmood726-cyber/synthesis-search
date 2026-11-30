@@ -24,6 +24,7 @@ MAX_BODY = 200_000
 MAX_LINES = 400
 MAX_PMIDS = 500
 SHOWN = 20  # records listed under a run
+LISTED = 12  # things left out that are named at the top of a page
 LINK_LIMIT = 2000  # longer queries do not fit in a web address
 REGISTRY_FIELDS = (("condition", "Condition or disease"),
                    ("intervention", "Intervention or treatment"),
@@ -139,14 +140,46 @@ def translation(raw):
                      "combines": not line.error and _combines(line.node),
                      "heading": not line.error and any(
                          isinstance(n, ovid.Heading) for n in ovid._walk(line.node))})
+    # Some things are only left out once lines are joined, above all inside NOT.
+    joined = pubmed.Compiler(lines)
+    try:
+        joined.query(line=len(lines))
+    except pubmed.Untranslatable:
+        return rows
+    for note in joined.notes:
+        if 1 <= note.line <= len(rows) and note not in rows[note.line - 1]["notes"]:
+            rows[note.line - 1]["notes"].append(note)
     return rows
+
+
+def left_out(rows):
+    """(line, text) for everything written that is not searched, or may lose records."""
+    return [(r["number"], n.text) for r in rows for n in r["notes"]
+            if n.dropped or n.effect == "may lose records"]
+
+
+def _left_out_list(items):
+    shown = "".join(f"<li>line {number}: {report._short(text)}</li>"
+                    for number, text in items[:LISTED])
+    more = (f"<li>and {len(items) - LISTED} more, shown beside the lines</li>"
+            if len(items) > LISTED else "")
+    return f"<ul>{shown}{more}</ul>"
+
+
+def left_out_card(rows):
+    """For the top of a results page: empty if the strategy is searched whole."""
+    items = left_out(rows)
+    if not items or not rows[-1]["query"]:
+        return ""
+    return ("<div class='card'><p class='big bad'>Searched, but not as it is written</p>"
+            f"{_left_out_list(items)}</div>")
 
 
 def counts_note(count, notes=0):
     """What was taken out of the pasted text before it was read."""
     said = []
     if count:
-        said.append(f"A result count in brackets was removed from the end of all {count} lines.")
+        said.append(f"A result count was removed from the end of all {count} lines.")
     if notes:
         said.append(f"{notes} line(s) holding only a note in square brackets were left out.")
     return "".join(f"<div class='card'><p class='warn'>{s}</p></div>" for s in said)
@@ -156,11 +189,16 @@ def translation_view(raw):
     rows = translation(raw)
     final = rows[-1]
     faults = lint.lint(raw)
-    left_out = lint.unused(faults)
-    if final["query"] and left_out:
+    unused = lint.unused(faults)
+    missing = left_out(rows)
+    if final["query"] and unused:
         head = ("<p class='big bad'>Only part of this strategy would be searched</p>"
                 "<p>The last line never uses line(s) "
-                f"{', '.join(map(str, left_out))}.</p>")
+                f"{', '.join(map(str, unused))}.</p>"
+                f"{_left_out_list(missing) if missing else ''}")
+    elif final["query"] and missing:
+        head = ("<p class='big bad'>Searchable, but not as it is written</p>"
+                f"{_left_out_list(missing)}")
     elif final["query"]:
         head = "<p class='big good'>The strategy can be searched</p>"
     else:
@@ -221,8 +259,12 @@ def records_view(client, result):
         f"<li>{escape(details.get(p, {}).get('title') or 'Title unavailable')} "
         f"<span class='mut'>{escape(details.get(p, {}).get('year', ''))}</span> "
         f"{report._link(p)}</li>" for p in ids)
+    query = result["query"]
+    everything = (f"<p><a href='https://pubmed.ncbi.nlm.nih.gov/?term={escape(quote_plus(query))}'"
+                  " rel='noopener noreferrer'>See all of them in PubMed</a></p>"
+                  if len(query) <= LINK_LIMIT else "")
     return (f"<h2>Records found</h2><div class='card'><p class='mut'>{len(ids)} of {total:,}, in "
-            f"the order PubMed returns them.</p><ol>{items}</ol></div>")
+            f"the order PubMed returns them.</p>{everything}<ol>{items}</ol></div>")
 
 
 def download_card(typed, records):
@@ -268,6 +310,7 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     typed = "\n".join(raw) if typed is None else typed
     back = edit_form(typed, known, terms, words, line_counts)
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
+    back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",

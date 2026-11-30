@@ -12,14 +12,24 @@ ROOT = Path(__file__).resolve().parents[1]
 BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 
 
+def read_text(path):
+    """A file as UTF-8, or as UTF-16 when it opens with that encoding's mark."""
+    data = Path(path).read_bytes()
+    utf16 = data[:2] in (b"\xff\xfe", b"\xfe\xff")
+    try:
+        return data.decode("utf-16" if utf16 else "utf-8-sig")
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{path} is not UTF-8 text: save it as UTF-8 and try again") from error
+
+
 def read_strategy(path):
-    text = Path(path).read_text(encoding="utf-8-sig")
+    text = read_text(path)
     lines = inputs.strategy_lines(text)
     if inputs.notes_removed(text):
         print("note: lines holding only a note in square brackets were left out",
               file=sys.stderr)
     if inputs.counts_removed(text):
-        print("note: a result count in brackets was removed from the end of every line",
+        print("note: a result count was removed from the end of every line",
               file=sys.stderr)
     return lines
 
@@ -41,7 +51,7 @@ def load(args):
 
 
 def read_pmids(path):
-    return inputs.pmids(Path(path).read_text(encoding="utf-8-sig"), str(path))
+    return inputs.pmids(read_text(path), str(path))
 
 
 def run_benchmark(args):
@@ -136,6 +146,9 @@ def main(argv=None):
             out = Path(args.out)
             if out.exists():
                 raise ValueError(f"{out} already exists; give a new file name")
+            for note in pubmed.translate(lines)[1]:
+                if note.dropped or note.effect == "may lose records":
+                    print(f"not as written: line {note.line}: {note.text}", file=sys.stderr)
             text, count = export.export(eutils.PubMed(budget=args.budget), lines, args.format)
             with open(out, "x", encoding="utf-8", newline="\n") as handle:
                 handle.write(text)
