@@ -2,7 +2,7 @@
 
 2026-11-30, in a browser, not signed in, nothing paid. **One strategy, already seen, and
 chosen in AllSearch's favour**: the shortest development strategy on which AllSearch
-passes the [stricter score](scoring-contract-draft.md). It shows how a comparison can be
+passes the [stricter score](scoring-contract.md). It shows how a comparison can be
 made. It does not show which tool is better.
 
 Topic CD010778 (intralesional treatment against wide resection for chondrosarcoma),
@@ -57,6 +57,4 @@ The two record counts use different date limits and are only roughly comparable.
 
 ## Next
 
-Repeat on all 70 seen strategies, or a sample fixed in advance, before drawing any
-conclusion. By hand this is about ten page loads for a strategy like this one and more
-for larger result sets.
+A sample of 20 seen strategies, fixed in advance: [protocol](openalex-protocol.md).

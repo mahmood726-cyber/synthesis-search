@@ -1,7 +1,9 @@
-# Scoring rules for the next test: DRAFT, not agreed
+# Scoring rules for the next test
 
-Drafted 2026-11-30. Nothing here is in force until the owner agrees it. No sealed topic
-has been opened to write it. No scoring script exists for it yet.
+Drafted and agreed by the owner on 2026-11-30: floor 0.70, the per-topic thresholds and
+the gate of 63 of 70. No sealed topic has been opened to write it. **Not yet frozen**: no
+scoring script exists, no translator commit is fixed and nothing is registered outside
+this repository.
 
 ## What it tests
 
@@ -39,7 +41,7 @@ bound of the pass rate is above the floor. Choose the floor:
 
 | Floor | Needed if 39 topics | Chance of passing if the true rate is 0.95 | 0.90 | 0.85 |
 |---|---|---|---|---|
-| **0.70 (proposed)** | 34 | 0.99 | 0.81 | 0.46 |
+| **0.70 (agreed)** | 34 | 0.99 | 0.81 | 0.46 |
 | 0.80 | 37 | 0.69 | 0.24 | 0.05 |
 
 If topics are left out, the same rule is applied to the number that remain.
@@ -91,9 +93,8 @@ a shortfall.
   [plan](review-2026-11-30.md).
 - The thresholds (99%, twice) were chosen after seeing results on other strategies.
 
-## Decisions for the owner
+## Agreed 2026-11-30
 
-1. Floor: 0.70 (proposed) or 0.80.
-2. Thresholds: 99% retrieved and at most twice the records.
-3. Gate: 63 of 70 on seen strategies before opening the sealed topics.
-4. Registration: where, and who creates the account.
+Floor 0.70, so the "0.80" row above is not used. At least 99% retrieved and at most twice
+the records. Gate of 63 of 70. Registration outside the repository, proposed on OSF with
+the owner's own account, is still to be done before any run.
