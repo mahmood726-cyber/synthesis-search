@@ -261,13 +261,15 @@ class Compiler:
             return f'"{name}"[sh]'
         if fields <= {"rn"}:
             return self.substance(text, wanted, line)
+        if fields <= {"au"}:
+            return self.author(text, wanted, line)
         if fields <= {"ed"}:
             year = re.fullmatch(r"(\d{4})[*$]?", text)
             if not year:
                 raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
             return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
                                    wanted, line)
-        if fields & {"pt", "sh", "fs", "xs", "ed", "rn"}:
+        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au"}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.
@@ -319,15 +321,25 @@ class Compiler:
         if fields & {"mp", "af"}:
             self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]")
             return "all"
-        if fields & {"ot", "hw"}:
-            self.note(line, "may differ", "Ovid original title and heading word fields "
-                      "searched in PubMed [all]")
+        if fields & {"ot", "hw", "nm"}:
+            self.note(line, "may differ", "Ovid original title, heading word and substance "
+                      "name fields searched in PubMed [all]")
             return "all"
         if fields <= {"kw", "kf"}:
             self.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]")
             return "ot"
         self.note(line, "may add records", "title/abstract/keyword fields searched in PubMed [tiab]")
         return "tiab"
+
+    def author(self, text, wanted, line):
+        """Ovid .au.: a person or a group named as author."""
+        if not wanted:
+            self.note(line, "exclusion narrowed", f"excluded .au. term left out: {text}")
+            return NONE
+        if re.search(r"[*$?#]", text):
+            raise Untranslatable(f"line {line}: {text!r}: wildcard in an .au. term")
+        self.note(line, "may differ", f"{text}.au. searched as author and corporate author")
+        return _join("OR", [f'"{text}"[{tag}]' for tag in ("au", "cn")])
 
     def substance(self, text, wanted, line):
         """Ovid .rn.: a registry number or a substance name."""
@@ -416,7 +428,11 @@ class Compiler:
         marks = list(re.finditer(r"[?#]", word))
         first = marks[0]
         prefix, rest = word[:first.start()], word[first.end():].rstrip("*$")
-        if len(marks) > 1 or len(rest) >= 3:
+        # With too short a stem to widen to, spelling out is the only way to say it; that
+        # needs two real letters, and a digit's neighbours could be digits we do not spell.
+        letters = re.sub(r"[?#*$]", "", word)
+        short = len(prefix) < MIN_STEM and len(letters) >= 2 and letters.isalpha()
+        if len(marks) > 1 or len(rest) >= 3 or short:
             variants = self.spellings(word)
             if variants:
                 self.note(line, "may differ", f"{word} spelled out as {len(variants)} variants")

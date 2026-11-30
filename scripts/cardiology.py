@@ -126,6 +126,8 @@ def strategy_parts(lines):
     for position, line in enumerate(lines):
         found = NUMBERED.match(line)
         number = int(found.group(1)) if found else None
+        if run and number is None and line.startswith("[") and line.endswith("]"):
+            continue  # an author's note between two numbered lines
         if number == len(run) + 1:
             start = position if not run else start
             run.append(line)

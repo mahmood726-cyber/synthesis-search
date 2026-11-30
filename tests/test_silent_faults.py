@@ -25,7 +25,7 @@ def test_field_labels_are_read_in_either_case():
 
 @pytest.mark.parametrize("line", [
     "heparin.in.",                      # a real Ovid field we do not translate
-    "heparin.nm,ti.",
+    "heparin.in,ti.",
     "heparin.ti,ab,cn.",
     "heparin.ti,ab, cn.",
     '"low molecular weight".ox.',

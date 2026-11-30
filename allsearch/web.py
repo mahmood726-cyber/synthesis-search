@@ -142,11 +142,14 @@ def translation(raw):
     return rows
 
 
-def counts_note(count):
-    if not count:
-        return ""
-    return (f"<div class='card'><p class='warn'>A result count in brackets was removed from the "
-            f"end of all {count} lines.</p></div>")
+def counts_note(count, notes=0):
+    """What was taken out of the pasted text before it was read."""
+    said = []
+    if count:
+        said.append(f"A result count in brackets was removed from the end of all {count} lines.")
+    if notes:
+        said.append(f"{notes} line(s) holding only a note in square brackets were left out.")
+    return "".join(f"<div class='card'><p class='warn'>{s}</p></div>" for s in said)
 
 
 def translation_view(raw):
@@ -264,7 +267,7 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
     back = edit_form(typed, known, terms, words, line_counts)
-    back += counts_note(inputs.counts_removed(typed))
+    back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     listed = download_card(typed, result["records"]) + listed
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",
@@ -361,7 +364,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(page(body, strategy, known, terms, words, counts=counts), status)
 
         def checked(lines):
-            return counts_note(inputs.counts_removed(strategy)) + translation_view(lines)
+            return counts_note(inputs.counts_removed(strategy),
+                               inputs.notes_removed(strategy)) + translation_view(lines)
 
         try:
             raw = inputs.strategy_lines(strategy)

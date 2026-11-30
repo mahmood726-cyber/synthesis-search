@@ -7,7 +7,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw"
+FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw|nm|au"
 SUFFIX = rf"\.(?i:{FIELDS})(?:,\s*(?i:{FIELDS})(?![A-Za-z]))*,?\.?(?=\s|\)|\(|$)"
 # Looks like a field label but was not read as one.
 UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)

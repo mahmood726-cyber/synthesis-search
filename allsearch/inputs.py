@@ -15,6 +15,7 @@ NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\
 # "1.exp Asthma/" or "3.1 or 2". Digits after the dot are otherwise a decimal.
 TIGHT = re.compile(r"(?P<n>\d{1,4})[.)]"
                    r"(?P<rest>[A-Za-z(*\"'].*|\d+(?:\s+(?:and|or|not)\s+\d+)+)", re.I)
+NOTE_LINE = re.compile(r"\[.*\]")  # an author's note on a line of its own
 # "1 or 2" joins two lines; it is not line 1 holding "or 2".
 JOINS = re.compile(r"(?:and|or|not|adj\d*)\s+#?\d+(?![\d-])", re.I)
 
@@ -45,6 +46,19 @@ def counts_removed(text):
     return len(lines) if printed else 0
 
 
+def _without_notes(lines):
+    """Drop unnumbered note lines from a strategy whose other lines all carry numbers."""
+    rest = [line for line in lines if not NOTE_LINE.fullmatch(line)]
+    numbered = rest and all(_numbered(line, n) for n, line in enumerate(rest, 1))
+    return rest if numbered else lines
+
+
+def notes_removed(text):
+    """How many note lines strategy_lines takes out of a numbered strategy."""
+    lines = _typed(text)
+    return len(lines) - len(_without_notes(lines))
+
+
 def strategy_lines(text):
     """One strategy line per text line, with typed line numbers checked and removed.
 
@@ -55,6 +69,7 @@ def strategy_lines(text):
     lines = _typed(text)
     if not lines:
         raise ValueError("the strategy is empty")
+    lines = _without_notes(lines)
     if counts_removed(text):
         lines = [PRINTED_COUNT.sub("", line) for line in lines]
     if len(lines) > 1 and all(COUNT.search(line) for line in lines):

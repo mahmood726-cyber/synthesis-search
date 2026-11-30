@@ -57,3 +57,6 @@ Written before any supplementary file was downloaded. The user approved the down
    typed headings gave only its longest one, so a MEDLINE strategy could be missed. Each
    numbered run is now read with the heading above it. First results:
    `reports/cardiology-first.json`.
+2. 2026-11-30, after the first run on the supplementary files: a note in square brackets
+   between numbered lines ended the run, so one MEDLINE strategy was missed. Such notes
+   are now passed over. First results: `reports/cardiology-supplements.json`.
