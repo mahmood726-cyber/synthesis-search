@@ -30,6 +30,9 @@ found several. There are probably others.
 
 ## Open
 
+- `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
+  returned 7 times Ovid's count ([cardiology look](cardiology-look.md)).
+
 - Refused although Ovid accepts it: any strategy with one unreadable line, even an unused
   one; headings containing "and" or "or" without quotation marks; wildcards such as
   `wom#n`.

@@ -1,0 +1,288 @@
+{
+ "article": "PMC10806408",
+ "cap_entry_date": "2022/09/30",
+ "code_commit": "e885a6c with uncommitted changes",
+ "totals": {
+  "lines": 32,
+  "median_ratio": 1.1711974442912765,
+  "within_10_percent": 8,
+  "below_0_9": 0,
+  "above_2": 3,
+  "final_ovid": 718,
+  "final_pubmed": 1232
+ },
+ "lines": [
+  {
+   "line": 1,
+   "ovid": 180783,
+   "pubmed": 190589,
+   "ratio": 1.0542418258353938,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 2,
+   "ovid": 187199,
+   "pubmed": 203288,
+   "ratio": 1.0859459719336109,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 3,
+   "ovid": 69445,
+   "pubmed": 77171,
+   "ratio": 1.1112535099719203,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 4,
+   "ovid": 9027,
+   "pubmed": 10507,
+   "ratio": 1.1639525866843912,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 5,
+   "ovid": 1688,
+   "pubmed": 1995,
+   "ratio": 1.1818720379146919,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 6,
+   "ovid": 13276,
+   "pubmed": 15645,
+   "ratio": 1.178442301898162,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 7,
+   "ovid": 5811,
+   "pubmed": 12681,
+   "ratio": 2.1822405782137326,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 8,
+   "ovid": 284530,
+   "pubmed": 309851,
+   "ratio": 1.088992373387692,
+   "notes": []
+  },
+  {
+   "line": 9,
+   "ovid": 5210,
+   "pubmed": 13529,
+   "ratio": 2.5967370441458733,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 10,
+   "ovid": 5682,
+   "pubmed": 8941,
+   "ratio": 1.5735656458993312,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 11,
+   "ovid": 1852,
+   "pubmed": 2149,
+   "ratio": 1.1603671706263499,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 12,
+   "ovid": 2124,
+   "pubmed": 2928,
+   "ratio": 1.3785310734463276,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 13,
+   "ovid": 3629,
+   "pubmed": 4572,
+   "ratio": 1.2598511986773215,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 14,
+   "ovid": 3365,
+   "pubmed": 3759,
+   "ratio": 1.1170876671619614,
+   "notes": []
+  },
+  {
+   "line": 15,
+   "ovid": 4991,
+   "pubmed": 5694,
+   "ratio": 1.1408535363654577,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 16,
+   "ovid": 1516,
+   "pubmed": 1872,
+   "ratio": 1.2348284960422165,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 17,
+   "ovid": 3720,
+   "pubmed": 4503,
+   "ratio": 1.210483870967742,
+   "notes": []
+  },
+  {
+   "line": 18,
+   "ovid": 5636,
+   "pubmed": 6869,
+   "ratio": 1.2187721788502484,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 19,
+   "ovid": 17181,
+   "pubmed": 27179,
+   "ratio": 1.5819218904603922,
+   "notes": []
+  },
+  {
+   "line": 20,
+   "ovid": 947,
+   "pubmed": 1696,
+   "ratio": 1.7909186906019008,
+   "notes": []
+  },
+  {
+   "line": 21,
+   "ovid": 534678,
+   "pubmed": 578628,
+   "ratio": 1.0821990057567359,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 22,
+   "ovid": 94229,
+   "pubmed": 668631,
+   "ratio": 7.09580914580437,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 23,
+   "ovid": 524225,
+   "pubmed": 629373,
+   "ratio": 1.2005779960894654,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 24,
+   "ovid": 219053,
+   "pubmed": 238723,
+   "ratio": 1.0897956202380246,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 25,
+   "ovid": 2336544,
+   "pubmed": 2544421,
+   "ratio": 1.0889677232699235,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 26,
+   "ovid": 360014,
+   "pubmed": 393435,
+   "ratio": 1.092832500958296,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 27,
+   "ovid": 556623,
+   "pubmed": 728368,
+   "ratio": 1.3085481555738803,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 28,
+   "ovid": 2209947,
+   "pubmed": 2454835,
+   "ratio": 1.110811707249088,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 29,
+   "ovid": 5037851,
+   "pubmed": 5563494,
+   "ratio": 1.104338734908992,
+   "notes": []
+  },
+  {
+   "line": 30,
+   "ovid": 4849891,
+   "pubmed": 5063974,
+   "ratio": 1.0441418167954704,
+   "notes": [
+    "may add records"
+   ]
+  },
+  {
+   "line": 31,
+   "ovid": 4380044,
+   "pubmed": 4850702,
+   "ratio": 1.1074550849260876,
+   "notes": []
+  },
+  {
+   "line": 32,
+   "ovid": 718,
+   "pubmed": 1232,
+   "ratio": 1.7158774373259054,
+   "notes": []
+  }
+ ]
+}
