@@ -263,6 +263,47 @@ class PubMed:
                              "dois": sorted({d.strip().lower() for d in dois if d})}
         return out
 
+    def texts(self, pmids, size=200):
+        """{pmid: {ti, ab, ot, kw, mh, nm: [text]}} for the journal records PubMed sends.
+
+        The fields the Ovid word rules need. Book records are not returned.
+        """
+        pmids, out = [str(p) for p in pmids], {}
+        for start in range(0, len(pmids), size):
+            chunk = pmids[start:start + size]
+            body = self._call("efetch.fcgi", {"id": ",".join(chunk), "retmode": "xml"})
+            try:
+                root = ET.fromstring(body)
+            except ET.ParseError as error:
+                raise PubMedError("PubMed record reply was not readable XML") from error
+            if root.tag != "PubmedArticleSet" or root.find(".//ERROR") is not None:
+                raise PubMedError("PubMed sent an error instead of the records")
+            for article in root.iter("PubmedArticle"):
+                citation = article.find("MedlineCitation")
+                pmid = None if citation is None else citation.findtext("PMID")
+                if pmid not in chunk:
+                    raise PubMedError("PubMed sent a record that was not asked for")
+
+                def every(path, node=citation):
+                    return ["".join(e.itertext()).strip() for e in node.findall(path)]
+
+                # Abstracts, with their section labels, in any language PubMed holds.
+                parts = [f"{e.get('Label', '')} {''.join(e.itertext())}".strip()
+                         for path in ("Article/Abstract/AbstractText",
+                                      "OtherAbstract/AbstractText")
+                         for e in citation.findall(path)]
+                out[pmid] = {
+                    "ti": every("Article/ArticleTitle"),
+                    "ab": [" ".join(parts)],
+                    "ot": every("Article/VernacularTitle"),
+                    "kw": every("KeywordList/Keyword"),
+                    "mh": [t for heading in citation.findall("MeshHeadingList/MeshHeading")
+                           for t in ("".join(e.itertext()).strip() for e in heading)],
+                    "nm": (every("ChemicalList/Chemical/NameOfSubstance")
+                           + every("SupplMeshList/SupplMeshName")),
+                }
+        return out
+
     def medline(self, pmids, size=200):
         """Every one of these records in PubMed's MEDLINE text format (.nbib)."""
         pmids, parts = [str(p) for p in pmids], []
