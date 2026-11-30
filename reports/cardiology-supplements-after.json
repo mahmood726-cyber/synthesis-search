@@ -1,0 +1,120 @@
+{
+ "run_at": "2026-11-30 10:22 UTC",
+ "code_commit": "4a7b1fb",
+ "summary": {
+  "files": 12,
+  "read": 12,
+  "ovid_medline": 11,
+  "translated": 8,
+  "ran": 7,
+  "reasons": [
+   [
+    "line 14: not searched because line 2 cannot be read: expected a term, found 'AND'",
+    1
+   ],
+   [
+    "line 44: field label not understood: '.dt.'",
+    1
+   ],
+   [
+    "line 21: not searched because line 17 cannot be read: a bracket has no partner: the line may be cut short or wrapped onto two",
+    1
+   ]
+  ]
+ },
+ "files": [
+  {
+   "pmcid": "PMC11800326",
+   "status": "read",
+   "strategies": 1,
+   "lines": 14,
+   "translation": "refused",
+   "reason": "line 14: not searched because line 2 cannot be read: expected a term, found 'AND'"
+  },
+  {
+   "pmcid": "PMC12107403",
+   "status": "read",
+   "strategies": 1,
+   "lines": 41,
+   "translation": "translated",
+   "records": 2361
+  },
+  {
+   "pmcid": "PMC12794143",
+   "status": "read",
+   "strategies": 1,
+   "lines": 21,
+   "translation": "translated",
+   "records": 1071
+  },
+  {
+   "pmcid": "PMC12814346",
+   "status": "read",
+   "strategies": 1,
+   "lines": 35,
+   "translation": "translated",
+   "records": 10123
+  },
+  {
+   "pmcid": "PMC12910664",
+   "status": "read",
+   "strategies": 1,
+   "lines": 137,
+   "translation": "translated",
+   "records": 39340
+  },
+  {
+   "pmcid": "PMC13455057",
+   "status": "read",
+   "strategies": 0
+  },
+  {
+   "pmcid": "PMC13579646",
+   "status": "read",
+   "strategies": 2,
+   "lines": 14,
+   "translation": "translated",
+   "records": 103782
+  },
+  {
+   "pmcid": "PMC13587224",
+   "status": "read",
+   "strategies": 2,
+   "lines": 47,
+   "translation": "translated",
+   "run_problem": "PubMed error: Search Backend failed: An error occurred while processing request. Status: 500. Source: /api/search/?r= Details: Search is temporarily unavailable. Please try again later. Details: Cannot search because the number of wildcards (*) exceeds 256."
+  },
+  {
+   "pmcid": "PMC13613484",
+   "status": "read",
+   "strategies": 1,
+   "lines": 44,
+   "translation": "refused",
+   "reason": "line 44: field label not understood: '.dt.'"
+  },
+  {
+   "pmcid": "PMC13618401",
+   "status": "read",
+   "strategies": 2,
+   "lines": 13,
+   "translation": "translated",
+   "records": 16842
+  },
+  {
+   "pmcid": "PMC13625170",
+   "status": "read",
+   "strategies": 1,
+   "lines": 14,
+   "translation": "translated",
+   "records": 2610
+  },
+  {
+   "pmcid": "PMC13783517",
+   "status": "read",
+   "strategies": 1,
+   "lines": 21,
+   "translation": "refused",
+   "reason": "line 21: not searched because line 17 cannot be read: a bracket has no partner: the line may be cut short or wrapped onto two"
+  }
+ ]
+}

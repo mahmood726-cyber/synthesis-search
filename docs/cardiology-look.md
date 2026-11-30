@@ -36,6 +36,35 @@ The second column is not a test: the translator was changed after seeing them.
 Included studies could be checked in one review only, because the others' article files
 carry no PubMed IDs: all 15 of its included records in PubMed were retrieved.
 
+## Supplementary search files of the Cochrane reviews
+
+13 files downloaded with the user's permission; one was the pilot. Rules written before
+the download. Numbers: `reports/cardiology-supplements.json` and `-after.json`. These
+strategies had not been displayed or downloaded before the first run.
+
+| | First run (translator `e885a6c`) | After the fixes (`4a7b1fb`, development) |
+|---|---|---|
+| Files | 12 | 12 |
+| Ovid MEDLINE strategy found | 10 | 11 |
+| Translated | **4 of 10** | 8 of 11 |
+| Run on PubMed without error | 4 | 7 |
+
+One file uses PubMed syntax, so finding no Ovid strategy in it was right.
+
+First-run refusals: a line beginning "AND" in a strategy mixing layouts; the fields
+`.au.`, `.ti,ab,nm,kf.`, `.ti,ab,nm.` and `.dt.`; and `lip?em*`.
+
+Still refused after the fixes: the mixed layout; `.dt.`, whose PubMed meaning is not
+confirmed; and a strategy with a bracket missing from one line as published.
+
+**Open:** one translated strategy (PMC13587224) cannot be run. Spelling out its many `?`
+wildcards gives about 24,000 characters with 755 truncated terms, and PubMed returns a
+server error. It fails with a message, not silently.
+
+The two saved benchmark strategies touched by the wildcard change lost nothing: CD008201
+retrieved the same 3,543 original records; CD011053, refused before, retrieved 2,232 of
+2,235 with all 7 included studies.
+
 ## One comparison with Ovid
 
 PMC10806408 (CC BY) prints Ovid's count for each of its 32 lines. PubMed was counted to
@@ -58,8 +87,15 @@ PMC10806408 (CC BY) prints Ovid's count for each of its 32 lines. PubMed was cou
 Counts do not show that the same records were retrieved: no line falling short is not
 proof that none was lost. One review is one example.
 
-## Next, not yet done
+## The publication-type fault
 
-- Translate `.pt.` as the exact type (`[pt:noexp]`), measured on the saved strategies for
-  lost records first.
-- Fetch the supplementary files, where most of these searches are.
+Searched as that type only, `"controlled clinical trial"[pt:noexp]` counted 94,892
+records to 30 September 2022, against Ovid's 94,229 (the present translation: 668,631).
+
+**Not adopted yet.** `scripts/pt_exact.py` checks on the saved strategies whether the
+change loses any original record. It changes 29 strategies and needs about 322 PubMed
+requests, which NCBI takes only in its quiet hours.
+
+## Not done
+
+- The other 35 supplementary documents were not downloaded.

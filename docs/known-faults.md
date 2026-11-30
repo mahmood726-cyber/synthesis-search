@@ -31,7 +31,11 @@ found several. There are probably others.
 ## Open
 
 - `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
-  returned 7 times Ovid's count ([cardiology look](cardiology-look.md)).
+  returned 7 times Ovid's count. The exact search is close to Ovid but is not yet checked
+  for lost records ([cardiology look](cardiology-look.md)).
+- A strategy with many `?` wildcards can give a query too large for PubMed to run
+  (PMC13587224). It reports an error.
+- `.dt.` is refused.
 
 - Refused although Ovid accepts it: any strategy with one unreadable line, even an unused
   one; headings containing "and" or "or" without quotation marks; wildcards such as
