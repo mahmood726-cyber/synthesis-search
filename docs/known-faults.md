@@ -69,7 +69,8 @@ found several. There are probably others.
   reviews Europe PMC added 0.3% beyond PubMed and 6.2% were in neither. Of the 131 studies in neither,
   at least 40 are conference abstracts ([checks](coverage-checks.md)). What registries,
   regional databases and Crossref searching add is not measured.
-- Besides that one OpenAlex strategy, no other search tool has been tested. Europe PMC
+- Besides an [unfinished OpenAlex comparison](openalex-comparison.md), no other search
+  tool has been tested. Europe PMC
   was compared only on title words.
 - WHO ICTRP, regional databases and OpenAlex are not searched: access or reuse terms
   are unresolved (see [source-register.md](source-register.md)).

@@ -1,5 +1,7 @@
 # OpenAlex website comparison on 20 seen strategies: protocol
 
+Unfinished: see [where it stands](openalex-comparison.md).
+
 Fixed 2026-11-30, before any of the 20 was run on OpenAlex. The owner agreed to 20 of the
 70 seen strategies chosen at random, using the OpenAlex website. A decision aid, not a
 test of either tool: AllSearch was developed on these strategies, and the original

@@ -36,3 +36,22 @@ def test_records_are_a_fixed_hundred_or_all():
     assert len(drawn) == 100 and drawn == script.records("T1", reversed(ids))
     assert drawn != script.records("T2", ids)
     assert sorted(script.records("T1", ["2", "1", "1"])) == ["1", "2"]
+
+
+def test_a_pass_needs_all_three_conditions():
+    import openalex_ours as ours
+    assert ours.passes({"share": 0.99, "widening": 2.0})
+    assert not ours.passes({"share": 0.989, "widening": 1.0})
+    assert not ours.passes({"share": 1.0, "widening": 2.01})
+    assert not ours.passes({"share": 1.0, "widening": None})
+    assert not ours.passes({})
+
+
+def test_a_saved_measurement_counts_only_for_the_identical_query():
+    import openalex_ours as ours
+    from allsearch import stats
+    saved = {"status": "run", "query_sha256": stats.digest(["a[ti]"])}
+    assert ours.applies(saved, "a[ti]")
+    assert not ours.applies(saved, "b[ti]")
+    assert not ours.applies({"status": "not translated"}, "a[ti]")
+    assert not ours.applies(None, "a[ti]")
