@@ -61,6 +61,12 @@ confirmed; and a strategy with a bracket missing from one line as published.
 wildcards gives about 24,000 characters with 755 truncated terms, and PubMed returns a
 server error. It fails with a message, not silently.
 
+**Fixed later on 2026-11-30** (development): above 250 truncated terms, truncated words
+are widened to their stems and each says so. That strategy then ran, returning 9,031
+records. No translation of the saved strategies changed. The limit lies between the
+largest query seen to run (173 terms) and the smallest seen to fail (309); it is not a
+limit PubMed has published.
+
 The two saved benchmark strategies touched by the wildcard change lost nothing: CD008201
 retrieved the same 3,543 original records; CD011053, refused before, retrieved 2,232 of
 2,235 with all 7 included studies.

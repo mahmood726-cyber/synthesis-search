@@ -33,8 +33,8 @@ found several. There are probably others.
 - `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
   returned 7 times Ovid's count. The exact search is close to Ovid but is not yet checked
   for lost records ([cardiology look](cardiology-look.md)).
-- A strategy with many `?` wildcards can give a query too large for PubMed to run
-  (PMC13587224). It reports an error.
+- Above 250 truncated terms, truncated words are widened to their stems, which adds
+  records. The limit is judged from one failure, not published by PubMed.
 - `.dt.` is refused.
 
 - Refused although Ovid accepts it: any strategy with one unreadable line, even an unused

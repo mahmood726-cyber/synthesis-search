@@ -19,6 +19,8 @@ NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
 MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
 MAX_QUERY = 1_000_000  # characters
+# PubMed failed with 309 truncated terms; queries with up to 173 have run.
+MAX_TRUNCATED = 250
 UNREADABLE = re.compile(r"[:=!@^|~\\<>;%\u2217]")  # not understood in a word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
@@ -88,6 +90,7 @@ class Compiler:
         self.variants = set()  # spellings we generated; PubMed need not know them
         self._cache = {}
         self._widening = 0  # inside a part that may safely be left out
+        self.compact = False  # widen truncated spellings: the query would be too large
 
     def note(self, line, effect, text):
         self.notes[Note(line, effect, text)] = None
@@ -98,9 +101,19 @@ class Compiler:
             line = line or max(self.lines)
             node = ovid.Ref(line)
         result = self.compile(node, wanted, line or 0)
+        if not self.compact and self._too_large(result):
+            self.compact = True
+            self.notes, self.variants, self._cache = {}, set(), {}
+            result = self.compile(node, wanted, line or 0)
+        if self._too_large(result):
+            raise Untranslatable(f"line {line}: more truncated words than PubMed can search")
         if result is ALL or result is NONE:
             raise Untranslatable(f"line {line}: nothing in it can be expressed in PubMed")
         return result
+
+    @staticmethod
+    def _too_large(result):
+        return isinstance(result, str) and result.count("*") > MAX_TRUNCATED
 
     def compile(self, node, wanted, line):
         if isinstance(node, ovid.Ref):
@@ -432,6 +445,10 @@ class Compiler:
         # needs two real letters, and a digit's neighbours could be digits we do not spell.
         letters = re.sub(r"[?#*$]", "", word)
         short = len(prefix) < MIN_STEM and len(letters) >= 2 and letters.isalpha()
+        if self.compact and word.endswith(("*", "$")) and len(prefix) >= MIN_STEM:
+            self.note(line, "may add records", f"{word} widened to {prefix}*: spelling it out "
+                      "would make the query too large for PubMed")
+            return f"{prefix}*[{tag}]"
         if len(marks) > 1 or len(rest) >= 3 or short:
             variants = self.spellings(word)
             if variants:
