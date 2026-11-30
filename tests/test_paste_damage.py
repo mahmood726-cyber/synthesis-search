@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from allsearch import inputs, lint, ovid, pubmed
+from allsearch import inputs, lint, ovid, pubmed, web
 
 ROOT = Path(__file__).resolve().parents[1]
 MP = " [mp=title, abstract, original title, name of substance word, subject heading word]"
@@ -33,12 +33,15 @@ HARMLESS = {
     "soft hyphen": each(lambda s: re.sub(r"(\w{3})(\w{3})", "\\1\u00ad\\2", s, count=1)),
     "mp explanation": each(lambda s: re.sub(r"(\.mp\.?)", "\\1" + MP, s)),
     "numbered": numbered,
+    "counts in brackets": each(lambda s: s + " (1,234)"),
+    "numbered with counts": lambda ls: numbered([s + " (1234)" for s in ls]),
 }
 # Damage that may be refused or flagged, but never searched differently without saying.
 HARMFUL = {
-    "counts in brackets": each(lambda s: s + " (1234)"),
     "counts after tabs": each(lambda s: s + "\t1234"),
-    "numbered with counts": lambda ls: numbered([s + " (1234)" for s in ls]),
+    "counts after spaces": each(lambda s: s + " 1234"),
+    "a count on some lines only": lambda ls: [s + " (12)" if n % 2 else s
+                                              for n, s in enumerate(ls)],
     "tabs for spaces": each(lambda s: s.replace(" ", "\t")),
     "upper case": each(str.upper),
     "full stops": each(lambda s: s if s.endswith(".") else s + "."),
@@ -136,6 +139,14 @@ def test_ovids_field_explanation_is_ignored_and_noted():
     assert any("explanation" in note for note in ovid.parse([line])[0].notes)
 
 
-def test_result_counts_are_refused_with_the_reason():
+def test_bare_result_counts_are_refused_with_the_reason():
     with pytest.raises(ValueError, match="result counts"):
-        inputs.strategy_lines("asthma.ti. (1,234)\nchild.ti. (99)\n1 and 2 (7)")
+        inputs.strategy_lines("asthma.ti. 1234\nchild.ti. 99\n1 and 2 7")
+
+
+def test_counts_in_brackets_on_every_line_are_removed_and_counted():
+    text = "1 asthma.ti. (1,234)\n2 child.ti. (99)\n3 1 and 2 (7)"
+    assert inputs.strategy_lines(text) == ["asthma.ti.", "child.ti.", "1 and 2"]
+    assert inputs.counts_removed(text) == 3
+    assert inputs.counts_removed("asthma.ti.\nchild.ti. (99)\n1 and 2") == 0
+    assert "removed from the end of all 3 lines" in web.counts_note(inputs.counts_removed(text))

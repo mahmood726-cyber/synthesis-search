@@ -125,8 +125,7 @@ def test_a_publication_type_may_contain_a_comma():
 
 
 @pytest.mark.parametrize("line", [
-    "asthma.tw.and child.tw.", "asthma.tw.,", "asthma.tw..", "asthma.ti,ab,kf,floc.",
-    "random∗.ti."])
+    "asthma.tw.and child.tw.", "asthma.tw.,", "asthma.tw..", "asthma.ti,ab,kf,floc."])
 def test_damaged_labels_are_refused(line):
     with pytest.raises(pubmed.Untranslatable):
         translate(line)
@@ -135,6 +134,18 @@ def test_damaged_labels_are_refused(line):
 @pytest.mark.parametrize("words", ["e.g.", "i.v.", "St.John"])
 def test_ordinary_dots_are_still_words(words):
     assert not ovid.parse([f"{words}.tw."])[0].error
+
+
+def test_a_typeset_asterisk_is_truncation():
+    assert translate("random∗.ti.")[0] == "random*[ti]"
+
+
+def test_or_written_against_a_slash_is_the_operator():
+    assert translate("exp Sternum/or exp Thorax/")[0] == \
+        translate("exp Sternum/ or exp Thorax/")[0]
+    assert translate("Sternum/or sternotomy.tw.")[0] == \
+        translate("Sternum/ or sternotomy.tw.")[0]
+    assert '"Sternum/analysis"' in translate("Sternum/an")[0]
 
 
 def test_curly_quotes_are_quotes():

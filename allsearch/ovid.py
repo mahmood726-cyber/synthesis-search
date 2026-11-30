@@ -18,7 +18,8 @@ GLUED = re.compile(
 # Typing and copying put these where Ovid has plain quotes and hyphens.
 PLAIN = str.maketrans({
     "\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'", "\u2010": "-",
-    "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-"})
+    "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
+    "\u2217": "*"})  # typesetting prints Ovid's truncation mark this way
 # Ovid's own note of what .mp. covers, copied along with the line.
 MP_NOTE = re.compile(r"\s*\[mp=[^\[\]]*\]", re.I)
 PAGE_LINE = re.compile(r"page\s+\d+(?:\s+of\s+\d+)?", re.I)
@@ -26,7 +27,7 @@ TOKEN = re.compile(
     rf"""\s*(?:
     (?P<suffix>{SUFFIX}) |
     (?P<quoted>"[^"]*") |
-    (?P<slash>/(?:(?P<sub>(?i:[a-z]{{2}}(?:,\s*(?!(?:or|and)\b)[a-z]{{2}}(?![a-z]))*))(?![A-Za-z]))?(?:\s*\[[^\]]*\])?) |
+    (?P<slash>/(?:(?!(?i:or)(?![A-Za-z]))(?P<sub>(?i:[a-z]{{2}}(?:,\s*(?!(?:or|and)\b)[a-z]{{2}}(?![a-z]))*))(?![A-Za-z]))?(?:\s*\[[^\]]*\])?) |
     (?P<open>\() | (?P<close>\)) |
     (?P<word>(?:(?!{SUFFIX})[^\s()"/])+)
     )""", re.X)

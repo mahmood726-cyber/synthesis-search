@@ -7,6 +7,8 @@ from . import ovid
 BULLET = re.compile(r"^[\u2022\u25aa\u25e6\u2023\u00b7\u25cf-]\s+")
 # A result count at the end of a line: "(1,234)", or digits after a space or tab.
 COUNT = re.compile(r"\s\(?(?:\d{1,3}(?:,\d{3})+|\d+)\)?$")
+# The form journals print. On every line it can only be a count, so it is removed.
+PRINTED_COUNT = re.compile(r"\s+\(\s*(?:\d{1,3}(?:,\d{3})+|\d+)\s*\)$")
 
 # A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\S.*)")
@@ -31,6 +33,18 @@ def _numbered(line, position):
     return None
 
 
+def _typed(text):
+    lines = [BULLET.sub("", ovid.normalise(line).strip()).strip() for line in text.splitlines()]
+    return [line for line in lines if line]
+
+
+def counts_removed(text):
+    """How many lines had a printed result count that strategy_lines takes off."""
+    lines = _typed(text)
+    printed = len(lines) > 1 and all(PRINTED_COUNT.search(line) for line in lines)
+    return len(lines) if printed else 0
+
+
 def strategy_lines(text):
     """One strategy line per text line, with typed line numbers checked and removed.
 
@@ -38,10 +52,11 @@ def strategy_lines(text):
     carries its own position. Anything that looks numbered but does not fit is refused:
     guessing would combine the wrong lines.
     """
-    lines = [BULLET.sub("", ovid.normalise(line).strip()).strip() for line in text.splitlines()]
-    lines = [line for line in lines if line]
+    lines = _typed(text)
     if not lines:
         raise ValueError("the strategy is empty")
+    if counts_removed(text):
+        lines = [PRINTED_COUNT.sub("", line) for line in lines]
     if len(lines) > 1 and all(COUNT.search(line) for line in lines):
         raise ValueError(
             "every line ends with a number: these look like Ovid's result counts. Remove "

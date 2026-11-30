@@ -13,7 +13,12 @@ BENCHMARK = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 
 
 def read_strategy(path):
-    return inputs.strategy_lines(Path(path).read_text(encoding="utf-8-sig"))
+    text = Path(path).read_text(encoding="utf-8-sig")
+    lines = inputs.strategy_lines(text)
+    if inputs.counts_removed(text):
+        print("note: a result count in brackets was removed from the end of every line",
+              file=sys.stderr)
+    return lines
 
 
 def topic(name):

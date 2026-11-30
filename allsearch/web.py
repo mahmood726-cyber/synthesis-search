@@ -142,6 +142,13 @@ def translation(raw):
     return rows
 
 
+def counts_note(count):
+    if not count:
+        return ""
+    return (f"<div class='card'><p class='warn'>A result count in brackets was removed from the "
+            f"end of all {count} lines.</p></div>")
+
+
 def translation_view(raw):
     rows = translation(raw)
     final = rows[-1]
@@ -245,6 +252,7 @@ def edit_form(typed, known, terms, words, counts):
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
              typed=None, line_counts=False):
+    """The results page. typed is the text as pasted, kept for editing and download."""
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
     listed = records_view(client, result)
     limit = xray.date_limit(ovid.parse(raw))
@@ -256,6 +264,7 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
     back = edit_form(typed, known, terms, words, line_counts)
+    back += counts_note(inputs.counts_removed(typed))
     listed = download_card(typed, result["records"]) + listed
     return (html.replace("<main>", f"<main>{back}", 1)
             .replace("<h2>How much these numbers can bear</h2>",
@@ -351,21 +360,24 @@ class Handler(BaseHTTPRequestHandler):
         def shown(body, status=200):
             self._send(page(body, strategy, known, terms, words, counts=counts), status)
 
+        def checked(lines):
+            return counts_note(inputs.counts_removed(strategy)) + translation_view(lines)
+
         try:
             raw = inputs.strategy_lines(strategy)
             if len(raw) > MAX_LINES:
                 raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
             if self.path == "/translate":
-                return shown(translation_view(raw))
+                return shown(checked(raw))
             if self.path == "/export":
                 if not translation(raw)[-1]["query"]:
-                    return shown(translation_view(raw))
+                    return shown(checked(raw))
                 return self._download(raw, form.get("format", [""])[0])
             studies = inputs.pmids(known, "Known studies")
             if len(studies) > MAX_PMIDS:
                 raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
             if not translation(raw)[-1]["query"]:
-                return shown(translation_view(raw))
+                return shown(checked(raw))
             if not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
