@@ -1,0 +1,129 @@
+{
+ "run_at": "2026-11-30 10:16 UTC",
+ "code_commit": "ef52ffc",
+ "summary": {
+  "files": 12,
+  "read": 12,
+  "ovid_medline": 10,
+  "translated": 4,
+  "ran": 4,
+  "reasons": [
+   [
+    "line 14: not searched because line 2 cannot be read: expected a term, found 'AND'",
+    1
+   ],
+   [
+    "line 137: not searched because line 72 cannot be read: field label not understood: '.au.'",
+    1
+   ],
+   [
+    "line 14: not searched because line 13 cannot be read: field label not understood: '.ti,ab,nm,kf.'",
+    1
+   ],
+   [
+    "line 3: 'lip?em*': wildcard cannot be expressed",
+    1
+   ],
+   [
+    "line 44: field label not understood: '.dt.'",
+    1
+   ],
+   [
+    "line 13: not searched because line 11 cannot be read: field label not understood: '.ti,ab,nm.'",
+    1
+   ]
+  ]
+ },
+ "files": [
+  {
+   "pmcid": "PMC11800326",
+   "status": "read",
+   "strategies": 1,
+   "lines": 14,
+   "translation": "refused",
+   "reason": "line 14: not searched because line 2 cannot be read: expected a term, found 'AND'"
+  },
+  {
+   "pmcid": "PMC12107403",
+   "status": "read",
+   "strategies": 1,
+   "lines": 41,
+   "translation": "translated",
+   "records": 2361
+  },
+  {
+   "pmcid": "PMC12794143",
+   "status": "read",
+   "strategies": 1,
+   "lines": 21,
+   "translation": "translated",
+   "records": 1071
+  },
+  {
+   "pmcid": "PMC12814346",
+   "status": "read",
+   "strategies": 1,
+   "lines": 35,
+   "translation": "translated",
+   "records": 10123
+  },
+  {
+   "pmcid": "PMC12910664",
+   "status": "read",
+   "strategies": 1,
+   "lines": 137,
+   "translation": "refused",
+   "reason": "line 137: not searched because line 72 cannot be read: field label not understood: '.au.'"
+  },
+  {
+   "pmcid": "PMC13455057",
+   "status": "read",
+   "strategies": 0
+  },
+  {
+   "pmcid": "PMC13579646",
+   "status": "read",
+   "strategies": 2,
+   "lines": 14,
+   "translation": "refused",
+   "reason": "line 14: not searched because line 13 cannot be read: field label not understood: '.ti,ab,nm,kf.'"
+  },
+  {
+   "pmcid": "PMC13587224",
+   "status": "read",
+   "strategies": 2,
+   "lines": 47,
+   "translation": "refused",
+   "reason": "line 3: 'lip?em*': wildcard cannot be expressed"
+  },
+  {
+   "pmcid": "PMC13613484",
+   "status": "read",
+   "strategies": 1,
+   "lines": 44,
+   "translation": "refused",
+   "reason": "line 44: field label not understood: '.dt.'"
+  },
+  {
+   "pmcid": "PMC13618401",
+   "status": "read",
+   "strategies": 2,
+   "lines": 13,
+   "translation": "refused",
+   "reason": "line 13: not searched because line 11 cannot be read: field label not understood: '.ti,ab,nm.'"
+  },
+  {
+   "pmcid": "PMC13625170",
+   "status": "read",
+   "strategies": 1,
+   "lines": 14,
+   "translation": "translated",
+   "records": 2610
+  },
+  {
+   "pmcid": "PMC13783517",
+   "status": "read",
+   "strategies": 0
+  }
+ ]
+}
