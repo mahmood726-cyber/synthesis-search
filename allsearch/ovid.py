@@ -53,8 +53,32 @@ HEADING_LINE = re.compile(
     r"|(?:medline(?:\s*\(ovid\))?\s+)?search\s+strategy\b[^./]*)", re.I)
 
 
+# A whole line that may be one heading whose name holds "and" or "or".
+SPLIT_HEADING = re.compile(
+    r"(?P<before>(?:exp\s+)?\*?)\s*(?P<name>[^\"()./*]+?)\s*"
+    r"(?P<after>/(?:\s*[a-z]{2}(?:\s*,\s*[a-z]{2})*)?)", re.I)
+
+
 class StrategyError(ValueError):
     pass
+
+
+def _quoting_advice(line):
+    """How to write the line if it names one heading, or "" if it does not look so.
+
+    Advice only: whether the name is a heading is for the searcher to say.
+    """
+    match = SPLIT_HEADING.fullmatch(line)
+    if not match:
+        return ""
+    name = match.group("name")
+    parts = re.split(r"\b(?:and|or)\b", name, flags=re.I)
+    if len(parts) < 2 or any(re.fullmatch(r"\s*(?:#?\d+)?\s*", p) for p in parts):
+        return ""
+    if re.search(r"\bexp\b", name, re.I):
+        return ""
+    return ('a heading containing "and" or "or" must be in quotation marks. If this line '
+            f'names one heading, write: {match.group("before")}"{name}"{match.group("after")}')
 
 
 def normalise(text):
@@ -394,7 +418,7 @@ def parse_line(text, number):
                     "'and' or 'or' may have been split")
             line.node = node
     except StrategyError as error:
-        line.error = str(error)
+        line.error = _quoting_advice(stripped) or str(error)
     return line
 
 

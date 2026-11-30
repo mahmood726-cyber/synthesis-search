@@ -1,6 +1,6 @@
 # Faults and limits
 
-Kept so that nothing found is forgotten. State on 2026-11-29.
+Kept so that nothing found is forgotten. State on 2026-11-30.
 
 ## Measured
 
@@ -38,8 +38,8 @@ found several. There are probably others.
 - `.dt.` is refused.
 
 - Refused although Ovid accepts it: any strategy with one unreadable line, even an unused
-  one; headings containing "and" or "or" without quotation marks; wildcards such as
-  `wom#n`.
+  one; headings containing "and" or "or" without quotation marks (the message gives the
+  quoted form).
 - `labo?r` is searched as `labo*`, and a phrase such as `heart failure.mp.` as separate
   words: both wider than Ovid.
 
@@ -48,8 +48,8 @@ found several. There are probably others.
 - A phrase holding a three-letter stem is searched as PubMed's exact phrase and may lose
   records (1 seen, CD008803). If PubMed does not know the phrase it returns nothing for
   it; the report lists such phrases.
-- Refused in the second test's strategies after the fixes: `du.fs.`, `V?Q`, `CT*`,
-  `.ti. ab .`, and one strategy file with a stray bracket.
+- Refused in the second test's strategies after the fixes: `du.fs.`, `V?Q` (translated
+  since 2026-11-30), `CT*`, `.ti. ab .`, and one strategy file with a stray bracket.
 - The second test's pass mark has not been met on unseen strategies. 39 topics are sealed
   for a retest.
 - Three of the 35 scoreboard strategies are refused (see [scoreboard.md](scoreboard.md)).
