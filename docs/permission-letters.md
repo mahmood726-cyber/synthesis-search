@@ -46,9 +46,10 @@ post: Rua Vergueiro 1759, São Paulo 04101-100, Brazil.
 
 ## 2. WHO ICTRP
 
-**Check before sending:** the portal terms read on 2026-12-01 do not contain the words
-"research purposes only" used in question 2; where that phrase was seen is not recorded
-(possibly the institutional download or web service page). Cite its source or drop it.
+**Decision 2026-12-01 (owner delegated):** not sent. AllSearch reads WHO files only on the
+user's own computer, for non-commercial use, which WHO's published terms allow. Send this
+letter before any hosted or public version. The phrase "research purposes only" was
+dropped from question 2 because no source for it is recorded.
 
 Contact: institutional access form linked from the ICTRP site
 (`https://tinyurl.com/8vpjmnjr`, to be checked; it is for institutions).
@@ -57,8 +58,8 @@ Contact: institutional access form linked from the ICTRP site
 >
 > 1. May a free, non-commercial search service receive new and updated records through
 >    the institutional download folder?
-> 2. If the web service is the right route, what are its conditions and fee, and does
->    "research purposes only" cover a public search service?
+> 2. If the web service is the right route, what are its conditions and fee, and do
+>    they allow a free public search service?
 > 3. May we store and redisplay records, with attribution and the date WHO processed them?
 > 4. Should contact details of named people be removed before display? We intend to
 >    leave them out.

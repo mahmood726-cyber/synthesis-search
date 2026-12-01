@@ -19,7 +19,7 @@ Generated from `data/sources.json` by `scripts/register.py`. Terms checked 2026-
 
 ## Sources (45)
 
-index 5, live 9, import 9, link 9, ictrp 9, hold 4.
+index 5, live 8, import 9, link 9, ictrp 10, hold 4.
 
 | Source | Route | Evidence | Finding | To ask |
 |---|---|---|---|---|
@@ -33,11 +33,11 @@ index 5, live 9, import 9, link 9, ictrp 9, hold 4.
 | [DOAJ](https://doaj.org/terms/) | live | official | Metadata CC0. 2 requests a second. |  |
 | [SciELO](https://www.scielo.br/media/files/20240900-Criteria-SciELO-Brazil-en.pdf) | index | official | CC0 metadata stated for the Brazil collection; other collections not established. Monthly bulk file. | Licence for non-Brazil collections |
 | [J-STAGE](https://www.jstage.jst.go.jp/static/pages/WebAPI/-char/ja) | live | official | Non-commercial use needs no application. No machine-readable storage or caching for 24 hours or more. No mechanical bulk download. Show 'Powered by J-STAGE' with a link. |  |
-| [ISRCTN](https://www.isrctn.com/page/terms) | live | official | Records CC BY per FAQ, but terms restrict building databases and non-browser access. Requests one at a time. 2026-12-01: the API address led to a log-in page. Read from the user's ICTRP export until the question is answered. | Which rule governs API reuse and local copies |
+| [ISRCTN](https://www.isrctn.com/page/terms) | ictrp | official | Records CC BY per FAQ, but terms restrict building databases and non-browser access. Requests one at a time. 2026-12-01: the API address led to a log-in page. Decision 2026-12-01 (owner delegated): no automated access until the register answers, because terms 3.4(d) and 6.3 bar building databases and access other than through a browser; its records are read from the user's own ICTRP export. The programming address was not tried again. | Which rule governs API reuse and local copies |
 | [EU Clinical Trials Register](https://www.clinicaltrialsregister.eu/disclaimer.html) | ictrp | official | Attribute as EU Clinical Trials Register and show the access date; no marketing use of e-mail addresses. No API seen; its own download is 20 results at a time (read 2026-12-01). |  |
 | [DRKS (Germany)](https://www.bfarm.de/EN/BfArM/Tasks/German-Clinical-Trials-Register/Search-studies/_node.html#terms-of-use) | index | official | CC BY 4.0 only for studies registered or updated from 2025; older ones may need consent. Index the CC BY records only. | Consent for pre-2025 records |
 | [CRiS (Korea)](https://cris.nih.go.kr/cris/search/listDetail.do) | import | official | No commercial use; attribute, state download date and changes, keep current. |  |
-| [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | import | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. Its records also arrive in the user's ICTRP export (seen 2026-12-01). | Programmatic access and reuse of portal data |
+| [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | import | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. Its records also arrive in the user's ICTRP export (seen 2026-12-01). Decision 2026-12-01: route kept as import (a person's own CSV download). | Programmatic access and reuse of portal data |
 | [ANZCTR](https://www.anzctr.org.au/Support/Terms.aspx) | ictrp | excerpt | Terms page refused access. |  |
 | CTRI (India) | ictrp | none | Site refused connection. |  |
 | ChiCTR (China) | ictrp | none | Terms not found. Home page read 2026-12-01: no terms of use, API or bulk download seen; no robots file. Not collected from its own site. | Terms of use and any permitted export |
