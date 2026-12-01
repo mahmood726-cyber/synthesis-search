@@ -17,6 +17,7 @@ two by trial. It is not yet reliable for every strategy.**
   [review](docs/review-2026-11-29.md); the second review and the plan are in
   [review-2026-11-30](docs/review-2026-11-30.md)
 - Ovid's word rules applied on this computer (**development**): [docs/word-rules.md](docs/word-rules.md)
+- Third review, 1 December (**42 findings, none fixed yet**): [docs/review-2026-12-01.md](docs/review-2026-12-01.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
 - Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
 - Second translator test, on diagnostic-accuracy strategies (**fell short**: translated 24 of 32): [docs/dta-results.md](docs/dta-results.md), [protocol](docs/dta-protocol.md)
