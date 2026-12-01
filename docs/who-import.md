@@ -60,3 +60,22 @@ belong to a parent or follow-on study, so each joined row says why. ClinicalTria
 own secondary numbers are not read from its search, only from its records in a WHO file.
 An earlier version of the importer missed one real link because one record wrote
 `CTIS2024-513719-28-00` and the other `2024-513719-28-00`.
+
+## Dropping a file, and the receipt
+
+On the WHO page and on the search form, a file box takes an export dragged onto it or
+chosen with a click. The file is read in memory, not saved; the last three are held until
+the page is stopped, so *Change this search* keeps the choice. The page uses no scripts:
+the box is the browser's own file box. **Dragging was not tried with a real mouse**, only
+choosing a file with the same box, in a test browser.
+
+Every run (and the WHO page) offers a **receipt**: a JSON file with the exact PubMed query
+and its database build, what was sent to ClinicalTrials.gov and its data time, the WHO
+file's name, size and SHA-256, the trial list with why records were joined and why each
+paper is linked, and the time. The page shows the receipt's own SHA-256. No local path or
+contact detail is in it.
+
+**What a receipt does not show.** A fingerprint shows a file has not changed since this
+program read it. It does not show the file is genuine, that the search was good, or that
+no other search or file was left out. It is not signed, and anyone can write one. Cite it
+as a record of what was done, not as proof that nothing was omitted.

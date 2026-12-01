@@ -9,6 +9,7 @@ show the date WHO processed them, no marketing or commercial use. Names, address
 and other contact details of people are never read.
 """
 import datetime as dt
+import hashlib
 import re
 import xml.etree.ElementTree as ET
 
@@ -134,7 +135,8 @@ def parse(data):
         for trial in group:
             trial["same_as"] = sorted({other["id"] for other in group} - {trial["id"]})
     exported = {_text(trial, "Export_date") for trial in root}
-    return {"exported": exported.pop() if len(exported) == 1 else "", "trials": trials}
+    return {"exported": exported.pop() if len(exported) == 1 else "", "trials": trials,
+            "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
 
 
 def age(exported, today=None):

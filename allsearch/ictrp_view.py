@@ -1,7 +1,7 @@
 """The WHO page: how to export from ICTRP, the files waiting, and the trials in one."""
 from html import escape
 
-from . import eutils, ictrp
+from . import eutils, ictrp, receipt
 
 PUBMED = "https://pubmed.ncbi.nlm.nih.gov/"
 PAPERS = 5  # shown per trial; the rest are counted
@@ -16,18 +16,25 @@ def files(folder):
         return []
 
 
-def start(folder):
-    waiting = files(folder)
+DROP = ("<label for='upload'>Or drag an export file onto this box</label>"
+        "<input id='upload' class='drop' type='file' name='upload' accept='.xml,text/xml'>")
+
+
+def start(exports):
+    """exports: [(value, label)] of the files that can be opened, newest first."""
     options = "".join(
-        f"<label class='check'><input type='radio' name='file' value='{escape(p.name)}'"
-        f"{' checked' if n == 0 else ''}>{escape(p.name)}"
-        f"{' (newest)' if n == 0 else ''}</label>" for n, p in enumerate(waiting[:10]))
-    chooser = (f"<form method='post' action='/who'>{options}"
+        f"<label class='check'><input type='radio' name='file' value='{escape(value)}'"
+        f"{' checked' if n == 0 else ''}>{escape(label)}"
+        f"{' (newest)' if n == 0 else ''}</label>" for n, (value, label) in enumerate(exports[:10]))
+    waiting = (f"{options}<p class='mut'>Choose a file above, or drop another below.</p>"
+               if exports else
+               "<p><b>No export found yet</b> in your Downloads folder. Do the three steps, "
+               "then <a href='/who'>look again</a>, or drop a file below.</p>")
+    chooser = ("<form method='post' action='/who' enctype='multipart/form-data'>"
+               f"{waiting}{DROP}"
                "<label class='check'><input type='checkbox' name='link' value='1' checked>"
                "Find published papers in PubMed (sends the trial numbers to NCBI)</label>"
-               "<button>Show these trials</button></form>" if waiting else
-               "<p><b>No export found yet</b> in your Downloads folder. Do the three steps, "
-               "then <a href='/who'>look again</a>.</p>")
+               "<button>Show these trials</button></form>")
     return ("<h2>WHO trial registers (ChiCTR, ISRCTN, EU and others)</h2><div class='card'>"
             "<p>WHO ICTRP gathers trial registers from many countries. It has no free "
             "automatic link, so you export a file and AllSearch reads it.</p><ol>"
@@ -102,7 +109,14 @@ def results(export, name, client=None):
         papers = (f"<p>{sum(bool(v) for v in linked.values())} of {len(trials)} records have a "
                   "paper in PubMed carrying their number. <b>None found does not mean "
                   "unpublished</b>: many papers carry no number.</p>")
+    kept = receipt.build(who=(name, export), trials=None)
+    kept["trials"] = [{"numbers": [{"id": t["id"], "register": t["register"],
+                                    "source": "WHO export"}],
+                       "joined_because": t["same_as"] and [f"names {', '.join(t['same_as'])}"],
+                       "papers": [{"pmid": p["pmid"]} for p in (linked or {}).get(t["id"], [])]}
+                      for t in trials]
     return (f"<h2>{len(trials)} trial records from {escape(name)}</h2>{stale(export)}{note}"
+            f"{receipt.card(kept)}"
             f"<div class='card'><p class='big'>{counts}</p>{papers}<p class='mut'>Source: WHO "
             f"ICTRP, exported {escape(export['exported'] or 'on an unread date')}. Not for "
             "marketing or commercial use. The portal counts records and trials separately: "

@@ -5,16 +5,18 @@ refused, then run it on PubMed, and on ClinicalTrials.gov if you give it terms.
 It listens on 127.0.0.1 only, uses no scripts and keeps nothing.
 """
 import datetime as dt
+import hashlib
 import json
 import threading
+from collections import OrderedDict
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import (coverage_view, eutils, europepmc, europepmc_view, export, ictrp, ictrp_view,
-               inputs, lint, merge, ovid, pubmed, registry, report, scoreboard_view,
-               studies_view, xray)
+from . import (coverage_view, eutils, europepmc, europepmc_view, export, forms, ictrp,
+               ictrp_view, inputs, lint, merge, ovid, pubmed, receipt, registry, report,
+               scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -22,6 +24,8 @@ SCOREBOARD = ROOT / "reports" / "scoreboard.json"
 COVERAGE = ROOT / "reports" / "coverage.json"
 GAPS = ROOT / "reports" / "coverage-gaps.json"
 MAX_BODY = 200_000
+MAX_UPLOAD = 60_000_000  # a WHO export; nothing is written to disk
+KEPT_UPLOADS = 3
 MAX_LINES = 400
 MAX_PMIDS = 500
 SHOWN = 20  # records listed under a run
@@ -35,6 +39,7 @@ CSS = report.CSS + """
 textarea,input,select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
 border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace}
 label{display:block;font-weight:600;margin:14px 0 4px}
+input.drop{border:2px dashed var(--accent);padding:26px 10px;background:transparent}
 button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 18px;
 font:600 .95rem system-ui,sans-serif;cursor:pointer;margin:12px 8px 0 0}
 button.second{background:transparent;color:var(--accent);border:1px solid var(--accent)}
@@ -72,16 +77,15 @@ GUIDE = (
 
 
 def who_chooser(exports, who):
-    """The part of the form that adds a WHO export to the run."""
-    if not exports:
-        inner = ("<p class='mut'>No export is in your Downloads folder. <a href='/who'>How to "
-                 "make one</a>.</p>")
-    else:
-        options = "".join(
-            f"<option value='{escape(name)}'{' selected' if name == who else ''}>"
-            f"{escape(name)}</option>" for name in exports)
-        inner = ("<label for='who'>Add the trials in this file to one list</label>"
-                 f"<select id='who' name='who'><option value=''>None</option>{options}</select>")
+    """The part of the form that adds a WHO export to the run. exports: [(value, label)]."""
+    options = "".join(
+        f"<option value='{escape(value)}'{' selected' if value == who else ''}>"
+        f"{escape(label)}</option>" for value, label in exports)
+    inner = ("<label for='who'>Add the trials in this file to one list</label>"
+             f"<select id='who' name='who'><option value=''>None</option>{options}</select>"
+             if exports else "<p class='mut'>No export is in your Downloads folder. "
+             "<a href='/who'>How to make one</a>.</p>")
+    inner += ictrp_view.DROP
     return f"<fieldset><legend>WHO trial export (optional)</legend>{inner}</fieldset>"
 
 
@@ -103,7 +107,8 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
                f"value='{escape(words)}'></fieldset>")
-    search = (f"{GUIDE}{chooser}<form method='post' action='/translate'>"
+    search = (f"{GUIDE}{chooser}<form method='post' action='/translate' "
+              "enctype='multipart/form-data'>"
             "<label for='s'>Search strategy, one line per row</label>"
             f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
             f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
@@ -333,7 +338,7 @@ class Once:
 
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
-             typed=None, line_counts=False, who=None):
+             typed=None, line_counts=False, who=None, who_value=""):
     """The results page. who: (file name, parsed export) to add to one list of trials."""
     # typed is the text as pasted, kept for editing and download.
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
@@ -342,16 +347,20 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     if words.strip():
         listed = europepmc_view.section(client, result["query"], words.strip(), other, limit) + listed
     asked = terms if terms and any(v.strip() for v in terms.values()) else None
+    keep = {}
     if asked:
         registry_client = Once(registry_client)  # both trial lists use one search
         listed = studies_view.section(client, result["query"], asked, registry_client, limit) + listed
     if who:
         listed = merge.section(client, result["query"], *who, asked, registry_client,
-                               limit) + listed
+                               limit, keep=keep) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
-    back = edit_form(typed, known, terms, words, line_counts, who[0] if who else "")
+    found = next((f for f, _ in getattr(registry_client, "kept", {}).values() if f), None)
+    back = receipt.card(receipt.build(search=result, ctgov=found, who=who,
+                                      trials=keep.get("trials"), words=words))
+    back += edit_form(typed, known, terms, words, line_counts, who_value)
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
@@ -402,22 +411,42 @@ class Handler(BaseHTTPRequestHandler):
         self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
 
     def _exports(self):
-        return [p.name for p in ictrp_view.files(self.server.downloads)]
+        """[(value, label)]: exports in Downloads, newest first, then files dropped here."""
+        out = [(p.name, p.name) for p in ictrp_view.files(self.server.downloads)]
+        return out + [(f"upload:{sha}", f"{name} (dropped here)")
+                      for sha, (name, _) in reversed(self.server.uploads.items())]
 
-    def _export(self, name):
-        """One parsed export. Only a file that is in the list may be named."""
-        path = next((p for p in ictrp_view.files(self.server.downloads) if p.name == name), None)
+    def _export(self, value):
+        """(name, parsed export). Only a file that is in the list may be named."""
+        if value.startswith("upload:"):
+            held = self.server.uploads.get(value[len("upload:"):])
+            if held is None:
+                raise ValueError("that file is no longer held here: drop it again")
+            return held[0], ictrp.parse(held[1])
+        path = next((p for p in ictrp_view.files(self.server.downloads) if p.name == value), None)
         if path is None:
             raise ValueError("that export is no longer in your Downloads folder")
         if path.stat().st_size > ictrp.MAX_BYTES:
             raise ValueError("the file is too large to be an ICTRP export")
-        return ictrp.parse(path.read_bytes())
+        return path.name, ictrp.parse(path.read_bytes())
+
+    def _body(self):
+        """(fields, dropped file or None). Text forms stay small; an export may be large."""
+        kind = self.headers.get("Content-Type", "")
+        multipart = kind.lower().startswith("multipart/form-data")
+        length = self.headers.get("Content-Length", "")
+        if not length.isdecimal() or int(length) > (MAX_UPLOAD if multipart else MAX_BODY):
+            raise OverflowError
+        raw = self.rfile.read(int(length))
+        if not multipart:
+            return parse_qs(raw.decode("utf-8", "replace")), None
+        fields, files = forms.parse(kind, raw)
+        return fields, files.get("upload")
 
     def _who(self, form):
         """Show one export."""
-        name = form.get("file", [""])[0]
         try:
-            found = self._export(name)
+            name, found = self._export(form.get("who", form.get("file", [""]))[0])
             link = form.get("link", [""])[0] == "1"
             if link and not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
@@ -427,7 +456,7 @@ class Handler(BaseHTTPRequestHandler):
                 if link:
                     self.server.busy.release()
         except (ValueError, OSError) as error:
-            body = problem(str(error)) + ictrp_view.start(self.server.downloads)
+            body = problem(str(error)) + ictrp_view.start(self._exports())
         self._send(page(body, form=False))
 
     def _local(self):
@@ -451,7 +480,7 @@ class Handler(BaseHTTPRequestHandler):
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False))
         if url.path == "/who":
-            return self._send(page(ictrp_view.start(self.server.downloads), form=False))
+            return self._send(page(ictrp_view.start(self._exports()), form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
@@ -466,10 +495,16 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(problem("this request did not come from this page")), 403)
         if self.path not in ("/translate", "/run", "/export", "/who"):
             return self._send(page(problem("there is no such page")), 404)
-        length = self.headers.get("Content-Length", "")
-        if not length.isdecimal() or int(length) > MAX_BODY:
-            return self._send(page(problem("the text sent is missing or too long")), 413)
-        form = parse_qs(self.rfile.read(int(length)).decode("utf-8", "replace"))
+        try:
+            form, dropped = self._body()
+            if dropped:  # held in memory only, named by its fingerprint
+                sha = hashlib.sha256(dropped[1]).hexdigest()
+                self.server.hold(sha, dropped[0], dropped[1])
+                form["who"] = [f"upload:{sha}"]
+        except OverflowError:
+            return self._send(page(problem("the text or file sent is missing or too long")), 413)
+        except forms.FormError as error:
+            return self._send(page(problem(str(error))), 400)
         if self.path == "/who":
             return self._who(form)
         strategy = form.get("strategy", [""])[0]
@@ -505,14 +540,14 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
             if not translation(raw)[-1]["query"]:
                 return shown(checked(raw))
-            added = (who, self._export(who)) if who else None
+            added = self._export(who) if who else None
             if not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
                 return self._send(run_view(raw, studies, self.server.client(), terms,
                                            self.server.registry(), words,
                                            self.server.europepmc(), typed=strategy,
-                                           line_counts=counts, who=added))
+                                           line_counts=counts, who=added, who_value=who))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -532,9 +567,22 @@ class Server(ThreadingHTTPServer):
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
+        self.uploads = OrderedDict()  # fingerprint: (file name, bytes), in memory only
         # Where a browser saves WHO's export.
         self.downloads = Path(downloads) if downloads else Path.home() / "Downloads"
         self.busy = threading.Lock()
+
+
+def _hold(self, sha, name, data):
+    """Keep a dropped file for later steps of the same search; the oldest are let go."""
+    name = "".join(c for c in name.replace("\\", "/").split("/")[-1] if c.isprintable())[:80]
+    self.uploads.pop(sha, None)
+    self.uploads[sha] = (name or "export.xml", data)
+    while len(self.uploads) > KEPT_UPLOADS:
+        self.uploads.popitem(last=False)
+
+
+Server.hold = _hold
 
 
 def serve(port=8000):

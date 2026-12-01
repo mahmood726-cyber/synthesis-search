@@ -18,7 +18,8 @@ GROUPS = (
 
 def records(ctgov, who):
     """Both sources in one shape."""
-    out = [{"id": t["nct"], "title": t["title"], "url": registry.SITE + t["nct"],
+    out = [{"id": t["nct"], "register": "ClinicalTrials.gov", "title": t["title"],
+            "url": registry.SITE + t["nct"],
             "status": t["status"].replace("_", " ").lower(), "has_results": t["has_results"],
             "other_ids": [], "references": t["references"], "source": CTGOV} for t in ctgov]
     return out + [dict(t, references=[], source=WHO) for t in who]
@@ -106,8 +107,11 @@ def _table(trials, papers):
             + "</table></div>")
 
 
-def section(client, query, name, export, terms, registry_client, limit=None):
-    """The HTML for one run. A failure is shown in place; it never hides PubMed results."""
+def section(client, query, name, export, terms, registry_client, limit=None, keep=None):
+    """The HTML for one run. A failure is shown in place; it never hides PubMed results.
+
+    keep: a dict that receives the merged trials, for the receipt.
+    """
     head = "<h2>One list of trials: all registry sources</h2>"
     notes, ctgov = [], []
     if limit:
@@ -132,6 +136,8 @@ def section(client, query, name, export, terms, registry_client, limit=None):
                 f"{escape(str(error))} The WHO file can be read without PubMed on the "
                 "<a href='/who'>WHO trial registers</a> page.</p>")
     trials = built["trials"]
+    if keep is not None:
+        keep["trials"] = trials
     from_ct = sum(any(r["source"] == CTGOV for r in t["records"]) for t in trials)
     from_who = sum(any(r["source"] == WHO for r in t["records"]) for t in trials)
     both = from_ct + from_who - len(trials)
