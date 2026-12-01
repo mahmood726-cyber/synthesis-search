@@ -46,6 +46,10 @@ post: Rua Vergueiro 1759, São Paulo 04101-100, Brazil.
 
 ## 2. WHO ICTRP
 
+**Check before sending:** the portal terms read on 2026-12-01 do not contain the words
+"research purposes only" used in question 2; where that phrase was seen is not recorded
+(possibly the institutional download or web service page). Cite its source or drop it.
+
 Contact: institutional access form linked from the ICTRP site
 (`https://tinyurl.com/8vpjmnjr`, to be checked; it is for institutions).
 

@@ -13,6 +13,10 @@ import unicodedata
 from . import ovid
 
 # The record fields each Ovid label searches. A label not listed cannot be judged.
+# Only these labels may remove a record whose words are absent: for the others the fields
+# Ovid searches are not known to match ours, so an absence says nothing. ".mp." counts
+# only when the word has no digit, because registry numbers are searched by it too.
+STRICT = ("ti", "ab")
 SOURCES = {"ti": ("ti",), "ab": ("ab",), "tw": ("ti", "ab"), "kf": ("kw",), "kw": ("kw",),
            "ot": ("ot",), "mp": ("ti", "ab", "ot", "kw", "mh", "nm")}
 WORD = re.compile(r"[^\W_]+")
@@ -52,32 +56,106 @@ def readings(text):
     return [list(words) for words in out]
 
 
+def query_readings(text):
+    """The spellings of a search text to try: as written, and without an apostrophe, hyphen
+    or inner full stop, and with a Greek letter as its name. A record is read the same way
+    (see `readings`), so "crohn's" finds "Crohns" and "covid-19" finds "COVID19"."""
+    text = plain(text)
+    out = {}
+    for form in (text, GREEK.sub(lambda m: f" {GREEK_NAMES[m.group()]} ", text)):
+        for variant in (form, *(mark.sub("", form) for mark in (APOSTROPHE, HYPHEN, DOT))):
+            out[variant] = None
+    return list(out)
+
+
+class _Wild:
+    """A search word with wildcards: its literal start (a quick test) and a regular expression."""
+    __slots__ = ("prefix", "regex")
+
+    def __init__(self, prefix, regex):
+        self.prefix, self.regex = prefix, regex
+
+    def fullmatch(self, word):
+        return word.startswith(self.prefix) and self.regex.fullmatch(word) is not None
+
+
+class Words(list):
+    """The words of one field. Where each word occurs, and where each pattern matches, is
+    worked out once and kept, because the same few thousand words are asked about by
+    every term of a strategy."""
+
+    def __init__(self, words=()):
+        super().__init__(words)
+        self._where = None
+        self._found = {}
+
+    def positions(self, pattern):
+        """Sorted positions at which this pattern (a string or a _Wild) matches a word."""
+        found = self._found.get(pattern)
+        if found is None:
+            if self._where is None:
+                self._where = {}
+                for i, word in enumerate(self):
+                    self._where.setdefault(word, []).append(i)
+            if isinstance(pattern, str):
+                found = self._where.get(pattern, ())
+            else:
+                found = sorted(i for word, at in self._where.items()
+                               if pattern.fullmatch(word) for i in at)
+            self._found[pattern] = found
+        return found
+
+
+def _hit(pattern, word):
+    return pattern == word if isinstance(pattern, str) else pattern.fullmatch(word)
+
+
 def _word_pattern(word):
-    """A compiled pattern for one search word, or None if it says nothing."""
+    """The pattern for one search word: the word itself (a string) if it has no wildcard,
+    else a _Wild. None if the word says nothing."""
     if not WORD.search(word):
         return None
-    out = []
+    out, prefix, wild = [], "", False
     for piece in re.split(r"([*$:]\d*|[?#])", word):
         if not piece:
             continue
         if piece[0] in "*$:":
             limit = piece[1:]
             out.append(r"[^\W_]{0,%d}" % int(limit) if limit else r"[^\W_]*")
+            wild = True
         elif piece == "?":
             out.append(r"[^\W_]?")
+            wild = True
         elif piece == "#":
             out.append(r"[^\W_]")
+            wild = True
         else:
             out.append(re.escape(piece))
-    return re.compile("".join(out))
+            if not wild:
+                prefix += piece
+    if not wild:
+        return prefix
+    return _Wild(prefix, re.compile("".join(out)))
 
 
 class Record:
     """A record's fields as lists of words; each title, keyword or heading on its own."""
 
     def __init__(self, fields):
-        self.fields = {name: [words for text in texts for words in readings(text)]
+        self.fields = {name: [Words(words) for text in texts for words in readings(text)]
                        for name, texts in fields.items()}
+
+
+def strict(node):
+    """May a record that lacks these words be judged not to match? See STRICT."""
+    if isinstance(node, ovid.Term):
+        labels = node.fields or ("mp",)
+        # A truncation limit ("exercise*1") is a digit but not a registry number.
+        digits = re.search(r"\d", re.sub(r"[*$:]\d*", "", node.text))
+        return all(label in STRICT or (label == "mp" and not digits) for label in labels)
+    if isinstance(node, (ovid.Adj, ovid.Bool)):
+        return all(strict(part) for part in node.parts)
+    return False
 
 
 def sources(node):
@@ -149,9 +227,14 @@ class Judge:
         self._patterns = {}
 
     def patterns(self, text):
+        """The word patterns of each spelling of a search text, or None if none can be read."""
         if text not in self._patterns:
-            found = [_word_pattern(w) for w in PATTERN_WORD.findall(plain(text))]
-            self._patterns[text] = None if not found or None in found else found
+            variants = []
+            for variant in query_readings(text):
+                found = [_word_pattern(w) for w in PATTERN_WORD.findall(variant)]
+                if found and None not in found and found not in variants:
+                    variants.append(found)
+            self._patterns[text] = variants or None
         return self._patterns[text]
 
     def line(self, number, record, seen):
@@ -189,18 +272,23 @@ class Judge:
                         unknown = True
                     elif spans:
                         return True
-            return None if unknown else False
+            return None if unknown or not strict(node) else False
         return None  # headings, dates and anything new: not judged
 
     def spans(self, node, words):
         """Where node occurs in one field, as (first, last) word positions; None if unclear."""
         if isinstance(node, ovid.Term):
-            wanted = self.patterns(node.text)
-            if wanted is None:
+            variants = self.patterns(node.text)
+            if variants is None:
                 return None
-            size = len(wanted)
-            return [(i, i + size - 1) for i in range(len(words) - size + 1)
-                    if all(p.fullmatch(words[i + j]) for j, p in enumerate(wanted))]
+            found = []
+            for wanted in variants:
+                size = len(wanted)
+                for i in words.positions(wanted[0]):
+                    if i + size <= len(words) and all(
+                            _hit(p, words[i + j]) for j, p in enumerate(wanted) if j):
+                        found.append((i, i + size - 1))
+            return found
         if isinstance(node, ovid.Bool) and node.op == "or":
             found = [self.spans(p, words) for p in node.parts]
             if any(f is None for f in found):

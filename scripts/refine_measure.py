@@ -8,6 +8,13 @@ A run of more than 100 requests is refused outside NCBI's quiet hours.
     python scripts/refine_measure.py CD010526 CD006715
     python scripts/refine_measure.py all --budget 3000
     python scripts/refine_measure.py --offline CD010526
+    python scripts/refine_measure.py --offline --assume tw,kf CD010526
+
+By default a word absent from a record removes it only for ".ti." and ".ab." (and ".mp."
+for a word without a digit); ".tw.", ".kf." and the other labels never remove, because the
+fields Ovid searches for them were not checked. --assume treats the listed labels as
+sources of certain absence (".tw." as title plus abstract, ".kf." as the author keywords):
+ASSUMPTIONS, written to reports/refine-assumed.json instead.
 """
 import argparse
 import json
@@ -85,7 +92,14 @@ def main(argv=None):
     parser.add_argument("topics", nargs="+")
     parser.add_argument("--offline", action="store_true", help="use cached records only")
     parser.add_argument("--budget", type=int, default=100)
+    parser.add_argument("--assume", default="", metavar="LABELS",
+                        help='labels to trust for absence, e.g. "tw,kf" (assumptions)')
     args = parser.parse_args(argv)
+    global OUT
+    assumed = [label for label in args.assume.lower().split(",") if label]
+    if assumed:
+        refine.STRICT = (*refine.STRICT, *assumed)
+        OUT = ROOT / "reports" / "refine-assumed.json"
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     seen = load()
     repo = ROOT / "data" / "external" / "clef-tar"
@@ -104,9 +118,14 @@ def main(argv=None):
                 if saved.get("status") != "run" or saved.get("query_sha256") != digest:
                     print(ident, "skipped: no saved measurement of this exact query")
                     continue
+                # The cached records, original results and answers hold only for this query,
+                # this search date and these lost originals.
+                cache_key = stats.digest([query, saved["cutoff"],
+                                          json.dumps(sorted(saved["lost"], key=int))])
                 path = CACHE / f"{ident}.json"
                 cache = json.loads(path.read_text("utf-8")) if path.exists() else {}
-                if cache.get("query_sha256") != digest:
+                if cache.get("key") != cache_key:
+                    cache = {}
                     if client is None:
                         print(ident, "skipped: nothing cached for this query")
                         continue
@@ -122,8 +141,8 @@ def main(argv=None):
                     records = client.texts(wanted)
                     # Originals PubMed no longer holds were never retrieved.
                     found = [p for p in found if p in records]
-                    cache = {"query_sha256": digest, "listed": listed, "found": found,
-                             "records": records}
+                    cache = {"key": cache_key, "query_sha256": digest, "listed": listed,
+                             "found": found, "records": records}
                     path.write_text(json.dumps(cache), encoding="utf-8")
                 available = saved["original"] - saved["no_longer_in_pubmed"]
                 asked = conditions(lines, saved.get("mesh", {}))
@@ -142,6 +161,7 @@ def main(argv=None):
                             answers)
                 row["conditions"] = f"{len(answers)} of {len(refine.lookups(lines))}"
                 row["code_commit"] = code_commit()
+                row["assumes"] = assumed
                 row["passed_before"] = passes(row["share_before"], row["widening_before"])
                 row["passes_after"] = passes(row["share_after"], row["widening_after"])
                 included = set(topic["included"]) & set(cache["found"])

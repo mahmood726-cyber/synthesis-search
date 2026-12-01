@@ -41,8 +41,9 @@ registry lists the PubMed ID (background references excluded), or the PubMed rec
 carries the trial number. Link accuracy has not been measured.
 
 The **WHO trial registers** page reads a file you export from the WHO ICTRP portal
-(ChiCTR, ISRCTN, the EU registers and others) and links its trials to PubMed
-([how and limits](docs/who-import.md)).
+and links its trials to PubMed ([how and limits](docs/who-import.md)). It was tried on one
+real export (ten registers, among them ChiCTR and CTIS); ISRCTN and the older EU register
+are tested on invented records only.
 
 Europe PMC takes its own words too. The page compares the first 100 records it returns
 with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
@@ -95,7 +96,7 @@ and some of its subject headings are looked up in NCBI's MeSH database. No email
 | File | Purpose |
 |---|---|
 | `allsearch/` | Strategy parser, PubMed translator, fault checks, X-ray, report |
-| `data/sources.json` | Access route and rules for 44 sources; the only place these are recorded |
+| `data/sources.json` | Access route and rules for 45 sources; the only place these are recorded |
 | `scripts/register.py` | Validates the register and renders [docs/source-register.md](docs/source-register.md) |
 | `scripts/preflight.py` | Calls each source in `data/probes.json` once and records what answers |
 | `reports/` | Dated preflight results |

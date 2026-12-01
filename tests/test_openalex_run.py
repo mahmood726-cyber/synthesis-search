@@ -32,7 +32,8 @@ class Fake:
         return 200, json.dumps(body).encode()
 
 
-ROW = {"id": "T1", "sample": ["1", "2", "3"], "included": ["1"], "original": 3}
+ROW = {"id": "T1", "sample": ["1", "2", "3"], "included": ["1"], "original": 3,
+       "lines": ["asthma.ti."]}
 OK = {"status": "translated", "oql": "get works"}
 
 
@@ -129,3 +130,22 @@ def test_strategies_are_numbered_once():
 def test_a_strategy_cannot_break_out_of_the_page():
     html = form.page([{"id": "T1", "lines": ["</script><b>"]}])
     assert "</script><b>" not in html and html.count("</script>") == 2
+
+
+def test_a_query_pasted_for_another_strategy_is_unmeasured_not_scored():
+    other = {"status": "translated", "oql": "get works where title-abstract has (glaucoma OR cataract)"}
+    got = run.measure(ROW, other, run.Client(Fake()), 3, "2018/01/01")
+    assert "does not resemble" in got["unmeasured"]
+    own = {"status": "translated", "oql": "get works where title has asthma"}
+    assert run.plausible(ROW["lines"], own["oql"])
+
+
+def test_a_query_made_for_another_text_is_refused_when_its_hash_is_known():
+    from allsearch import stats
+    pasted = dict(OK, strategy_sha256=stats.digest(["something else"]))
+    assert "another text" in run.measure(ROW, pasted, run.Client(Fake()), 3, "2018/01/01")["unmeasured"]
+
+
+def test_the_days_a_count_was_taken_are_recorded():
+    got = run.measure(ROW, OK, run.Client(Fake(hits={"1", "2", "3"})), 30, "2018/03/09")
+    assert got["counted_on"] and got["share_ok"] is True

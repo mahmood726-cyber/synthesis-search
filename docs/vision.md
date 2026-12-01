@@ -30,7 +30,7 @@ Treat a search as an instrument that has to pass tests before anyone relies on i
 | 5 Repair | Propose changes, each with its measured gain and cost; the person decides | Not built (shown once by hand) |
 | 6 Translate | Write one strategy for every source without silently losing records | PubMed only |
 | 7 Look elsewhere | Search by independent routes (citations, meaning, registries) and show what each alone finds | Registry and Europe PMC compared; citations and meaning not built |
-| 8 Account | Give a receipt: every source, exact query, date, and what was not searched | PubMed only |
+| 8 Account | Give a receipt: every source, exact query, date, and what was not searched | A JSON receipt of the PubMed query and build, ClinicalTrials.gov terms and data time, and the WHO file's fingerprint; not signed, so not proof ([review](review-2026-12-01.md)) |
 | 9 Report studies | One card per study, including trials with no linked publication | Trials grouped with linked papers; accuracy not measured |
 | 10 Stay current | Rerun and say what is new | Not built |
 

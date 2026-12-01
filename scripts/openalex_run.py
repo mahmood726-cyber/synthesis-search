@@ -6,7 +6,9 @@ cached, so a stopped run carries on.
 
     python scripts/openalex_run.py path/to/openalex-pasted.json
 """
+import datetime as dt
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -28,6 +30,23 @@ MOST_CALLS = 200
 CHUNK = 100  # OpenAlex's limit of values in one condition
 TRIES = 3  # of one request that OpenAlex marks as timed out
 PMID_URL = "https://pubmed.ncbi.nlm.nih.gov/"
+
+
+OQL_WORDS = {"works", "where", "title", "abstract", "keywords", "about", "within", "words",
+             "each", "other", "year", "with", "that", "have", "from", "through", "since"}
+LOOKS_LIKE = 0.8  # share of the pasted query's words that the strategy must contain
+
+
+def plausible(lines, oql):
+    """Does a pasted query resemble the strategy it was pasted for?
+
+    Catches a query copied under the wrong card. The words of the query (leaving out the
+    query language's own) must mostly occur in the strategy's text. This is a check for a
+    slip, not for a correct translation.
+    """
+    known = set(re.findall(r"[a-z]{4,}", " ".join(lines).lower()))
+    words = [w for w in re.findall(r"[a-z]{4,}", oql.lower()) if w not in OQL_WORDS]
+    return not words or sum(w in known for w in words) / len(words) >= LOOKS_LIKE
 
 
 class Stop(RuntimeError):
@@ -52,10 +71,12 @@ class Client:
         self.transport, self.save = transport, save
         self.cache = {} if cache is None else cache
         self.used = 0
+        self.touched = set()  # the days of the replies a measurement used
 
     def _call(self, path, payload):
         key = stats.digest([path, json.dumps(payload, sort_keys=True)])
         if key in self.cache:
+            self.touched.add(self.cache[key].get("on", "2026-12-01 (not recorded)"))
             return self.cache[key]
         for _ in range(TRIES):
             if self.used >= MOST_CALLS:
@@ -81,6 +102,8 @@ class Client:
                 raise Stop("OpenAlex sent no complete count")
             kept = {"count": meta["count"],
                     "pmids": [(w.get("ids") or {}).get("pmid") for w in data.get("results", [])]}
+        kept["on"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        self.touched.add(kept["on"])
         self.cache[key] = kept
         self.save(self.cache)
         return kept
@@ -138,6 +161,11 @@ def measure(row, pasted, client, available, cutoff):
     if pasted["status"] == "error":
         return {"id": row["id"], "translated": False, "message": pasted.get("message", ""),
                 "passes": False}
+    if not plausible(row["lines"], pasted["oql"]):
+        return {"id": row["id"], "unmeasured": "the pasted query does not resemble this strategy"}
+    if pasted.get("strategy_sha256") not in (None, stats.digest(row["lines"])):
+        return {"id": row["id"], "unmeasured": "the pasted query was made for another text"}
+    client.touched = set()
     oqo = client.check(pasted["oql"])
     if oqo is None:  # most likely a copying slip, so not counted against OpenAlex
         return {"id": row["id"], "unmeasured": "OpenAlex does not accept the pasted query"}
@@ -155,7 +183,7 @@ def measure(row, pasted, client, available, cutoff):
             "held": len(held), "retrieved": len(got), "included": len(row["included"]),
             "included_found": len(included), "records": records, "year_to": year,
             "available": available, "widening": widening, "undecided": ok and undecided,
-            "passes": ok and widening <= 2}
+            "share_ok": ok, "counted_on": sorted(client.touched), "passes": ok and widening <= 2}
 
 
 def decision(results, ours_passed, strategies=openalex_sample.STRATEGIES):

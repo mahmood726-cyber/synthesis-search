@@ -2,8 +2,9 @@
 
 Paste an Ovid MEDLINE strategy, see how each line is translated or why it is
 refused, then run it on PubMed, and on ClinicalTrials.gov if you give it terms.
-It listens on 127.0.0.1 only, uses no scripts and writes nothing to disk. A WHO export
-dropped on it is held in memory (the last few) until the page is stopped.
+It listens on 127.0.0.1 only, uses no scripts and writes nothing to disk. What is read
+from a WHO export dropped on it (the chosen fields, not the file) is held in memory, the
+last few, until the page is stopped.
 """
 import datetime as dt
 import hashlib
@@ -25,7 +26,8 @@ SCOREBOARD = ROOT / "reports" / "scoreboard.json"
 COVERAGE = ROOT / "reports" / "coverage.json"
 GAPS = ROOT / "reports" / "coverage-gaps.json"
 MAX_BODY = 200_000
-MAX_UPLOAD = 60_000_000  # a WHO export; nothing is written to disk
+MAX_UPLOAD = ictrp.MAX_BYTES + 1_000_000  # a WHO export; nothing is written to disk
+MAX_LINE_CHARS = 20_000  # one line of a strategy
 KEPT_UPLOADS = 3
 MAX_LINES = 400
 MAX_PMIDS = 500
@@ -339,7 +341,7 @@ class Once:
 
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
-             typed=None, line_counts=False, who=None, who_value=""):
+             typed=None, line_counts=False, who=None, who_value="", note=""):
     """The results page. who: (file name, parsed export) to add to one list of trials."""
     # typed is the text as pasted, kept for editing and download.
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
@@ -359,8 +361,9 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
     found = next((f for f, _ in getattr(registry_client, "kept", {}).values() if f), None)
-    back = receipt.card(receipt.build(search=result, ctgov=found, who=who,
-                                      trials=keep.get("trials"), words=words))
+    back = note + receipt.card(receipt.build(
+        search=result, ctgov=found, who=who, trials=keep.get("trials"), words=words,
+        ctgov_error=keep.get("ctgov_error", ""), asked=bool(asked)))
     back += edit_form(typed, known, terms, words, line_counts, who_value)
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
@@ -413,17 +416,25 @@ class Handler(BaseHTTPRequestHandler):
 
     def _exports(self):
         """[(value, label)]: exports in Downloads, newest first, then files dropped here."""
-        out = [(p.name, p.name) for p in ictrp_view.files(self.server.downloads)]
-        return out + [(f"upload:{sha}", f"{name} (dropped here)")
-                      for sha, (name, _) in reversed(self.server.uploads.items())]
+        out = []
+        for p in ictrp_view.files(self.server.downloads):
+            try:
+                saved = dt.datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+            except OSError:
+                continue
+            out.append((p.name, f"{p.name} (saved {saved})"))
+        with self.server.lock:
+            held = list(reversed(self.server.uploads.items()))
+        return out + [(f"upload:{sha}", f"{name} (dropped here)") for sha, (name, _) in held]
 
     def _export(self, value):
         """(name, parsed export). Only a file that is in the list may be named."""
         if value.startswith("upload:"):
-            held = self.server.uploads.get(value[len("upload:"):])
+            with self.server.lock:
+                held = self.server.uploads.get(value[len("upload:"):])
             if held is None:
                 raise ValueError("that file is no longer held here: drop it again")
-            return held[0], ictrp.parse(held[1])
+            return held
         path = next((p for p in ictrp_view.files(self.server.downloads) if p.name == value), None)
         if path is None:
             raise ValueError("that export is no longer in your Downloads folder")
@@ -436,17 +447,34 @@ class Handler(BaseHTTPRequestHandler):
         kind = self.headers.get("Content-Type", "")
         multipart = kind.lower().startswith("multipart/form-data")
         length = self.headers.get("Content-Length", "")
-        if not length.isdecimal() or int(length) > (MAX_UPLOAD if multipart else MAX_BODY):
+        if not length.isdecimal():
+            raise OverflowError
+        if int(length) > (MAX_UPLOAD if multipart else MAX_BODY):
+            self._discard(int(length))
             raise OverflowError
         raw = self.rfile.read(int(length))
         if not multipart:
             return parse_qs(raw.decode("utf-8", "replace")), None
         fields, files = forms.parse(kind, raw)
+        if sum(len(v) for values in fields.values() for v in values) > MAX_BODY:
+            raise OverflowError  # the text of a form stays small; only the file may be large
         return fields, files.get("upload")
 
-    def _who(self, form):
+    def _discard(self, length, cap=200_000_000):
+        """Read and drop an oversized body, so the browser can read the reply."""
+        left = min(length, cap)
+        while left > 0:
+            chunk = self.rfile.read(min(left, 1 << 20))
+            if not chunk:
+                break
+            left -= len(chunk)
+        self.close_connection = True
+
+    def _who(self, form, problem_text="", note=""):
         """Show one export."""
         try:
+            if problem_text:
+                raise ValueError(problem_text)
             name, found = self._export(form.get("who", form.get("file", [""]))[0])
             link = form.get("link", [""])[0] == "1"
             if link and not self.server.busy.acquire(blocking=False):
@@ -457,8 +485,9 @@ class Handler(BaseHTTPRequestHandler):
                 if link:
                     self.server.busy.release()
         except (ValueError, OSError) as error:
-            body = problem(str(error)) + ictrp_view.start(self._exports())
-        self._send(page(body, form=False))
+            body = problem(str(error)) + ictrp_view.start(self._exports(),
+                                                          self.server.downloads)
+        self._send(page(note + body, form=False))
 
     def _local(self):
         """Only this computer's own pages may use the server."""
@@ -481,7 +510,8 @@ class Handler(BaseHTTPRequestHandler):
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False))
         if url.path == "/who":
-            return self._send(page(ictrp_view.start(self._exports()), form=False))
+            return self._send(page(ictrp_view.start(self._exports(), self.server.downloads),
+                                   form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
@@ -496,18 +526,37 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(problem("this request did not come from this page")), 403)
         if self.path not in ("/translate", "/run", "/export", "/who"):
             return self._send(page(problem("there is no such page")), 404)
+        big = int(self.headers.get("Content-Length", "0") or 0) > MAX_BODY \
+            if self.headers.get("Content-Length", "").isdecimal() else False
+        if big and not self.server.gate.acquire(blocking=False):
+            return self._send(page(problem("another file is still being read; try again in a "
+                                           "moment")), 503)
         try:
             form, dropped = self._body()
-            if dropped:  # held in memory only, named by its fingerprint
-                sha = hashlib.sha256(dropped[1]).hexdigest()
-                self.server.hold(sha, dropped[0], dropped[1])
-                form["who"] = [f"upload:{sha}"]
+            bad, note = "", ""
+            if dropped:
+                try:  # checked before anything is kept; only the parsed trials are held
+                    parsed = ictrp.parse(dropped[1])
+                except ictrp.IctrpError as error:
+                    bad = str(error)
+                else:
+                    chosen = form.get("who", [""])[0]
+                    self.server.hold(parsed["sha256"], dropped[0], parsed)
+                    form["who"] = [f"upload:{parsed['sha256']}"]
+                    if chosen and chosen != form["who"][0]:
+                        note = ("<p class='card warn'>You also chose a file from the list; the "
+                                f"dropped file {escape(dropped[0][:80])} was used.</p>")
         except OverflowError:
-            return self._send(page(problem("the text or file sent is missing or too long")), 413)
+            return self._send(page(problem("the text or file sent is missing or too long: an "
+                                           "export can be up to "
+                                           f"{ictrp.MAX_BYTES // 1_000_000} MB")), 413)
         except forms.FormError as error:
             return self._send(page(problem(str(error))), 400)
+        finally:
+            if big:
+                self.server.gate.release()
         if self.path == "/who":
-            return self._who(form)
+            return self._who(form, bad, note)
         strategy = form.get("strategy", [""])[0]
         known = form.get("known", [""])[0]
         terms = {name: form.get(name, [""])[0].strip("\r\n") for name, _ in REGISTRY_FIELDS}
@@ -527,9 +576,14 @@ class Handler(BaseHTTPRequestHandler):
                                inputs.notes_removed(strategy)) + translation_view(lines)
 
         try:
+            if bad:
+                raise ValueError(bad)
             raw = inputs.strategy_lines(strategy)
             if len(raw) > MAX_LINES:
                 raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
+            if any(len(line) > MAX_LINE_CHARS for line in raw):
+                raise ValueError(f"a strategy line can have at most {MAX_LINE_CHARS:,} "
+                                 "characters here")
             if self.path == "/translate":
                 return shown(checked(raw))
             if self.path == "/export":
@@ -548,7 +602,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(run_view(raw, studies, self.server.client(), terms,
                                            self.server.registry(), words,
                                            self.server.europepmc(), typed=strategy,
-                                           line_counts=counts, who=added, who_value=who))
+                                           line_counts=counts, who=added, who_value=who,
+                                           note=note))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -568,19 +623,23 @@ class Server(ThreadingHTTPServer):
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
-        self.uploads = OrderedDict()  # fingerprint: (file name, bytes), in memory only
+        self.uploads = OrderedDict()  # fingerprint: (file name, parsed export), memory only
+        self.lock = threading.Lock()  # guards uploads
+        self.gate = threading.Semaphore(1)  # one large file is read at a time
         # Where a browser saves WHO's export.
         self.downloads = Path(downloads) if downloads else Path.home() / "Downloads"
         self.busy = threading.Lock()
 
 
-def _hold(self, sha, name, data):
-    """Keep a dropped file for later steps of the same search; the oldest are let go."""
+def _hold(self, sha, name, parsed):
+    """Keep what was read from a dropped file (not the file) for later steps of the same
+    search; the oldest are let go."""
     name = "".join(c for c in name.replace("\\", "/").split("/")[-1] if c.isprintable())[:80]
-    self.uploads.pop(sha, None)
-    self.uploads[sha] = (name or "export.xml", data)
-    while len(self.uploads) > KEPT_UPLOADS:
-        self.uploads.popitem(last=False)
+    with self.lock:
+        self.uploads.pop(sha, None)
+        self.uploads[sha] = (name or "export.xml", parsed)
+        while len(self.uploads) > KEPT_UPLOADS:
+            self.uploads.popitem(last=False)
 
 
 Server.hold = _hold

@@ -1,6 +1,7 @@
 # Trial registers through a WHO ICTRP export
 
-2026-12-01. `allsearch/ictrp.py`; page `/who` on the local search page.
+2026-12-01, revised the same day after [a review](review-2026-12-01.md). `allsearch/ictrp.py`
+and `allsearch/merge.py`; page `/who` on the local search page.
 
 WHO ICTRP gathers trial registers, among them ChiCTR, ISRCTN, ANZCTR, IRCT, CTRI, jRCT,
 the EU registers and ClinicalTrials.gov. No free automatic route to it was found, so a
@@ -11,71 +12,108 @@ register by the program.
 
 1. `python -m allsearch serve`, then open the **WHO trial registers** page.
 2. Search the [ICTRP portal](https://trialsearch.who.int/) with a few words.
-3. Press *Export results to XML*, read WHO's terms, *I agree* if you accept them, then
-   *Export all trials to XML*.
-4. Reload the page. It lists `ICTRP-Results*.xml` in your Downloads folder.
+3. Press *Export results to XML* (not CSV), read WHO's terms, *I agree* if you accept them,
+   then *Export all trials to XML*.
+4. Reload the page. It lists `ICTRP-Results*.xml` in your Downloads folder, with the time
+   each was saved. A file with another name, or in another folder, can be dragged onto the
+   file box instead.
 
-## What is shown
+The page says which folder and name pattern it looks for.
+
+## What is shown and kept
 
 Records by register: number and link, title, status, registration date, target size, the
 date WHO processed the record, whether results are posted, and PubMed papers carrying the
-trial number as a secondary source ID. Contact names, e-mail addresses, telephone numbers
-and addresses are never read. An export older than 7 days is flagged.
+trial number as a secondary source ID. The whole file is read to parse it, but only those
+fields are kept: contact names, e-mail addresses, telephone numbers and addresses are **not
+kept, shown or saved**. A file dropped on the page is read at once, and only what was read
+(not the file) is held in memory, the last three, until the page is stopped. An export
+older than 7 days, or dated in the future, is flagged.
+
+A record without a trial number or register name is left out and counted; characters not
+allowed in XML are removed and counted. Both are shown on the page. A CSV export is
+refused with a message to use the XML export.
 
 ## Terms, as read on the portal
 
 Name the source as WHO ICTRP, keep the data current, show the date WHO processed them, no
 marketing or commercial use, no use of WHO's name or emblem in association with the data,
-no claim of ownership. WHO gives no warranty.
+no claim of ownership. WHO gives no warranty. Every record shown carries WHO's processing
+date and the name "WHO ICTRP". The terms say nothing about each register's own terms for
+records that arrive inside an export; which governs is not settled (see the register).
 
 ## Checked once
 
 One real export (*dapagliflozin AND atrial fibrillation*): 30 records from 10 registers,
-5 of them ChiCTR. The portal had said "31 records for 30 trials", so **one record shown on
-the portal was not a record in the file**. 2 of the 30 had a PubMed paper carrying their
-number. The lookup form was tested on one number each from ten registers that PubMed does
-hold, and found it. This does not measure how many published trials go unlinked.
+5 of them ChiCTR, one CTIS. ISRCTN and the older EU register were **not in it** and are
+tested on invented records only. The portal had said "31 records for 30 trials"; the file
+held 30 records, which join into 29 distinct trials. 3 records carry WHO's own "other
+records" flag; only one such pair is in the file. 2 of the 30 had a PubMed paper carrying
+their number. The lookup form was tested on one number from each of ten registers that
+PubMed does hold, and found it. This does not measure how many published trials go
+unlinked.
 
-## Limits
+## How records are joined
 
-- Not a live search, and not your Ovid strategy: the portal's own search decides what is
-  in the file.
-- A paper that does not carry the trial number is not linked. Numbers written differently
-  in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
-  writes CTIS numbers as the page sends them is untested.
-- The record limit of an export is not known.
-- The merged list cannot be downloaded from the page.
+Records are one trial only on recorded register numbers: the same number, or one record
+listing another's *whole* number among its other IDs. A number inside other words
+("Extension of NCT01111111") is not a number. A known prefix (`CTIS`, `EU CT`, `EUCTR`,
+`EudraCT`, `JPRN-`), spaces and trailing bracketed text are allowed. EU numbers match with
+or without a country ending; a CTIS ending (`-00`, `-01`) tells different CTIS numbers
+apart, and a missing ending matches any. Titles, sizes and sponsors are never used.
+
+A trial is registered once in a register, so two different numbers of one register are
+**never joined**, however they are linked: master protocols, extensions and follow-on
+studies stay separate and are shown as "related, not joined". A trial registered twice
+without a cross-reference is listed twice. Every record of a joined trial is listed with
+its own number, register, status and dates, and a withdrawn copy is marked.
+ClinicalTrials.gov's own secondary numbers are read from a WHO file only, not from its
+search.
+
+An earlier version missed one real link (`CTIS2024-513719-28-00` against
+`2024-513719-28-00`), and could join unrelated trials through a shared master protocol or
+a number found inside a sentence.
 
 ## One list with a search
 
-On the search page, choose the export under **WHO trial export**. The run then shows one
-list of trials from the export and, if its boxes are filled, the ClinicalTrials.gov
-search, grouped by whether your PubMed search retrieved a linked paper.
+On the search page, choose the export under **WHO trial export**, or drop a file. The run
+shows one list of trials from the export and, if its boxes are filled, the
+ClinicalTrials.gov search, grouped by whether your PubMed search retrieved a linked paper.
+It is **not a systematic search of all registers**: the WHO portal's own search chose the
+file's records, and your boxes the ClinicalTrials.gov part, not your PubMed strategy. A
+trial in the first group may simply be off-topic.
 
-Records are one trial only on recorded register numbers: the same number, or one record
-listing another's. EU numbers match with or without the `CTIS`, `EU CT` or `EUCTR`
-prefix and the country or version ending. Titles, sizes and sponsors are never used, so a
-trial registered twice without a cross-reference is listed twice. A listed number can
-belong to a parent or follow-on study, so each joined row says why. ClinicalTrials.gov's
-own secondary numbers are not read from its search, only from its records in a WHO file.
-An earlier version of the importer missed one real link because one record wrote
-`CTIS2024-513719-28-00` and the other `2024-513719-28-00`.
-
-## Dropping a file, and the receipt
-
-On the WHO page and on the search form, a file box takes an export dragged onto it or
-chosen with a click. The file is read in memory, not saved; the last three are held until
-the page is stopped, so *Change this search* keeps the choice. The page uses no scripts:
-the box is the browser's own file box. **Dragging was not tried with a real mouse**, only
-choosing a file with the same box, in a test browser.
+## The receipt
 
 Every run (and the WHO page) offers a **receipt**: a JSON file with the exact PubMed query
-and its database build, what was sent to ClinicalTrials.gov and its data time, the WHO
-file's name, size and SHA-256, the trial list with why records were joined and why each
-paper is linked, and the time. The page shows the receipt's own SHA-256. No local path or
-contact detail is in it.
+and its database build, what was sent to ClinicalTrials.gov and its data time (or why it
+failed), the WHO file's name, size and SHA-256, the trial list with why records were joined
+and why each paper is linked, what was not searched, and the time. The page shows the
+receipt's own SHA-256. No local path or contact detail is in it. A list too large for a
+browser link (over 1.5 MB) is left out of the file, and the file says so.
 
 **What a receipt does not show.** A fingerprint shows a file has not changed since this
 program read it. It does not show the file is genuine, that the search was good, or that
 no other search or file was left out. It is not signed, and anyone can write one. Cite it
 as a record of what was done, not as proof that nothing was omitted.
+
+## Dropping a file
+
+A file box on the WHO page and on the search form takes an export dragged onto it or
+chosen with a click. The page uses no scripts: the box is the browser's own file box.
+**Dragging was not tried with a real mouse**, only choosing a file with the same box, in a
+test browser. A file is checked before it is kept, and one large file is read at a time.
+
+## Limits
+
+- Not a live search, and not your Ovid strategy: the portal's own search decides what is
+  in the file. The record limit of an export is not known.
+- A paper that does not carry the trial number is not linked. Numbers written differently
+  in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
+  writes CTIS numbers as the page sends them is untested. A number that cannot be
+  searched is named on the page, not shown as "not found".
+- The portal writes its export date as month/day/year (1 December 2026 reads
+  `12/01/2026`, as seen). The page assumes this; a day-first date would be misread.
+- Numbers in forms not listed above (a space inside a number other than NCT and ISRCTN,
+  other prose) are kept as written and may not join.
+- The merged list cannot be downloaded from the page; the receipt lists every trial.

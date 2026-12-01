@@ -52,7 +52,8 @@ found several. There are probably others.
   words: both wider than Ovid.
 
 - The [local word rules](word-rules.md) (not in the search yet) can remove records Ovid
-  would find: two such faults were seen and fixed in 13 strategies tried.
+  would find: three such faults were seen and fixed in 13 strategies tried; `.tw.` and `.kf.`
+  are not trusted unless assumed.
 - Some translations are still far too broad: about 105 times the original (CD012347)
   and 11 times (CD010173, CD012120). Nothing limits breadth.
 - A phrase holding a three-letter stem is searched as PubMed's exact phrase and may lose
