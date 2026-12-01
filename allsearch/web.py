@@ -12,8 +12,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import (coverage_view, eutils, europepmc, europepmc_view, export, inputs, lint, ovid,
-               pubmed, registry, report, scoreboard_view, studies_view, xray)
+from . import (coverage_view, eutils, europepmc, europepmc_view, export, ictrp, ictrp_view,
+               inputs, lint, ovid, pubmed, registry, report, scoreboard_view, studies_view,
+               xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -109,7 +110,8 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
             "<h1>AllSearch</h1><p class='mut'>Search PubMed, ClinicalTrials.gov and Europe PMC. "
             "No Embase and no paid sources. Early test version: not yet reliable for every "
-            "strategy.</p><p><a href='/'>Search</a> · <a href='/scoreboard'>Scoreboard</a></p>"
+            "strategy.</p><p><a href='/'>Search</a> · <a href='/who'>WHO trial registers</a> · "
+            "<a href='/scoreboard'>Scoreboard</a></p>"
             f"{search}"
             f"{body}</main></body></html>")
 
@@ -358,6 +360,28 @@ class Handler(BaseHTTPRequestHandler):
         today = dt.date.today().isoformat()
         self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
 
+    def _who(self, form):
+        """Show one export. Only a file that is in the list may be named."""
+        name = form.get("file", [""])[0]
+        path = next((p for p in ictrp_view.files(self.server.downloads) if p.name == name), None)
+        try:
+            if path is None:
+                raise ValueError("that export is no longer in your Downloads folder")
+            if path.stat().st_size > ictrp.MAX_BYTES:
+                raise ValueError("the file is too large to be an ICTRP export")
+            found = ictrp.parse(path.read_bytes())
+            link = form.get("link", [""])[0] == "1"
+            if link and not self.server.busy.acquire(blocking=False):
+                raise ValueError("another search is still running; try again when it has finished")
+            try:
+                body = ictrp_view.results(found, name, self.server.client() if link else None)
+            finally:
+                if link:
+                    self.server.busy.release()
+        except (ValueError, OSError) as error:
+            body = problem(str(error)) + ictrp_view.start(self.server.downloads)
+        self._send(page(body, form=False))
+
     def _local(self):
         """Only this computer's own pages may use the server."""
         port = self.server.server_address[1]
@@ -378,6 +402,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(scoreboard_view.render(SCOREBOARD)
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False))
+        if url.path == "/who":
+            return self._send(page(ictrp_view.start(self.server.downloads), form=False))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
@@ -389,12 +415,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self._local():
             return self._send(page(problem("this request did not come from this page")), 403)
-        if self.path not in ("/translate", "/run", "/export"):
+        if self.path not in ("/translate", "/run", "/export", "/who"):
             return self._send(page(problem("there is no such page")), 404)
         length = self.headers.get("Content-Length", "")
         if not length.isdecimal() or int(length) > MAX_BODY:
             return self._send(page(problem("the text sent is missing or too long")), 413)
         form = parse_qs(self.rfile.read(int(length)).decode("utf-8", "replace"))
+        if self.path == "/who":
+            return self._who(form)
         strategy = form.get("strategy", [""])[0]
         known = form.get("known", [""])[0]
         terms = {name: form.get(name, [""])[0].strip("\r\n") for name, _ in REGISTRY_FIELDS}
@@ -446,11 +474,13 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
-                 europepmc_client=europepmc.EuropePMC):
+                 europepmc_client=europepmc.EuropePMC, downloads=None):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
+        # Where a browser saves WHO's export.
+        self.downloads = Path(downloads) if downloads else Path.home() / "Downloads"
         self.busy = threading.Lock()
 
 

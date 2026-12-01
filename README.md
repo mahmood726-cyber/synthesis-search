@@ -2,7 +2,8 @@
 
 A free search across PubMed, trial registries, regional databases and other open
 sources, with results grouped by study. No Embase and no paid sources. Today it covers
-PubMed, ClinicalTrials.gov and Europe PMC only.
+PubMed, ClinicalTrials.gov and Europe PMC, and reads WHO ICTRP files that you export
+([how](docs/who-import.md)).
 
 **Status: early Phase 1. A search X-ray works on PubMed, from the command line or from
 a test page on your own computer, which can also search ClinicalTrials.gov and group the
@@ -37,6 +38,10 @@ linked paper it did not retrieve, no linked paper found, and trials your PubMed 
 name that the registry search did not return. A link needs a recorded identifier: the
 registry lists the PubMed ID (background references excluded), or the PubMed record
 carries the trial number. Link accuracy has not been measured.
+
+The **WHO trial registers** page reads a file you export from the WHO ICTRP portal
+(ChiCTR, ISRCTN, the EU registers and others) and links its trials to PubMed
+([how and limits](docs/who-import.md)).
 
 Europe PMC takes its own words too. The page compares the first 100 records it returns
 with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.

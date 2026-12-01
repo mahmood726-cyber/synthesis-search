@@ -92,7 +92,8 @@ def render(found, linked):
         f"{when}. Source: ClinicalTrials.gov, U.S. National Library of Medicine. Only selected "
         "fields are shown, and AllSearch added the links and grouping. Links come only from "
         "identifiers the two sources record; their accuracy has not been measured here. "
-        "<b>Not searched:</b> WHO ICTRP, other registries, regional databases and other "
+        "<b>Not searched:</b> WHO ICTRP and other registries (load a WHO export on the "
+        "<a href='/who'>WHO trial registers</a> page), regional databases and other "
         "literature sources.</p></div>")
     return "".join(out)
 

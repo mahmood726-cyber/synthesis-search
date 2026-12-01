@@ -1,0 +1,48 @@
+# Trial registers through a WHO ICTRP export
+
+2026-12-01. `allsearch/ictrp.py`; page `/who` on the local search page.
+
+WHO ICTRP gathers trial registers, among them ChiCTR, ISRCTN, ANZCTR, IRCT, CTRI, jRCT,
+the EU registers and ClinicalTrials.gov. No free automatic route to it was found, so a
+person exports a file and AllSearch reads it. Nothing is collected from WHO or any
+register by the program.
+
+## Use
+
+1. `python -m allsearch serve`, then open the **WHO trial registers** page.
+2. Search the [ICTRP portal](https://trialsearch.who.int/) with a few words.
+3. Press *Export results to XML*, read WHO's terms, *I agree* if you accept them, then
+   *Export all trials to XML*.
+4. Reload the page. It lists `ICTRP-Results*.xml` in your Downloads folder.
+
+## What is shown
+
+Records by register: number and link, title, status, registration date, target size, the
+date WHO processed the record, whether results are posted, and PubMed papers carrying the
+trial number as a secondary source ID. Contact names, e-mail addresses, telephone numbers
+and addresses are never read. An export older than 7 days is flagged.
+
+## Terms, as read on the portal
+
+Name the source as WHO ICTRP, keep the data current, show the date WHO processed them, no
+marketing or commercial use, no use of WHO's name or emblem in association with the data,
+no claim of ownership. WHO gives no warranty.
+
+## Checked once
+
+One real export (*dapagliflozin AND atrial fibrillation*): 30 records from 10 registers,
+5 of them ChiCTR. The portal had said "31 records for 30 trials", so **one record shown on
+the portal was not a record in the file**. 2 of the 30 had a PubMed paper carrying their
+number. The lookup form was tested on one number each from ten registers that PubMed does
+hold, and found it. This does not measure how many published trials go unlinked.
+
+## Limits
+
+- Not a live search, and not your Ovid strategy: the portal's own search decides what is
+  in the file.
+- A paper that does not carry the trial number is not linked. Numbers written differently
+  in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
+  writes CTIS numbers as the page sends them is untested.
+- The record limit of an export is not known.
+- The trials are not yet merged with the ClinicalTrials.gov results of a search, and
+  cannot be downloaded from the page.
