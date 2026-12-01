@@ -109,6 +109,12 @@ def test_a_reply_is_asked_for_once():
     assert client.count(BASE) == client.count(BASE) == 50 and len(fake.sent) == 1
 
 
+def test_a_timed_out_search_is_asked_again():
+    replies = [b'{"meta": {"count": 1, "timed_out": true}}', b'{"meta": {"count": 7}}']
+    client = run.Client(lambda *a: (200, replies.pop(0)))
+    assert client.count(BASE) == 7 and client.used == 2
+
+
 def test_strategies_are_numbered_once():
     assert form.numbered(["asthma.ti.", "1 or 1"]) == "1. asthma.ti.\n2. 1 or 1"
     assert form.numbered(["1. asthma.ti.", "2. 1 or 1"]) == "1. asthma.ti.\n2. 1 or 1"

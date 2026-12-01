@@ -1,9 +1,38 @@
-# OpenAlex comparison on 20 seen strategies: unfinished
+# OpenAlex comparison on 20 seen strategies
 
-2026-11-30, under [the protocol](openalex-protocol.md). **No conclusion yet: 2 of the 20
-were run on OpenAlex, and the decision rule cannot be applied.**
+**10 of 20 measured (1 December). The decision is already settled:** OpenAlex passed 1 of
+the 10, so it can reach at most 11 of 20, below AllSearch's 12. Under
+[the protocol](openalex-protocol.md) the plan continues unchanged. The other 10 are still
+to be run, because every strategy's figures are to be reported.
 
-## Why it stopped
+This is a decision aid, **not evidence that either tool is better**: AllSearch was developed
+on these strategies, and the original results come from MEDLINE. Both favour AllSearch.
+
+## Measured by the second route
+
+The strategy was pasted into the website's search box by the assistant in the owner's
+browser, at the owner's request (the browser tool then stopped after strategy 10, unable
+to verify the site's safety category); the query was copied from the page address; counts are
+from the API (`reports/openalex-api.json`). On the same 10, AllSearch passes 8.
+
+| Topic | OpenAlex holds | OpenAlex retrieves | Included found | Times as many | OpenAlex | AllSearch (share, breadth) |
+|---|---|---|---|---|---|---|
+| CD012521 | not translated | | | | fail | refused |
+| CD011053 | 100/100 | 57/100 | 7/7 | 1.97 | fail | 99.87%, 1.14x, pass |
+| CD010753 | 98/100 | 63/100 | 20/20 | 2.61 | fail | 99.96%, 1.90x, pass |
+| CD009044 | 100/100 | 66/100 | 1/1 | 6.85 | fail | refused |
+| CD010705 | 100/100 | 99/100 | 18/18 | 1.93 | pass (undecided share) | 100.00%, 1.16x, pass |
+| CD011140 | 100/100 | 16/100 | 0/0 | 0.95 | fail | 99.65%, 1.17x, pass |
+| CD012223 | 100/100 | 64/100 | 5/5 | 1.81 | fail | 100.00%, 1.07x, pass |
+| CD005253 | 99/100 | 39/100 | 3/3 | 1.64 | fail | 100.00%, 1.05x, pass |
+| CD011975 | 100/100 | 78/100 | 60/60 | 1.51 | fail | 99.96%, 1.41x, pass |
+| CD010355 | 42/43 | 7/43 | 2/6 | 0.95 | fail | 100.00%, 1.21x, pass |
+
+"Holds" and "retrieves" are out of the sampled original records. OpenAlex's website lists
+the differences in each translation; subject headings are searched there as words in title,
+abstract and keywords.
+
+## Why the first route stopped (30 November)
 
 The automated browser run of the remaining strategies was refused by the permission check
 of the assistant's own software, as unauthorised access. It was not attempted another
@@ -15,8 +44,8 @@ way. Related facts, read the same day:
 - Its terms (revised 2 October 2026) forbid a disproportionately large load, and copying
   data for an unauthorised purpose without written consent. No rule naming automated
   browsing was found.
-- The first look and the two strategies below were also run by script in a browser, about
-  two dozen page loads in all.
+- The first look and two sample strategies were also run by script in a browser that day,
+  about two dozen page loads in all.
 
 ## AllSearch, all 20
 
@@ -48,19 +77,3 @@ AllSearch.
 | CD008892 | 100% | 1.48 | pass |
 | CD012019 | 99.98% | 1.08 | pass |
 
-## OpenAlex, 2 of 20
-
-| Topic | What happened | Result |
-|---|---|---|
-| CD012521 | Not translated: "OR has nothing before it" | fail |
-| CD011053 | Translated; returned 57 of the 100 sampled records. Records held and returned in all were not completed | fail on retrieval |
-
-## To finish
-
-Route changed on 1 December ([protocol](openalex-protocol.md)): the website translates, by
-hand; the API counts. Tools are written and tested; **no sample strategy has been run by
-this route yet**.
-
-1. `python scripts/openalex_sample.py` then `python scripts/openalex_form.py`
-2. Open `data/raw/openalex/paste.html`, work through the 20, save the results file
-3. `python scripts/openalex_run.py <the saved file>` (writes `reports/openalex-api.json`)

@@ -1,6 +1,6 @@
 # OpenAlex website comparison on 20 seen strategies: protocol
 
-Unfinished: see [where it stands](openalex-comparison.md).
+Where it stands: [results](openalex-comparison.md).
 
 Fixed 2026-11-30, before any of the 20 was run on OpenAlex. The owner agreed to 20 of the
 70 seen strategies chosen at random, using the OpenAlex website. A decision aid, not a
@@ -84,3 +84,10 @@ Check of the route, on the strategy tried first (CD010778, not in the sample), u
 query recorded in [the first look](openalex-first-look.md): the API gave the website's
 figures, 337 of 339 held, 197 retrieved, 15 of 18 included studies and 417 records with
 year to 2017.
+
+**Later on 1 December:** the owner asked the assistant to do step 1 too, in the owner's
+browser. OpenAlex's [robots file](https://openalex.org/robots.txt), read that day, lets
+the agent `Claude-User` open any page a person can. The assistant pastes each strategy
+with a real clipboard paste and copies the query from the page address, which holds the
+query that ran. The earlier refusal came from the assistant's permission check; this run
+was not refused by it.

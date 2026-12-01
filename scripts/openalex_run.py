@@ -26,6 +26,7 @@ OURS = ROOT / "reports" / "openalex-allsearch.json"
 OUT = ROOT / "reports" / "openalex-api.json"
 MOST_CALLS = 200
 CHUNK = 100  # OpenAlex's limit of values in one condition
+TRIES = 3  # of one request that OpenAlex marks as timed out
 PMID_URL = "https://pubmed.ncbi.nlm.nih.gov/"
 
 
@@ -56,16 +57,21 @@ class Client:
         key = stats.digest([path, json.dumps(payload, sort_keys=True)])
         if key in self.cache:
             return self.cache[key]
-        if self.used >= MOST_CALLS:
-            raise Stop(f"{MOST_CALLS} requests made; run again to continue")
-        self.used += 1
-        status, body = self.transport(API + path, payload)
-        try:
-            data = json.loads(body.decode("utf-8"))
-        except ValueError as error:
-            raise Stop(f"OpenAlex sent an unreadable reply (status {status})") from error
-        if status != 200:
-            raise Stop(f"OpenAlex status {status}: {str(data)[:300]}")
+        for _ in range(TRIES):
+            if self.used >= MOST_CALLS:
+                raise Stop(f"{MOST_CALLS} requests made; run again to continue")
+            self.used += 1
+            status, body = self.transport(API + path, payload)
+            try:
+                data = json.loads(body.decode("utf-8"))
+            except ValueError as error:
+                raise Stop(f"OpenAlex sent an unreadable reply (status {status})") from error
+            if status != 200:
+                raise Stop(f"OpenAlex status {status}: {str(data)[:300]}")
+            # A long search can overrun OpenAlex's time limit once and finish when asked
+            # again.
+            if not (data.get("meta") or {}).get("timed_out"):
+                break
         if "validation" in data:  # the free query check
             kept = {"validation": data["validation"], "oqo": data.get("oqo"),
                     "oql": data.get("oql")}
