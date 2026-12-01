@@ -56,6 +56,15 @@ def test_adjacency(line, text, expected):
     assert verdict(line, record(ti=text)) is expected
 
 
+@pytest.mark.parametrize("line, text", [
+    ("cta.ti.", "allotransplantation (C.T.A.) offers hope"),
+    ("(cta adj offers).ti.", "C.T.A. offers hope"),
+    ("t.ti.", "C.T.A. offers hope"),  # the separate letters are still read
+])
+def test_a_dotted_abbreviation_is_also_read_as_one_word(line, text):
+    assert verdict(line, record(ti=text)) is True
+
+
 def test_adjacency_stays_within_one_field():
     assert verdict("(blood adj3 clot*).ti,ab.", record(ti="blood", ab="clots")) is False
     assert verdict("(blood adj3 clot*).ti,ab.", record(ti="blood", ab="blood clots")) is True

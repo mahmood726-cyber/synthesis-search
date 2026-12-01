@@ -21,6 +21,7 @@ LETTERS = str.maketrans({"\u00e6": "ae", "\u0153": "oe", "\u00f8": "o", "\u0142"
                          "\u0111": "d"})
 APOSTROPHE = re.compile("(?<=[^\\W_])['\u2019](?=[^\\W_]|\\s|$)")
 HYPHEN = re.compile("(?<=[^\\W_])[-\u2010\u2011](?=[^\\W_])")
+DOT = re.compile(r"(?<=[^\W_])\.(?=[^\W_])")
 GREEK_NAMES = dict(zip(
     "\u03b1\u03b2\u03b3\u03b4\u03b5\u03b6\u03b7\u03b8\u03b9\u03ba\u03bb\u03bc"
     "\u03bd\u03be\u03bf\u03c0\u03c1\u03c3\u03c4\u03c5\u03c6\u03c7\u03c8\u03c9",
@@ -40,13 +41,13 @@ def readings(text):
     """The word lists a database might index for a text.
 
     A removed record cannot be recovered, so a word is also read without its
-    apostrophe or hyphen, and a Greek letter also by its name.
+    apostrophe, hyphen or inner full stop, and a Greek letter also by its name.
     """
     text = plain(text)
     named = GREEK.sub(lambda m: f" {GREEK_NAMES[m.group()]} ", text)
     out = {}
     for form in (text, named):
-        for joined in (form, APOSTROPHE.sub("", form), HYPHEN.sub("", form)):
+        for joined in (form, *(mark.sub("", form) for mark in (APOSTROPHE, HYPHEN, DOT))):
             out[tuple(WORD.findall(joined))] = None
     return [list(words) for words in out]
 
