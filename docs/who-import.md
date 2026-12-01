@@ -8,6 +8,18 @@ the EU registers and ClinicalTrials.gov. No free automatic route to it was found
 person exports a file and AllSearch reads it. Nothing is collected from WHO or any
 register by the program.
 
+## One button
+
+Open **WHO trial registers** and press **one-button capture** (`/who/capture`). Type the
+words you will search for on the portal (optional). AllSearch shows the three steps, opens
+the portal in a new tab when you click its link, and then **waits**: this page checks your
+Downloads folder every few seconds, and as soon as a new `ICTRP-Results*.xml` is saved
+after you pressed Start, it reads it, joins it with files from earlier searches, looks for
+PubMed papers, and shows the list, the downloads and the receipt. *Add another WHO search*
+repeats it and combines. Your part is the portal itself: the search, *Export results to
+XML*, WHO's terms and *Export all trials to XML*. Tried in a real browser with a file
+saved while the page waited.
+
 ## Why a file, and not a live search of WHO
 
 WHO's portal has `robots.txt` "User-agent: * / Disallow: /": every automated agent is told
@@ -45,6 +57,24 @@ as links in the page. A file over 1.5 MB is not linked and the page says so.
 Two optional boxes take **what you searched for on the WHO portal and the date**. They go
 in the receipt as you typed them, marked as not checked: AllSearch cannot see what the
 portal was asked.
+
+## Free, no-human routes to the same registers
+
+WHO's own web service costs money and its portal bars automation, so AllSearch also reaches
+the primary registers directly, with the same boxes as the ClinicalTrials.gov search, each
+one live and storing nothing:
+
+| Register | Route | Notes |
+|---|---|---|
+| ClinicalTrials.gov | documented public API | built first |
+| ISRCTN | documented public API ("intended for third parties") | one request at a time, limit 200 |
+| EU CTIS | the public search its website calls; **not documented by EMA** | may change; checked on every reply; condition and intervention boxes map to its own fields |
+
+Not reachable this way: ChiCTR, CTRI, jRCT and most others have no public interface that
+AllSearch can use (ChiCTR's own search asks for a verification code, which is not for a
+program to answer), so they come through the WHO export. In a real test export
+(*sacubitril AND valsartan*, 335 trials from 15 registers) ClinicalTrials.gov held 138,
+ChiCTR 66, JPRN 44, CTRI 24, the EU register 22, IRCT 12 and CTIS 9.
 
 ## What is shown and kept
 
@@ -135,8 +165,9 @@ test browser. A file is checked before it is kept, and one large file is read at
 - Not a live search, and not your Ovid strategy: the portal's own search decides what is
   in the file. The record limit of an export is not known; a made-up export of 20,000
   records was read and combined in about 5 seconds, which says nothing about WHO's limit.
-- CTIS lets a person download results as CSV and the older EU register as text (20 results
-  a time); neither can be read yet, because no sample file has been seen.
+- The older EU Clinical Trials Register is not read yet: its own download is text, 20
+  results at a time, and no sample has been read. CTIS is searched live (below), so its CSV
+  is not needed.
 - A paper that does not carry the trial number is not linked. Numbers written differently
   in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
   writes CTIS numbers as the page sends them is untested. A number that cannot be

@@ -328,7 +328,7 @@ def test_the_isrctn_box_without_words_says_so_and_asks_nothing(server):
     srv.isrctn = Watching
     body, kind = multipart({"strategy": TEXT, "known": "", "isrctn": "1"})
     status, html = post(url + "/run", body, kind)
-    assert "ISRCTN was not searched" in html and asked == []
+    assert "ISRCTN and CTIS were not searched" in html and asked == []
 
 
 def test_two_files_dropped_at_once_are_combined_on_the_who_page(server):
@@ -351,3 +351,192 @@ def test_the_portal_words_typed_by_the_user_reach_the_receipt(server):
     _, html = post(url + "/who", body, kind)
     saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
     assert saved["who_portal_search_as_typed_by_user"]["date"] == "2026-12-02"
+
+
+# ---- EU CTIS, searched live ------------------------------------------------------
+
+import os  # noqa: E402
+
+from allsearch import ctis  # noqa: E402
+
+
+def ctis_json(*items, total=None, more=False):
+    return json.dumps({"showWarning": False, "pagination": {
+        "totalRecords": len(items) if total is None else total, "currentPage": 1,
+        "totalPages": 1, "nextPage": more, "prevPage": False}, "data": list(items)}).encode()
+
+
+def ctis_item(number="2024-515323-11-00", **more):
+    item = {"ctNumber": number, "ctStatus": 4, "ctTitle": "Sacubitril trial", "shortTitle": "S",
+            "startDateEU": "08/05/2026", "lastUpdated": "31/07/2026", "trialPhase": "Phase IV",
+            "totalNumberEnrolled": "368", "resultsFirstReceived": "No", "sponsor": "Pat Person",
+            "conditions": "x"}
+    item.update(more)
+    return item
+
+
+class FakePost:
+    def __init__(self, *replies):
+        self.replies, self.payloads = list(replies), []
+
+    def __call__(self, url, payload, timeout=0):
+        self.payloads.append(payload)
+        reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+
+def ctis_client(*replies):
+    post_ = FakePost(*replies)
+    return ctis.Ctis(transport=post_, delay=0, sleep=lambda _: None), post_
+
+
+def test_a_ctis_search_keeps_the_fields_listed_and_no_sponsor_name():
+    found, post_ = ctis_client(ctis_json(ctis_item(), ctis_item("2022-502409-14-00", ctStatus=8,
+                                                            resultsFirstReceived="Yes")))
+    out = found.search(condition="heart failure", intervention="sacubitril")
+    first, second = out["trials"]
+    assert first["id"] == "2024-515323-11-00" and first["register"] == ctis.REGISTER
+    assert first["url"] == "https://euclinicaltrials.eu/ctis-public/view/2024-515323-11-00"
+    assert first["status"] == "Authorised" and first["processed"] == "2026-07-31"
+    assert second["status"] == "Ended" and second["has_results"] is True
+    want = {"medicalCondition": "heart failure", "containAll": "sacubitril"}
+    assert "Pat Person" not in repr(out) and out["sent"] == want
+    assert post_.payloads[0]["searchCriteria"] == want
+
+
+def test_an_unknown_ctis_status_is_a_code_not_a_guess():
+    found, _ = ctis_client(ctis_json(ctis_item(ctStatus=11)))
+    assert found.search(other="x")["trials"][0]["status"] == "CTIS status code 11"
+
+
+def test_ctis_pages_are_read_in_turn_and_the_limit_counts_what_is_left():
+    page1 = ctis_json(ctis_item("2024-515323-11-00"), ctis_item("2024-515323-12-00"),
+                      total=5, more=True)
+    page2 = ctis_json(ctis_item("2024-515323-13-00"), total=5, more=False)
+    found, post_ = ctis_client(page1, page2)
+    out = found.search(other="x")
+    assert len(out["trials"]) == 3 and out["total"] == 5   # CTIS counted 5, sent 3: reported
+    assert [p["pagination"]["page"] for p in post_.payloads] == [1, 2]
+    capped, _ = ctis_client(page1)
+    assert len(capped.search(other="x", limit=2)["trials"]) == 2
+
+
+@pytest.mark.parametrize("body", [
+    b"<html/>", b"[]", b'{"data": []}', ctis_json(ctis_item("bad")),
+    ctis_json(ctis_item(), total=0),
+    b'{"pagination": {"totalRecords": 1, "nextPage": false}, "data": 5}'])
+def test_a_ctis_reply_that_is_not_what_was_seen_stops_the_search(body):
+    with pytest.raises(ctis.CtisError):
+        ctis_client(body)[0].search(other="x")
+
+
+def test_ctis_retries_a_busy_server_but_not_a_refusal():
+    for code, tries in ((400, 1), (503, 3)):
+        found, post_ = ctis_client(urllib.error.HTTPError("u", code, "no", {}, None))
+        with pytest.raises(ctis.CtisError):
+            found.search(other="x")
+        assert len(post_.payloads) == tries
+    with pytest.raises(ValueError):
+        ctis_client(ctis_json())[0].search()
+
+
+def test_a_ctis_trial_and_its_who_record_are_one_trial():
+    from_ctis = ctis_client(ctis_json(ctis_item("2024-515323-11-00")))[0].search(other="x")
+    who = ictrp.parse(export(trial("CTIS2024-515323-11-00", ctis.REGISTER,
+                                   Secondary_ID="NCT00000001")))["trials"]
+    built = merge.build(PubMedFake(), "S", [], who, "", from_ctis["trials"])
+    assert len(built["trials"]) == 1
+    assert {r["source"] for r in built["trials"][0]["records"]} == {merge.WHO, merge.CTIS}
+
+
+def test_the_section_names_ctis_and_says_its_search_is_not_documented():
+    keep = {}
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
+                         ctis_client=ctis_client(ctis_json(ctis_item()))[0])
+    assert "From the CTIS search" in html and "does not document" in html
+    assert keep["ctis"]["trials_taken"] == 1
+
+
+def test_a_failed_ctis_search_is_said_and_kept_for_the_receipt():
+    keep = {}
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
+                         ctis_client=ctis_client(b"<html/>")[0])
+    assert "CTIS is not in this list" in html and "may have changed" in keep["ctis_error"]
+    assert receipt.build(ctis_asked=True, ctis_error="x")["ctis"] == {"failed": "x"}
+
+
+@pytest.mark.parametrize("a, b", [
+    ("EUCTR2023-001004-33-Outside-EU/EEA", "EUCTR2023-001004-33-GB"),
+    ("EUCTR2023-001004-33-3rd", "EudraCT 2023-001004-33"),
+    ("EUCTR2023-001004-33-Outside-EU/EEA", "2023-001004-33")])
+def test_every_ending_of_an_eudract_number_is_the_same_trial(a, b):
+    assert ictrp.key(a) == ictrp.key(b) == "2023-001004-33"
+    assert ictrp.same_number(ictrp.parts(a), ictrp.parts(b))
+
+
+def test_a_run_with_the_ctis_box_shows_its_trials_and_keeps_the_choice(server):
+    srv, url, _ = server
+    srv.ctis = lambda: ctis_client(ctis_json(ctis_item()))[0]
+    body, kind = multipart({"strategy": TEXT, "known": "", "condition": "asthma", "ctis": "1"})
+    status, html = post(url + "/run", body, kind)
+    assert status == 200 and "From the CTIS search" in html and "2024-515323-11-00" in html
+    saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
+    assert saved["ctis"]["trials_taken"] == 1 and "name='ctis' hidden" in html
+
+
+# ---- the one-button capture --------------------------------------------------------
+
+def get(url):
+    import urllib.request
+    with urllib.request.urlopen(url, timeout=30) as reply:
+        return reply.read().decode()
+
+
+def test_the_capture_starts_with_the_steps_and_says_who_does_the_clicking(server):
+    _, url, _ = server
+    html = get(url + "/who/capture")
+    assert "Get WHO trials with one button" in html and "Every click on WHO's site" in html
+    assert "robots file asks every automated program to stay out" in html
+
+
+def test_the_capture_waits_and_looks_again_while_no_new_file_has_arrived(server):
+    _, url, folder = server
+    (folder / "ICTRP-Results.xml").write_bytes(export(trial()))   # an old export
+    html = get(url + f"/who/capture?since={time.time() + 100:.3f}&words=heart+failure")
+    assert "Waiting for your WHO export" in html and "http-equiv='refresh'" in html
+    assert "value='heart failure'" in html and "ChiCTR2000000001" not in html
+
+
+def test_a_file_saved_after_the_start_is_read_and_offered_to_add_to(server):
+    srv, url, folder = server
+    started = time.time()
+    path = folder / "ICTRP-Results.xml"
+    path.write_bytes(export(trial()))
+    os.utime(path, (started + 5, started + 5))
+    html = get(url + f"/who/capture?since={started:.3f}&words=heart+failure")
+    assert "ChiCTR2000000001" in html and "Add another WHO search" in html
+    assert "http-equiv='refresh'" not in html and len(srv.uploads) == 1
+    keep = next(iter(srv.uploads))
+    second = folder / "ICTRP-Results (1).xml"
+    second.write_bytes(export(trial("ISRCTN00000002", "ISRCTN")))
+    os.utime(second, (started + 60, started + 60))
+    html = get(url + f"/who/capture?since={started + 30:.3f}&keep=upload:{keep}")
+    assert "2 files combined" in html and "ISRCTN00000002" in html and "ChiCTR2000000001" in html
+
+
+def test_the_capture_gives_up_after_its_wait_and_ignores_made_up_files(server):
+    _, url, _ = server
+    html = get(url + f"/who/capture?since={time.time() - 3000:.3f}&keep=upload:nothing")
+    assert "no new export arrived" in html and "http-equiv='refresh'" not in html
+    import urllib.error
+    with pytest.raises(urllib.error.HTTPError):
+        get(url + "/who/capture?since=abc")
+
+
+def test_ctis_boxes_become_its_own_fields_and_other_words_fill_in_for_the_intervention():
+    assert ctis.criteria("heart  failure", "sacubitril", "x") == {
+        "medicalCondition": "heart failure", "containAll": "sacubitril"}
+    assert ctis.criteria("", "", 'two "words"') == {"containAll": "two words"}
+    assert ctis.criteria("", "", "") == {}

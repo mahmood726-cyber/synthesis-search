@@ -24,6 +24,41 @@ DROP = ("<label for='upload'>Or drag export files onto this box (any name, any f
         "accept='.xml,text/xml' multiple>")
 
 
+CAPTURE_MINUTES = 20
+
+
+def capture_start(words="", link=True):
+    """The first step of the one-button capture."""
+    return ("<h2>Get WHO trials with one button</h2><div class='card'><p>You do the three steps "
+            "on WHO's portal; AllSearch waits, notices the file you save, and does the rest: "
+            "reads it, joins it with any you already have, and looks for PubMed papers.</p>"
+            "<p class='mut'>The portal's robots file asks every automated program to stay out, "
+            "so AllSearch does not click for you. Every click on WHO's site, including "
+            "accepting its terms, is yours.</p>"
+            "<form method='get' action='/who/capture'><input type='hidden' name='go' value='1'>"
+            "<label for='cw'>What you will search for on the portal (optional; goes in the "
+            "receipt)</label>"
+            f"<input id='cw' name='words' maxlength='300' value='{escape(words)}'>"
+            "<label class='check'><input type='checkbox' name='link' value='1'"
+            f"{' checked' if link else ''}>Find published papers in PubMed (sends the trial "
+            "numbers to NCBI)</label><button>Start</button></form></div>")
+
+
+def capture_waiting(next_url, words, minutes_left, kept):
+    """Waiting for the person to save the export; the page looks again by itself."""
+    have = (f"<p class='mut'>{kept} file(s) from earlier searches will be combined with the "
+            "new one.</p>" if kept else "")
+    return ("<h2>Waiting for your WHO export</h2><div class='card'><ol>"
+            f"<li><a href='{ictrp.SITE}' target='_blank' rel='noopener noreferrer'>Open the WHO "
+            "ICTRP search</a> (a new tab) and search for "
+            f"<input readonly value='{escape(words)}' size='40' aria-label='words to search'>"
+            "</li><li>Press <b>Export results to XML</b>, read WHO's terms, press <b>I agree</b> "
+            "if you accept them, then <b>Export all trials to XML</b>.</li><li>Come back to this "
+            "tab. It looks for your file every few seconds and carries on when it appears."
+            f"</li></ol>{have}<p class='mut'>Waiting up to {minutes_left} more minutes. "
+            "<a href='/who'>Use files already in Downloads instead</a>.</p></div>")
+
+
 def portal_fields(portal=("", "")):
     """Where the user can note what they searched for on the WHO portal (for the receipt)."""
     return ("<label for='who_terms'>What you searched for on the WHO portal (optional; goes "
@@ -53,6 +88,8 @@ def start(exports, folder=""):
                "Find published papers in PubMed (sends the trial numbers to NCBI)</label>"
                "<button>Show these trials</button></form>")
     return ("<h2>WHO trial registers (many countries; ChiCTR and CTIS tested)</h2>"
+            "<p class='card'><b>Quickest:</b> <a href='/who/capture'>one-button capture</a>: you "
+            "do the portal clicks, AllSearch notices the file and does the rest.</p>"
             "<div class='card'>"
             "<p>WHO ICTRP gathers trial registers from many countries. It has no free "
             "automatic link, so you export a file and AllSearch reads it. Choose the "

@@ -19,7 +19,7 @@ Generated from `data/sources.json` by `scripts/register.py`. Terms checked 2026-
 
 ## Sources (45)
 
-index 5, live 9, import 9, link 9, ictrp 9, hold 4.
+index 5, live 10, import 8, link 9, ictrp 9, hold 4.
 
 | Source | Route | Evidence | Finding | To ask |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ index 5, live 9, import 9, link 9, ictrp 9, hold 4.
 | [EU Clinical Trials Register](https://www.clinicaltrialsregister.eu/disclaimer.html) | ictrp | official | Attribute as EU Clinical Trials Register and show the access date; no marketing use of e-mail addresses. No API seen; its own download is 20 results at a time (read 2026-12-01). |  |
 | [DRKS (Germany)](https://www.bfarm.de/EN/BfArM/Tasks/German-Clinical-Trials-Register/Search-studies/_node.html#terms-of-use) | index | official | CC BY 4.0 only for studies registered or updated from 2025; older ones may need consent. Index the CC BY records only. | Consent for pre-2025 records |
 | [CRiS (Korea)](https://cris.nih.go.kr/cris/search/listDetail.do) | import | official | No commercial use; attribute, state download date and changes, keep current. |  |
-| [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | import | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. Its records also arrive in the user's ICTRP export (seen 2026-12-01). Decision 2026-12-01: route kept as import (a person's own CSV download). | Programmatic access and reuse of portal data |
+| [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | live | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. Its records also arrive in the user's ICTRP export (seen 2026-12-01). REVISED 2026-12-02 after the owner's challenge: searched live through the public search that euclinicaltrials.eu itself calls (POST /ctis-public-api/search), which EMA does not document and open-source tools such as ctrdata also use; the site has no robots file (404) and no terms against it were found. One request at a time with a pause, a limit of 200, answer shown with the source named, nothing stored. It may change without notice, so every reply is checked and a surprise stops the search. Fields checked 2026-12-02: medicalCondition and containAll combine as AND; ctStatus 3, 4, 5 = Authorised and 8 = Ended, other codes are shown as codes. | Programmatic access and reuse of portal data |
 | [ANZCTR](https://www.anzctr.org.au/Support/Terms.aspx) | ictrp | excerpt | Terms page refused access. |  |
 | CTRI (India) | ictrp | none | Site refused connection. |  |
 | ChiCTR (China) | ictrp | none | Terms not found. Home page read 2026-12-01: no terms of use, API or bulk download seen; no robots file. Not collected from its own site. | Terms of use and any permitted export |

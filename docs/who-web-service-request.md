@@ -7,6 +7,11 @@ upon request". The portal's robots.txt disallows all automated agents, so this i
 for AllSearch to search WHO ICTRP itself. Until access is granted AllSearch reads only files
 a person exports by hand ([who-import.md](who-import.md)).
 
+**The owner needs a free route.** WHO says the cost is given on request and the owner has
+been told it is not free, so send this only to ask whether research use of the service can
+be free, or ignore it: the one-button capture and the live primary-register searches need
+no payment.
+
 Send from your own account; fill the brackets and take the address and form from the Web
 Service page.
 

@@ -82,6 +82,9 @@ def parts(number):
     other words ("Extension of NCT01111111") is not a number here.
     """
     text = _TRAILING.sub("", " ".join(number.split())).strip(" .;,")
+    country = re.fullmatch(r"EUCTR(\d{4}-\d{6}-\d{2})-\S.*", text, re.IGNORECASE)
+    if country:  # an EudraCT number with a country, "3rd" or "Outside-EU/EEA" ending
+        return country.group(1), ""
     named = re.fullmatch(r"(NCT|ISRCTN)\s?(\d{8})", text, re.IGNORECASE)
     if named:
         return named.group(1).upper() + named.group(2), ""

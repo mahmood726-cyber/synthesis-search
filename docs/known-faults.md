@@ -77,8 +77,8 @@ found several. There are probably others.
   was compared only on title words.
 - WHO ICTRP is read only from files the user exports ([who-import.md](who-import.md)):
   its portal's robots.txt bars automation and the Web Service needs WHO's approval
-  (request drafted, unsent). ISRCTN is searched live; CTIS and the older EU register are
-  not read yet (no sample file).
+  (request drafted, unsent). ISRCTN and CTIS are searched live (the CTIS search is undocumented by EMA and may
+  change); the older EU register is not read yet.
   Its trials join the ClinicalTrials.gov results only on recorded register numbers, so
   uncross-referenced registrations are listed twice, and the joint list cannot be
   downloaded.

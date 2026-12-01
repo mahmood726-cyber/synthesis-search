@@ -8,9 +8,10 @@ ClinicalTrials.gov entry lists as a results or automatically linked paper.
 import datetime as dt
 from html import escape
 
-from . import downloads, eutils, ictrp, ictrp_view, isrctn, registry, studies
+from . import ctis, downloads, eutils, ictrp, ictrp_view, isrctn, registry, studies
 
-CTGOV, WHO, ISRCTN = "ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE
+CTGOV, WHO, ISRCTN, CTIS = ("ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE,
+                            ctis.SOURCE)
 ROWS_SHOWN = ictrp_view.ROWS_SHOWN
 GROUPS = (
     ("not_retrieved", "A linked paper is not in your PubMed results (the trial may be "
@@ -145,8 +146,29 @@ def _plural(n, word):
     return f"{n:,} {word}" + ("" if n == 1 else "s")
 
 
+def _live(label, found_client, terms, notes, keep, key, error_type):
+    """Search one live registry with the boxes; its trials, or [] with a note on failure."""
+    if not (found_client and terms):
+        return []
+    try:
+        found = found_client.search(**terms)
+    except (error_type, ValueError) as error:
+        notes.append(f"<b>{label} is not in this list.</b> {escape(str(error))}")
+        if keep is not None:
+            keep[key + "_error"] = str(error)
+        return []
+    taken = found["trials"]
+    if keep is not None:
+        keep[key] = {"sent": found["sent"], "retrieved": found["data_timestamp"],
+                     "trials_taken": len(taken), "trials_reported": found["total"]}
+    if found["total"] > len(taken):
+        notes.append(f"<b>Incomplete:</b> {label} reports {found['total']:,} trials and only "
+                     f"the first {len(taken):,} were taken. Narrow the search.")
+    return taken
+
+
 def section(client, query, name, export, terms, registry_client, limit=None, keep=None,
-            isrctn_client=None):
+            isrctn_client=None, ctis_client=None):
     """The HTML for one run. A failure is shown in place; it never hides PubMed results.
 
     export: a parsed WHO export (or several combined), or None. isrctn_client: searches
@@ -154,6 +176,7 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     """
     chosen = [s for s, on in (("a ClinicalTrials.gov search", bool(terms)),
                               ("an ISRCTN search", bool(isrctn_client and terms)),
+                              ("a CTIS search", bool(ctis_client and terms)),
                               ("WHO ICTRP exports", export is not None)) if on]
     head = ("<h2>One list of trials from " + (", ".join(chosen) or "the sources you chose")
             + ", joined on recorded numbers</h2><p class='card warn'>This is <b>not a "
@@ -176,20 +199,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
             notes.append(f"<b>ClinicalTrials.gov is not in this list.</b> {escape(str(error))}")
             if keep is not None:
                 keep["ctgov_error"] = str(error)
-    if isrctn_client and terms:
-        try:
-            found = isrctn_client.search(**terms)
-            others = found["trials"]
-            if keep is not None:
-                keep["isrctn"] = {"sent": found["sent"], "retrieved": found["data_timestamp"],
-                                  "trials_taken": len(others), "trials_reported": found["total"]}
-            if found["total"] > len(others):
-                notes.append(f"<b>Incomplete:</b> ISRCTN reports {found['total']:,} trials and "
-                             f"only the first {len(others):,} were taken. Narrow the search.")
-        except (isrctn.IsrctnError, ValueError) as error:
-            notes.append(f"<b>ISRCTN is not in this list.</b> {escape(str(error))}")
-            if keep is not None:
-                keep["isrctn_error"] = str(error)
+    others = _live("ISRCTN", isrctn_client, terms, notes, keep, "isrctn", isrctn.IsrctnError)
+    others += _live("CTIS", ctis_client, terms, notes, keep, "ctis", ctis.CtisError)
     who_trials = export["trials"] if export is not None else []
     notes_html = "".join(f"<p class='card warn'>{n}</p>" for n in notes)
     if export is not None:
@@ -214,6 +225,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         tiles.append(("From the ClinicalTrials.gov search", count(CTGOV)))
     if isrctn_client and terms:
         tiles.append(("From the ISRCTN search", count(ISRCTN)))
+    if ctis_client and terms:
+        tiles.append(("From the CTIS search", count(CTIS)))
     if export is not None:
         tiles.append(("From the WHO files", count(WHO)))
     tiles.append(("In more than one source",
@@ -234,10 +247,15 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         sources.append(f"WHO files: {escape(name)}, source WHO ICTRP, exported "
                        f"{escape(export['exported'] or 'on an unread date')}; not for marketing "
                        "or commercial use")
-    if others:
+    if any(o["source"] == ISRCTN for o in others):
         sources.append("ISRCTN: records from the ISRCTN registry (isrctn.com), searched through "
                        "its public API at the time of this run and not stored; each number "
                        "links back to its record")
+    if any(o["source"] == CTIS for o in others):
+        sources.append("CTIS: records from the EU Clinical Trials Information System "
+                       "(euclinicaltrials.eu), searched through the public search its website "
+                       "uses, which EMA does not document, at the time of this run and not "
+                       "stored; each number links back to its record")
     total = len(ctgov) + len(who_trials) + len(others)
     return html + (
         f"<p class='card mut'>{_plural(total, 'record')} became {_plural(len(trials), 'trial')}. "

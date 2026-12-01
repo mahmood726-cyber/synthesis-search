@@ -9,7 +9,9 @@ last few, until the page is stopped.
 import datetime as dt
 import hashlib
 import json
+import re
 import threading
+import time
 from collections import OrderedDict
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,7 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
 from . import (coverage_view, eutils, europepmc, europepmc_view, export, forms, ictrp,
-               ictrp_view, inputs, isrctn, lint, merge, ovid, pubmed, receipt, registry,
+               ictrp_view, inputs, isrctn, ctis, lint, merge, ovid, pubmed, receipt, registry,
                report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,7 +97,7 @@ def who_chooser(exports, who, portal=("", "")):
 
 
 def page(body, strategy="", known="", terms=None, words="", form=True, counts=False,
-         exports=(), who="", portal=("", ""), isrctn_on=False):
+         exports=(), who="", portal=("", ""), isrctn_on=False, ctis_on=False, refresh=""):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -110,7 +112,11 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
               f"look for. Leave all three empty to search PubMed only.</p>{fields}"
               "<label class='check'><input type='checkbox' name='isrctn' value='1'"
               f"{' checked' if isrctn_on else ''}>Also search ISRCTN with these words (live; "
-              "nothing is stored)</label></fieldset>")
+              "nothing is stored)</label>"
+              "<label class='check'><input type='checkbox' name='ctis' value='1'"
+              f"{' checked' if ctis_on else ''}>Also search EU CTIS with these words (live; "
+              "uses the public search of its website, which EMA does not document; nothing is "
+              "stored)</label></fieldset>")
     trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
@@ -133,6 +139,7 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             "It can take a minute.</p></form>") if form else ""
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"{refresh}"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
             "style-src 'unsafe-inline'; form-action 'self'\">"
             f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
@@ -315,13 +322,14 @@ def download_card(typed, records):
             "</form>")
 
 
-def edit_form(typed, known, terms, words, counts, who=(), portal=("", ""), isrctn_on=False):
+def edit_form(typed, known, terms, words, counts, who=(), portal=("", ""), isrctn_on=False,
+              ctis_on=False):
     """A way back to the search form with everything still in it."""
     who = [who] if isinstance(who, str) else list(who or ())
     kept = [("strategy", typed), ("known", "\n".join(known)), ("europepmc", words)]
     kept += [("who", value) for value in who]
     kept += [("who_terms", portal[0]), ("who_date", portal[1]),
-             ("isrctn", "1" if isrctn_on else "")]
+             ("isrctn", "1" if isrctn_on else ""), ("ctis", "1" if ctis_on else "")]
     kept += list((terms or {}).items()) + [("counts", "1" if counts else "")]
     fields = "".join(f"<textarea name='{escape(name)}' hidden>\n{escape(value)}</textarea>"
                      for name, value in kept if value)
@@ -350,7 +358,7 @@ class Once:
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
              typed=None, line_counts=False, who=None, who_value=(), note="",
-             isrctn_client=None, portal=("", "")):
+             isrctn_client=None, portal=("", ""), ctis_client=None):
     """The results page. who: (names, parsed export) of WHO files to add to one list of
     trials; isrctn_client: also search ISRCTN with the same boxes."""
     # typed is the text as pasted, kept for editing and download.
@@ -364,14 +372,15 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     if asked:
         registry_client = Once(registry_client)  # both trial lists use one search
         listed = studies_view.section(client, result["query"], asked, registry_client, limit) + listed
-    if isrctn_client and not asked:
-        listed = ("<p class='card warn'><b>ISRCTN was not searched.</b> Give at least one word "
-                  "in the boxes above.</p>") + listed
-    if who or (isrctn_client and asked):
+    if (isrctn_client or ctis_client) and not asked:
+        listed = ("<p class='card warn'><b>ISRCTN and CTIS were not searched.</b> Give at least "
+                  "one word in the boxes above.</p>") + listed
+    if who or ((isrctn_client or ctis_client) and asked):
         name, export_ = who if who else ("", None)
         listed = merge.section(client, result["query"], name, export_, asked, registry_client,
                                limit, keep=keep,
-                               isrctn_client=isrctn_client if asked else None) + listed
+                               isrctn_client=isrctn_client if asked else None,
+                               ctis_client=ctis_client if asked else None) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
@@ -380,9 +389,11 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         search=result, ctgov=found, who=who, trials=keep.get("trials"), words=words,
         ctgov_error=keep.get("ctgov_error", ""), asked=bool(asked),
         isrctn=keep.get("isrctn"), isrctn_error=keep.get("isrctn_error", ""),
-        isrctn_asked=bool(isrctn_client and asked), portal=portal))
+        isrctn_asked=bool(isrctn_client and asked), portal=portal,
+        ctis=keep.get("ctis"), ctis_error=keep.get("ctis_error", ""),
+        ctis_asked=bool(ctis_client and asked)))
     back += edit_form(typed, known, terms, words, line_counts, who_value, portal,
-                      bool(isrctn_client))
+                      bool(isrctn_client), bool(ctis_client))
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
@@ -521,6 +532,62 @@ class Handler(BaseHTTPRequestHandler):
                                                           self.server.downloads)
         self._send(page(note + body, form=False))
 
+    def _capture(self, query):
+        """The one-button WHO capture: wait for the file the person saves, then carry on."""
+        link = query.get("link", [""])[0] == "1"
+        words = query.get("words", [""])[0].strip()[:300]
+        keep = [k for k in query.get("keep", []) if re.fullmatch(r"upload:[0-9a-f]{64}", k)][:20]
+        if not query.get("go") and not query.get("since"):
+            return self._send(page(ictrp_view.capture_start(words, True), form=False))
+        try:
+            since = float(query.get("since", [time.time()])[0])
+        except ValueError:
+            return self._send(page(problem("that capture link is not valid"), form=False), 400)
+        waited = time.time() - since
+        arrived = [p for p in ictrp_view.files(self.server.downloads)
+                   if p.stat().st_mtime >= since - 1]
+        if not arrived:
+            left = max(0, ictrp_view.CAPTURE_MINUTES - int(waited // 60))
+            if left == 0:
+                return self._send(page(
+                    problem("no new export arrived. Start again when it is saved.")
+                    + ictrp_view.capture_start(words, link), form=False))
+            params = [("since", f"{since:.3f}"), ("words", words)] + [("keep", k) for k in keep]
+            if link:
+                params.append(("link", "1"))
+            qs = "&".join(f"{k}={quote_plus(v)}" for k, v in params)
+            refresh = f"<meta http-equiv='refresh' content='4;url=/who/capture?{qs}'>"
+            return self._send(page(ictrp_view.capture_waiting(
+                f"/who/capture?{qs}", words, left, len(keep)), form=False, refresh=refresh))
+        newest = arrived[0]
+        try:
+            name, found = self._export(newest.name)
+            self.server.hold(found["sha256"], name, found)
+            values = keep + [f"upload:{found['sha256']}"]
+            combined = self._combined(values)
+            body = ""
+            if link and not self.server.busy.acquire(blocking=False):
+                raise ValueError("another search is still running; try again when it has finished")
+            try:
+                body = ictrp_view.results(
+                    combined[1], combined[0], self.server.client() if link else None,
+                    (words, dt.date.today().isoformat()))
+            finally:
+                if link:
+                    self.server.busy.release()
+            qs = "&".join(["go=1", f"words={quote_plus(words)}"]
+                          + [f"keep={quote_plus(v)}" for v in values] + (["link=1"] if link else []))
+            body += (f"<form method='get' action='/who/capture'><input type='hidden' name='go' "
+                     f"value='1'><input type='hidden' name='words' value='{escape(words)}'>"
+                     + "".join(f"<input type='hidden' name='keep' value='{escape(v)}'>"
+                               for v in values)
+                     + ("<input type='hidden' name='link' value='1'>" if link else "")
+                     + "<p><button>Add another WHO search to these</button> "
+                     "<a href='/'>Use these trials in a search</a></p></form>")
+        except (ValueError, OSError) as error:
+            body = problem(str(error)) + ictrp_view.capture_start(words, link)
+        self._send(page(body, form=False))
+
     def _local(self):
         """Only this computer's own pages may use the server."""
         port = self.server.server_address[1]
@@ -541,6 +608,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(scoreboard_view.render(SCOREBOARD)
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False))
+        if url.path == "/who/capture":
+            return self._capture(parse_qs(url.query))
         if url.path == "/who":
             return self._send(page(ictrp_view.start(self._exports(), self.server.downloads),
                                    form=False))
@@ -599,11 +668,12 @@ class Handler(BaseHTTPRequestHandler):
         portal = (form.get("who_terms", [""])[0].strip()[:300],
                   form.get("who_date", [""])[0].strip()[:40])
         want_isrctn = form.get("isrctn", [""])[0] == "1"
+        want_ctis = form.get("ctis", [""])[0] == "1"
 
         def shown(body, status=200):
             self._send(page(body, strategy, known, terms, words, counts=counts,
                             exports=self._exports(), who=who, portal=portal,
-                            isrctn_on=want_isrctn), status)
+                            isrctn_on=want_isrctn, ctis_on=want_ctis), status)
 
         def checked(lines):
             return counts_note(inputs.counts_removed(strategy),
@@ -639,7 +709,9 @@ class Handler(BaseHTTPRequestHandler):
                                            line_counts=counts, who=added, who_value=who,
                                            note=note, portal=portal,
                                            isrctn_client=(self.server.isrctn()
-                                                          if want_isrctn else None)))
+                                                          if want_isrctn else None),
+                                           ctis_client=(self.server.ctis()
+                                                        if want_ctis else None)))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -655,12 +727,13 @@ class Server(ThreadingHTTPServer):
 
     def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
                  europepmc_client=europepmc.EuropePMC, downloads=None,
-                 isrctn_client=isrctn.Isrctn):
+                 isrctn_client=isrctn.Isrctn, ctis_client=ctis.Ctis):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
         self.isrctn = isrctn_client
+        self.ctis = ctis_client
         self.uploads = OrderedDict()  # fingerprint: (file name, parsed export), memory only
         self.lock = threading.Lock()  # guards uploads
         self.gate = threading.Semaphore(1)  # one large file is read at a time
