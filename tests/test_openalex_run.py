@@ -115,6 +115,12 @@ def test_a_timed_out_search_is_asked_again():
     assert client.count(BASE) == 7 and client.used == 2
 
 
+def test_a_search_date_is_asked_for_only_once():
+    cache = {"date T1": [30, "2018/03/09"]}  # no PubMed request may be needed
+    assert run.dates([ROW | {"set": "dev"}], {"strategies": []}, cache, None) == {
+        "T1": (30, "2018/03/09")}
+
+
 def test_strategies_are_numbered_once():
     assert form.numbered(["asthma.ti.", "1 or 1"]) == "1. asthma.ti.\n2. 1 or 1"
     assert form.numbered(["1. asthma.ti.", "2. 1 or 1"]) == "1. asthma.ti.\n2. 1 or 1"

@@ -167,7 +167,7 @@ def decision(results, ours_passed, strategies=openalex_sample.STRATEGIES):
             else "the plan continues unchanged")
 
 
-def dates(rows, ours):
+def dates(rows, ours, cache, save):
     """{topic: (original records still in PubMed, estimated search date)}."""
     saved = {r["id"]: r for r in ours["strategies"]}
     splits = {name: bench for name, bench, _ in openalex_sample.SETS}
@@ -177,6 +177,9 @@ def dates(rows, ours):
         known = saved.get(row["id"]) or {}
         if known.get("cutoff"):
             out[row["id"]] = (row["original"] - known["no_longer_in_pubmed"], known["cutoff"])
+            continue
+        if f"date {row['id']}" in cache:
+            out[row["id"]] = tuple(cache[f"date {row['id']}"])
             continue
         # Refused by AllSearch, so never dated: ask PubMed, as a small daytime job.
         client = client or eutils.PubMed()
@@ -189,7 +192,8 @@ def dates(rows, ours):
         cutoff = fidelity._cutoff(client, available) if available else None
         if not cutoff:
             raise Stop(f"{row['id']}: no search date could be estimated")
-        out[row["id"]] = (len(available), cutoff)
+        out[row["id"]] = cache[f"date {row['id']}"] = (len(available), cutoff)
+        save(cache)
     return out
 
 
@@ -204,11 +208,14 @@ def main(argv=None):
         rows = json.loads(openalex_sample.OUT.read_text("utf-8"))
         ours = json.loads(OURS.read_text("utf-8"))
         ready = [r for r in rows if pasted.get(r["id"], {}).get("status")]
-        known = dates(ready, ours)
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         cache = json.loads(CACHE.read_text("utf-8")) if CACHE.exists() else {}
-        client = Client(cache=cache,
-                        save=lambda c: CACHE.write_text(json.dumps(c), encoding="utf-8"))
+
+        def save(c):
+            CACHE.write_text(json.dumps(c), encoding="utf-8")
+
+        known = dates(ready, ours, cache, save)
+        client = Client(cache=cache, save=save)
         results = []
         for row in ready:
             results.append(measure(row, pasted[row["id"]], client, *known[row["id"]]))
