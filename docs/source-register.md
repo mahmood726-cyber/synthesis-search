@@ -25,7 +25,7 @@ index 5, live 9, import 9, link 9, ictrp 8, hold 4.
 |---|---|---|---|---|
 | [PubMed](https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/README.txt) | index | official | Attribute NLM; stay current or say the copy is not; some abstracts are copyrighted. 3 requests a second without a key. Search returns up to 10,000 IDs (search excerpt). |  |
 | [ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions) | index | official | Attribute; keep current; show processing date; describe modifications. No rate limit found. |  |
-| [WHO ICTRP](https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database) | import | official | Attribute; keep current; show processing date; no marketing, promotional or commercial use. | Institutional access to new and updated records; web service conditions |
+| [WHO ICTRP](https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database) | import | official | Attribute; keep current; show processing date; no marketing, promotional or commercial use. Search results can be exported from the portal as XML; downloading accepts the terms (read 2026-12-01). | Institutional access to new and updated records; web service conditions |
 | [Europe PMC](https://europepmc.org/Copyright) | live | excerpt | Bulk only through its bulk services. 10 requests a second reported on a 2020 forum. |  |
 | [PMC open-access datasets (AWS)](https://pmc.ncbi.nlm.nih.gov/about/copyright/) | index | official | Read 2026-11-30: the cloud service is a named route for automated retrieval; other automated retrieval from PMC is not allowed. Each article's own licence governs reuse; supplementary files are not addressed separately. No numeric rate limit stated. Used only to test the translator on published searches. |  |
 | [OpenAlex](https://openalex.org/OpenAlex_termsofservice.pdf) | live | official | Help pages say CC0. Terms revised 2 October 2026 forbid unauthorised redistribution without written consent and do not mention CC0. Metered use. Not a search source: counts for a comparison through the documented API without a key (docs/openalex-protocol.md). | Whether CC0 permits storing and redisplaying records |
@@ -39,7 +39,7 @@ index 5, live 9, import 9, link 9, ictrp 8, hold 4.
 | [EU CTIS](https://www.ema.europa.eu/en/about-us/about-website/legal-notice) | import | official | CSV download documented; no documented API found. EMA website notice may not cover portal data. | Programmatic access and reuse of portal data |
 | [ANZCTR](https://www.anzctr.org.au/Support/Terms.aspx) | ictrp | excerpt | Terms page refused access. |  |
 | CTRI (India) | ictrp | none | Site refused connection. |  |
-| ChiCTR (China) | ictrp | none | Terms not found. |  |
+| ChiCTR (China) | ictrp | none | Terms not found. Home page read 2026-12-01: no terms of use, API or bulk download seen; no robots file. Not collected from its own site. | Terms of use and any permitted export |
 | [jRCT (Japan)](https://jrct.mhlw.go.jp/agreement) | ictrp | excerpt | Asks users not to collect data in bulk by program. |  |
 | IRCT (Iran) | ictrp | none | Terms not found. |  |
 | [PACTR (Africa)](https://pactr.samrc.ac.za/TermsAndConditions.aspx) | ictrp | official | Personal, non-commercial use; no copying or redistribution without written permission. | Permission to display records |
