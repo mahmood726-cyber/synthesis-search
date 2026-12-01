@@ -2,7 +2,8 @@
 
 Paste an Ovid MEDLINE strategy, see how each line is translated or why it is
 refused, then run it on PubMed, and on ClinicalTrials.gov if you give it terms.
-It listens on 127.0.0.1 only, uses no scripts and keeps nothing.
+It listens on 127.0.0.1 only, uses no scripts and writes nothing to disk. A WHO export
+dropped on it is held in memory (the last few) until the page is stopped.
 """
 import datetime as dt
 import hashlib
