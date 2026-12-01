@@ -44,5 +44,19 @@ hold, and found it. This does not measure how many published trials go unlinked.
   in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
   writes CTIS numbers as the page sends them is untested.
 - The record limit of an export is not known.
-- The trials are not yet merged with the ClinicalTrials.gov results of a search, and
-  cannot be downloaded from the page.
+- The merged list cannot be downloaded from the page.
+
+## One list with a search
+
+On the search page, choose the export under **WHO trial export**. The run then shows one
+list of trials from the export and, if its boxes are filled, the ClinicalTrials.gov
+search, grouped by whether your PubMed search retrieved a linked paper.
+
+Records are one trial only on recorded register numbers: the same number, or one record
+listing another's. EU numbers match with or without the `CTIS`, `EU CT` or `EUCTR`
+prefix and the country or version ending. Titles, sizes and sponsors are never used, so a
+trial registered twice without a cross-reference is listed twice. A listed number can
+belong to a parent or follow-on study, so each joined row says why. ClinicalTrials.gov's
+own secondary numbers are not read from its search, only from its records in a WHO file.
+An earlier version of the importer missed one real link because one record wrote
+`CTIS2024-513719-28-00` and the other `2024-513719-28-00`.

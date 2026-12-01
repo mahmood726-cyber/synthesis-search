@@ -44,7 +44,41 @@ def test_a_link_that_is_not_a_web_address_is_dropped():
 def test_two_registrations_that_name_each_other_are_noted():
     got = ictrp.parse(export(trial("NCT00000001", "ClinicalTrials.gov"),
                              trial(Secondary_ID="nct00000001;ABC")))["trials"]
-    assert got[1]["same_as"] == ["NCT00000001"] and got[0]["same_as"] == []
+    assert got[1]["same_as"] == ["NCT00000001"]
+    assert got[0]["same_as"] == ["ChiCTR2000000001"]
+
+
+def test_a_number_written_with_and_without_its_prefix_is_one_number():
+    """Seen in a real export: CTIS2024-... against a listed "EU CT 2024-..."."""
+    got = ictrp.parse(export(
+        trial("CTIS2024-513719-28-00", "Clinical Trials Information System"),
+        trial("NCT00000001", "ClinicalTrials.gov",
+              Secondary_ID="2024-513719-28-00;EU CT 2024-513719-28-00")))["trials"]
+    assert got[0]["same_as"] == ["NCT00000001"]
+    [(group, why)] = ictrp.joined(got)
+    assert len(group) == 2 and "lists 2024-513719-28-00" in why[0]
+
+
+@pytest.mark.parametrize("a, b", [
+    ("CTIS2024-513719-28-00", "EU CT 2024-513719-28"),
+    ("EUCTR2008-001234-12-GB", "EudraCT 2008-001234-12"),
+    ("ChiCTR-2000033524", "chictr2000033524"),
+    ("JPRN-UMIN000042603", "UMIN000042603")])
+def test_the_same_number_written_two_ways(a, b):
+    assert ictrp.key(a) == ictrp.key(b)
+
+
+def test_country_copies_of_one_trial_are_joined():
+    got = ictrp.parse(export(trial("EUCTR2008-001234-12-GB", "EU"),
+                             trial("EUCTR2008-001234-12-DE", "EU")))["trials"]
+    assert len(ictrp.joined(got)) == 1
+
+
+def test_like_titles_sizes_and_shared_other_codes_join_nothing():
+    got = ictrp.parse(export(
+        trial("ACTRN12621000684820", "ANZCTR", Secondary_ID="Nil known;GRANT-1"),
+        trial("ACTRN12621000685819", "ANZCTR", Secondary_ID="Nil known;GRANT-1")))["trials"]
+    assert len(ictrp.joined(got)) == 2
 
 
 @pytest.mark.parametrize("data", [

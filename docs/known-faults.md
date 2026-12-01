@@ -74,7 +74,9 @@ found several. There are probably others.
 - Besides an [unfinished OpenAlex comparison](openalex-comparison.md), no other search
   tool has been tested. Europe PMC
   was compared only on title words.
-- WHO ICTRP is read only from a file the user exports ([who-import.md](who-import.md));
-  those records are not merged with the other results.
+- WHO ICTRP is read only from a file the user exports ([who-import.md](who-import.md)).
+  Its trials join the ClinicalTrials.gov results only on recorded register numbers, so
+  uncross-referenced registrations are listed twice, and the joint list cannot be
+  downloaded.
 - Regional databases and OpenAlex are not searched: access or reuse terms are unresolved
   (see [source-register.md](source-register.md)).

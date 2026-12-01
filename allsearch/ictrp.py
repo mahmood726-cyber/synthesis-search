@@ -57,6 +57,60 @@ def _record(trial, number):
     }
 
 
+EU = re.compile(r"(?<!\d)(\d{4}-\d{6}-\d{2})(?!\d)")  # EudraCT and EU CT numbers
+NAMED = re.compile(r"(?<![A-Za-z])(NCT\d{8}|ISRCTN\d{8})(?!\d)", re.IGNORECASE)
+
+
+def key(number):
+    """One form of a register's number, however it is written.
+
+    "CTIS2024-513719-28-00", "EU CT 2024-513719-28-00" and "2024-513719-28" are one.
+    """
+    found = EU.search(number) or NAMED.search(number)
+    if found:
+        return found.group(1).upper()
+    number = re.sub(r"^JPRN-", "", number.strip(), flags=re.IGNORECASE)
+    return re.sub(r"^ChiCTR-(?=\d{10}$)", "ChiCTR", number, flags=re.IGNORECASE).upper()
+
+
+def joined(records):
+    """[(records of one trial, [why they were joined])], in the order first seen.
+
+    Records join only when they carry the same register number, or when one lists
+    another's number among its other IDs. Titles, sizes and sponsors are never used.
+    """
+    parent = list(range(len(records)))
+
+    def top(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    why, owners = [], {}
+    for i, record in enumerate(records):
+        owners.setdefault(key(record["id"]), []).append(i)
+    for same in owners.values():
+        for i in same[1:]:
+            first, here = records[same[0]]["id"], records[i]["id"]
+            if here != first:  # the same number written the same way needs no reason
+                why.append((i, f"{here} and {first} are one number"))
+            parent[top(i)] = top(same[0])
+    for i, record in enumerate(records):
+        for other in record.get("other_ids", ()):
+            for j in owners.get(key(other), ()):
+                if key(records[j]["id"]) != key(record["id"]):
+                    why.append((i, f"{record['id']} lists {other}"))
+                    parent[top(i)] = top(j)
+    groups = {}
+    for i, record in enumerate(records):
+        groups.setdefault(top(i), ([], []))[0].append(record)
+    for i, reason in why:
+        if reason not in groups[top(i)][1]:
+            groups[top(i)][1].append(reason)
+    return list(groups.values())
+
+
 def parse(data):
     """{exported, trials} from the bytes of an export. Fails closed."""
     if len(data) > MAX_BYTES:
@@ -76,10 +130,9 @@ def parse(data):
     if not len(root):
         raise IctrpError("the export holds no trials")
     trials = [_record(trial, number) for number, trial in enumerate(root, 1)]
-    ids = {t["id"].upper(): t["id"] for t in trials}
-    for trial in trials:
-        trial["same_as"] = sorted({ids[o.upper()] for o in trial["other_ids"]
-                                   if o.upper() in ids and o.upper() != trial["id"].upper()})
+    for group, _ in joined(trials):
+        for trial in group:
+            trial["same_as"] = sorted({other["id"] for other in group} - {trial["id"]})
     exported = {_text(trial, "Export_date") for trial in root}
     return {"exported": exported.pop() if len(exported) == 1 else "", "trials": trials}
 

@@ -40,7 +40,7 @@ def start(folder):
             f"Downloads folder.</li></ol></div><div class='card'>{chooser}</div>")
 
 
-def _paper(paper):
+def paper_link(paper):
     return (f"<a href='{PUBMED}{escape(paper['pmid'])}/' rel='noopener noreferrer' "
             f"title='{escape(paper['title'])}'>{escape(paper['pmid'])}</a> "
             f"({escape(paper['year'])})")
@@ -58,11 +58,22 @@ def _row(trial, linked):
              escape(trial["registered"]), escape(trial["size"]), escape(trial["processed"])]
     if linked is not None:
         found = linked.get(trial["id"], [])
-        shown = "<br>".join(_paper(p) for p in found[:PAPERS])
+        shown = "<br>".join(paper_link(p) for p in found[:PAPERS])
         if len(found) > PAPERS:
             shown += f"<br>and {len(found) - PAPERS} more"
         cells.append(shown or "<span class='mut'>none found</span>")
     return "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+
+
+def stale(export):
+    """A warning if the export is old or its date cannot be read, else nothing."""
+    days = ictrp.age(export["exported"])
+    if days is None:
+        return "<p class='card bad'><b>The export date could not be read.</b></p>"
+    if days > ictrp.STALE_DAYS:
+        return (f"<p class='card bad'><b>This export is {days} days old.</b> WHO updates "
+                "ICTRP weekly: export it again.</p>")
+    return ""
 
 
 def results(export, name, client=None):
@@ -73,14 +84,6 @@ def results(export, name, client=None):
             linked = ictrp.papers(client, trials)
         except eutils.PubMedError as error:
             note = f"<p class='card bad'><b>Papers were not looked up.</b> {escape(str(error))}</p>"
-    days = ictrp.age(export["exported"])
-    if days is None:
-        stale = "<p class='card bad'><b>The export date could not be read.</b></p>"
-    elif days > ictrp.STALE_DAYS:
-        stale = (f"<p class='card bad'><b>This export is {days} days old.</b> WHO updates "
-                 "ICTRP weekly: export it again.</p>")
-    else:
-        stale = ""
     groups = {}
     for trial in trials:
         groups.setdefault(trial["register"], []).append(trial)
@@ -99,7 +102,7 @@ def results(export, name, client=None):
         papers = (f"<p>{sum(bool(v) for v in linked.values())} of {len(trials)} records have a "
                   "paper in PubMed carrying their number. <b>None found does not mean "
                   "unpublished</b>: many papers carry no number.</p>")
-    return (f"<h2>{len(trials)} trial records from {escape(name)}</h2>{stale}{note}"
+    return (f"<h2>{len(trials)} trial records from {escape(name)}</h2>{stale(export)}{note}"
             f"<div class='card'><p class='big'>{counts}</p>{papers}<p class='mut'>Source: WHO "
             f"ICTRP, exported {escape(export['exported'] or 'on an unread date')}. Not for "
             "marketing or commercial use. The portal counts records and trials separately: "
