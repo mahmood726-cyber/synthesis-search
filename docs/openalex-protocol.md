@@ -54,3 +54,33 @@ refusal is a fail. Share and records as in the saved measurements.
 If OpenAlex passes on at least as many of the 20 as AllSearch, AllSearch stops competing
 on translation and builds on the checking of searches. Otherwise the plan continues
 unchanged. Every strategy's figures are reported, whichever way it falls.
+
+## Change of route, 1 December, before any further run
+
+The browser run was refused (see [where it stands](openalex-comparison.md)), and the
+owner agreed to the API if OpenAlex's terms allow. What was read that day:
+
+- The documented API runs OpenAlex's own query language and does not offer the
+  translation of another database's strategy (help pages `api/oql` and
+  `how-to/search-strategies-from-other-databases`).
+- The [terms](https://openalex.org/OpenAlex_termsofservice.pdf) (2 October 2026) were
+  read in full: no clause on comparing or benchmarking was found. They forbid a
+  disproportionately large load and copying data for an unauthorised purpose without
+  written consent.
+
+So the route is now:
+
+1. **By hand:** a person pastes each strategy, numbered, into the website's search box
+   and copies the query from the OQL tab, or the error shown
+   (`scripts/openalex_form.py`). All 20 are done, including the 2 run on 30 November.
+2. **By API, without account or key:** `scripts/openalex_run.py` adds the identifier or
+   year condition to that query and reads the counts. About 4 to 5 requests a strategy,
+   within the US$0.10 a day allowed without a key.
+
+Sample, measures, pass rule and decision rule are unchanged. A pasted query that the API
+does not accept is unmeasured, not failed, until it has been copied again.
+
+Check of the route, on the strategy tried first (CD010778, not in the sample), using the
+query recorded in [the first look](openalex-first-look.md): the API gave the website's
+figures, 337 of 339 held, 197 retrieved, 15 of 18 included studies and 417 records with
+year to 2017.

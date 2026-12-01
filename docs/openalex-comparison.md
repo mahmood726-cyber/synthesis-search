@@ -57,7 +57,10 @@ AllSearch.
 
 ## To finish
 
-Needs a route OpenAlex or the owner is content with: the remaining searches run by hand
-on the website, or written permission, or the API with the owner's own free key (whether
-the API translates Ovid has not been checked). A change of route is a departure from the
-protocol and is recorded there before any further run.
+Route changed on 1 December ([protocol](openalex-protocol.md)): the website translates, by
+hand; the API counts. Tools are written and tested; **no sample strategy has been run by
+this route yet**.
+
+1. `python scripts/openalex_sample.py` then `python scripts/openalex_form.py`
+2. Open `data/raw/openalex/paste.html`, work through the 20, save the results file
+3. `python scripts/openalex_run.py <the saved file>` (writes `reports/openalex-api.json`)
