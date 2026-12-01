@@ -28,7 +28,7 @@ def _who(name, export):
     out = {"file_name": name, "bytes": export["bytes"], "sha256": export["sha256"],
            "exported": export["exported"], "records": len(export["trials"]),
            "registers": dict(sorted(registers.items(), key=lambda r: (-r[1], r[0])))}
-    for field in ("distinct", "skipped", "cleaned", "linked_missing"):
+    for field in ("distinct", "skipped", "cleaned", "linked_missing", "repeated", "files"):
         if field in export:
             out[field] = export[field]
     return out
@@ -49,7 +49,8 @@ def _listing(trials):
 
 
 def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
-          ctgov_error="", asked=False):
+          ctgov_error="", asked=False, isrctn=None, isrctn_error="", isrctn_asked=False,
+          portal=("", "")):
     """The receipt as a dict. who: (file name, parsed export); trials: merged list.
 
     asked: ClinicalTrials.gov was asked for; if it gave nothing, ctgov_error says why.
@@ -67,10 +68,18 @@ def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
             "trials_taken": len(ctgov["trials"]), "trials_reported": ctgov["total"]}
     elif asked:
         out["clinicaltrials_gov"] = {"failed": ctgov_error or "no answer was recorded"}
+    if isrctn:
+        out["isrctn"] = isrctn
+    elif isrctn_asked:
+        out["isrctn"] = {"failed": isrctn_error or "no answer was recorded"}
     if words.strip():
         out["europe_pmc_words"] = words.strip()
     if who:
         out["who_ictrp_export"] = _who(*who)
+        if portal and (portal[0] or portal[1]):
+            out["who_portal_search_as_typed_by_user"] = {
+                "words": portal[0], "date": portal[1],
+                "note": "typed by the user and not checked by AllSearch"}
     if trials is not None:
         out["trials"] = _listing(trials)
     return out

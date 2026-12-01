@@ -8,6 +8,16 @@ the EU registers and ClinicalTrials.gov. No free automatic route to it was found
 person exports a file and AllSearch reads it. Nothing is collected from WHO or any
 register by the program.
 
+## Why a file, and not a live search of WHO
+
+WHO's portal has `robots.txt` "User-agent: * / Disallow: /": every automated agent is told
+to stay out, with no exception for a tool acting for a user. So AllSearch does not
+automate the portal. WHO's sanctioned programmatic route is the **ICTRP Web Service**
+(JSON, real time), "available to the public for research purposes only", with conditions
+and cost on request. A request for it is drafted in
+[who-web-service-request.md](who-web-service-request.md) and **not sent**. If WHO grants
+access, a connector can be added; until then a person exports the file.
+
 ## Use
 
 1. `python -m allsearch serve`, then open the **WHO trial registers** page.
@@ -15,10 +25,26 @@ register by the program.
 3. Press *Export results to XML* (not CSV), read WHO's terms, *I agree* if you accept them,
    then *Export all trials to XML*.
 4. Reload the page. It lists `ICTRP-Results*.xml` in your Downloads folder, with the time
-   each was saved. A file with another name, or in another folder, can be dragged onto the
-   file box instead.
+   each was saved. Tick one or **several**; files with other names, or in other folders, can
+   be dragged onto the file box, several at once. Repeat steps 2 and 3 for each search the
+   review needs.
 
 The page says which folder and name pattern it looks for.
+
+## Several files, downloads and the portal words
+
+Several exports are combined into one list. A record held by two files (same register and
+number) is kept once, the one WHO processed later, and the repeats are counted. The age
+warning uses the oldest file. Records of different files join on recorded numbers like any
+others.
+
+Each list offers a **CSV** (opens in a spreadsheet; cells that begin with a character a
+spreadsheet would run are defused) and a text file of the **PubMed IDs of linked papers**,
+as links in the page. A file over 1.5 MB is not linked and the page says so.
+
+Two optional boxes take **what you searched for on the WHO portal and the date**. They go
+in the receipt as you typed them, marked as not checked: AllSearch cannot see what the
+portal was asked.
 
 ## What is shown and kept
 
@@ -107,7 +133,10 @@ test browser. A file is checked before it is kept, and one large file is read at
 ## Limits
 
 - Not a live search, and not your Ovid strategy: the portal's own search decides what is
-  in the file. The record limit of an export is not known.
+  in the file. The record limit of an export is not known; a made-up export of 20,000
+  records was read and combined in about 5 seconds, which says nothing about WHO's limit.
+- CTIS lets a person download results as CSV and the older EU register as text (20 results
+  a time); neither can be read yet, because no sample file has been seen.
 - A paper that does not carry the trial number is not linked. Numbers written differently
   in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
   writes CTIS numbers as the page sends them is untested. A number that cannot be

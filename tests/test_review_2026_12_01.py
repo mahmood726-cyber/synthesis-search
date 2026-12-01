@@ -259,7 +259,7 @@ def test_a_quoted_boundary_and_escaped_quotes_are_read():
             b'--b1\r\nContent-Disposition: form-data; name="upload"; filename="x\\"y.xml"\r\n'
             b"\r\n<a/>\r\n--b1--\r\n")
     fields, files = forms.parse('multipart/form-data; boundary="b1"', body)
-    assert fields == {'a"b': ["v"]} and files == {"upload": ('x"y.xml', b"<a/>")}
+    assert fields == {'a"b': ["v"]} and files == {"upload": [('x"y.xml', b"<a/>")]}
 
 
 @pytest.fixture
@@ -278,13 +278,13 @@ def test_an_invalid_dropped_file_is_refused_and_not_held(server):
     assert "not an XML export" in html and not srv.uploads
 
 
-def test_a_file_dropped_with_another_choice_says_which_was_used(server):
+def test_a_dropped_file_and_a_chosen_one_are_combined(server):
     srv, url, folder = server
     (folder / "ICTRP-Results.xml").write_bytes(export(trial()))
     body, kind = multipart({"strategy": TEXT, "known": "", "who": "ICTRP-Results.xml"},
                            ("drop.xml", export(trial("ISRCTN00000002", "ISRCTN"))))
     _, html = post(url + "/run", body, kind)
-    assert "the dropped file drop.xml was used" in html
+    assert "WHO files: ICTRP-Results.xml, drop.xml" in html
 
 
 def test_the_text_of_a_form_stays_small_even_when_it_is_multipart(server, monkeypatch):

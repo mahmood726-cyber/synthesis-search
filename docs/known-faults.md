@@ -75,7 +75,10 @@ found several. There are probably others.
 - Besides an [unfinished OpenAlex comparison](openalex-comparison.md), no other search
   tool has been tested. Europe PMC
   was compared only on title words.
-- WHO ICTRP is read only from a file the user exports ([who-import.md](who-import.md)).
+- WHO ICTRP is read only from files the user exports ([who-import.md](who-import.md)):
+  its portal's robots.txt bars automation and the Web Service needs WHO's approval
+  (request drafted, unsent). ISRCTN is searched live; CTIS and the older EU register are
+  not read yet (no sample file).
   Its trials join the ClinicalTrials.gov results only on recorded register numbers, so
   uncross-referenced registrations are listed twice, and the joint list cannot be
   downloaded.

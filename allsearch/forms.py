@@ -22,7 +22,7 @@ def _unquote(text):
 
 
 def parse(content_type, body):
-    """(fields, files): fields {name: [text]}, files {name: (file name, bytes)}.
+    """(fields, files): fields {name: [text]}, files {name: [(file name, bytes), ...]}.
 
     A file box left empty arrives with no file name or no content and is left out.
     """
@@ -49,5 +49,5 @@ def parse(content_type, body):
         if filename is None:
             fields.setdefault(name, []).append(data.decode("utf-8", "replace"))
         elif filename.group(1) and data:
-            files[name] = (_unquote(filename.group(1)), data)
+            files.setdefault(name, []).append((_unquote(filename.group(1)), data))
     return fields, files

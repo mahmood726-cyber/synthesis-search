@@ -25,6 +25,8 @@
     {"id": "datacite", "name": "DataCite", "format": "json", "count_path": ["meta", "total"],
      "url": "https://api.datacite.org/dois?query={q}&page%5Bsize%5D=1"},
     {"id": "jstage", "name": "J-STAGE (title search)", "format": "xml", "count_xml": {"tag": "totalResults"},
-     "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article={q}&count=1"}
+     "url": "https://api.jstage.jst.go.jp/searchapi/do?service=3&article={q}&count=1"},
+    {"id": "isrctn", "name": "ISRCTN", "format": "xml", "count_xml": {"tag": "allTrials", "attr": "totalCount"},
+     "url": "https://www.isrctn.com/api/query/format/default?q={q}&limit=1"}
   ]
 }

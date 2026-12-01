@@ -32,7 +32,7 @@ def multipart(fields=None, upload=None):
 def test_a_form_with_text_and_a_file_is_read():
     body, kind = multipart({"strategy": "a\r\nb", "who": ""}, ("x.xml", b"<a/>\xff"))
     fields, files = forms.parse(kind, body)
-    assert fields["strategy"] == ["a\r\nb"] and files["upload"] == ("x.xml", b"<a/>\xff")
+    assert fields["strategy"] == ["a\r\nb"] and files["upload"] == [("x.xml", b"<a/>\xff")]
 
 
 def test_an_empty_file_box_is_left_out():
@@ -107,7 +107,7 @@ def test_a_dropped_file_is_shown_and_offered_to_later_searches(server):
     sha = hashlib.sha256(data).hexdigest()
     assert sha in html and f"upload:{sha}" in [f"upload:{s}" for s in srv.uploads]
     page = urllib.request.urlopen(url + "/", timeout=10).read().decode()
-    assert f"<option value='upload:{sha}'>my export.xml (dropped here)" in page
+    assert f"value='upload:{sha}'>my export.xml (dropped here)" in page
 
 
 def test_a_search_can_use_a_dropped_file_and_keeps_the_choice(server):

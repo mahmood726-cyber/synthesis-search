@@ -1,7 +1,9 @@
 """The WHO page: how to export from ICTRP, the files waiting, and the trials in one."""
 from html import escape
 
-from . import eutils, ictrp, receipt
+import datetime as dt
+
+from . import downloads, eutils, ictrp, receipt
 
 PUBMED = "https://pubmed.ncbi.nlm.nih.gov/"
 PAPERS = 5  # shown per trial; the rest are counted
@@ -17,26 +19,36 @@ def files(folder):
         return []
 
 
-DROP = ("<label for='upload'>Or drag an export file onto this box (any name, any folder)"
-        "</label><input id='upload' class='drop' type='file' name='upload' "
-        "accept='.xml,text/xml'>")
+DROP = ("<label for='upload'>Or drag export files onto this box (any name, any folder; "
+        "several at once)</label><input id='upload' class='drop' type='file' name='upload' "
+        "accept='.xml,text/xml' multiple>")
+
+
+def portal_fields(portal=("", "")):
+    """Where the user can note what they searched for on the WHO portal (for the receipt)."""
+    return ("<label for='who_terms'>What you searched for on the WHO portal (optional; goes "
+            "in the receipt as you typed it)</label><input id='who_terms' name='who_terms' "
+            f"maxlength='300' value='{escape(portal[0])}'>"
+            "<label for='who_date'>The date you searched it (optional)</label>"
+            f"<input id='who_date' name='who_date' maxlength='40' value='{escape(portal[1])}'>")
 
 
 def start(exports, folder=""):
     """exports: [(value, label)] of the files that can be opened, newest first."""
     options = "".join(
-        f"<label class='check'><input type='radio' name='file' value='{escape(value)}'"
+        f"<label class='check'><input type='checkbox' name='who' value='{escape(value)}'"
         f"{' checked' if n == 0 else ''}>{escape(label)}"
-        f"{' (newest)' if n == 0 else ''}</label>" for n, (value, label) in enumerate(exports[:10]))
+        f"{' (newest)' if n == 0 else ''}</label>" for n, (value, label) in enumerate(exports[:12]))
     where = (f"Looking for files named <code>{escape(ictrp.PATTERN)}</code> in "
              f"<code>{escape(str(folder))}</code>. " if folder else "")
-    waiting = (f"{options}<p class='mut'>{where}Choose a file above, or drop another below.</p>"
+    waiting = (f"{options}<p class='mut'>{where}Tick one or several (they are combined, repeated records kept once), or drop "
+               "more below.</p>"
                if exports else
                f"<p><b>No export found yet.</b> {where}A file with another name, or saved "
                "elsewhere, can be dropped on the box below. Otherwise do the three steps, "
                "then <a href='/who'>look again</a>.</p>")
     chooser = ("<form method='post' action='/who' enctype='multipart/form-data'>"
-               f"{waiting}{DROP}"
+               f"{waiting}{DROP}{portal_fields()}"
                "<label class='check'><input type='checkbox' name='link' value='1' checked>"
                "Find published papers in PubMed (sends the trial numbers to NCBI)</label>"
                "<button>Show these trials</button></form>")
@@ -123,7 +135,7 @@ def _trials_for_receipt(trials, linked):
             for t in trials]
 
 
-def results(export, name, client=None):
+def results(export, name, client=None, portal=("", "")):
     """The trials of one export, by register. client: a PubMed client, to link papers."""
     trials, linked, note = export["trials"], None, ""
     if client is not None:
@@ -158,12 +170,18 @@ def results(export, name, client=None):
         papers = (f"<p>{sum(bool(v) for v in linked.values())} of {len(trials)} records have a "
                   "paper in PubMed carrying their number. <b>None found does not mean "
                   "unpublished</b>: many papers carry no number.</p>")
-    kept = receipt.build(who=(name, export), trials=None)
+    kept = receipt.build(who=(name, export), trials=None, portal=portal)
     kept["trials"] = _trials_for_receipt(trials, linked)
+    day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    files_note = ""
+    if len(export.get("files", ())) > 1:
+        files_note = (f"<p class='mut'>{len(export['files'])} files combined; "
+                      f"{export['repeated']:,} repeated record(s) kept once.</p>")
     plural = "" if len(trials) == 1 else "s"
     return (f"<h2>{len(trials):,} record{plural} from {escape(name)}: {export['distinct']:,} "
             f"distinct trial{'' if export['distinct'] == 1 else 's'} after joining on recorded "
             f"numbers</h2>{stale(export)}{file_notes(export)}{note}{receipt.card(kept)}"
+            f"{downloads.who_files(trials, linked, day)}{files_note}"
             f"<div class='card'><p class='big'>{counts}</p>{papers}<p class='mut'>Source: WHO "
             f"ICTRP, exported {escape(export['exported'] or 'on an unread date')}. Not for "
             "marketing or commercial use. The portal counts records and trials separately; "

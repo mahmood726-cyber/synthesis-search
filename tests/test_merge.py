@@ -109,9 +109,9 @@ def post(url, **form):
 
 def test_the_search_form_offers_the_export_and_keeps_the_choice(server):
     with urllib.request.urlopen(server + "/", timeout=10) as reply:
-        assert "<option value='ICTRP-Results.xml'" in reply.read().decode()
+        assert "type='checkbox' name='who' value='ICTRP-Results.xml'" in reply.read().decode()
     html = post(server + "/translate", strategy=TEXT, who="ICTRP-Results.xml")
-    assert "<option value='ICTRP-Results.xml' selected>" in html
+    assert "value='ICTRP-Results.xml' checked>" in html
 
 
 def test_a_run_with_an_export_shows_one_list(server):

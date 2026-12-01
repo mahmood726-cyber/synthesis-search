@@ -1,14 +1,16 @@
-"""One list of trials from a ClinicalTrials.gov search and a WHO ICTRP export.
+"""One list of trials from the sources a user chose: a ClinicalTrials.gov search, an ISRCTN
+search and WHO ICTRP exports.
 
 Records are one trial only on recorded register numbers (ictrp.joined). Papers are
 linked only on a trial number the PubMed record carries, or a PubMed ID the
 ClinicalTrials.gov entry lists as a results or automatically linked paper.
 """
+import datetime as dt
 from html import escape
 
-from . import eutils, ictrp, ictrp_view, registry, studies
+from . import downloads, eutils, ictrp, ictrp_view, isrctn, registry, studies
 
-CTGOV, WHO = "ClinicalTrials.gov search", ictrp.WHO_ICTRP
+CTGOV, WHO, ISRCTN = "ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE
 ROWS_SHOWN = ictrp_view.ROWS_SHOWN
 GROUPS = (
     ("not_retrieved", "A linked paper is not in your PubMed results (the trial may be "
@@ -19,18 +21,20 @@ GROUPS = (
 )
 
 
-def records(ctgov, who, stamp=""):
-    """Both sources in one shape. stamp: ClinicalTrials.gov's data time, if known."""
+def records(ctgov, who, stamp="", others=()):
+    """All sources in one shape. stamp: ClinicalTrials.gov's data time, if known; others:
+    records already in this shape (the ISRCTN search)."""
     out = [{"id": t["nct"], "register": "ClinicalTrials.gov", "title": t["title"],
             "url": registry.SITE + t["nct"], "registered": "", "processed": stamp,
             "status": t["status"].replace("_", " ").lower(), "has_results": t["has_results"],
             "other_ids": [], "references": t["references"], "source": CTGOV} for t in ctgov]
-    return out + [dict(t, references=[], source=WHO) for t in who]
+    out += [dict(t, references=[], source=WHO) for t in who]
+    return out + [dict(t) for t in others]
 
 
-def build(client, query, ctgov, who, stamp=""):
+def build(client, query, ctgov, who, stamp="", others=()):
     """{trials: [...], papers: {pmid: ...}, groups}. query: the PubMed search."""
-    everything = records(ctgov, who, stamp)
+    everything = records(ctgov, who, stamp, others)
     carried = ictrp.papers(client, everything)
     papers = {p["pmid"]: p for found in carried.values() for p in found}
     trials = []
@@ -65,7 +69,7 @@ def _numbers(group):
     """Every record of the trial: its number, and for each source that holds it the
     register, status and dates that source gave.
 
-    A number held by both sources is one entry with a line per source, so a date is never
+    A number held by two sources is one entry with a line per source, so a date is never
     credited to the wrong one. Copies with other numbers (country copies, a withdrawn one)
     each have an entry of their own.
     """
@@ -131,7 +135,7 @@ def _row(trial, papers):
 
 def _table(trials, papers):
     more = (f"<p class='mut'>{len(trials) - ROWS_SHOWN:,} more trials are not shown; the "
-            "receipt lists them all.</p>" if len(trials) > ROWS_SHOWN else "")
+            "downloads and the receipt list them all.</p>" if len(trials) > ROWS_SHOWN else "")
     return ("<div style='overflow-x:auto'><table><tr><th>Trial numbers</th><th>Title</th>"
             "<th>PubMed papers</th></tr>"
             + "".join(_row(t, papers) for t in trials[:ROWS_SHOWN]) + f"</table></div>{more}")
@@ -141,17 +145,22 @@ def _plural(n, word):
     return f"{n:,} {word}" + ("" if n == 1 else "s")
 
 
-def section(client, query, name, export, terms, registry_client, limit=None, keep=None):
+def section(client, query, name, export, terms, registry_client, limit=None, keep=None,
+            isrctn_client=None):
     """The HTML for one run. A failure is shown in place; it never hides PubMed results.
 
-    keep: a dict that receives the merged trials and the registry's answer, for the receipt.
+    export: a parsed WHO export (or several combined), or None. isrctn_client: searches
+    ISRCTN with the same boxes. keep: a dict that receives what the receipt needs.
     """
-    head = ("<h2>One list of trials from your ClinicalTrials.gov search and WHO file, joined "
-            "on recorded numbers</h2><p class='card warn'>This is <b>not a systematic search "
-            "of all registers.</b> The WHO file holds what the WHO portal's own search "
-            "returned, and the ClinicalTrials.gov part what your boxes asked for. Neither was "
-            "chosen by your PubMed strategy.</p>")
-    notes, ctgov, stamp = [], [], ""
+    chosen = [s for s, on in (("a ClinicalTrials.gov search", bool(terms)),
+                              ("an ISRCTN search", bool(isrctn_client and terms)),
+                              ("WHO ICTRP exports", export is not None)) if on]
+    head = ("<h2>One list of trials from " + (", ".join(chosen) or "the sources you chose")
+            + ", joined on recorded numbers</h2><p class='card warn'>This is <b>not a "
+            "systematic search of all registers.</b> A WHO file holds what the WHO portal's own "
+            "search returned; the ClinicalTrials.gov and ISRCTN parts what your boxes asked "
+            "for. None was chosen by your PubMed strategy.</p>")
+    notes, ctgov, stamp, others = [], [], "", []
     if limit:
         notes.append(f"<b>Your strategy has a date limit</b> ({escape(limit[0])} to "
                      f"{escape(limit[1])}); the registry sources have none. Papers outside it "
@@ -167,13 +176,29 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
             notes.append(f"<b>ClinicalTrials.gov is not in this list.</b> {escape(str(error))}")
             if keep is not None:
                 keep["ctgov_error"] = str(error)
+    if isrctn_client and terms:
+        try:
+            found = isrctn_client.search(**terms)
+            others = found["trials"]
+            if keep is not None:
+                keep["isrctn"] = {"sent": found["sent"], "retrieved": found["data_timestamp"],
+                                  "trials_taken": len(others), "trials_reported": found["total"]}
+            if found["total"] > len(others):
+                notes.append(f"<b>Incomplete:</b> ISRCTN reports {found['total']:,} trials and "
+                             f"only the first {len(others):,} were taken. Narrow the search.")
+        except (isrctn.IsrctnError, ValueError) as error:
+            notes.append(f"<b>ISRCTN is not in this list.</b> {escape(str(error))}")
+            if keep is not None:
+                keep["isrctn_error"] = str(error)
+    who_trials = export["trials"] if export is not None else []
     notes_html = "".join(f"<p class='card warn'>{n}</p>" for n in notes)
-    notes_html += ictrp_view.stale(export) + ictrp_view.file_notes(export)
+    if export is not None:
+        notes_html += ictrp_view.stale(export) + ictrp_view.file_notes(export)
     try:
-        built = build(client, query, ctgov, export["trials"], stamp)
+        built = build(client, query, ctgov, who_trials, stamp, others)
     except eutils.PubMedError as error:
         return (f"{head}{notes_html}<p class='card bad'><b>The list was not built.</b> "
-                f"{escape(str(error))} The WHO file can be read without PubMed on the "
+                f"{escape(str(error))} A WHO file can be read without PubMed on the "
                 "<a href='/who'>WHO trial registers</a> page.</p>")
     trials = built["trials"]
     if keep is not None:
@@ -183,24 +208,39 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
                        "cannot be searched: " + escape(", ".join(built["unsearched"][:20]))
                        + ("" if len(built["unsearched"]) <= 20 else " and more")
                        + ". Their papers are unknown, not absent.</p>")
-    from_ct = sum(any(r["source"] == CTGOV for r in t["records"]) for t in trials)
-    from_who = sum(any(r["source"] == WHO for r in t["records"]) for t in trials)
-    both = from_ct + from_who - len(trials)
-    tiles = [("Trials", len(trials)), ("From the ClinicalTrials.gov search", from_ct),
-             ("From the WHO export", from_who), ("In both", both)]
+    count = lambda source: sum(any(r["source"] == source for r in t["records"]) for t in trials)  # noqa: E731
+    tiles = [("Trials", len(trials))]
+    if terms:
+        tiles.append(("From the ClinicalTrials.gov search", count(CTGOV)))
+    if isrctn_client and terms:
+        tiles.append(("From the ISRCTN search", count(ISRCTN)))
+    if export is not None:
+        tiles.append(("From the WHO files", count(WHO)))
+    tiles.append(("In more than one source",
+                  sum(len({r["source"] for r in t["records"]}) > 1 for t in trials)))
     html = head + notes_html + "<div class='tiles'>" + "".join(
         f"<div class='tile'><span class='mut'>{escape(t)}</span><b>{n:,}</b></div>"
         for t, n in tiles) + "</div>"
+    day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    html += downloads.merged_files(trials, built["papers"], day)
     for key, title, tone, open_ in GROUPS:
-        chosen = [t for t in trials if t["group"] == key]
+        chosen_trials = [t for t in trials if t["group"] == key]
         html += (f"<details class='card'{' open' if open_ else ''}><summary class='{tone}'>"
-                 f"{escape(title)} ({len(chosen)})</summary>"
-                 f"{_table(chosen, built['papers']) if chosen else '<p>None.</p>'}</details>")
+                 f"{escape(title)} ({len(chosen_trials)})</summary>"
+                 f"{_table(chosen_trials, built['papers']) if chosen_trials else '<p>None.</p>'}"
+                 "</details>")
+    sources = []
+    if export is not None:
+        sources.append(f"WHO files: {escape(name)}, source WHO ICTRP, exported "
+                       f"{escape(export['exported'] or 'on an unread date')}; not for marketing "
+                       "or commercial use")
+    if others:
+        sources.append("ISRCTN: records from the ISRCTN registry (isrctn.com), searched through "
+                       "its public API at the time of this run and not stored; each number "
+                       "links back to its record")
+    total = len(ctgov) + len(who_trials) + len(others)
     return html + (
-        f"<p class='card mut'>{_plural(len(ctgov) + len(export['trials']), 'record')} became "
-        f"{_plural(len(trials), 'trial')}. Records are joined only on recorded register "
-        "numbers, never on titles, sizes or sponsors, and never two numbers of one register, "
-        "so a trial registered twice without a cross-reference is listed twice. "
-        f"WHO file: {escape(name)}, source WHO ICTRP, exported "
-        f"{escape(export['exported'] or 'on an unread date')}; not for marketing or commercial "
-        "use.</p>")
+        f"<p class='card mut'>{_plural(total, 'record')} became {_plural(len(trials), 'trial')}. "
+        "Records are joined only on recorded register numbers, never on titles, sizes or "
+        "sponsors, and never two numbers of one register, so a trial registered twice without "
+        "a cross-reference is listed twice. " + ". ".join(sources) + ".</p>")

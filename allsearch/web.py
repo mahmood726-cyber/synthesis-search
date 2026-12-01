@@ -17,8 +17,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
 from . import (coverage_view, eutils, europepmc, europepmc_view, export, forms, ictrp,
-               ictrp_view, inputs, lint, merge, ovid, pubmed, receipt, registry, report,
-               scoreboard_view, studies_view, xray)
+               ictrp_view, inputs, isrctn, lint, merge, ovid, pubmed, receipt, registry,
+               report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
@@ -79,21 +79,23 @@ GUIDE = (
     "an early test version: it does not replace a trained searcher.</li></ul></details>")
 
 
-def who_chooser(exports, who):
-    """The part of the form that adds a WHO export to the run. exports: [(value, label)]."""
-    options = "".join(
-        f"<option value='{escape(value)}'{' selected' if value == who else ''}>"
-        f"{escape(label)}</option>" for value, label in exports)
-    inner = ("<label for='who'>Add the trials in this file to one list</label>"
-             f"<select id='who' name='who'><option value=''>None</option>{options}</select>"
-             if exports else "<p class='mut'>No export is in your Downloads folder. "
-             "<a href='/who'>How to make one</a>.</p>")
-    inner += ictrp_view.DROP
-    return f"<fieldset><legend>WHO trial export (optional)</legend>{inner}</fieldset>"
+def who_chooser(exports, who, portal=("", "")):
+    """The part of the form that adds WHO exports to the run. exports: [(value, label)]."""
+    chosen = {who} if isinstance(who, str) else set(who or ())
+    boxes = "".join(
+        f"<label class='check'><input type='checkbox' name='who' value='{escape(value)}'"
+        f"{' checked' if value in chosen else ''}>{escape(label)}</label>"
+        for value, label in exports)
+    inner = ("<p>Tick the exports whose trials are to join the list (several are combined; "
+             f"repeated records kept once).</p>{boxes}" if exports else
+             "<p class='mut'>No export is in your Downloads folder. <a href='/who'>How to make "
+             "one</a>.</p>")
+    inner += ictrp_view.DROP + ictrp_view.portal_fields(portal)
+    return f"<fieldset><legend>WHO trial exports (optional)</legend>{inner}</fieldset>"
 
 
 def page(body, strategy="", known="", terms=None, words="", form=True, counts=False,
-         exports=(), who=""):
+         exports=(), who="", portal=("", ""), isrctn_on=False):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -103,9 +105,12 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
         f"<label for='{name}'>{label}</label><input id='{name}' name='{name}' "
         f"maxlength='{registry.MAX_FIELD}' value='{escape((terms or {}).get(name, ''))}'>"
         for name, label in REGISTRY_FIELDS)
-    trials = ("<fieldset><legend>ClinicalTrials.gov (optional)</legend><p class='mut'>The "
-              "registry cannot read an Ovid strategy, so say here what to look for. Leave all "
-              f"three empty to search PubMed only.</p>{fields}</fieldset>")
+    trials = ("<fieldset><legend>ClinicalTrials.gov and ISRCTN (optional)</legend>"
+              "<p class='mut'>The registries cannot read an Ovid strategy, so say here what to "
+              f"look for. Leave all three empty to search PubMed only.</p>{fields}"
+              "<label class='check'><input type='checkbox' name='isrctn' value='1'"
+              f"{' checked' if isrctn_on else ''}>Also search ISRCTN with these words (live; "
+              "nothing is stored)</label></fieldset>")
     trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
@@ -117,7 +122,7 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
             "<label for='k'>Studies you know are relevant (PubMed IDs, one per row; optional)"
             f"</label><textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea>"
-            f"{trials}{who_chooser(exports, who)}"
+            f"{trials}{who_chooser(exports, who, portal)}"
             "<label class='check'><input type='checkbox' name='counts' value='1'"
             f"{' checked' if counts else ''}>Count the records for every line, to compare "
             "with Ovid (one more request per line; slower)</label>"
@@ -310,10 +315,13 @@ def download_card(typed, records):
             "</form>")
 
 
-def edit_form(typed, known, terms, words, counts, who=""):
+def edit_form(typed, known, terms, words, counts, who=(), portal=("", ""), isrctn_on=False):
     """A way back to the search form with everything still in it."""
-    kept = [("strategy", typed), ("known", "\n".join(known)), ("europepmc", words),
-            ("who", who)]
+    who = [who] if isinstance(who, str) else list(who or ())
+    kept = [("strategy", typed), ("known", "\n".join(known)), ("europepmc", words)]
+    kept += [("who", value) for value in who]
+    kept += [("who_terms", portal[0]), ("who_date", portal[1]),
+             ("isrctn", "1" if isrctn_on else "")]
     kept += list((terms or {}).items()) + [("counts", "1" if counts else "")]
     fields = "".join(f"<textarea name='{escape(name)}' hidden>\n{escape(value)}</textarea>"
                      for name, value in kept if value)
@@ -341,8 +349,10 @@ class Once:
 
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
-             typed=None, line_counts=False, who=None, who_value="", note=""):
-    """The results page. who: (file name, parsed export) to add to one list of trials."""
+             typed=None, line_counts=False, who=None, who_value=(), note="",
+             isrctn_client=None, portal=("", "")):
+    """The results page. who: (names, parsed export) of WHO files to add to one list of
+    trials; isrctn_client: also search ISRCTN with the same boxes."""
     # typed is the text as pasted, kept for editing and download.
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
     listed = records_view(client, result)
@@ -354,17 +364,25 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     if asked:
         registry_client = Once(registry_client)  # both trial lists use one search
         listed = studies_view.section(client, result["query"], asked, registry_client, limit) + listed
-    if who:
-        listed = merge.section(client, result["query"], *who, asked, registry_client,
-                               limit, keep=keep) + listed
+    if isrctn_client and not asked:
+        listed = ("<p class='card warn'><b>ISRCTN was not searched.</b> Give at least one word "
+                  "in the boxes above.</p>") + listed
+    if who or (isrctn_client and asked):
+        name, export_ = who if who else ("", None)
+        listed = merge.section(client, result["query"], name, export_, asked, registry_client,
+                               limit, keep=keep,
+                               isrctn_client=isrctn_client if asked else None) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
     found = next((f for f, _ in getattr(registry_client, "kept", {}).values() if f), None)
     back = note + receipt.card(receipt.build(
         search=result, ctgov=found, who=who, trials=keep.get("trials"), words=words,
-        ctgov_error=keep.get("ctgov_error", ""), asked=bool(asked)))
-    back += edit_form(typed, known, terms, words, line_counts, who_value)
+        ctgov_error=keep.get("ctgov_error", ""), asked=bool(asked),
+        isrctn=keep.get("isrctn"), isrctn_error=keep.get("isrctn_error", ""),
+        isrctn_asked=bool(isrctn_client and asked), portal=portal))
+    back += edit_form(typed, known, terms, words, line_counts, who_value, portal,
+                      bool(isrctn_client))
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
@@ -443,7 +461,7 @@ class Handler(BaseHTTPRequestHandler):
         return path.name, ictrp.parse(path.read_bytes())
 
     def _body(self):
-        """(fields, dropped file or None). Text forms stay small; an export may be large."""
+        """(fields, dropped files). Text forms stay small; an export may be large."""
         kind = self.headers.get("Content-Type", "")
         multipart = kind.lower().startswith("multipart/form-data")
         length = self.headers.get("Content-Length", "")
@@ -454,11 +472,19 @@ class Handler(BaseHTTPRequestHandler):
             raise OverflowError
         raw = self.rfile.read(int(length))
         if not multipart:
-            return parse_qs(raw.decode("utf-8", "replace")), None
+            return parse_qs(raw.decode("utf-8", "replace")), []
         fields, files = forms.parse(kind, raw)
         if sum(len(v) for values in fields.values() for v in values) > MAX_BODY:
             raise OverflowError  # the text of a form stays small; only the file may be large
-        return fields, files.get("upload")
+        return fields, files.get("upload", [])
+
+    def _combined(self, values):
+        """(names, one export) from the chosen files, or None if none was chosen."""
+        values = [v for v in dict.fromkeys(values) if v]
+        if not values:
+            return None
+        named = [self._export(value) for value in values]
+        return ", ".join(n for n, _ in named)[:300], ictrp.combine(named)
 
     def _discard(self, length, cap=200_000_000):
         """Read and drop an oversized body, so the browser can read the reply."""
@@ -471,16 +497,22 @@ class Handler(BaseHTTPRequestHandler):
         self.close_connection = True
 
     def _who(self, form, problem_text="", note=""):
-        """Show one export."""
+        """Show the chosen exports, combined."""
         try:
             if problem_text:
                 raise ValueError(problem_text)
-            name, found = self._export(form.get("who", form.get("file", [""]))[0])
+            chosen = self._combined(form.get("who") or form.get("file") or [])
+            if chosen is None:
+                raise ValueError("choose an export, or drop one on the box")
+            name, found = chosen
             link = form.get("link", [""])[0] == "1"
+            portal = (form.get("who_terms", [""])[0].strip()[:300],
+                      form.get("who_date", [""])[0].strip()[:40])
             if link and not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
-                body = ictrp_view.results(found, name, self.server.client() if link else None)
+                body = ictrp_view.results(found, name, self.server.client() if link else None,
+                                          portal)
             finally:
                 if link:
                     self.server.busy.release()
@@ -534,18 +566,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             form, dropped = self._body()
             bad, note = "", ""
-            if dropped:
+            ticked = [w for w in form.get("who", []) if w]
+            for name, data in dropped:
                 try:  # checked before anything is kept; only the parsed trials are held
-                    parsed = ictrp.parse(dropped[1])
+                    parsed = ictrp.parse(data)
                 except ictrp.IctrpError as error:
-                    bad = str(error)
-                else:
-                    chosen = form.get("who", [""])[0]
-                    self.server.hold(parsed["sha256"], dropped[0], parsed)
-                    form["who"] = [f"upload:{parsed['sha256']}"]
-                    if chosen and chosen != form["who"][0]:
-                        note = ("<p class='card warn'>You also chose a file from the list; the "
-                                f"dropped file {escape(dropped[0][:80])} was used.</p>")
+                    bad = f"{name[:80]}: {error}"
+                    break
+                self.server.hold(parsed["sha256"], name, parsed)
+                ticked.append(f"upload:{parsed['sha256']}")
+            form["who"] = list(dict.fromkeys(ticked))
         except OverflowError:
             return self._send(page(problem("the text or file sent is missing or too long: an "
                                            "export can be up to "
@@ -565,11 +595,15 @@ class Handler(BaseHTTPRequestHandler):
 
         counts = form.get("counts", [""])[0] == "1"
 
-        who = form.get("who", [""])[0]
+        who = form.get("who", [])
+        portal = (form.get("who_terms", [""])[0].strip()[:300],
+                  form.get("who_date", [""])[0].strip()[:40])
+        want_isrctn = form.get("isrctn", [""])[0] == "1"
 
         def shown(body, status=200):
             self._send(page(body, strategy, known, terms, words, counts=counts,
-                            exports=self._exports(), who=who), status)
+                            exports=self._exports(), who=who, portal=portal,
+                            isrctn_on=want_isrctn), status)
 
         def checked(lines):
             return counts_note(inputs.counts_removed(strategy),
@@ -595,7 +629,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError(f"at most {MAX_PMIDS} known studies can be given here")
             if not translation(raw)[-1]["query"]:
                 return shown(checked(raw))
-            added = self._export(who) if who else None
+            added = self._combined(who)
             if not self.server.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
@@ -603,7 +637,9 @@ class Handler(BaseHTTPRequestHandler):
                                            self.server.registry(), words,
                                            self.server.europepmc(), typed=strategy,
                                            line_counts=counts, who=added, who_value=who,
-                                           note=note))
+                                           note=note, portal=portal,
+                                           isrctn_client=(self.server.isrctn()
+                                                          if want_isrctn else None)))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -618,11 +654,13 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
-                 europepmc_client=europepmc.EuropePMC, downloads=None):
+                 europepmc_client=europepmc.EuropePMC, downloads=None,
+                 isrctn_client=isrctn.Isrctn):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
+        self.isrctn = isrctn_client
         self.uploads = OrderedDict()  # fingerprint: (file name, parsed export), memory only
         self.lock = threading.Lock()  # guards uploads
         self.gate = threading.Semaphore(1)  # one large file is read at a time

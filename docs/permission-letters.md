@@ -64,6 +64,9 @@ Contact: institutional access form linked from the ICTRP site
 > 4. Should contact details of named people be removed before display? We intend to
 >    leave them out.
 
+See also [who-web-service-request.md](who-web-service-request.md): the request for the
+ICTRP Web Service, which is the route for AllSearch to search WHO itself.
+
 ## 3. OpenAlex (OurResearch)
 
 Contact: not established; use the contact route on `openalex.org`.
