@@ -6,6 +6,7 @@ It listens on 127.0.0.1 only, uses no scripts and writes nothing to disk. What i
 from a WHO export dropped on it (the chosen fields, not the file) is held in memory, the
 last few, until the page is stopped.
 """
+import base64
 import datetime as dt
 import hashlib
 import json
@@ -42,21 +43,90 @@ REGISTRY_FIELDS = (("condition", "Condition or disease"),
                    ("other", "Other words"))
 
 CSS = report.CSS + """
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#5a6578;--line:#e2e6ef;--good:#0b7d52;
+--bad:#c0262d;--warn:#946200;--accent:#3b5bdb;--accent2:#5f3dc4;--on:#fff;--soft:#eef2ff;
+--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1320;--card:#171e2e;--ink:#e8ecf6;--mut:#9aa6bd;
+--line:#273049;--good:#4cc38a;--bad:#ff8f8a;--warn:#e5b454;--accent:#8fa8ff;--accent2:#b197fc;
+--on:#0e1320;--soft:#1d2744;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+body{font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;padding:8px 20px 56px}
+.top{background:linear-gradient(120deg,#1b2559,#3b5bdb 62%,#5f3dc4);color:#fff}
+.top .wrap{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;
+gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;
+font-size:1.15rem;letter-spacing:.2px}
+.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
+background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-weight:800}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;padding:6px 13px;border-radius:99px;font-size:.92rem;
+opacity:.9;transition:background .15s}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.18);opacity:1}
+.hero{padding:30px 0 6px}.hero h1{font-size:2rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.4px}
+.lede{font-size:1.05rem;color:var(--mut);max-width:62ch;margin:0 0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{background:var(--soft);color:var(--accent);border-radius:99px;padding:3px 12px;
+font-size:.82rem;font-weight:600}
+h2{font-size:1.2rem;margin:34px 0 12px;letter-spacing:-.2px}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:16px 18px;box-shadow:var(--shadow)}
+.tile b{font-size:1.9rem;color:var(--accent);letter-spacing:-.5px}
 textarea,input,select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
-border-radius:8px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace}
-label{display:block;font-weight:600;margin:14px 0 4px}
-input.drop{border:2px dashed var(--accent);padding:26px 10px;background:transparent}
-button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 18px;
-font:600 .95rem system-ui,sans-serif;cursor:pointer;margin:12px 8px 0 0}
-button.second{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+border-radius:10px;padding:11px 13px;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;
+transition:border-color .15s,box-shadow .15s}
+textarea{font:13.5px/1.55 ui-monospace,Consolas,monospace}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);
+box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+label{display:block;font-weight:600;margin:16px 0 5px;font-size:.93rem}
+input.drop{border:2px dashed var(--accent);padding:26px 10px;background:var(--soft)}
+button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border:0;
+border-radius:11px;padding:12px 24px;font:700 .97rem system-ui,sans-serif;cursor:pointer;
+margin:14px 10px 0 0;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);
+transition:transform .12s,box-shadow .12s,opacity .12s}
+button:hover{transform:translateY(-1px)}button:active{transform:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid
+color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+button.second{background:var(--card);color:var(--accent);border:1px solid var(--accent);
+box-shadow:none}
 tr.refused td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
 .big{font-size:1.15rem;font-weight:700}li{margin:5px 0}
-fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 16px 12px;margin:18px 0 0}
-legend{font-weight:700;padding:0 6px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:6px 20px 18px;margin:16px 0 0;
+background:var(--card);box-shadow:var(--shadow)}
+legend{font-weight:700;padding:0 8px;font-size:1.02rem}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);font-size:.82rem;
+margin-right:9px}
+.opt{font-weight:500;font-size:.74rem;color:var(--mut);border:1px solid var(--line);
+border-radius:99px;padding:1px 9px;margin-left:9px;vertical-align:middle}
+.more{margin:16px 0 0}.more>summary{padding:12px 16px;background:var(--card);
+border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:var(--accent)}
+.more[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.more>fieldset:first-of-type{margin-top:0;border-radius:0 0 14px 14px;box-shadow:none}
+.actions{margin:20px 0 0;padding:6px 0}
 .row{display:grid;grid-template-columns:minmax(150px,2fr) 3fr minmax(90px,auto);gap:10px;
-align-items:center;margin:10px 0}.track{background:var(--line);border-radius:6px;height:18px}
-.fill{background:var(--accent);height:18px;border-radius:6px}.n{text-align:right}
-label.check{font-weight:400}label.check input{width:auto;margin-right:6px}
+align-items:center;margin:10px 0}.track{background:var(--line);border-radius:6px;height:16px}
+.fill{background:linear-gradient(90deg,var(--accent),var(--accent2));height:16px;border-radius:6px}
+.n{text-align:right}label.check{font-weight:400;display:flex;gap:9px;align-items:flex-start;
+margin:9px 0}label.check input{width:auto;margin-top:5px}
+.tag{background:color-mix(in srgb,currentColor 9%,transparent);border-color:transparent}
+table{border-radius:10px;overflow:hidden}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);
+background:color-mix(in srgb,var(--soft) 70%,transparent)}
+tr:hover td{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+details.card>summary{font-size:1rem}
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);
+font-size:.86rem}
+.busy{display:none;position:fixed;inset:0;z-index:50;flex-direction:column;align-items:center;
+justify-content:center;text-align:center;padding:24px;
+background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(4px)}
+.busy.on{display:flex}.busy p{max-width:44ch}
+.spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--line);
+border-top-color:var(--accent);animation:sp .9s linear infinite;margin-bottom:16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){.hero h1{font-size:1.5rem}.row{grid-template-columns:1fr}
+fieldset{padding:4px 14px 14px}.top nav{margin-left:0}}
 """
 
 
@@ -80,6 +150,22 @@ GUIDE = (
     "<li><b>Run the search</b>, then download the records for your screening tool.</li>"
     "<li>PubMed does not search quite like Ovid. Read the notes beside each line. This is "
     "an early test version: it does not replace a trained searcher.</li></ul></details>")
+
+
+HEADER = ("<header class='top'><div class='wrap'><a class='brand' href='/'>"
+          "<span class='logo'>A</span>AllSearch</a><nav><a href='/'>Search</a>"
+          "<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Scoreboard</a>"
+          "</nav></div></header>")
+FOOT = ("<p class='foot'>AllSearch runs on this computer. Nothing you type is stored. "
+        "Early test version: it does not replace a trained searcher.</p>")
+SCRIPT = ("(function(){var b=document.getElementById('busy');if(!b)return;"
+          "function all(f){var x=document.querySelectorAll('button');"
+          "for(var i=0;i<x.length;i++)x[i].disabled=f}"
+          "document.addEventListener('submit',function(e){var s=e.submitter,"
+          "a=(s&&s.getAttribute('formaction'))||e.target.getAttribute('action');"
+          "if(a==='/run'){b.classList.add('on');setTimeout(function(){all(true)},0)}});"
+          "window.addEventListener('pageshow',function(){b.classList.remove('on');all(false)})})();")
+SCRIPT_HASH = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
 
 
 def who_chooser(exports, who, portal=("", "")):
@@ -112,7 +198,8 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
         return " checked" if (isrctn_on is None or on) else ""
 
     maxlen = registry.MAX_FIELD
-    trials = ("<fieldset><legend>Trial registers (optional)</legend>"
+    trials = ("<fieldset><legend><span class='num'>3</span>Trial registers "
+              "<span class='opt'>optional</span></legend>"
               "<p class='mut'>Type what you are looking for, as in PubMed: words (all must "
               "appear), &quot;exact phrases&quot;, and OR between alternatives. Leave it empty "
               "to search PubMed only.</p>"
@@ -140,40 +227,57 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
               "<label class='check'><input type='checkbox' name='euctr' value='1'"
               f"{tick(euctr_on)}>EU Clinical Trials Register (older EU trials; read from its "
               "search page)</label></fieldset>")
-    trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
-               "to search</label>"
-               f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
-               f"value='{escape(words)}'></fieldset>")
-    search = (f"{GUIDE}{chooser}<form method='post' action='/translate' "
-              "enctype='multipart/form-data'>"
-            "<label for='s'>Search strategy, one line per row</label>"
-            f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
-            f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
-            "<label for='k'>Studies you know are relevant (PubMed IDs, one per row; optional)"
-            f"</label><textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea>"
-            f"{trials}{who_chooser(exports, who, portal)}"
-            "<label class='check'><input type='checkbox' name='counts' value='1'"
-            f"{' checked' if counts else ''}>Count the records for every line, to compare "
-            "with Ovid (one more request per line; slower)</label>"
-            "<button class='second' formaction='/translate'>Check the translation</button>"
-            "<button formaction='/run'>Run the search</button>"
-            "<p class='mut'>Checking happens on this computer. Running sends the strategy "
-            "and the trial numbers it finds to NCBI (PubMed); the words for the trial "
-            "registers to ClinicalTrials.gov and to each register ticked above; and the "
-            "Europe PMC words to Europe PMC. Nothing is stored. It can take a minute."
-            "</p></form>") if form else ""
+    pmc = ("<fieldset><legend>Europe PMC <span class='opt'>optional</span></legend>"
+           "<label for='europepmc'>Words to search</label>"
+           f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
+           f"value='{escape(words)}'></fieldset>")
+    more = (f"<details class='more'{' open' if (words or who) else ''}><summary>More sources "
+            "(optional): Europe PMC and WHO files</summary>"
+            f"{pmc}{who_chooser(exports, who, portal)}</details>")
+    search = (f"<form method='post' action='/translate' enctype='multipart/form-data'>"
+              "<fieldset><legend><span class='num'>1</span>Your Ovid MEDLINE strategy</legend>"
+              "<label for='s'>Search strategy, one line per row</label>"
+              f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
+              f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
+              "</fieldset>"
+              "<fieldset><legend><span class='num'>2</span>Studies you know are relevant "
+              "<span class='opt'>optional</span></legend>"
+              "<label for='k'>PubMed IDs, one per row</label>"
+              f"<textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea></fieldset>"
+              f"{trials}{more}"
+              "<div class='actions'><label class='check'><input type='checkbox' name='counts' "
+              f"value='1'{' checked' if counts else ''}>Count the records for every line, to "
+              "compare with Ovid (one more request per line; slower)</label>"
+              "<button formaction='/run'>Run the search</button>"
+              "<button class='second' formaction='/translate'>Check the translation</button>"
+              "<p class='mut'>Checking happens on this computer. Running sends the strategy "
+              "and the trial numbers it finds to NCBI (PubMed); the words for the trial "
+              "registers to ClinicalTrials.gov and to each register ticked above; and the "
+              "Europe PMC words to Europe PMC. Nothing is stored. It takes about half a "
+              "minute.</p></div></form>") if form else ""
+    hero = ("<section class='hero'><h1>Search PubMed and the trial registers in one place</h1>"
+            "<p class='lede'>Paste an Ovid MEDLINE strategy to run it on PubMed, and look for "
+            "the same topic in ClinicalTrials.gov, ISRCTN and the EU registers. Free, with no "
+            "Embase and no paid sources.</p>"
+            "<div class='chips'><span class='chip'>PubMed</span>"
+            "<span class='chip'>ClinicalTrials.gov</span><span class='chip'>ISRCTN</span>"
+            "<span class='chip'>EU CTIS</span><span class='chip'>EU Clinical Trials Register"
+            "</span><span class='chip'>Europe PMC</span><span class='chip'>WHO ICTRP files"
+            "</span></div><p class='mut'>Early test version: not yet reliable for every "
+            f"strategy.</p></section>{GUIDE}{chooser}") if form else ""
+    busy = ("<div class='busy' id='busy' role='status' aria-live='polite'><div class='spin'>"
+            "</div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registers are "
+            "asked politely, one request at a time, so this takes about half a minute. Keep "
+            "this tab open.</p></div>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"{refresh}"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
-            "style-src 'unsafe-inline'; form-action 'self'\">"
-            f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
-            "<h1>AllSearch</h1><p class='mut'>Search PubMed, trial registers (ClinicalTrials.gov, "
-            "ISRCTN, the EU registers) and Europe PMC. No Embase and no paid sources. Early test version: not yet reliable for every "
-            "strategy.</p><p><a href='/'>Search</a> · <a href='/who'>WHO trial registers</a> · "
-            "<a href='/scoreboard'>Scoreboard</a></p>"
-            f"{search}"
-            f"{body}</main></body></html>")
+            f"style-src 'unsafe-inline'; script-src 'sha256-{SCRIPT_HASH}'; "
+            "form-action 'self'\">"
+            f"<title>AllSearch</title><style>{CSS}</style></head><body>"
+            f"{HEADER}<main>{hero}{search}{body}{FOOT}</main>"
+            f"{busy}<script>{SCRIPT}</script></body></html>")
 
 
 def problem(message):
@@ -364,22 +468,52 @@ def edit_form(typed, known, terms, words, counts, who=(), portal=("", ""), isrct
 
 
 class Once:
-    """A registry client that sends one search once and keeps the answer or the failure."""
+    """A registry client that sends one search once and keeps the answer or the failure.
+    One call at a time, so a search started early and a later request for the same answer
+    never send it twice."""
 
     def __init__(self, client):
         self.client, self.kept = client, {}
+        self.lock = threading.Lock()
 
     def search(self, **terms):
         name = tuple(sorted(terms.items()))
-        if name not in self.kept:
-            try:
-                self.kept[name] = (self.client.search(**terms), None)
-            except (registry.RegistryError, ValueError) as error:
-                self.kept[name] = (None, error)
-        found, error = self.kept[name]
+        with self.lock:
+            if name not in self.kept:
+                try:
+                    self.kept[name] = (self.client.search(**terms), None)
+                except (registry.RegistryError, ValueError) as error:
+                    self.kept[name] = (None, error)
+            found, error = self.kept[name]
         if error:
             raise error
         return found
+
+
+class Ahead:
+    """Starts one register search the moment a run begins, so the registers are asked while
+    PubMed is being read instead of one after the other. Each register is still asked one
+    request at a time with its own pause; the answer or the failure is kept and given back
+    when the run asks for it."""
+
+    def __init__(self, client, terms):
+        self.terms, self.found, self.error = dict(terms), None, None
+        self.thread = threading.Thread(target=self._go, args=(client,), daemon=True)
+        self.thread.start()
+
+    def _go(self, client):
+        try:
+            self.found = client.search(**self.terms)
+        except Exception as error:  # given back, in the run's own thread, when it is asked for
+            self.error = error
+
+    def search(self, **terms):
+        self.thread.join()
+        if terms != self.terms:
+            raise ValueError("this search was started with other words")
+        if self.error is not None:
+            raise self.error
+        return self.found
 
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
@@ -388,15 +522,20 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     """The results page. who: (names, parsed export) of WHO files to add to one list of
     trials; isrctn_client: also search ISRCTN with the same boxes."""
     # typed is the text as pasted, kept for editing and download.
+    asked = terms if terms and any(v.strip() for v in terms.values()) else None
+    keep = {}
+    if asked:
+        registry_client = Once(registry_client)  # both trial lists use one search
+        Ahead(registry_client, asked)  # the registers are asked while PubMed is read
+        isrctn_client = Ahead(isrctn_client, asked) if isrctn_client else None
+        ctis_client = Ahead(ctis_client, asked) if ctis_client else None
+        euctr_client = Ahead(euctr_client, asked) if euctr_client else None
     result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
     listed = records_view(client, result)
     limit = xray.date_limit(ovid.parse(raw))
     if words.strip():
         listed = europepmc_view.section(client, result["query"], words.strip(), other, limit) + listed
-    asked = terms if terms and any(v.strip() for v in terms.values()) else None
-    keep = {}
     if asked:
-        registry_client = Once(registry_client)  # both trial lists use one search
         listed = studies_view.section(client, result["query"], asked, registry_client, limit) + listed
     live = isrctn_client or ctis_client or euctr_client
     if live and not asked:
@@ -411,6 +550,10 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
                                euctr_client=euctr_client if asked else None) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
+    # The same look and header as every other page (the report module's own page stays plain).
+    html = html.replace(f"<style>{report.CSS}</style></head><body><main>",
+                        f"<style>{CSS}</style></head><body>{HEADER}<main>", 1)
+    html = html.replace("</main></body></html>", f"{FOOT}</main></body></html>", 1)
     typed = "\n".join(raw) if typed is None else typed
     found = next((f for f, _ in getattr(registry_client, "kept", {}).values() if f), None)
     back = note + receipt.card(receipt.build(

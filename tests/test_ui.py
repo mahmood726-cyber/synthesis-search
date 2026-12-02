@@ -41,10 +41,15 @@ def test_it_listens_only_on_this_computer(server):
     assert server.server_address[0] == "127.0.0.1"
 
 
-def test_front_page_has_the_form_and_no_scripts(server):
+def test_front_page_has_the_form_and_one_fixed_script_the_policy_allows(server):
     status, html = call(server)
-    assert status == 200 and "Run the search" in html and "<script" not in html
-    assert "default-src 'none'" in html
+    assert status == 200 and "Run the search" in html
+    # The only script is the fixed "searching" notice; the policy allows that one by its
+    # fingerprint, so any other script (typed text, a registry's text) would not run.
+    assert html.count("<script") == 1 and "default-src 'none'" in html
+    assert f"script-src 'sha256-{web.SCRIPT_HASH}'" in html and "script-src 'unsafe-inline'" not in html
+    body = html.split("<script>", 1)[1].split("</script>", 1)[0]
+    assert body == web.SCRIPT and "fetch" not in body and "XMLHttpRequest" not in body
 
 
 def test_example_fills_the_form(server):
@@ -83,7 +88,7 @@ def test_a_refused_strategy_is_not_sent_to_pubmed(server):
 def test_typed_text_is_escaped(server, path):
     attack = "</textarea><script>alert(1)</script>.ti."
     status, html = call(server, path, {"strategy": attack, "known": "<img src=x>"})
-    assert "<script" not in html and "<img" not in html
+    assert html.count("<script") == 1 and "<script>alert" not in html and "<img" not in html
 
 
 @pytest.mark.parametrize("headers", [
