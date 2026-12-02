@@ -269,6 +269,10 @@ class _Parser:
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
             self.take()
         if not words:
+            if token and token[0] == "suffix":
+                raise StrategyError(
+                    f"a field label {token[1].strip()!r} has no word before it: write the "
+                    "words first, as in asthma" + token[1].strip())
             raise StrategyError(f"expected a term, found {token[1] if token else 'nothing'!r}")
         if self.peek() and self.peek()[0] == "slash":
             return self.heading(words, self.take()[2])

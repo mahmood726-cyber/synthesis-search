@@ -71,3 +71,7 @@ def test_the_register_preview_shows_each_ticked_register():
 def test_the_register_preview_is_empty_without_words_and_refuses_bad_ones():
     assert web.register_preview({}, True) == ""
     assert "cannot be sent" in web.register_preview({"other": "(a or b) and c"}, True)
+
+
+def test_a_field_label_with_no_words_says_so():
+    assert "has no word before it" in ovid.parse(["asthma.ti.", ".ab.", "1 and 2"])[1].error
