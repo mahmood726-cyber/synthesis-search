@@ -7,7 +7,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
-FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw|nm|au"
+FIELDS = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw|nm|au|yr|dp"
 SUFFIX = rf"\.(?i:{FIELDS})(?:,\s*(?i:{FIELDS})(?![A-Za-z]))*,?\.?(?=\s|\)|\(|$)"
 # Looks like a field label but was not read as one.
 UNREAD_LABEL = re.compile(r"\.[a-z]{2}(?:,\s*[a-z]{2})*[.,]?$", re.I)
@@ -435,6 +435,15 @@ def parse_line(text, number):
         elif (QUESTION.fullmatch(stripped) and not re.search(SUFFIX, stripped)
                 and not re.search(r'[/"]', stripped)):
             raise StrategyError("this looks like a question, not an Ovid search line")
+        elif re.fullmatch(r"use\s+[a-z]{3,6}", stripped, re.I):
+            raise StrategyError(
+                "this chooses an Ovid database, which is not a search line: remove it, "
+                "because it would change which lines the numbers refer to (AllSearch "
+                "searches PubMed)")
+        elif re.fullmatch(r"freq\s*=.*", stripped, re.I):
+            raise StrategyError(
+                "'freq=' counts how often a word occurs in Ovid and has no PubMed "
+                "equivalent: write the line without it, or leave it out")
         elif COMMAND.fullmatch(stripped):
             raise StrategyError(f"Ovid command not understood: {stripped[:40]!r}")
         else:

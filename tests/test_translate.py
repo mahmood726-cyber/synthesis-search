@@ -38,7 +38,7 @@ def q(text, *earlier):
     ("maculopath$.tw.", "maculopath*[tiab]"),
     ("COPD.mp.", "COPD[all]"),
     ("AMINE F.mp.", "(AMINE[all] AND F[all])"),
-    ("NIVS.ti,ab,kf", "NIVS[tiab]"),
+    ("NIVS.ti,ab,kf", "(NIVS[tiab] OR NIVS[ot])"),
 ])
 def test_single_lines(text, expected):
     assert q(text) == expected

@@ -166,6 +166,24 @@ class Compiler:
             return child if wanted else NONE
         raise Untranslatable(f"line {line}: unknown node {type(node).__name__}")
 
+    def years(self, text, fields, wanted, line):
+        """Ovid .yr./.dp. with a year or a range of years; anything else is refused."""
+        found = re.fullmatch(r"(\d{4})(?:\s*[-:]\s*(\d{4}))?", text.strip())
+        if not found:
+            raise Untranslatable(
+                f"line {line}: cannot read {text!r} as a year or a range such as 2015-2020")
+        first, last = found.group(1), found.group(2) or found.group(1)
+        if int(first) > int(last):
+            raise Untranslatable(f"line {line}: the range {first}-{last} runs backwards")
+        if not wanted:
+            self.note(line, "exclusion narrowed", "excluded publication-year line left out: "
+                      "PubMed's publication date may take in more than Ovid's year",
+                      dropped=True)
+            return NONE
+        self.note(line, "may differ", "Ovid year searched as PubMed publication date [dp], "
+                  "which also takes in electronic publication dates")
+        return f'("{first}/01/01"[dp] : "{last}/12/31"[dp])'
+
     def entry_date(self, start, end, wanted, line):
         """Ovid's entry date matched neither PubMed date alone, so use both safely."""
         ranges = [f'("{start}"[{tag}] : "{end}"[{tag}])' for tag in ("edat", "dcom")]
@@ -292,12 +310,20 @@ class Compiler:
                 raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
             return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
                                    wanted, line)
-        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au"}:
+        if fields <= {"yr", "dp"}:
+            return self.years(text, fields, wanted, line)
+        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au", "yr", "dp"}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.
             parts = [self.term(ovid.Term(node.text, (f,)), wanted, line)
                      for f in ("ti", "kf")]
+            return self.boolean("or", parts, line)
+        if fields & {"kw", "kf"} and fields & {"ab", "tw"} and fields <= {"ti", "ab", "tw", "kw", "kf"}:
+            # [tiab] does not search keywords: search the text fields and the keywords apart.
+            text_fields = tuple(sorted(fields - {"kw", "kf"}))
+            parts = [self.term(ovid.Term(node.text, text_fields), wanted, line),
+                     self.term(ovid.Term(node.text, ("kf",)), wanted, line)]
             return self.boolean("or", parts, line)
         tag = self.tag(fields, wanted, line)
         if tag is None:
@@ -356,7 +382,7 @@ class Compiler:
         if fields <= {"kw", "kf"}:
             self.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]")
             return "ot"
-        self.note(line, "may add records", "title/abstract/keyword fields searched in PubMed [tiab]")
+        self.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)")
         return "tiab"
 
     def author(self, text, wanted, line):

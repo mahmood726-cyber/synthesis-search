@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
-from . import (coverage_view, eutils, europepmc, europepmc_view, export, forms, ictrp,
+from . import (coverage_view, downloads, eutils, europepmc, europepmc_view, export, forms, ictrp,
                ictrp_view, inputs, isrctn, ctis, euctr, lint, merge, ovid, pubmed, receipt, registry,
                report, scoreboard_view, studies_view, xray)
 
@@ -394,7 +394,7 @@ def counts_note(count, notes=0):
     return "".join(f"<div class='card'><p class='warn'>{s}</p></div>" for s in said)
 
 
-ROUTINE = ("title/abstract/keyword fields searched", "Ovid keyword fields",
+ROUTINE = ("title/abstract fields searched", "Ovid keyword fields",
            "PubMed [sh] also includes", "also searched as a pharmacological action",
            "Ovid original title", "searched as author and corporate author",
            "searched as registry number", "exploded subheading", "wildcard before the word")
@@ -514,11 +514,80 @@ def translation_view(raw):
         link = (f"<p><a href='https://pubmed.ncbi.nlm.nih.gov/?term={escape(quote_plus(query))}' "
                 "rel='noopener noreferrer'>Open this query in PubMed</a></p>"
                 if len(query) <= LINK_LIMIT else "")
+        record = translation_record(raw, rows)
+        keep = downloads.link("Download the translation record (text)", record.encode("utf-8"),
+                              f"allsearch-translation-{dt.date.today().isoformat()}.txt",
+                              "text/plain;charset=utf-8")
         out.append("<details class='card'><summary>The whole PubMed query</summary>"
                    f"<p><code>{escape(query)}</code></p></details>{link}"
+                   "<div class='card'><h3>To keep with your review</h3>"
+                   f"<p>{keep}</p><p class='mut'>It holds your Ovid lines, the PubMed query, "
+                   "every difference listed above, and a paragraph for the search section of "
+                   "a report (PRISMA-S item 8). Select all in the box to copy.</p>"
+                   f"<textarea readonly rows='8' aria-label='Translation record' "
+                   f"style='width:100%'>{escape(record)}</textarea></div>"
                    "<p class='mut'>Running the search also asks NCBI's MeSH database about some "
                    "headings, which can add terms to this query.</p>")
     return "".join(out)
+
+
+def translation_record(raw, rows):
+    """Plain text to keep: Ovid lines, the PubMed query, the differences, a methods paragraph.
+
+    It says only what is known here: nothing was run, so no record count is claimed."""
+    final = rows[-1]
+    today = dt.date.today().isoformat()
+    out = ["AllSearch translation record", f"Date: {today}", "", "Ovid MEDLINE lines as pasted:"]
+    out += [f"{r['number']}. {r['text']}" for r in rows]
+    out += ["", "PubMed query (last line):", final["query"], "", "Differences from Ovid:"]
+    notes = [(r["number"], n) for r in rows for n in r["notes"]]
+    out += [f"line {number} [{n.effect}{'; NOT SEARCHED' if n.dropped else ''}]: {n.text}"
+            for number, n in notes] or ["none recorded"]
+    omitted = [number for number, n in notes if n.dropped]
+    paragraph = (
+        f"An Ovid MEDLINE strategy of {len(rows)} lines was translated to PubMed syntax by "
+        f"AllSearch on {today}; each line was translated on its own and the translation is not "
+        "identical to the Ovid search, because PubMed has no equivalent of some Ovid "
+        "features (for example, Ovid's multi-purpose field and its subject-heading "
+        "explosion). "
+        + (f"Parts of line(s) {', '.join(map(str, sorted(set(omitted))))} could not be "
+           "expressed and were left out. " if omitted else "")
+        + "The full PubMed query and each difference are recorded above. The search was "
+        "not run when this record was made: record the date you run it, the database "
+        "(PubMed, via the NCBI interface) and the number of records found.")
+    out += ["", "Paragraph for the methods (PRISMA-S item 8, search strategies):", paragraph, ""]
+    return "\n".join(out)
+
+
+def register_preview(terms, isrctn_on=False, ctis_on=False, euctr_on=False):
+    """What each ticked register would be sent for the words typed, before anything runs.
+    Built by the same functions the searches use."""
+    terms = terms or {}
+    boxes = [(terms.get(k) or "").strip() for k in ("condition", "intervention", "other")]
+    if not any(boxes):
+        return ""
+    rows = []
+    try:
+        rows.append(("ClinicalTrials.gov", " | ".join(
+            f"{k}: {v}" for k, v in zip(("condition", "intervention", "other"), boxes) if v)))
+        if isrctn_on:
+            rows.append(("ISRCTN", isrctn.query_text(*boxes)))
+        if euctr_on:
+            rows.append(("EU Clinical Trials Register", euctr.query_text(*boxes)))
+        if ctis_on:
+            found = ctis.criteria(*boxes)
+            found = found if isinstance(found, list) else [found]
+            rows.append(("EU CTIS", " | ".join(
+                ", ".join(f"{k}={v}" for k, v in one.items()) for one in found)))
+    except ValueError as error:
+        return (f"<div class='card'><p class='warn'>These words cannot be sent to the "
+                f"registers: {escape(str(error))}</p></div>")
+    items = "".join(f"<li><b>{escape(name)}</b>: <code>{escape(text)}</code></li>"
+                    for name, text in rows)
+    return ("<details class='card' open><summary>What each register would be sent</summary>"
+            f"<ul>{items}</ul><p class='mut'>An OR is run as separate searches (shown with "
+            "&ldquo;|&rdquo; between them) whose trials are joined. PubMed is sent the query "
+            "above.</p></details>")
 
 
 def records_view(client, result):
@@ -993,8 +1062,9 @@ class Handler(BaseHTTPRequestHandler):
                             euctr_on=want_euctr), status)
 
         def checked(lines):
-            return counts_note(inputs.counts_removed(strategy),
-                               inputs.notes_removed(strategy)) + translation_view(lines)
+            return (counts_note(inputs.counts_removed(strategy),
+                                inputs.notes_removed(strategy)) + translation_view(lines)
+                    + register_preview(terms, want_isrctn, want_ctis, want_euctr))
 
         try:
             if bad:
