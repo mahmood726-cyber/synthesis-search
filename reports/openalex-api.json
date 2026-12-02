@@ -1,9 +1,9 @@
 {
  "status": "development",
- "requests_this_run": 0,
+ "requests_this_run": 8,
  "openalex_passed": 1,
  "allsearch_passed": 12,
- "decision": "none: 17 of 20 measured",
+ "decision": "none: 19 of 20 measured",
  "strategies": [
   {
    "id": "CD012521",
@@ -26,6 +26,10 @@
    "available": 2235,
    "widening": 1.9749440715883668,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -43,6 +47,10 @@
    "available": 2539,
    "widening": 2.6100827097282395,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -60,6 +68,10 @@
    "available": 3169,
    "widening": 6.852634900599559,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -77,6 +89,10 @@
    "available": 114,
    "widening": 1.9298245614035088,
    "undecided": true,
+   "share_ok": true,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": true
   },
   {
@@ -94,6 +110,10 @@
    "available": 289,
    "widening": 0.9480968858131488,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -111,6 +131,10 @@
    "available": 2456,
    "widening": 1.8143322475570032,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -128,6 +152,10 @@
    "available": 2014,
    "widening": 1.6385302879841113,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -145,6 +173,10 @@
    "available": 8186,
    "widening": 1.5145370144148547,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -162,6 +194,10 @@
    "available": 43,
    "widening": 0.9534883720930233,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -179,6 +215,10 @@
    "available": 10506,
    "widening": 13.844279459356558,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -196,6 +236,10 @@
    "available": 3874,
    "widening": 0.43933918430562724,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -213,6 +257,10 @@
    "available": 2505,
    "widening": 2.4415169660678644,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -230,6 +278,32 @@
    "available": 195,
    "widening": 4.666666666666667,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
+   "passes": false
+  },
+  {
+   "id": "CD008201",
+   "translated": true,
+   "query": "get works where ((title-abstract-keywords has (thrombosis OR embolism) or title-abstract has (thrombosis OR thrombotic OR thrombus OR thrombi OR thromboembol* OR emboli* OR embolus OR (clot OR clot?) OR DVT OR VTE OR PE)) and (title-abstract-keywords has (anticoagulants OR stockings compression OR intermittent pneumatic compression devices OR pc) or title-abstract has (anticoagulant* OR hydroxycoumarins OR acenocoumarol OR acenocoumar* OR minisintrom OR nicoumalone OR (sncumar OR sncumar) OR sintrom OR (snthrom* OR snthrom*) OR ancrod OR arvin OR venacil OR agkistrodon OR arwinor OR ((\"blood\" and \"coagulat*\" within 2 words of each other) AND inhibit*) OR \"citric acid\" OR uralyt OR dalteparin OR tedelparin OR fr-860 OR fr860 OR kabi2165 OR kabi-2165 OR fragmin* OR \"dermatan sulfate\" OR chondroitin OR dextran OR dextrans OR hemodex OR promit OR macrodex OR saviosol OR rheodextran OR polyglucin OR hyskon OR rheomacrodex OR infukoll OR rheopolyglucin OR rheoisodex OR rondex OR (dicumarol OR dic?umarol) OR dicoumarin OR bishydroxycoumarin OR edetic OR tetracemate OR calcitetracemate OR edta OR ethylenedinitrilotetraacetic OR edetate OR (calcium and tetacine within 2 words of each other) OR versenate OR coprin OR edathamil OR versene OR dinitrilotetraacetate OR \"chelaton 3\" OR enoxaparin* OR pk10169 OR \"pk 10169\" OR emt-967 OR emt96* OR clexane OR lovenox OR emt-966 OR (ethyl and biscoumacetate within 2 words of each other) OR ethyldicoumarol OR pelentan OR tromexan OR carbethoxydicoumarol OR foy OR gabexate OR heparin* OR (ateroid* OR ateroid*) OR liquaemin OR nadroparin* OR fraxiparin* OR cy-216 OR cy216 OR \"pentosan sulfuric polyester\" OR \"pentosan sulphuric polyester\" OR ((\"polysulfate sodium\" OR \"polysulphate sodium\") AND pentosan*) OR ((\"sulfuric polyester\" OR \"sulphuric polyester\") AND pentosan*) OR fibrocid OR (\"hoe 946\" OR \"bay 946\" OR \"hoe-bay 946\") OR (\"pentosan* sulphate\" OR \"pentosan* sulfate\" OR \"pentosan* sp54\" OR \"pentosan* sp-54\" OR \"pentosan* polysulfate*\" OR \"pentosan* polysulphate*\" OR \"polypentose sulphate\" OR \"polypentose sulfate\" OR \"polypentose sp54\" OR \"polypentose sp-54\" OR \"polypentose polysulfate*\" OR \"polypentose polysulphate*\" OR \"xylan sulphate\" OR \"xylan sulfate\" OR \"xylan sp54\" OR \"xylan sp-54\" OR \"xylan polysulfate*\" OR \"xylan polysulphate*\") OR pz68 OR pz-68 OR elmiron OR hemoclar OR phenindione OR pindione OR phenyline OR fenilin OR phenylindanedione OR dindevan OR phenprocoumon OR falithrom OR phenprogramma OR phenprocoumalol OR marcumar OR phenylpropylhydroxycumarinum OR phenprocoumarol OR liquamar OR marcoumar OR \"protein c\" OR \"protein s\" OR \"warfarin marevan\" OR coumadin* OR warfant OR aldocumar OR tedicumar OR \"beta 2-glycoprotein i\" OR apo-h OR anticardiolipin OR \"apoliprotein h\" OR ec-vmfa OR \"endothelial cell viability maintaining factor\" OR \"beta 2 gpi\" OR ((\"compression*\" and \"stocking*\" within 2 words of each other) OR (\"compression*\" and \"hose\" within 2 words of each other) OR (\"compression*\" and \"hosiery\" within 2 words of each other) OR (\"compression*\" and \"device*\" within 2 words of each other) OR (\"thromboembolism-deterrent\" and \"stocking*\" within 2 words of each other) OR (thromboembolism-deterrent and hose within 2 words of each other) OR (thromboembolism-deterrent and hosiery within 2 words of each other) OR (\"thromboembolism-deterrent\" and \"device*\" within 2 words of each other) OR (\"anti-embolism\" and \"stocking*\" within 2 words of each other) OR (anti-embolism and hose within 2 words of each other) OR (anti-embolism and hosiery within 2 words of each other) OR (\"anti-embolism\" and \"device*\" within 2 words of each other) OR (\"TED\" and \"stocking*\" within 2 words of each other) OR (TED and hose within 2 words of each other) OR (TED and hosiery within 2 words of each other) OR (\"TED\" and \"device*\" within 2 words of each other)) OR prophylaxis OR prophylactic OR prevent* OR reduce OR reduction OR diminish OR decrease* OR inhibit*)) and (title-abstract-keywords has (medical order entry systems OR reminder systems OR drug therapy computer-assisted OR decision support systems clinical OR guideline OR guidelines as topic OR guideline adherence OR clinical protocols) or title-abstract has (((\"computeried physician\" and \"order entry\" within 4 words of each other) OR (\"computeri?ed physician\" and \"order entry\" within 4 words of each other) OR (\"system\" and \"order entry\" within 4 words of each other)) OR CPOE OR ((\"computeried\" and \"alert*\" within 4 words of each other) OR (\"computeried\" and \"reminder*\" within 4 words of each other) OR (\"computeri?ed\" and \"alert*\" within 4 words of each other) OR (\"computeri?ed\" and \"reminder*\" within 4 words of each other) OR (\"automat*\" and \"alert*\" within 4 words of each other) OR (\"automat*\" and \"reminder*\" within 4 words of each other) OR (\"medicat*\" and \"alert*\" within 4 words of each other) OR (\"medicat*\" and \"reminder*\" within 4 words of each other) OR (\"electronic*\" and \"alert*\" within 4 words of each other) OR (\"electronic*\" and \"reminder*\" within 4 words of each other)) OR (sticker OR sticker?) OR (\"prescription aid\" OR \"prescription aid?\") OR \"decision support\" OR CDS OR e-iatrogenesis OR \"alert fatigue\" OR (\"electronic tool\" OR \"electronic tool?\") OR protocol* OR guideline* OR adhere* OR comply OR compliance)) and (title-abstract-keywords has (inpatients OR hospitalization OR hospitals OR adolescent hospitalized OR child hospitalized) or title-abstract has (inpatient* OR \"inpatient*\" OR (hospitalie OR hospitali?e) OR (hospitaliation OR hospitali?ation) OR ((admitted and hospital within 2 words of each other) OR (\"admitted\" and \"patient*\" within 2 words of each other)) OR \"high risk\" OR \"at risk\"))) or ((title-abstract-keywords has (inpatients OR hospitalization OR hospitals OR adolescent hospitalized OR child hospitalized) or title-abstract has (inpatient* OR \"inpatient*\" OR (hospitalie OR hospitali?e) OR (hospitaliation OR hospitali?ation) OR ((admitted and hospital within 2 words of each other) OR (\"admitted\" and \"patient*\" within 2 words of each other)) OR \"high risk\" OR \"at risk\")) and title-abstract-keywords has (thromboprophyla*))",
+   "differences": "Translated from Ovid. 14 differences",
+   "sampled": 100,
+   "held": 100,
+   "retrieved": 87,
+   "included": 8,
+   "included_found": 7,
+   "records": 10613,
+   "year_to": 2015,
+   "available": 3574,
+   "widening": 2.9695019585898152,
+   "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)",
+    "2026-12-02"
+   ],
    "passes": false
   },
   {
@@ -247,6 +321,10 @@
    "available": 472,
    "widening": 2.1885593220338984,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -264,6 +342,10 @@
    "available": 728,
    "widening": 1.39010989010989,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
    "passes": false
   },
   {
@@ -281,6 +363,31 @@
    "available": 1499,
    "widening": 3.3162108072048033,
    "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-01 (not recorded)"
+   ],
+   "passes": false
+  },
+  {
+   "id": "CD012019",
+   "translated": true,
+   "query": "get works where (title-abstract has (biomarker* OR marker* OR \"Laboratory Test*\" OR \"growth factor*\" OR \"scatter factor*\" OR cytokine* OR \"hepatocyte growth factor\" OR FGF OR \"fibroblast growth factor*\" OR PDGF OR \"platelet derived growth factor*\" OR EGF OR \"epidermal growth factor*\" OR IGF-I OR \"insulin-like growth factor*\" OR IGF1 OR TGF-a OR \"transforming growth factor alfa\" OR TGFa OR TGF-b OR \"transforming growth factor beta\" OR TGFb OR EGFR OR \"epidermal growth factor receptor*\" OR VEGF OR \"vascular endothelial growth factor*\" OR leptin* OR \"Proteolytic enzyme*\" OR \"matrix metalloproteinase*\" OR MMP* OR TIMP* OR Ca-125 OR Ca125 OR \"cancer antigen 125\" OR Ca-19-9 OR Ca19-9 OR \"cancer antigen 19-9\" OR \"PP 14\" OR PP14 OR \"serum placental protein*\" OR Osteopontin* OR \"soluble intercellular adhesion\" OR \"Soluble adhesion molecule*\" OR sICAM OR sVCAM* OR sEcadherin OR \"soluble E-cadherin\" OR sEselectin OR \"soluble E-selectin\" OR \"Immune cells alteration*\" OR \"T helper*\" OR \"T supressor*\" OR \"T helper* T supressor* ratio\" OR \"Total complement level*\" OR Autoantibodies OR Anti-endometrial OR Antiphospholipid* OR HLA OR \"human leucocyte antigen*\" OR Anti-laminin-1 OR Anti-thyroid OR \"Anti-Thomsen Friedenreich antigen*\" OR Anti-transferrin OR Anti-LDL OR Anti-2HSG OR \"Heremans-Schmidt glycoprotein\" OR interleukin* OR MCP-I OR \"monocyte chemoattractant protein-I\" OR MIF OR \"migration inhibitory factor*\" OR TNF-a OR \"tumour necrosis factor* alfa\" OR \"Fas ligand*\" OR \"Endometrial marker*\" OR CAMs OR \"cell adhesion molecule*\" OR Integrin* OR Selectin* OR Cadherin* OR \"Aromatase P450\" OR \"estrogen receptor*\" OR \"progesterone receptor*\" OR MTMMP* OR cyr61 OR \"cysteine-rich heparin-binding protein*\" OR \"ANXA 1\" OR ANXA1 OR \"Annexin 1\" OR Annexin1 OR (\"PGP 95\" OR \"PGP 95\") OR (PGP95 OR PGP9?5) OR \"protein gene product*\" OR \"serum marker*\" OR \"neural marker*\" OR \"cell surface marker*\" OR \"inflammatory marker*\" OR microarray* OR microRNA* OR proteomic* OR genomic* OR (\"endometri*\" and \"biops*\" within 1 words of each other) OR Follistatin* OR \"Luteinizing Hormone*\" OR LH OR cytokeratin-19 OR VDBP OR \"vitamin D-binding protein*\" OR \"urinary peptide*\" OR VDBP-Cr OR \"urinary VDBP corrected for creatinine expression\" OR \"urinary marker*\") or title-abstract-keywords has (luteinizing hormone OR progesterone OR matrix metalloproteinase 1 OR matrix metalloproteinase 2 OR matrix metalloproteinase 3 OR matrix metalloproteinase 9 OR tissue inhibitor of metalloproteinase-1 OR tissue inhibitor of metalloproteinase-2 OR glycoproteins OR follistatin OR intercellular adhesion molecule-1 OR selectins OR t-lymphocytes OR natural killer t-cells OR antibodies antiphospholipid OR hla antigens OR hla-a1 antigen OR hla-a2 antigen OR integrins OR cysteine-rich protein 61 OR vascular endothelial growth factor a OR vitamin d-binding protein OR cytokines OR interleukins OR interleukin-1 OR interleukin-6 OR interleukin-8 OR interleukin-12 OR interleukin-13 OR epidermal growth factor OR fibroblast growth factors OR platelet-derived growth factor OR keratin-19 OR clinical laboratory techniques OR endometriosis)) and (title-abstract-keywords has (endometriosis) or title-abstract has (Endometrio*))",
+   "differences": "Translated from Ovid. 7 differences",
+   "sampled": 100,
+   "held": 100,
+   "retrieved": 82,
+   "included": 1,
+   "included_found": 1,
+   "records": 41615,
+   "year_to": 2014,
+   "available": 10317,
+   "widening": 4.0336338082776,
+   "undecided": false,
+   "share_ok": false,
+   "counted_on": [
+    "2026-12-02"
+   ],
    "passes": false
   }
  ]
