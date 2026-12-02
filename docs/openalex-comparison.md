@@ -1,12 +1,12 @@
 # OpenAlex comparison on 20 seen strategies
 
-**19 of 20 measured. Under the protocol's rule OpenAlex passed 1 of the 19 and AllSearch 12 of the same 19; the plan continues unchanged** (OpenAlex can reach at most 2 of 20 against AllSearch's 12). This is a decision aid, **not a ranking of the two tools**.
+**19 of 20 measured. Under the protocol's rule OpenAlex passed 1 of the 19 and AllSearch 12 of the same 19** (OpenAlex can reach at most 2 of 20). This is a decision aid, **not a ranking of the two tools**.
 
 How to read it:
 
 - The pass rule (at least 99% of the MEDLINE-derived original records, at most twice as many records) was written by this project. AllSearch was developed on these strategies and searches the database the originals came from, so the rule and the originals both favour it.
 
-- OpenAlex retrieved **every included study in 13 of 17** translated strategies that have included studies; AllSearch did so in 15 of the 15 of those it translated. Included studies lie inside the original results, so this favours neither tool by construction.
+- OpenAlex retrieved **every included study in 13 of 17** translated strategies that have included studies; AllSearch did so in 15 of the 15 of those it translated (AllSearch refused to translate the rest, so the two denominators differ: read the numbers together, and note that AllSearch refused 3 of 19 strategies). Included studies lie inside the original results, so this favours neither tool by construction.
 
 - 17 of 18 OpenAlex translations fail on the share of original records alone. OpenAlex says it searches subject headings as words, which is a likely cause; that was not tested.
 

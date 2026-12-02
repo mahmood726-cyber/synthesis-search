@@ -9,11 +9,14 @@ time with a pause; the answer is shown, with the source named and a link back, a
 nothing is stored. Contact details are never read: only the fields in `_trial` are kept.
 """
 import datetime as dt
+import http.client
 import json
 import re
 import time
 import urllib.error
 import urllib.request
+
+from . import terms
 
 URL = "https://euclinicaltrials.eu/ctis-public-api/search"
 VIEW = "https://euclinicaltrials.eu/ctis-public/view/"
@@ -42,23 +45,24 @@ def _post(url, payload, timeout=90):
         return response.read(MAX_BYTES + 1)
 
 
-def _clean(text):
-    return " ".join(text.replace('"', " ").split())[:MAX_FIELD]
+def _one_criteria(alternative):
+    """One search as CTIS's own fields, which it joins with AND. The condition goes in its
+    condition field (kept together). The text search takes terms separated by commas, all
+    of which must appear (checked 2 December 2026: sacubitril 16 trials; "sacubitril, heart
+    failure" 13; the same words with spaces only 0, because it reads them as one phrase)."""
+    out = {}
+    if alternative["condition"]:
+        out["medicalCondition"] = " ".join(t for t, _ in alternative["condition"])[:MAX_FIELD]
+    if alternative["rest"]:
+        out["containAll"] = ", ".join(t for t, _ in alternative["rest"])[:MAX_FIELD]
+    return out
 
 
 def criteria(condition="", intervention="", other=""):
-    """The boxes as CTIS's own fields, which it joins with AND (checked 2 December 2026:
-    heart failure 138 trials, sacubitril 16 by text, both 10). Its single "all words"
-    field reads several words as a phrase, so the condition goes in the condition field
-    and the intervention in the text search; "other words" are used when no intervention
-    is given."""
-    out = {}
-    if condition.strip():
-        out["medicalCondition"] = _clean(condition)
-    text = intervention.strip() or other.strip()
-    if text:
-        out["containAll"] = _clean(text)
-    return out
+    """The boxes as CTIS's fields, one dict per alternative (a single dict when the words
+    hold no OR)."""
+    found = [_one_criteria(a) for a in terms.expand(condition, intervention, other)]
+    return found[0] if len(found) == 1 else (found or {})
 
 
 def _day(text):
@@ -75,11 +79,13 @@ def _trial(item):
     if not isinstance(number, str) or not NUMBER.fullmatch(number):
         raise CtisError(f"CTIS sent a malformed trial number: {str(number)[:30]!r}")
     code = item.get("ctStatus")
+    code = code if isinstance(code, int) and not isinstance(code, bool) else None
     return {
         "id": number, "register": REGISTER,
         "title": " ".join(str(item.get("ctTitle") or item.get("shortTitle") or "").split()),
         "url": VIEW + number,
-        "status": STATUS.get(code, f"CTIS status code {code}" if code is not None else ""),
+        "status": STATUS.get(code, f"status code {code} (not translated)" if code is not None
+                             else ""),
         "registered": "", "processed": _day(item.get("lastUpdated")),
         "type": str(item.get("trialPhase") or ""),
         "size": str(item.get("totalNumberEnrolled") or ""),
@@ -99,6 +105,7 @@ class Ctis:
         payload = {"pagination": {"page": page, "size": size},
                    "sort": {"property": "decisionDate", "direction": "DESC"},
                    "searchCriteria": query}
+        problem = ""
         for attempt in range(self.retries):
             self.used += 1
             self.sleep(self.delay)
@@ -106,12 +113,16 @@ class Ctis:
                 body = self.transport(URL, payload)
                 break
             except urllib.error.HTTPError as error:
+                if error.code in (401, 403):
+                    raise CtisError(f"CTIS refused the search (HTTP {error.code}); its public "
+                                    "search may have blocked or changed this access") from error
                 if error.code != 429 and error.code < 500:
                     raise CtisError(f"CTIS refused the search (HTTP {error.code})") from error
                 problem = f"HTTP {error.code}"
-            except OSError as error:
+            except (OSError, http.client.HTTPException) as error:
                 problem = str(error)
-            self.sleep(2 ** attempt)
+            if attempt < self.retries - 1:
+                self.sleep(2 ** attempt)
         else:
             raise CtisError(f"CTIS could not be reached after {self.retries} tries: {problem}")
         if len(body) > MAX_BYTES:
@@ -123,25 +134,34 @@ class Ctis:
             results = data["data"]
             if not isinstance(results, list):
                 raise TypeError
-        except (ValueError, KeyError, TypeError, UnicodeDecodeError) as error:
+            return total, more, [_trial(item) for item in results]
+        except CtisError:
+            raise
+        except Exception as error:  # a reply of a shape this program does not know
             raise CtisError("CTIS sent a reply this program does not recognise: its "
                             "public search may have changed") from error
-        return total, more, [_trial(item) for item in results]
 
-    def search(self, condition="", intervention="", other="", limit=LIMIT):
-        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
-        query = criteria(condition, intervention, other)
-        if not query:
-            raise ValueError("give CTIS at least one word to look for")
-        trials, page, total = [], 1, 0
+    def _one(self, query, limit):
+        trials, page, total, seen = [], 1, 0, set()
         while True:
             total, more, got = self._page(query, page, min(PAGE, limit))
+            if any(t["id"] in seen for t in got):
+                raise CtisError("CTIS sent the same trials twice: its public search may have "
+                                "changed")
+            seen.update(t["id"] for t in got)
             trials += got
             if not more or not got or len(trials) >= limit:
                 break
             page += 1
         trials = trials[:limit]
         if len(trials) > total:
-            raise CtisError("CTIS sent more trials than it counted")
+            raise CtisError("CTIS listed more trials than it counted")
         return {"trials": trials, "total": total, "sent": query,
                 "data_timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+    def search(self, condition="", intervention="", other="", limit=LIMIT):
+        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
+        alternatives = [_one_criteria(a) for a in terms.expand(condition, intervention, other)]
+        if not alternatives:
+            raise ValueError("give CTIS at least one word to look for")
+        return terms.combine([self._one(a, limit) for a in alternatives])

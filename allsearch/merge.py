@@ -6,6 +6,7 @@ linked only on a trial number the PubMed record carries, or a PubMed ID the
 ClinicalTrials.gov entry lists as a results or automatically linked paper.
 """
 import datetime as dt
+import re
 from html import escape
 
 from . import ctis, downloads, euctr, eutils, ictrp, ictrp_view, isrctn, registry, studies
@@ -13,6 +14,40 @@ from . import ctis, downloads, euctr, eutils, ictrp, ictrp_view, isrctn, registr
 CTGOV, WHO, ISRCTN, CTIS, EUCTR = ("ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE,
                                   ctis.SOURCE, euctr.SOURCE)
 ROWS_SHOWN = ictrp_view.ROWS_SHOWN
+LIVE = {  # what each live register is, how many trials are taken, in what order
+    "isrctn": ("ISRCTN", "ISRCTN public XML API", isrctn.LIMIT,
+               "the register's own order, not documented"),
+    "ctis": ("EU CTIS", "the public search used by the CTIS website (not documented by EMA)",
+             ctis.LIMIT, "most recently decided first"),
+    "euctr": ("The EU Clinical Trials Register", "the register's public search page (HTML)",
+              euctr.LIMIT, "the register's own order, not documented"),
+}
+
+
+def _coarse(status):
+    """A status as one of a few classes, so "Completed" and "Ended" are not called different;
+    "" when it cannot be compared (a mix of countries)."""
+    s = re.sub(r"\s*\(\d+\)$", "", status.strip().lower())
+    if ";" in s:
+        return ""
+    for words, name in ((("complet", "ended", "closed", "terminated", "stopped", "prematurely"),
+                         "ended"),
+                        (("ongoing", "recruiting", "authorised", "active", "open"), "open"),
+                        (("withdrawn",), "withdrawn")):
+        if s.startswith(words):
+            return name
+    return s
+
+
+def _sent_text(sent):
+    if not isinstance(sent, dict):
+        return str(sent)
+    for key in ("query", "q"):
+        if key in sent:
+            return str(sent[key])
+    if "searches" in sent:
+        return " | ".join(_sent_text(s) for s in sent["searches"])
+    return "; ".join(f"{k}: {v}" for k, v in sent.items())
 GROUPS = (
     ("not_retrieved", "A linked paper is not in your PubMed results (the trial may be "
                       "off-topic: check)", "bad", True),
@@ -95,11 +130,15 @@ def _numbers(group):
             if record["processed"]:
                 facts.append(("processed by WHO ICTRP " if source == WHO else "data of ")
                              + escape(record["processed"]))
+            if record.get("accessed"):
+                facts.append("read from the register on " + escape(record["accessed"]))
+            if record.get("ends"):
+                facts.append("planned end " + escape(record["ends"]))
             posted = " <b>results posted</b>" if record["has_results"] else ""
             label = f"{escape(source)}: " if len(by_source) > 1 else ""
             detail.append(f"<span class='mut'>{label}{' · '.join(facts)}</span>{posted}")
         lines.append(f"{name} {tags}<br>" + "<br>".join(detail))
-    if len({r["status"].strip().lower() for r in group if r["status"]}) > 1:
+    if len({_coarse(r["status"]) for r in group if _coarse(r["status"])}) > 1:
         lines.append("<span class='tag bad'>statuses differ between these records</span>")
     return "<br>".join(lines)
 
@@ -157,13 +196,23 @@ def _live(label, found_client, terms, notes, keep, key, error_type):
         if keep is not None:
             keep[key + "_error"] = str(error)
         return []
+    except Exception as error:  # a fault of ours or a reply no one planned for: say it here
+        message = f"the search failed unexpectedly ({type(error).__name__})"
+        notes.append(f"<b>{label} is not in this list.</b> {escape(message)}")
+        if keep is not None:
+            keep[key + "_error"] = message
+        return []
     taken = found["trials"]
     if keep is not None:
+        _, interface, limit, order = LIVE[key]
         keep[key] = {"sent": found["sent"], "retrieved": found["data_timestamp"],
-                     "trials_taken": len(taken), "trials_reported": found["total"]}
+                     "trials_taken": len(taken), "trials_reported": found["total"],
+                     "limit_per_search": limit, "order": order, "interface": interface}
     if found["total"] > len(taken):
-        notes.append(f"<b>Incomplete:</b> {label} reports {found['total']:,} trials and only "
-                     f"the first {len(taken):,} were taken. Narrow the search.")
+        notes.append(f"<b>Incomplete:</b> {label} reports at least {found['total']:,} trials and "
+                     f"only {len(taken):,} were taken (it takes the first {LIVE[key][2]:,} of "
+                     f"each search, {LIVE[key][3]}). Narrow the search; the first ones are not "
+                     "necessarily the best.")
     return taken
 
 
@@ -174,6 +223,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     export: a parsed WHO export (or several combined), or None. isrctn_client: searches
     ISRCTN with the same boxes. keep: a dict that receives what the receipt needs.
     """
+    if keep is None:
+        keep = {}
     chosen = [s for s, on in (("a ClinicalTrials.gov search", bool(terms)),
                               ("an ISRCTN search", bool(isrctn_client and terms)),
                               ("a CTIS search", bool(ctis_client and terms)),
@@ -182,9 +233,10 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     head = ("<h2>One list of trials from " + (", ".join(chosen) or "the sources you chose")
             + ", joined on recorded numbers</h2><p class='card warn'>This is <b>not a "
             "systematic search of all registers.</b> A WHO file holds what the WHO portal's own "
-            "search returned; the ClinicalTrials.gov and ISRCTN parts what your boxes asked "
+            "search returned; the register-search parts what your words asked "
             "for. None was chosen by your PubMed strategy.</p>")
     notes, ctgov, stamp, others = [], [], "", []
+    ct_total = None
     if limit:
         notes.append(f"<b>Your strategy has a date limit</b> ({escape(limit[0])} to "
                      f"{escape(limit[1])}); the registry sources have none. Papers outside it "
@@ -193,9 +245,11 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         try:
             found = registry_client.search(**terms)
             ctgov, stamp = found["trials"], found["data_timestamp"]
+            ct_total = found["total"]
             if found["total"] > len(ctgov):
                 notes.append(f"<b>Incomplete:</b> ClinicalTrials.gov reports {found['total']:,} "
-                             f"trials and only the first {len(ctgov):,} were taken.")
+                             f"trials and only the first {len(ctgov):,} were taken. Narrow the "
+                             "search.")
         except (registry.RegistryError, ValueError) as error:
             notes.append(f"<b>ClinicalTrials.gov is not in this list.</b> {escape(str(error))}")
             if keep is not None:
@@ -223,15 +277,23 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
                        + ("" if len(built["unsearched"]) <= 20 else " and more")
                        + ". Their papers are unknown, not absent.</p>")
     count = lambda source: sum(any(r["source"] == source for r in t["records"]) for t in trials)  # noqa: E731
+    def of(key, label, source):
+        got = keep.get(key)
+        if got and got["trials_reported"] > got["trials_taken"]:
+            label += f" (first {got['trials_taken']:,} of {got['trials_reported']:,})"
+        return (label, count(source))
+
     tiles = [("Trials", len(trials))]
     if terms:
-        tiles.append(("From the ClinicalTrials.gov search", count(CTGOV)))
+        tiles.append(("From the ClinicalTrials.gov search"
+                      + (f" (first {len(ctgov):,} of {ct_total:,})"
+                         if ct_total and ct_total > len(ctgov) else ""), count(CTGOV)))
     if isrctn_client and terms:
-        tiles.append(("From the ISRCTN search", count(ISRCTN)))
+        tiles.append(of("isrctn", "From the ISRCTN search", ISRCTN))
     if ctis_client and terms:
-        tiles.append(("From the CTIS search", count(CTIS)))
+        tiles.append(of("ctis", "From the CTIS search", CTIS))
     if euctr_client and terms:
-        tiles.append(("From the EU register search", count(EUCTR)))
+        tiles.append(of("euctr", "From the EU register search", EUCTR))
     if export is not None:
         tiles.append(("From the WHO files", count(WHO)))
     tiles.append(("In more than one source",
@@ -240,7 +302,31 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         f"<div class='tile'><span class='mut'>{escape(t)}</span><b>{n:,}</b></div>"
         for t, n in tiles) + "</div>"
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    html += downloads.merged_files(trials, built["papers"], day)
+    sent = []
+    if terms:
+        given = "; ".join(f"{k}: {v.strip()}" for k, v in terms.items() if v.strip())
+        got = (f"taken {len(ctgov):,} of {ct_total:,} reported (limit {registry.LIMIT:,})"
+               if ct_total is not None else "not searched: see above")
+        sent.append(f"<li><b>ClinicalTrials.gov</b> (its API): your words, {escape(given)}; "
+                    f"{got}.</li>")
+    for key in ("isrctn", "ctis", "euctr"):
+        got = keep.get(key)
+        if got:
+            name, interface, limit, order = LIVE[key]
+            sent.append(
+                f"<li><b>{escape(name)}</b> ({escape(interface)}): sent "
+                f"<code>{escape(_sent_text(got['sent']))}</code>; taken {got['trials_taken']:,} "
+                f"of {got['trials_reported']:,} reported (limit {limit:,} per search; "
+                f"{escape(order)}); read {escape(got['retrieved'])}.</li>")
+    if sent:
+        html += ("<details class='card' open><summary>What was sent to each register</summary>"
+                 "<ul>" + "".join(sent) + "</ul><p class='mut'>The same words go to each "
+                 "register in its own syntax; an OR becomes separate searches whose trials are "
+                 "joined. A register may still return different trials from the same words "
+                 "on its own website.</p></details>")
+    html += downloads.merged_files(trials, built["papers"], day, coverage=[
+        re.sub(r"<[^>]+>", "", s).replace("&amp;", "&") for s in sent] + [
+        re.sub(r"<[^>]+>", "", n) for n in notes if "Incomplete" in n or "not in this list" in n])
     for key, title, tone, open_ in GROUPS:
         chosen_trials = [t for t in trials if t["group"] == key]
         html += (f"<details class='card'{' open' if open_ else ''}><summary class='{tone}'>"

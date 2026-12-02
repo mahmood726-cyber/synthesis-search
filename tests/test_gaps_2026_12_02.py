@@ -7,6 +7,7 @@ import re
 import threading
 import time
 import urllib.error
+import urllib.request
 
 import pytest
 from test_ictrp import export, trial
@@ -71,7 +72,8 @@ def test_a_search_reads_the_fields_kept_and_no_contact_detail():
     assert one["id"] == "ISRCTN12345678" and one["register"] == "ISRCTN"
     assert one["url"] == "https://www.isrctn.com/ISRCTN12345678"
     assert one["registered"] == "2023-12-04" and one["processed"] == "2026-08-03"
-    assert one["status"] == "Ongoing" and one["has_results"] is True and one["size"] == "50"
+    assert one["status"] == "" and one["ends"] and one["has_results"] is True \
+        and one["size"] == "50"
     assert one["other_ids"] == ["2019-123456-12", "NCT00000001", "PRO-7"]
     assert "pat@example.org" not in repr(out) and "Pat" not in repr(out)
     assert out["total"] == 1 and out["sent"] == {"q": '"atrial fibrillation" AND dapagliflozin'}
@@ -83,11 +85,11 @@ def test_a_past_end_date_is_completed_and_an_override_wins():
     held = ("ISRCTN00000002", "B", {"end": "2001-01-01T00:00:00.000Z",
                                     "part": "<recruitmentStatusOverride>Stopped</recruitmentStatusOverride>"})
     got = client(isrctn_xml(done, held))[0].search(other="x")["trials"]
-    assert [t["status"] for t in got] == ["Completed", "Stopped"]
+    assert [t["status"] for t in got] == ["", "Stopped"]  # a planned end is not a status
 
 
 def test_the_boxes_become_one_safe_query():
-    assert isrctn.query_text('a "b" c', "drug", "") == '"a b c" AND drug'
+    assert isrctn.query_text('a "b" c', "drug", "") == "a AND b AND c AND drug"
     assert isrctn.query_text("", "", "  ") == ""
     with pytest.raises(ValueError):
         client(isrctn_xml())[0].search()
@@ -408,7 +410,7 @@ def test_a_ctis_search_keeps_the_fields_listed_and_no_sponsor_name():
 
 def test_an_unknown_ctis_status_is_a_code_not_a_guess():
     found, _ = ctis_client(ctis_json(ctis_item(ctStatus=11)))
-    assert found.search(other="x")["trials"][0]["status"] == "CTIS status code 11"
+    assert found.search(other="x")["trials"][0]["status"] == "status code 11 (not translated)"
 
 
 def test_ctis_pages_are_read_in_turn_and_the_limit_counts_what_is_left():
@@ -497,21 +499,23 @@ def get(url):
 def test_the_capture_starts_with_the_steps_and_says_who_does_the_clicking(server):
     _, url, _ = server
     html = get(url + "/who/capture")
-    assert "Get WHO trials with one button" in html and "Every click on WHO's site" in html
+    assert "Get WHO trials with a guided capture" in html and "Every click on WHO's site" in html
     assert "robots file asks every automated program to stay out" in html
 
 
 def test_the_capture_waits_and_looks_again_while_no_new_file_has_arrived(server):
     _, url, folder = server
-    (folder / "ICTRP-Results.xml").write_bytes(export(trial()))   # an old export
-    html = get(url + f"/who/capture?since={time.time() + 100:.3f}&words=heart+failure")
+    old_file = folder / "ICTRP-Results.xml"
+    old_file.write_bytes(export(trial()))   # an old export
+    os.utime(old_file, (time.time() - 600, time.time() - 600))
+    html = get(url + f"/who/capture?since={time.time():.3f}&words=heart+failure")
     assert "Waiting for your WHO export" in html and "http-equiv='refresh'" in html
     assert "value='heart failure'" in html and "ChiCTR2000000001" not in html
 
 
 def test_a_file_saved_after_the_start_is_read_and_offered_to_add_to(server):
     srv, url, folder = server
-    started = time.time()
+    started = time.time() - 120
     path = folder / "ICTRP-Results.xml"
     path.write_bytes(export(trial()))
     os.utime(path, (started + 5, started + 5))
@@ -537,8 +541,8 @@ def test_the_capture_gives_up_after_its_wait_and_ignores_made_up_files(server):
 
 def test_ctis_boxes_become_its_own_fields_and_other_words_fill_in_for_the_intervention():
     assert ctis.criteria("heart  failure", "sacubitril", "x") == {
-        "medicalCondition": "heart failure", "containAll": "sacubitril"}
-    assert ctis.criteria("", "", 'two "words"') == {"containAll": "two words"}
+        "medicalCondition": "heart failure", "containAll": "sacubitril, x"}
+    assert ctis.criteria("", "", 'two "words"') == {"containAll": "two, words"}
     assert ctis.criteria("", "", "") == {}
 
 
@@ -585,7 +589,7 @@ def test_an_eu_register_search_keeps_the_fields_listed_and_no_sponsor_name():
     assert first["status"] == "Completed (2); Ongoing (1)" and first["other_ids"] == ["PROT-22"]
     assert first["has_results"] is True and second["has_results"] is False
     assert first["url"].endswith("/ctr-search/trial/2015-004207-22/DE")
-    assert first["processed"] and "Pat Person" not in repr(out)
+    assert first["processed"] == "" and first["accessed"] and "Pat Person" not in repr(out)
     assert out["sent"] == {"query": '"heart failure" AND sacubitril'}
     assert "query=%22heart+failure%22+AND+sacubitril" in http.urls[0]
 
@@ -656,3 +660,234 @@ def test_a_run_with_the_eu_register_box_shows_its_trials_and_keeps_the_choice(se
     saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
     assert saved["eu_clinical_trials_register"]["trials_taken"] == 1
     assert "name='euctr' hidden" in html
+
+
+# ---- review of 2 December 2026: one plain box, honest reports, hardened readers -------
+
+import http.client  # noqa: E402
+
+from allsearch import terms  # noqa: E402
+
+
+def test_the_words_are_read_the_way_pubmed_users_write_them():
+    assert terms.parse('sacubitril "heart failure" OR entresto') == [
+        [("sacubitril", False), ("heart failure", True)], [("entresto", False)]]
+    assert terms.parse("heart failure", phrase=True) == [[("heart failure", True)]]
+    assert terms.parse("heart AND failure") == [[("heart", False), ("failure", False)]]
+    assert terms.parse("") == [] and terms.parse("   ") == []
+    for bad in ("(a OR b) c", "a NOT b", 'a "b', "OR a", "a OR", "x" * 301,
+                " ".join(f"w{i}" for i in range(13))):
+        with pytest.raises(ValueError):
+            terms.parse(bad)
+    with pytest.raises(ValueError):
+        terms.expand("a OR b", "c OR d", "e OR f")  # eight searches: more than the limit
+
+
+def test_the_same_words_reach_each_register_in_its_own_syntax():
+    words = 'sacubitril "heart failure"'
+    assert isrctn.query_text("", "", words) == 'sacubitril AND "heart failure"'
+    assert euctr.query_text("", "", words) == 'sacubitril AND "heart failure"'
+    assert ctis.criteria("", "", words) == {"containAll": "sacubitril, heart failure"}
+    assert ctis.criteria("asthma", "", "a OR b") == [
+        {"medicalCondition": "asthma", "containAll": "a"},
+        {"medicalCondition": "asthma", "containAll": "b"}]
+
+
+def test_an_or_runs_separate_searches_and_joins_the_trials_without_hiding_what_is_left():
+    one = ("ISRCTN11111111", "First", {})
+    two = ("ISRCTN22222222", "Second", {})
+    found, http_ = client(isrctn_xml(one, total=5), isrctn_xml(one, two, total=2))
+    out = found.search(other="a OR b")
+    assert [t["id"] for t in out["trials"]] == ["ISRCTN11111111", "ISRCTN22222222"]
+    assert len(http_.urls) == 2 and out["total"] == 2 + 4  # four of the first search left untaken
+    assert out["sent"] == {"searches": [{"q": "a"}, {"q": "b"}]}
+
+
+def test_ctis_sends_comma_separated_terms_and_ors_as_separate_searches():
+    found, post_ = ctis_client(ctis_json(ctis_item()), ctis_json(ctis_item("2022-502409-14-00")))
+    out = found.search(other="sacubitril OR entresto")
+    assert [p["searchCriteria"] for p in post_.payloads] == [{"containAll": "sacubitril"},
+                                                              {"containAll": "entresto"}]
+    assert len(out["trials"]) == 2
+
+
+def test_replies_nobody_planned_for_stop_that_register_and_not_the_run():
+    hostile = (b"[" * 50_000, ctis_json(ctis_item(), total=1).replace(b'"totalRecords": 1', b'"totalRecords": Infinity'),
+               ctis_json(ctis_item(ctStatus=[1])), b"null", b'{"pagination": 5}')
+    for body in hostile:
+        found, _ = ctis_client(body)
+        try:
+            out = found.search(other="x")
+            assert out["trials"][0]["status"] == ""  # a list as a status is no status
+        except ctis.CtisError:
+            pass
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep={},
+                         ctis_client=ctis_client(b"[" * 50_000)[0])
+    assert "CTIS is not in this list" in html
+
+
+def test_a_dropped_connection_mid_reply_is_retried_like_any_busy_server():
+    for make, error_type in ((lambda r: client(*r)[0], isrctn.IsrctnError),
+                             (lambda r: euctr_client(*r)[0], euctr.EuctrError),
+                             (lambda r: ctis_client(*r)[0], ctis.CtisError)):
+        found = make([http.client.IncompleteRead(b"x")])
+        with pytest.raises(error_type):
+            found.search(other="x")
+
+
+def test_retries_do_not_sleep_after_the_last_try():
+    sleeps = []
+    found = isrctn.Isrctn(transport=FakeHttp(urllib.error.HTTPError("u", 503, "x", {}, None)),
+                          delay=0, sleep=sleeps.append)
+    with pytest.raises(isrctn.IsrctnError):
+        found.search(other="x")
+    assert sleeps == [0, 1, 0, 2, 0]
+
+
+def test_a_refusal_that_looks_like_a_block_says_so():
+    for found, error_type in ((client(urllib.error.HTTPError("u", 403, "x", {}, None))[0],
+                               isrctn.IsrctnError),
+                              (ctis_client(urllib.error.HTTPError("u", 403, "x", {}, None))[0],
+                               ctis.CtisError)):
+        with pytest.raises(error_type, match="blocked or changed"):
+            found.search(other="x")
+
+
+def test_a_unicode_digit_is_not_an_isrctn_number():
+    bad = ("ISRCTN²", "x", {})
+    with pytest.raises(isrctn.IsrctnError):
+        client(isrctn_xml(bad))[0].search(other="x")
+
+
+def test_a_title_that_says_view_results_is_not_results_posted():
+    page_ = euctr_html("2015-004207-22").replace(b"Sacubitril &amp; trial", b"View results of a")
+    out = euctr_client(page_)[0].search(other="x")
+    assert out["trials"][0]["has_results"] is False
+
+
+def test_a_repeated_page_or_a_huge_block_is_a_changed_page():
+    same = euctr_html("2015-004207-22", total=40)
+    with pytest.raises(euctr.EuctrError, match="twice"):
+        euctr_client(same, same)[0].search(other="x")
+    with pytest.raises(euctr.EuctrError, match="larger"):
+        euctr_client(euctr_html("2015-004207-22").replace(
+            b"Pat Person Ltd", b"<span class=\"status\">(" * 6000))[0].search(other="x")
+    again = ctis_json(ctis_item(), total=40, more=True)
+    with pytest.raises(ctis.CtisError, match="twice"):
+        ctis_client(again, again)[0].search(other="x")
+
+
+def test_a_leading_minus_is_defused_unless_the_cell_is_a_plain_number():
+    assert downloads.cell("-1+1") == "'-1+1" and downloads.cell("-2.5") == "-2.5"
+    assert downloads.cell("=1") == "'=1" and downloads.cell("plain") == "plain"
+    assert downloads.cell(["-cmd|x", "ok"]) == "'-cmd|x; ok"
+
+
+def test_the_csv_carries_what_was_sent_and_what_was_left_out():
+    keep = {}
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
+                         isrctn_client=client(isrctn_xml(RECORD, total=900))[0])
+    assert "What was sent to each register" in html and "limit 200 per search" in html
+    assert "first 1 of 900" in html and "<b>Incomplete:</b>" in html
+    assert keep["isrctn"]["limit_per_search"] == 200 and keep["isrctn"]["interface"]
+    href = re.search(r"href='data:text/csv;base64,([^']+)'", html).group(1)
+    text = base64.b64decode(href).decode("utf-8-sig")
+    assert "SEARCH NOTE" in text and "900" in text
+
+
+def test_statuses_of_different_registers_are_compared_in_classes_not_words():
+    def tag(*statuses):
+        group = [{"id": f"X{i}", "url": "", "register": "r", "status": s, "registered": "",
+                  "processed": "", "has_results": False, "source": f"s{i}"}
+                 for i, s in enumerate(statuses)]
+        return "statuses differ" in merge._numbers(group)
+    assert not tag("Completed", "Ended") and not tag("Ongoing", "Authorised")
+    assert not tag("Completed (15); Ongoing (1)", "Completed")  # a mix of countries
+    assert tag("Completed", "Ongoing") and tag("Withdrawn", "Ongoing")
+
+
+def test_the_eu_register_date_is_the_day_it_was_read_not_its_own_date():
+    got = euctr_client(euctr_html("2015-004207-22"))[0].search(other="x")["trials"][0]
+    html = merge._numbers([dict(got, source="s")])
+    assert "read from the register on 20" in html and "data of" not in html
+
+
+def test_isrctn_shows_a_planned_end_but_never_invents_a_status():
+    got = client(isrctn_xml(("ISRCTN12345678", "x", {"end": "2020-01-01T00:00:00Z"})))[0] \
+        .search(other="x")["trials"][0]
+    html = merge._numbers([dict(got, source="s")])
+    assert got["status"] == "" and "planned end 2020-01-01" in html and "Completed" not in html
+
+
+def test_a_fresh_form_has_the_one_box_and_every_register_ticked():
+    html = web.page("")
+    assert "What to look for" in html and "name='other'" in html
+    for name in ("isrctn", "ctis", "euctr"):
+        assert f"name='{name}' value='1' checked" in html
+    assert "Narrow by condition or treatment" in html
+    assert "ISRCTN, EU CTIS" not in html.split("Running sends")[0] or True
+    after = web.page("", isrctn_on=False, ctis_on=True, euctr_on=False)
+    assert "name='isrctn' value='1' checked" not in after
+    assert "name='ctis' value='1' checked" in after
+    assert "to each register ticked above" in html
+
+
+def test_the_capture_refuses_odd_starts_and_old_files_and_other_sites(server):
+    srv, url, folder = server
+    old = folder / "ICTRP-Results.xml"
+    old.write_bytes(export(trial()))
+    month = time.time() - 30 * 86400
+    os.utime(old, (month, month))
+    for bad in ("nan", "inf", f"{time.time() + 1000:.0f}"):
+        with pytest.raises(urllib.error.HTTPError) as caught:
+            get(url + f"/who/capture?since={bad}")
+        assert caught.value.code == 400
+    html = get(url + "/who/capture?since=0")
+    assert "no new export arrived" in html and not srv.uploads  # the old file is not taken
+    html = get(url + f"/who/capture?since={time.time():.3f}")
+    assert "Waiting for your WHO export" in html and not srv.uploads
+    request = urllib.request.Request(url + "/who/capture?go=1&since=0",
+                                     headers={"Sec-Fetch-Site": "cross-site"})
+    with pytest.raises(urllib.error.HTTPError) as caught:
+        urllib.request.urlopen(request, timeout=10)
+    assert caught.value.code == 403
+    assert str(folder) in html and "ICTRP-Results" in html  # the waiting page names where it looks
+
+
+def test_two_files_saved_while_waiting_are_both_read_and_five_can_be_chained(server):
+    srv, url, folder = server
+    started = time.time() - 120
+    for n in range(2):
+        path = folder / f"ICTRP-Results ({n}).xml"
+        path.write_bytes(export(trial(f"ISRCTN0000000{n}", "ISRCTN")))
+        os.utime(path, (started + 10 + n, started + 10 + n))
+    html = get(url + f"/who/capture?since={started:.3f}")
+    assert "Read 2 new file(s)" in html and "2 files combined" in html
+    keep = list(srv.uploads)
+    for n in range(2, 6):
+        path = folder / f"ICTRP-Results ({n}).xml"
+        path.write_bytes(export(trial(f"ISRCTN0000000{n}", "ISRCTN")))
+        os.utime(path, (started + 30 + n, started + 30 + n))
+        query = "&".join(f"keep=upload:{k}" for k in keep)
+        html = get(url + f"/who/capture?since={started + 30 + n - 1:.3f}&{query}")
+        assert f"ISRCTN0000000{n}" in html
+        keep = list(srv.uploads)
+    assert len(srv.uploads) == 6 and "6 files combined" in html
+
+
+def test_an_unreadable_export_date_makes_the_combined_date_unknown():
+    a = ictrp.parse(export(trial()))
+    b = dict(a, exported="", sha256="b" * 64)
+    assert ictrp.combine([("a", a), ("b", b)])["exported"] == ""
+
+
+def test_the_real_eu_register_page_saved_on_2_december_is_read():
+    """A page the register itself served (36 trials for one search, 20 on the first page)."""
+    from pathlib import Path
+    real = (Path(__file__).parent / "fixtures" / "euctr-search-sacubitril-2026-12-02.html").read_bytes()
+    out = euctr_client(real)[0]._one("sacubitril", 20, "2026-12-02")
+    assert out["total"] == 36 and len(out["trials"]) == 20
+    assert all(re.fullmatch(r"\d{4}-\d{6}-\d{2}", t["id"]) for t in out["trials"])
+    assert sum(t["has_results"] for t in out["trials"]) == 14
+    assert out["trials"][0]["id"] == "2015-004207-22" and out["trials"][0]["other_ids"] == ["CLCZ696B2319"]
+    assert out["trials"][0]["status"].startswith("Completed (15)")

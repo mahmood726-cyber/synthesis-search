@@ -5,10 +5,10 @@ and `allsearch/merge.py`; page `/who` on the local search page.
 
 WHO ICTRP gathers trial registers, among them ChiCTR, ISRCTN, ANZCTR, IRCT, CTRI, jRCT,
 the EU registers and ClinicalTrials.gov. No free automatic route to it was found, so a
-person exports a file and AllSearch reads it. Nothing is collected from WHO or any
-register by the program.
+person exports a file and AllSearch reads it. AllSearch never contacts WHO's portal. It
+does search four other registers live (below), at the moment you ask, storing nothing.
 
-## One button
+## Guided capture (one Start button; the clicks on WHO's site are yours)
 
 Open **WHO trial registers** and press **one-button capture** (`/who/capture`). Type the
 words you will search for on the portal (optional). AllSearch shows the three steps, opens
@@ -58,7 +58,7 @@ Two optional boxes take **what you searched for on the WHO portal and the date**
 in the receipt as you typed them, marked as not checked: AllSearch cannot see what the
 portal was asked.
 
-## Free, no-human routes to the same registers
+## Free routes to four of the same registers (no export needed)
 
 WHO's own web service costs money and its portal bars automation, so AllSearch also reaches
 the primary registers directly, with the same boxes as the ClinicalTrials.gov search, each
@@ -72,10 +72,13 @@ one live and storing nothing:
 | EU Clinical Trials Register (older EudraCT trials) | the public search **page** its website serves; no API exists | layout checked on every reply; up to 100 trials; its terms ask for the name and the access date, both shown |
 
 Not reachable this way: ChiCTR, CTRI, jRCT and most others have no public interface that
-AllSearch can use (ChiCTR's own search asks for a verification code, which is not for a
-program to answer), so they come through the WHO export. In a real test export
+AllSearch can use (a verification code was reported on ChiCTR's own search by an earlier check that is not
+saved here, so treat this as unverified; the project does not answer such codes), so they come through the WHO export. In a real test export
 (*sacubitril AND valsartan*, 335 trials from 15 registers) ClinicalTrials.gov held 138,
-ChiCTR 66, JPRN 44, CTRI 24, the EU register 22, IRCT 12 and CTIS 9.
+ChiCTR 66, JPRN 44, CTRI 24, the EU register 22, IRCT 12, CTIS 9 and ISRCTN 1. The four
+live routes (ClinicalTrials.gov, ISRCTN, CTIS, the EU register) cover 170 of those 335
+records; the other **165 (49%)** come from registers with no live route and need the
+export. The live routes are not a replacement for WHO's portal.
 
 ## What is shown and kept
 
@@ -177,4 +180,6 @@ test browser. A file is checked before it is kept, and one large file is read at
   `12/01/2026`, as seen). The page assumes this; a day-first date would be misread.
 - Numbers in forms not listed above (a space inside a number other than NCT and ISRCTN,
   other prose) are kept as written and may not join.
-- The merged list cannot be downloaded from the page; the receipt lists every trial.
+- The merged list can be saved from the page as a CSV (with the last rows saying what was
+  sent to each register and how much was left out) and as a list of PubMed IDs; the receipt
+  lists every trial.

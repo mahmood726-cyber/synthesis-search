@@ -88,7 +88,8 @@ def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
         if portal and (portal[0] or portal[1]):
             out["who_portal_search_as_typed_by_user"] = {
                 "words": portal[0], "date": portal[1],
-                "note": "entered by the user on the AllSearch page and not checked: "
+                "note": "the words are as typed by the user before searching WHO's portal "
+                        "and the date is the day the file was captured or typed; not checked: "
                         "WHO's portal cannot be observed by AllSearch"}
     if trials is not None:
         out["trials"] = _listing(trials)

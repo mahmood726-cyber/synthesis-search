@@ -7,13 +7,15 @@ the answer is shown, with the source named and a link back, and nothing is store
 Contact details of people are never read: only the fields listed in `_trial` are kept.
 """
 import datetime as dt
+import http.client
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-from . import ictrp
+from . import ictrp, terms
 
 BASE = "https://www.isrctn.com/"
 SITE = BASE
@@ -36,13 +38,9 @@ def _http(url, timeout=90):
 
 
 def query_text(condition="", intervention="", other=""):
-    """The three boxes as one ISRCTN keyword query: phrases quoted, joined by AND."""
-    parts = []
-    for text in (condition, intervention, other):
-        text = " ".join(text.replace('"', " ").split())[:MAX_FIELD]
-        if text:
-            parts.append(f'"{text}"' if " " in text else text)
-    return " AND ".join(parts)
+    """The boxes as ISRCTN keyword queries (phrases quoted, joined by AND); one line per
+    alternative when the words hold an OR."""
+    return " | ".join(terms.anded(a) for a in terms.expand(condition, intervention, other))
 
 
 def _text(node, path):
@@ -56,7 +54,7 @@ def _trial(full):
     if trial is None:
         raise IsrctnError("a record has no trial element")
     ident = trial.get("publicIdentifierCanonical", "")
-    if not ident.upper().startswith("ISRCTN") or not ident[6:].isdigit():
+    if not re.fullmatch(r"ISRCTN\d{1,10}", ident.upper(), flags=re.ASCII):
         raise IsrctnError(f"ISRCTN sent a malformed trial number: {ident[:30]!r}")
     refs = trial.find(NS + "externalRefs")
     other = []
@@ -69,9 +67,8 @@ def _trial(full):
         if secondary is not None:
             other += [" ".join((n.text or "").split()) for n in secondary if (n.text or "").strip()]
     end = _text(trial, f"{NS}trialDesign/{NS}overallEndDate")[:10]
+    # Only a status the register states is shown; a planned end date is not a status.
     status = _text(trial, f"{NS}participants/{NS}recruitmentStatusOverride")
-    if not status and end:
-        status = "Completed" if end < dt.date.today().isoformat() else "Ongoing"
     results = trial.find(NS + "results")
     posted = results is not None and any(
         _text(results, NS + tag) for tag in ("basicReport", "plainEnglishReport"))
@@ -84,7 +81,7 @@ def _trial(full):
         "type": _text(trial, f"{NS}trialDesign/{NS}primaryStudyDesign"),
         "size": _text(trial, f"{NS}participants/{NS}targetEnrolment"),
         "other_ids": other, "has_results": posted, "other_records": False,
-        "references": [], "source": SOURCE,
+        "references": [], "source": SOURCE, "ends": end,
     }
 
 
@@ -95,41 +92,53 @@ class Isrctn:
         self.transport, self.delay, self.retries, self.sleep = transport, delay, retries, sleep
         self.used = 0
 
-    def search(self, condition="", intervention="", other="", limit=LIMIT):
-        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
-        query = query_text(condition, intervention, other)
-        if not query:
-            raise ValueError("give ISRCTN at least one word to look for")
-        url = BASE + "api/query/format/default?" + urllib.parse.urlencode(
-            {"q": query, "limit": int(limit)})
+    def _get(self, url):
+        problem = ""
         for attempt in range(self.retries):
             self.used += 1
             self.sleep(self.delay)
             try:
-                body = self.transport(url)
-                break
+                return self.transport(url)
             except urllib.error.HTTPError as error:
+                if error.code in (401, 403):
+                    raise IsrctnError(f"ISRCTN refused the search (HTTP {error.code}); it may "
+                                      "have blocked or changed this access") from error
                 if error.code != 429 and error.code < 500:
                     raise IsrctnError(f"ISRCTN refused the search (HTTP {error.code}); check "
                                       "the words, which may use a syntax it does not read") from error
                 problem = f"HTTP {error.code}"
-            except OSError as error:
+            except (OSError, http.client.HTTPException) as error:
                 problem = str(error)
-            self.sleep(2 ** attempt)
-        else:
-            raise IsrctnError(f"ISRCTN could not be reached after {self.retries} tries: {problem}")
+            if attempt < self.retries - 1:
+                self.sleep(2 ** attempt)
+        raise IsrctnError(f"ISRCTN could not be reached after {self.retries} tries: {problem}")
+
+    def _one(self, alternative, limit):
+        query = terms.anded(alternative)
+        url = BASE + "api/query/format/default?" + urllib.parse.urlencode(
+            {"q": query, "limit": int(limit)})
+        body = self._get(url)
         if len(body) > MAX_BYTES:
             raise IsrctnError("ISRCTN sent more than this program reads; narrow the search")
         try:
-            text = body.decode("utf-8-sig")
-            root = ictrp._root(text)
-        except (UnicodeDecodeError, ictrp.IctrpError) as error:
-            raise IsrctnError(f"ISRCTN sent a reply that is not readable XML ({error})") from error
-        if root.tag != NS + "allTrials" or not root.get("totalCount", "").isdigit():
-            raise IsrctnError("ISRCTN sent a reply that is not a list of trials")
-        trials = [_trial(full) for full in root.findall(NS + "fullTrial")]
-        total = int(root.get("totalCount"))
+            root = ictrp._root(body.decode("utf-8-sig"))
+            if root.tag != NS + "allTrials" or not root.get("totalCount", "").isdigit():
+                raise IsrctnError("ISRCTN sent a reply that is not a list of trials")
+            trials = [_trial(full) for full in root.findall(NS + "fullTrial")]
+            total = int(root.get("totalCount"))
+        except IsrctnError:
+            raise
+        except Exception as error:  # a reply of a shape this program does not know
+            raise IsrctnError(f"ISRCTN sent a reply that is not readable ({type(error).__name__})"
+                              ) from error
         if len(trials) > total:
             raise IsrctnError("ISRCTN sent more trials than it counted")
         return {"trials": trials, "total": total, "sent": {"q": query},
                 "data_timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+    def search(self, condition="", intervention="", other="", limit=LIMIT):
+        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
+        alternatives = terms.expand(condition, intervention, other)
+        if not alternatives:
+            raise ValueError("give ISRCTN at least one word to look for")
+        return terms.combine([self._one(a, limit) for a in alternatives])

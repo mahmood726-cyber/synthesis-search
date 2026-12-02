@@ -80,7 +80,7 @@ found several. There are probably others.
   (request drafted, unsent). ISRCTN, CTIS and the older EU register are searched live (the CTIS search is undocumented
   by EMA and the EU register is read from its search page, so either may change).
   Its trials join the ClinicalTrials.gov results only on recorded register numbers, so
-  uncross-referenced registrations are listed twice, and the joint list cannot be
+  uncross-referenced registrations are listed twice, and the joint list can be saved as a CSV but cannot be
   downloaded.
 - Regional databases and OpenAlex are not searched: access or reuse terms are unresolved
   (see [source-register.md](source-register.md)).

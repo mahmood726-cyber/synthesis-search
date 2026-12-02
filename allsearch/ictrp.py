@@ -2,7 +2,7 @@
 
 ICTRP gathers ChiCTR, ISRCTN, the EU registers and others, and offers no free
 interface. So the file is the route: search on the portal, export XML, load it here.
-Nothing is collected from WHO or any register by this program.
+This program never contacts WHO; it reads a file the person saved.
 
 WHO's terms, read 2026-12-01: name the source as WHO ICTRP, keep the data current,
 show the date WHO processed them, no marketing or commercial use. The whole file is
@@ -284,60 +284,8 @@ def combine(named):
     digest = named[0][1]["sha256"] if len(named) == 1 else hashlib.sha256(
         "\n".join(sorted(e["sha256"] for _, e in named)).encode()).hexdigest()
     return {
-        "exported": min(dates)[1] if dates else "", "trials": trials, "distinct": len(groups),
-        "sha256": digest, "bytes": sum(e["bytes"] for _, e in named),
-        "skipped": sum(e["skipped"] for _, e in named),
-        "cleaned": sum(e["cleaned"] for _, e in named), "repeated": repeated,
-        "linked_missing": sum(t["other_records"] and not t["same_as"] and not t["related"]
-                              for t in trials),
-        "files": [{"file_name": name, "sha256": e["sha256"], "bytes": e["bytes"],
-                   "exported": e["exported"], "records": len(e["trials"])}
-                  for name, e in named]}
-
-
-def _when(text):
-    """A date as WHO writes it in a record ("31 August 2026"), or None."""
-    for form in ("%d %B %Y", "%B %d, %Y", "%Y-%m-%d"):
-        try:
-            return dt.datetime.strptime(text.strip(), form).date()
-        except ValueError:
-            continue
-    return None
-
-
-def combine(named):
-    """One export from several: [(file name, parsed export)].
-
-    A record held by two files (same register and number) is kept once, the one WHO
-    processed later; how many were repeated is counted. The export date is the oldest of
-    the files, so the age warning is not hidden by a fresh file next to a stale one.
-    """
-    seen, trials, repeated = {}, [], 0
-    for _, export in named:
-        for trial in export["trials"]:
-            key_ = (trial["register"].upper(), trial["id"].upper())
-            if key_ in seen:
-                repeated += 1
-                old = trials[seen[key_]]
-                if (_when(trial["processed"]) or dt.date.min) > (_when(old["processed"]) or dt.date.min):
-                    trials[seen[key_]] = dict(trial)
-                continue
-            seen[key_] = len(trials)
-            trials.append(dict(trial))
-    groups = joined(trials)
-    for group, _ in groups:
-        for trial in group:
-            trial["same_as"] = sorted({other["id"] for other in group} - {trial["id"]})
-    dates = []
-    for _, export in named:
-        try:
-            dates.append((dt.datetime.strptime(export["exported"][:10], "%m/%d/%Y"), export["exported"]))
-        except ValueError:
-            dates.append((dt.datetime.max, ""))
-    digest = named[0][1]["sha256"] if len(named) == 1 else hashlib.sha256(
-        "\n".join(sorted(e["sha256"] for _, e in named)).encode()).hexdigest()
-    return {
-        "exported": min(dates)[1] if dates else "", "trials": trials, "distinct": len(groups),
+        "exported": ("" if any(not d[1] for d in dates) else min(dates)[1]),
+        "trials": trials, "distinct": len(groups),
         "sha256": digest, "bytes": sum(e["bytes"] for _, e in named),
         "skipped": sum(e["skipped"] for _, e in named),
         "cleaned": sum(e["cleaned"] for _, e in named), "repeated": repeated,

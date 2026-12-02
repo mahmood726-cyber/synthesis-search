@@ -43,6 +43,7 @@ def build():
     as_all = sum(ours[r["id"]].get("included_found") == ours[r["id"]].get("included")
                  for r in with_included if ours[r["id"]]["translated"])
     as_translated = sum(ours[r["id"]]["translated"] for r in with_included)
+    as_translated_all = sum(ours[t]["translated"] for t in done)
 
     table = []
     for r in rows:
@@ -63,8 +64,8 @@ def build():
     dates = sorted({d for r in rows for d in r.get("counted_on", ())})
     parts = [
         f"**{len(done)} of 20 measured. Under the protocol's rule OpenAlex passed {theirs} of "
-        f"the {len(done)} and AllSearch {same} of the same {len(done)}; the plan continues "
-        f"unchanged** (OpenAlex can reach at most {most} of 20 against AllSearch's 12). This is "
+        f"the {len(done)} and AllSearch {same} of the same {len(done)}** (OpenAlex can reach "
+        f"at most {most} of 20). This is "
         "a decision aid, **not a ranking of the two tools**.",
         "How to read it:",
         "- The pass rule (at least 99% of the MEDLINE-derived original records, at most twice "
@@ -73,8 +74,11 @@ def build():
         "originals both favour it.",
         f"- OpenAlex retrieved **every included study in {oa_all} of {len(with_included)}** "
         f"translated strategies that have included studies; AllSearch did so in {as_all} of "
-        f"the {as_translated} of those it translated. Included studies lie inside the "
-        "original results, so this favours neither tool by construction.",
+        f"the {as_translated} of those it translated (AllSearch refused to translate the "
+        f"rest, so the two denominators differ: read the numbers together, and note that "
+        f"AllSearch refused {len(done) - as_translated_all} of {len(done)} strategies). "
+        "Included studies lie inside the original results, so this favours neither tool by "
+        "construction.",
         f"- {share_fail} of {len(translated)} OpenAlex translations fail on the share of "
         "original records alone. OpenAlex says it searches subject headings as words, which "
         "is a likely cause; that was not tested.",

@@ -11,11 +11,14 @@ names, contacts and the like are never read: only the fields in `_trial` are kep
 """
 import datetime as dt
 import html as htmllib
+import http.client
 import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+
+from . import terms
 
 BASE = "https://www.clinicaltrialsregister.eu/ctr-search/"
 SOURCE = "EU CTR search"
@@ -41,28 +44,30 @@ def _http(url, timeout=90):
 
 
 def query_text(condition="", intervention="", other=""):
-    """The boxes as one query in the register's syntax: phrases quoted, joined by AND."""
-    parts = []
-    for text in (condition, intervention, other):
-        text = " ".join(text.replace('"', " ").split())[:MAX_FIELD]
-        if text:
-            parts.append(f'"{text}"' if " " in text else text)
-    return " AND ".join(parts)
+    """The boxes as queries in the register's syntax (phrases quoted, joined by AND); one
+    line per alternative when the words hold an OR."""
+    return " | ".join(terms.anded(a) for a in terms.expand(condition, intervention, other))
+
+
+MAX_BLOCK = 100_000  # one trial's block on the page; a larger one is not a normal page
 
 
 def _plain(fragment):
-    return " ".join(htmllib.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+    return " ".join(htmllib.unescape(re.sub(r"<[^>]{0,2000}>", " ", fragment)).split())
 
 
 def _trial(block, accessed):
     """The fields kept from one result block, in the shape the merged list uses."""
+    if len(block) > MAX_BLOCK:
+        raise EuctrError("a result is larger than a normal page: it may have changed")
     number = re.search(r'name="enchx"\s+value="([^"]*)"', block)
     if not number or not NUMBER.fullmatch(number.group(1)):
         raise EuctrError("a result has no recognisable EudraCT number: the page may have changed")
     ident = number.group(1)
     title = re.search(r"Full Title:</span>(.*?)</td>", block, re.DOTALL)
     protocol = re.search(r"Sponsor Protocol Number:</span>(.*?)</td>", block, re.DOTALL)
-    statuses = [_plain(s) for s in re.findall(r'<span class="status">\((.*?)\)</span>', block)]
+    statuses = [_plain(s) for s in
+                re.findall(r'<span class="status">\(([^<]{0,120})\)</span>', block)]
     countries = re.findall(rf'href="(/ctr-search/trial/{re.escape(ident)}/[A-Za-z0-9-]+)"', block)
     counts = {}
     for s in statuses:
@@ -74,10 +79,10 @@ def _trial(block, accessed):
         "id": ident, "register": REGISTER, "title": _plain(title.group(1)) if title else "",
         "url": ("https://www.clinicaltrialsregister.eu" + countries[0]) if countries
         else BASE + "search?query=" + ident,
-        "status": status, "registered": "", "processed": accessed, "type": "", "size": "",
+        "status": status, "registered": "", "processed": "", "type": "", "size": "",
         "other_ids": [shown] if shown else [],
-        "has_results": "View results" in block, "other_records": False,
-        "references": [], "source": SOURCE,
+        "has_results": bool(re.search(r'Trial results:</span>\s*<a\b', block)),
+        "other_records": False, "references": [], "source": SOURCE, "accessed": accessed,
     }
 
 
@@ -91,6 +96,7 @@ class Euctr:
     def _page(self, query, page, accessed):
         url = BASE + "search?" + urllib.parse.urlencode({"query": query}) + (
             f"&page={page}" if page > 1 else "")
+        problem = ""
         for attempt in range(self.retries):
             self.used += 1
             self.sleep(self.delay)
@@ -98,12 +104,16 @@ class Euctr:
                 body = self.transport(url)
                 break
             except urllib.error.HTTPError as error:
+                if error.code in (401, 403):
+                    raise EuctrError(f"the register refused the search (HTTP {error.code}); it "
+                                     "may have blocked or changed this access") from error
                 if error.code != 429 and error.code < 500:
                     raise EuctrError(f"the register refused the search (HTTP {error.code})") from error
                 problem = f"HTTP {error.code}"
-            except OSError as error:
+            except (OSError, http.client.HTTPException) as error:
                 problem = str(error)
-            self.sleep(2 ** attempt)
+            if attempt < self.retries - 1:
+                self.sleep(2 ** attempt)
         else:
             raise EuctrError(f"the register could not be reached after {self.retries} tries: {problem}")
         if len(body) > MAX_BYTES:
@@ -122,15 +132,14 @@ class Euctr:
                              "changed")
         return total, [_trial(block, accessed) for block in blocks]
 
-    def search(self, condition="", intervention="", other="", limit=LIMIT):
-        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
-        query = query_text(condition, intervention, other)
-        if not query:
-            raise ValueError("give the EU register at least one word to look for")
-        accessed = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-        trials, page, total = [], 1, 0
+    def _one(self, query, limit, accessed):
+        trials, page, total, seen = [], 1, 0, set()
         while True:
             total, got = self._page(query, page, accessed)
+            if any(t["id"] in seen for t in got):
+                raise EuctrError("the register sent the same trials twice: its page may have "
+                                 "changed")
+            seen.update(t["id"] for t in got)
             trials += got
             if not got or len(trials) >= min(limit, total):
                 break
@@ -140,3 +149,11 @@ class Euctr:
             raise EuctrError("the register listed more trials than it counted")
         return {"trials": trials, "total": total, "sent": {"query": query},
                 "data_timestamp": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+    def search(self, condition="", intervention="", other="", limit=LIMIT):
+        """{trials, total, sent, data_timestamp}. Trials beyond `limit` are counted, not taken."""
+        alternatives = terms.expand(condition, intervention, other)
+        if not alternatives:
+            raise ValueError("give the EU register at least one word to look for")
+        accessed = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        return terms.combine([self._one(terms.anded(a), limit, accessed) for a in alternatives])

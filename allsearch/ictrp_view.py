@@ -29,7 +29,7 @@ CAPTURE_MINUTES = 20
 
 def capture_start(words="", link=True):
     """The first step of the one-button capture."""
-    return ("<h2>Get WHO trials with one button</h2><div class='card'><p>You do the three steps "
+    return ("<h2>Get WHO trials with a guided capture</h2><div class='card'><p>You do the three steps "
             "on WHO's portal; AllSearch waits, notices the file you save, and does the rest: "
             "reads it, joins it with any you already have, and looks for PubMed papers.</p>"
             "<p class='mut'>The portal's robots file asks every automated program to stay out, "
@@ -44,17 +44,21 @@ def capture_start(words="", link=True):
             "numbers to NCBI)</label><button>Start</button></form></div>")
 
 
-def capture_waiting(next_url, words, minutes_left, kept):
+def capture_waiting(next_url, words, minutes_left, kept, folder=""):
     """Waiting for the person to save the export; the page looks again by itself."""
     have = (f"<p class='mut'>{kept} file(s) from earlier searches will be combined with the "
             "new one.</p>" if kept else "")
     return ("<h2>Waiting for your WHO export</h2><div class='card'><ol>"
             f"<li><a href='{ictrp.SITE}' target='_blank' rel='noopener noreferrer'>Open the WHO "
             "ICTRP search</a> (a new tab) and search for "
-            f"<input readonly value='{escape(words)}' size='40' aria-label='words to search'>"
+            + (f"<input readonly value='{escape(words)}' size='40' aria-label='words to search'>"
+               if words else "what you want") +
             "</li><li>Press <b>Export results to XML</b>, read WHO's terms, press <b>I agree</b> "
             "if you accept them, then <b>Export all trials to XML</b>.</li><li>Come back to this "
-            "tab. It looks for your file every few seconds and carries on when it appears."
+            "tab. It looks every few seconds for a file named "
+            f"<code>{escape(ictrp.PATTERN)}</code> saved in "
+            f"<code>{escape(str(folder) or 'your Downloads folder')}</code> after you pressed "
+            "Start, and carries on when it appears."
             f"</li></ol>{have}<p class='mut'>Waiting up to {minutes_left} more minutes. "
             "<a href='/who'>Use files already in Downloads instead</a>.</p></div>")
 

@@ -138,7 +138,7 @@ def test_only_the_last_few_dropped_files_are_held_and_names_are_cleaned(server):
                                                                                    "ISRCTN")))))
     assert len(srv.uploads) == web.KEPT_UPLOADS
     names = [name for name, _ in srv.uploads.values()]
-    assert names[-1].endswith("f4.xml")
+    assert names[-1].endswith(f"f{web.KEPT_UPLOADS + 1}.xml")
     assert all("/" not in n and "\\" not in n and "\x07" not in n for n in names)
 
 

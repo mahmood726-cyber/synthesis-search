@@ -12,10 +12,21 @@ MAX_BYTES = 1_500_000
 FORMULA = ("=", "+", "@", "\t", "\r")  # a spreadsheet would run a cell that starts so
 
 
+def _number(text):
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return False
+
+
 def cell(value):
-    """A value safe to open in a spreadsheet; a leading minus is left alone (it is a sign)."""
+    """A value safe to open in a spreadsheet. A leading minus is a sign only when the whole
+    cell is a plain number; otherwise it could start a formula."""
     text = "; ".join(map(str, value)) if isinstance(value, (list, tuple, set)) else str(value)
-    return "'" + text if text.startswith(FORMULA) else text
+    if text.startswith(FORMULA) or (text.startswith("-") and not _number(text)):
+        return "'" + text
+    return text
 
 
 def csv_bytes(header, rows):
@@ -37,8 +48,10 @@ def link(label, data, filename, mime):
             f"({len(data):,} bytes)</a>")
 
 
-def merged_files(trials, papers, day):
-    """HTML links for a merged trial list: a CSV, and the linked PubMed IDs."""
+def merged_files(trials, papers, day, coverage=()):
+    """HTML links for a merged trial list: a CSV, and the linked PubMed IDs. coverage: lines
+    saying what was sent and how much was taken, added as last rows so a reader of the CSV
+    alone is not shown a list that looks complete."""
     header = ["group", "trial_numbers", "registers", "sources", "title", "statuses",
               "registered", "processed", "joined_because", "related_not_joined",
               "linked_pmids", "linked_pmids_in_your_search", "linked_because"]
@@ -57,6 +70,8 @@ def merged_files(trials, papers, day):
             t["papers"], sorted(t["retrieved"]),
             sorted({e for p in t["papers"] for e in t["evidence"][p]})])
         pmids += t["papers"]
+    for line in coverage:
+        rows.append(["SEARCH NOTE"] + [""] * 3 + [line] + [""] * (len(header) - 5))
     ids = "\r\n".join(dict.fromkeys(pmids)) + ("\r\n" if pmids else "")
     return ("<p>" + link("Download the trial list (CSV)", csv_bytes(header, rows),
                          f"allsearch-trials-{day}.csv", "text/csv") + " · "

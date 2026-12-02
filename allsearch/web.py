@@ -9,6 +9,7 @@ last few, until the page is stopped.
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 import threading
 import time
@@ -30,7 +31,7 @@ GAPS = ROOT / "reports" / "coverage-gaps.json"
 MAX_BODY = 200_000
 MAX_UPLOAD = ictrp.MAX_BYTES + 1_000_000  # a WHO export; nothing is written to disk
 MAX_LINE_CHARS = 20_000  # one line of a strategy
-KEPT_UPLOADS = 3
+KEPT_UPLOADS = 12
 MAX_LINES = 400
 MAX_PMIDS = 500
 SHOWN = 20  # records listed under a run
@@ -97,31 +98,48 @@ def who_chooser(exports, who, portal=("", "")):
 
 
 def page(body, strategy="", known="", terms=None, words="", form=True, counts=False,
-         exports=(), who="", portal=("", ""), isrctn_on=False, ctis_on=False, refresh="",
-         euctr_on=False):
+         exports=(), who="", portal=("", ""), isrctn_on=None, ctis_on=None, refresh="",
+         euctr_on=None):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
     chooser = (f"<details class='card'><summary>Load an example strategy ({len(links)})</summary>"
                f"<ul>{''.join(links)}</ul></details>") if links else ""
-    fields = "".join(
-        f"<label for='{name}'>{label}</label><input id='{name}' name='{name}' "
-        f"maxlength='{registry.MAX_FIELD}' value='{escape((terms or {}).get(name, ''))}'>"
-        for name, label in REGISTRY_FIELDS)
-    trials = ("<fieldset><legend>ClinicalTrials.gov and ISRCTN (optional)</legend>"
-              "<p class='mut'>The registries cannot read an Ovid strategy, so say here what to "
-              f"look for. Leave all three empty to search PubMed only.</p>{fields}"
+    def value(name):
+        return escape((terms or {}).get(name, ""))
+
+    def tick(on):  # a fresh form has every live register ticked
+        return " checked" if (isrctn_on is None or on) else ""
+
+    maxlen = registry.MAX_FIELD
+    trials = ("<fieldset><legend>Trial registers (optional)</legend>"
+              "<p class='mut'>Type what you are looking for, as in PubMed: words (all must "
+              "appear), &quot;exact phrases&quot;, and OR between alternatives. Leave it empty "
+              "to search PubMed only.</p>"
+              "<label for='other'>What to look for</label>"
+              f"<input id='other' name='other' maxlength='{maxlen}' "
+              "placeholder='sacubitril &quot;heart failure&quot; OR entresto' "
+              f"value='{value('other')}'>"
+              "<details><summary>Narrow by condition or treatment (optional)</summary>"
+              "<label for='condition'>Condition or disease (words kept together as a "
+              "phrase)</label>"
+              f"<input id='condition' name='condition' maxlength='{maxlen}' "
+              f"value='{value('condition')}'>"
+              "<label for='intervention'>Intervention or treatment (words kept together as a "
+              "phrase)</label>"
+              f"<input id='intervention' name='intervention' maxlength='{maxlen}' "
+              f"value='{value('intervention')}'></details>"
+              "<p class='mut'>ClinicalTrials.gov is always searched when you type words. Tick "
+              "the others to search them too (live from their public sites; nothing is "
+              "stored):</p>"
               "<label class='check'><input type='checkbox' name='isrctn' value='1'"
-              f"{' checked' if isrctn_on else ''}>Also search ISRCTN with these words (live; "
-              "nothing is stored)</label>"
+              f"{tick(isrctn_on)}>ISRCTN</label>"
               "<label class='check'><input type='checkbox' name='ctis' value='1'"
-              f"{' checked' if ctis_on else ''}>Also search EU CTIS with these words (live; "
-              "uses the public search of its website, which EMA does not document; nothing is "
-              "stored)</label>"
+              f"{tick(ctis_on)}>EU CTIS (EU trials under the 2022 rules; EMA does not document "
+              "this search)</label>"
               "<label class='check'><input type='checkbox' name='euctr' value='1'"
-              f"{' checked' if euctr_on else ''}>Also search the older EU Clinical Trials "
-              "Register (live; reads its public search page, which has no programming "
-              "interface; nothing is stored)</label></fieldset>")
+              f"{tick(euctr_on)}>EU Clinical Trials Register (older EU trials; read from its "
+              "search page)</label></fieldset>")
     trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
@@ -139,17 +157,19 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             "with Ovid (one more request per line; slower)</label>"
             "<button class='second' formaction='/translate'>Check the translation</button>"
             "<button formaction='/run'>Run the search</button>"
-            "<p class='mut'>Checking happens on this computer. Running sends the strategy to "
-            "NCBI, registry terms to ClinicalTrials.gov, and Europe PMC words to Europe PMC. "
-            "It can take a minute.</p></form>") if form else ""
+            "<p class='mut'>Checking happens on this computer. Running sends the strategy "
+            "and the trial numbers it finds to NCBI (PubMed); the words for the trial "
+            "registers to ClinicalTrials.gov and to each register ticked above; and the "
+            "Europe PMC words to Europe PMC. Nothing is stored. It can take a minute."
+            "</p></form>") if form else ""
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"{refresh}"
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
             "style-src 'unsafe-inline'; form-action 'self'\">"
             f"<title>AllSearch</title><style>{CSS}</style></head><body><main>"
-            "<h1>AllSearch</h1><p class='mut'>Search PubMed, ClinicalTrials.gov and Europe PMC. "
-            "No Embase and no paid sources. Early test version: not yet reliable for every "
+            "<h1>AllSearch</h1><p class='mut'>Search PubMed, trial registers (ClinicalTrials.gov, "
+            "ISRCTN, the EU registers) and Europe PMC. No Embase and no paid sources. Early test version: not yet reliable for every "
             "strategy.</p><p><a href='/'>Search</a> · <a href='/who'>WHO trial registers</a> · "
             "<a href='/scoreboard'>Scoreboard</a></p>"
             f"{search}"
@@ -545,34 +565,52 @@ class Handler(BaseHTTPRequestHandler):
         """The one-button WHO capture: wait for the file the person saves, then carry on."""
         link = query.get("link", [""])[0] == "1"
         words = query.get("words", [""])[0].strip()[:300]
-        keep = [k for k in query.get("keep", []) if re.fullmatch(r"upload:[0-9a-f]{64}", k)][:20]
+        keep = [k for k in query.get("keep", []) if re.fullmatch(r"upload:[0-9a-f]{64}", k)][:8]
         if not query.get("go") and not query.get("since"):
             return self._send(page(ictrp_view.capture_start(words, True), form=False))
+        now = time.time()
         try:
-            since = float(query.get("since", [time.time()])[0])
+            since = float(query.get("since", [now])[0])
+            if not math.isfinite(since) or since > now + 5:
+                raise ValueError
         except ValueError:
             return self._send(page(problem("that capture link is not valid"), form=False), 400)
-        waited = time.time() - since
-        arrived = [p for p in ictrp_view.files(self.server.downloads)
-                   if p.stat().st_mtime >= since - 1]
+        # A link cannot reach back further than one capture lasts, so it cannot pick up an old file.
+        since = max(since, now - (ictrp_view.CAPTURE_MINUTES * 60 + 120))
+        waited = now - since
+        arrived = []
+        for p in ictrp_view.files(self.server.downloads):
+            try:
+                if p.stat().st_mtime >= since - 1:
+                    arrived.append(p)
+            except OSError:
+                continue
         if not arrived:
             left = max(0, ictrp_view.CAPTURE_MINUTES - int(waited // 60))
             if left == 0:
                 return self._send(page(
-                    problem("no new export arrived. Start again when it is saved.")
-                    + ictrp_view.capture_start(words, link), form=False))
+                    problem("no new export arrived in " + str(ictrp_view.CAPTURE_MINUTES)
+                            + " minutes. If you saved it somewhere else or later, use the files "
+                            "on the WHO trial registers page (you can drop a file there). "
+                            "Otherwise start again.")
+                    + ictrp_view.capture_start(words, link) + "<p><a href='/who'>Use files "
+                    "already saved, or drop one</a></p>", form=False))
             params = [("since", f"{since:.3f}"), ("words", words)] + [("keep", k) for k in keep]
             if link:
                 params.append(("link", "1"))
             qs = "&".join(f"{k}={quote_plus(v)}" for k, v in params)
             refresh = f"<meta http-equiv='refresh' content='4;url=/who/capture?{qs}'>"
             return self._send(page(ictrp_view.capture_waiting(
-                f"/who/capture?{qs}", words, left, len(keep)), form=False, refresh=refresh))
-        newest = arrived[0]
+                f"/who/capture?{qs}", words, left, len(keep), self.server.downloads),
+                form=False, refresh=refresh))
         try:
-            name, found = self._export(newest.name)
-            self.server.hold(found["sha256"], name, found)
-            values = keep + [f"upload:{found['sha256']}"]
+            values, read = list(keep), []
+            for path in arrived[:4]:  # every export saved since Start, newest first
+                name, found = self._export(path.name)
+                self.server.hold(found["sha256"], name, found)
+                values.append(f"upload:{found['sha256']}")
+                read.append(name)
+            values = list(dict.fromkeys(values))
             combined = self._combined(values)
             body = ""
             if link and not self.server.busy.acquire(blocking=False):
@@ -584,6 +622,8 @@ class Handler(BaseHTTPRequestHandler):
             finally:
                 if link:
                     self.server.busy.release()
+            body = (f"<p class='mut'>Read {len(read)} new file(s): "
+                    f"{escape(', '.join(n[:60] for n in read))}.</p>" if len(read) > 1 else "") + body
             qs = "&".join(["go=1", f"words={quote_plus(words)}"]
                           + [f"keep={quote_plus(v)}" for v in values] + (["link=1"] if link else []))
             body += (f"<form method='get' action='/who/capture'><input type='hidden' name='go' "
@@ -618,6 +658,9 @@ class Handler(BaseHTTPRequestHandler):
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False))
         if url.path == "/who/capture":
+            # A page on another site may not start a capture, which reads a file and can call NCBI.
+            if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+                return self._send(page(problem("this address is not allowed")), 403)
             return self._capture(parse_qs(url.query))
         if url.path == "/who":
             return self._send(page(ictrp_view.start(self._exports(), self.server.downloads),

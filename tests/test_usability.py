@@ -21,8 +21,8 @@ def test_the_page_counts_every_line_when_asked(server):  # noqa: F811
 
 
 def test_the_form_remembers_the_choice_and_explains_itself():
-    assert "value='1' checked" in web.page("", counts=True)
-    assert "value='1' checked" not in web.page("")
+    assert "name='counts' value='1' checked" in web.page("", counts=True)
+    assert "name='counts' value='1' checked" not in web.page("")
     assert "What to paste" in web.page("") and "What to paste" not in web.page("", form=False)
 
 
