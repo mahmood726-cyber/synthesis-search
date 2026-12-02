@@ -69,6 +69,7 @@ one live and storing nothing:
 | ClinicalTrials.gov | documented public API | built first |
 | ISRCTN | documented public API ("intended for third parties") | one request at a time, limit 200 |
 | EU CTIS | the public search its website calls; **not documented by EMA** | may change; checked on every reply; condition and intervention boxes map to its own fields |
+| EU Clinical Trials Register (older EudraCT trials) | the public search **page** its website serves; no API exists | layout checked on every reply; up to 100 trials; its terms ask for the name and the access date, both shown |
 
 Not reachable this way: ChiCTR, CTRI, jRCT and most others have no public interface that
 AllSearch can use (ChiCTR's own search asks for a verification code, which is not for a
@@ -165,9 +166,9 @@ test browser. A file is checked before it is kept, and one large file is read at
 - Not a live search, and not your Ovid strategy: the portal's own search decides what is
   in the file. The record limit of an export is not known; a made-up export of 20,000
   records was read and combined in about 5 seconds, which says nothing about WHO's limit.
-- The older EU Clinical Trials Register is not read yet: its own download is text, 20
-  results at a time, and no sample has been read. CTIS is searched live (below), so its CSV
-  is not needed.
+- The older EU Clinical Trials Register and CTIS are searched live, not read from their
+  downloads. Both depend on pages or endpoints their owners do not promise; a change stops
+  the search with a message.
 - A paper that does not carry the trial number is not linked. Numbers written differently
   in PubMed are missed; only the hyphenated old ChiCTR form is also tried. Whether PubMed
   writes CTIS numbers as the page sends them is untested. A number that cannot be

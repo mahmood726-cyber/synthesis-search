@@ -8,10 +8,10 @@ ClinicalTrials.gov entry lists as a results or automatically linked paper.
 import datetime as dt
 from html import escape
 
-from . import ctis, downloads, eutils, ictrp, ictrp_view, isrctn, registry, studies
+from . import ctis, downloads, euctr, eutils, ictrp, ictrp_view, isrctn, registry, studies
 
-CTGOV, WHO, ISRCTN, CTIS = ("ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE,
-                            ctis.SOURCE)
+CTGOV, WHO, ISRCTN, CTIS, EUCTR = ("ClinicalTrials.gov search", ictrp.WHO_ICTRP, isrctn.SOURCE,
+                                  ctis.SOURCE, euctr.SOURCE)
 ROWS_SHOWN = ictrp_view.ROWS_SHOWN
 GROUPS = (
     ("not_retrieved", "A linked paper is not in your PubMed results (the trial may be "
@@ -168,7 +168,7 @@ def _live(label, found_client, terms, notes, keep, key, error_type):
 
 
 def section(client, query, name, export, terms, registry_client, limit=None, keep=None,
-            isrctn_client=None, ctis_client=None):
+            isrctn_client=None, ctis_client=None, euctr_client=None):
     """The HTML for one run. A failure is shown in place; it never hides PubMed results.
 
     export: a parsed WHO export (or several combined), or None. isrctn_client: searches
@@ -177,6 +177,7 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     chosen = [s for s, on in (("a ClinicalTrials.gov search", bool(terms)),
                               ("an ISRCTN search", bool(isrctn_client and terms)),
                               ("a CTIS search", bool(ctis_client and terms)),
+                              ("an EU register search", bool(euctr_client and terms)),
                               ("WHO ICTRP exports", export is not None)) if on]
     head = ("<h2>One list of trials from " + (", ".join(chosen) or "the sources you chose")
             + ", joined on recorded numbers</h2><p class='card warn'>This is <b>not a "
@@ -201,6 +202,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
                 keep["ctgov_error"] = str(error)
     others = _live("ISRCTN", isrctn_client, terms, notes, keep, "isrctn", isrctn.IsrctnError)
     others += _live("CTIS", ctis_client, terms, notes, keep, "ctis", ctis.CtisError)
+    others += _live("The EU Clinical Trials Register", euctr_client, terms, notes, keep, "euctr",
+                    euctr.EuctrError)
     who_trials = export["trials"] if export is not None else []
     notes_html = "".join(f"<p class='card warn'>{n}</p>" for n in notes)
     if export is not None:
@@ -227,6 +230,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         tiles.append(("From the ISRCTN search", count(ISRCTN)))
     if ctis_client and terms:
         tiles.append(("From the CTIS search", count(CTIS)))
+    if euctr_client and terms:
+        tiles.append(("From the EU register search", count(EUCTR)))
     if export is not None:
         tiles.append(("From the WHO files", count(WHO)))
     tiles.append(("In more than one source",
@@ -251,6 +256,12 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         sources.append("ISRCTN: records from the ISRCTN registry (isrctn.com), searched through "
                        "its public API at the time of this run and not stored; each number "
                        "links back to its record")
+    if any(o["source"] == EUCTR for o in others):
+        sources.append("EU Clinical Trials Register (clinicaltrialsregister.eu), accessed "
+                       + dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+                       + ": read from the public search page its website serves, which has no "
+                       "programming interface, at the time of this run and not stored; each "
+                       "number links back to its record")
     if any(o["source"] == CTIS for o in others):
         sources.append("CTIS: records from the EU Clinical Trials Information System "
                        "(euclinicaltrials.eu), searched through the public search its website "

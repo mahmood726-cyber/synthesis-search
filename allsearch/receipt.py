@@ -50,7 +50,8 @@ def _listing(trials):
 
 def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
           ctgov_error="", asked=False, isrctn=None, isrctn_error="", isrctn_asked=False,
-          portal=("", ""), ctis=None, ctis_error="", ctis_asked=False):
+          portal=("", ""), ctis=None, ctis_error="", ctis_asked=False, euctr=None,
+          euctr_error="", euctr_asked=False):
     """The receipt as a dict. who: (file name, parsed export); trials: merged list.
 
     asked: ClinicalTrials.gov was asked for; if it gave nothing, ctgov_error says why.
@@ -76,6 +77,10 @@ def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
         out["ctis"] = ctis
     elif ctis_asked:
         out["ctis"] = {"failed": ctis_error or "no answer was recorded"}
+    if euctr:
+        out["eu_clinical_trials_register"] = euctr
+    elif euctr_asked:
+        out["eu_clinical_trials_register"] = {"failed": euctr_error or "no answer was recorded"}
     if words.strip():
         out["europe_pmc_words"] = words.strip()
     if who:

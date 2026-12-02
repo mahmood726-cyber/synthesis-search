@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote_plus, urlsplit
 
 from . import (coverage_view, eutils, europepmc, europepmc_view, export, forms, ictrp,
-               ictrp_view, inputs, isrctn, ctis, lint, merge, ovid, pubmed, receipt, registry,
+               ictrp_view, inputs, isrctn, ctis, euctr, lint, merge, ovid, pubmed, receipt, registry,
                report, scoreboard_view, studies_view, xray)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -97,7 +97,8 @@ def who_chooser(exports, who, portal=("", "")):
 
 
 def page(body, strategy="", known="", terms=None, words="", form=True, counts=False,
-         exports=(), who="", portal=("", ""), isrctn_on=False, ctis_on=False, refresh=""):
+         exports=(), who="", portal=("", ""), isrctn_on=False, ctis_on=False, refresh="",
+         euctr_on=False):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -116,7 +117,11 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
               "<label class='check'><input type='checkbox' name='ctis' value='1'"
               f"{' checked' if ctis_on else ''}>Also search EU CTIS with these words (live; "
               "uses the public search of its website, which EMA does not document; nothing is "
-              "stored)</label></fieldset>")
+              "stored)</label>"
+              "<label class='check'><input type='checkbox' name='euctr' value='1'"
+              f"{' checked' if euctr_on else ''}>Also search the older EU Clinical Trials "
+              "Register (live; reads its public search page, which has no programming "
+              "interface; nothing is stored)</label></fieldset>")
     trials += ("<fieldset><legend>Europe PMC (optional)</legend><label for='europepmc'>Words "
                "to search</label>"
                f"<input id='europepmc' name='europepmc' maxlength='{registry.MAX_FIELD}' "
@@ -323,13 +328,14 @@ def download_card(typed, records):
 
 
 def edit_form(typed, known, terms, words, counts, who=(), portal=("", ""), isrctn_on=False,
-              ctis_on=False):
+              ctis_on=False, euctr_on=False):
     """A way back to the search form with everything still in it."""
     who = [who] if isinstance(who, str) else list(who or ())
     kept = [("strategy", typed), ("known", "\n".join(known)), ("europepmc", words)]
     kept += [("who", value) for value in who]
     kept += [("who_terms", portal[0]), ("who_date", portal[1]),
-             ("isrctn", "1" if isrctn_on else ""), ("ctis", "1" if ctis_on else "")]
+             ("isrctn", "1" if isrctn_on else ""), ("ctis", "1" if ctis_on else ""),
+             ("euctr", "1" if euctr_on else "")]
     kept += list((terms or {}).items()) + [("counts", "1" if counts else "")]
     fields = "".join(f"<textarea name='{escape(name)}' hidden>\n{escape(value)}</textarea>"
                      for name, value in kept if value)
@@ -358,7 +364,7 @@ class Once:
 
 def run_view(raw, known, client, terms=None, registry_client=None, words="", other=None,
              typed=None, line_counts=False, who=None, who_value=(), note="",
-             isrctn_client=None, portal=("", ""), ctis_client=None):
+             isrctn_client=None, portal=("", ""), ctis_client=None, euctr_client=None):
     """The results page. who: (names, parsed export) of WHO files to add to one list of
     trials; isrctn_client: also search ISRCTN with the same boxes."""
     # typed is the text as pasted, kept for editing and download.
@@ -372,15 +378,17 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     if asked:
         registry_client = Once(registry_client)  # both trial lists use one search
         listed = studies_view.section(client, result["query"], asked, registry_client, limit) + listed
-    if (isrctn_client or ctis_client) and not asked:
-        listed = ("<p class='card warn'><b>ISRCTN and CTIS were not searched.</b> Give at least "
-                  "one word in the boxes above.</p>") + listed
-    if who or ((isrctn_client or ctis_client) and asked):
+    live = isrctn_client or ctis_client or euctr_client
+    if live and not asked:
+        listed = ("<p class='card warn'><b>The live registers were not searched.</b> Give at "
+                  "least one word in the boxes above.</p>") + listed
+    if who or (live and asked):
         name, export_ = who if who else ("", None)
         listed = merge.section(client, result["query"], name, export_, asked, registry_client,
                                limit, keep=keep,
                                isrctn_client=isrctn_client if asked else None,
-                               ctis_client=ctis_client if asked else None) + listed
+                               ctis_client=ctis_client if asked else None,
+                               euctr_client=euctr_client if asked else None) + listed
     result["requests"] = client.used  # the receipt counts the listing and linking too
     html = report.render(result)
     typed = "\n".join(raw) if typed is None else typed
@@ -391,9 +399,10 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         isrctn=keep.get("isrctn"), isrctn_error=keep.get("isrctn_error", ""),
         isrctn_asked=bool(isrctn_client and asked), portal=portal,
         ctis=keep.get("ctis"), ctis_error=keep.get("ctis_error", ""),
-        ctis_asked=bool(ctis_client and asked)))
+        ctis_asked=bool(ctis_client and asked), euctr=keep.get("euctr"),
+        euctr_error=keep.get("euctr_error", ""), euctr_asked=bool(euctr_client and asked)))
     back += edit_form(typed, known, terms, words, line_counts, who_value, portal,
-                      bool(isrctn_client), bool(ctis_client))
+                      bool(isrctn_client), bool(ctis_client), bool(euctr_client))
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
@@ -669,11 +678,13 @@ class Handler(BaseHTTPRequestHandler):
                   form.get("who_date", [""])[0].strip()[:40])
         want_isrctn = form.get("isrctn", [""])[0] == "1"
         want_ctis = form.get("ctis", [""])[0] == "1"
+        want_euctr = form.get("euctr", [""])[0] == "1"
 
         def shown(body, status=200):
             self._send(page(body, strategy, known, terms, words, counts=counts,
                             exports=self._exports(), who=who, portal=portal,
-                            isrctn_on=want_isrctn, ctis_on=want_ctis), status)
+                            isrctn_on=want_isrctn, ctis_on=want_ctis,
+                            euctr_on=want_euctr), status)
 
         def checked(lines):
             return counts_note(inputs.counts_removed(strategy),
@@ -711,7 +722,9 @@ class Handler(BaseHTTPRequestHandler):
                                            isrctn_client=(self.server.isrctn()
                                                           if want_isrctn else None),
                                            ctis_client=(self.server.ctis()
-                                                        if want_ctis else None)))
+                                                        if want_ctis else None),
+                                           euctr_client=(self.server.euctr()
+                                                         if want_euctr else None)))
             finally:
                 self.server.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
@@ -727,13 +740,15 @@ class Server(ThreadingHTTPServer):
 
     def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
                  europepmc_client=europepmc.EuropePMC, downloads=None,
-                 isrctn_client=isrctn.Isrctn, ctis_client=ctis.Ctis):
+                 isrctn_client=isrctn.Isrctn, ctis_client=ctis.Ctis,
+                 euctr_client=euctr.Euctr):
         super().__init__(("127.0.0.1", port), Handler)
         self.client = client  # a new client, with its own request budget, per search
         self.registry = registry_client
         self.europepmc = europepmc_client
         self.isrctn = isrctn_client
         self.ctis = ctis_client
+        self.euctr = euctr_client
         self.uploads = OrderedDict()  # fingerprint: (file name, parsed export), memory only
         self.lock = threading.Lock()  # guards uploads
         self.gate = threading.Semaphore(1)  # one large file is read at a time

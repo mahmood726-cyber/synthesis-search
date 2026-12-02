@@ -43,8 +43,8 @@ carries the trial number. Link accuracy has not been measured.
 The **WHO trial registers** page reads one or several files you export from the WHO
 ICTRP portal, joins them and links the trials to PubMed; a **one-button capture** waits
 for the file you save on WHO's portal and does the rest ([how, and why WHO is not searched
-automatically](docs/who-import.md)). ISRCTN and EU CTIS are searched live with the same
-boxes, and either list can be saved as a CSV. It was tried on one
+automatically](docs/who-import.md)). ISRCTN, EU CTIS and the older EU Clinical Trials
+Register are searched live with the same boxes, and either list can be saved as a CSV. It was tried on one
 real export (ten registers, among them ChiCTR and CTIS); ISRCTN and the older EU register
 are tested on invented records only.
 

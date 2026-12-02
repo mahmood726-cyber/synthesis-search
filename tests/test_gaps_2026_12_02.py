@@ -328,7 +328,7 @@ def test_the_isrctn_box_without_words_says_so_and_asks_nothing(server):
     srv.isrctn = Watching
     body, kind = multipart({"strategy": TEXT, "known": "", "isrctn": "1"})
     status, html = post(url + "/run", body, kind)
-    assert "ISRCTN and CTIS were not searched" in html and asked == []
+    assert "live registers were not searched" in html and asked == []
 
 
 def test_two_files_dropped_at_once_are_combined_on_the_who_page(server):
@@ -540,3 +540,119 @@ def test_ctis_boxes_become_its_own_fields_and_other_words_fill_in_for_the_interv
         "medicalCondition": "heart failure", "containAll": "sacubitril"}
     assert ctis.criteria("", "", 'two "words"') == {"containAll": "two words"}
     assert ctis.criteria("", "", "") == {}
+
+
+# ---- the older EU Clinical Trials Register, searched live ---------------------------
+
+from allsearch import euctr  # noqa: E402
+
+
+def euctr_html(*numbers, total=None, with_results=(), page_note="Displaying page 1 of 1."):
+    count = len(numbers) if total is None else total
+    blocks = ""
+    for n in numbers:
+        results = ('<a href="/ctr-search/trial/%s/results">View results</a>' % n
+                   if n in with_results else "<i>(No results available)</i>")
+        blocks += (
+            '<table class="result"><tr><td><input type="checkbox" name="enchx" value="%s" '
+            'title="Mark this result for download" style="display:none"/>'
+            '<span class="label">EudraCT Number:</span> %s</td>'
+            '<td><span class="label">Sponsor Protocol Number:</span> PROT-%s</td></tr>'
+            '<tr><td colspan="3"><span class="label">Sponsor Name:</span>Pat Person Ltd</td></tr>'
+            '<tr><td colspan="3"><span class="label">Full Title:</span> Sacubitril &amp; trial %s'
+            '</td></tr><tr><td colspan="3"><span class="label">Trial protocol:</span> '
+            '<a href="/ctr-search/trial/%s/DE">DE</a> <span class="status">(Completed)</span> '
+            '<a href="/ctr-search/trial/%s/FR">FR</a> <span class="status">(Completed)</span> '
+            '<a href="/ctr-search/trial/%s/NL">NL</a> <span class="status">(Ongoing)</span>'
+            '</td></tr><tr><td colspan="3"><span class="label">Trial results:</span> %s</td>'
+            "</tr></table>" % (n, n, n[-2:], n, n, n, n, results))
+    return ('<div>%d result(s) found for: x. %s</div><div class="results">%s</div>'
+            % (count, page_note, blocks)).encode()
+
+
+def euctr_client(*replies):
+    http = FakeHttp(*replies)
+    return euctr.Euctr(transport=http, delay=0, sleep=lambda _: None), http
+
+
+def test_an_eu_register_search_keeps_the_fields_listed_and_no_sponsor_name():
+    found, http = euctr_client(euctr_html("2015-004207-22", "2016-003085-32",
+                                          with_results=("2015-004207-22",)))
+    out = found.search(condition="heart failure", intervention="sacubitril")
+    first, second = out["trials"]
+    assert first["id"] == "2015-004207-22" and first["register"] == euctr.REGISTER
+    assert first["title"] == "Sacubitril & trial 2015-004207-22"
+    assert first["status"] == "Completed (2); Ongoing (1)" and first["other_ids"] == ["PROT-22"]
+    assert first["has_results"] is True and second["has_results"] is False
+    assert first["url"].endswith("/ctr-search/trial/2015-004207-22/DE")
+    assert first["processed"] and "Pat Person" not in repr(out)
+    assert out["sent"] == {"query": '"heart failure" AND sacubitril'}
+    assert "query=%22heart+failure%22+AND+sacubitril" in http.urls[0]
+
+
+def test_eu_register_pages_are_read_in_turn_and_the_limit_counts_what_is_left():
+    one = [f"2015-0042{n:02d}-22" for n in range(20)]
+    two = [f"2016-0030{n:02d}-32" for n in range(15)]
+    found, http = euctr_client(euctr_html(*one, total=35), euctr_html(*two, total=35))
+    out = found.search(other="x")
+    assert len(out["trials"]) == 35 and "page=2" in http.urls[1]
+    capped, _ = euctr_client(euctr_html(*one, total=900))
+    assert len(capped.search(other="x", limit=20)["trials"]) == 20
+    assert capped.search(other="x", limit=20)["total"] == 900
+
+
+def test_no_trials_is_an_answer_and_a_changed_page_is_not():
+    found, _ = euctr_client(b"<div>No results found for: zzz</div>")
+    assert found.search(other="zzz") == {**found.search(other="zzz"), "trials": [], "total": 0} \
+        or found.search(other="zzz")["total"] == 0
+    for body in (b"<html>maintenance</html>", b"", euctr_html("bad", total=1),
+                 b"<div>5 result(s) found for: x.</div>"):
+        with pytest.raises(euctr.EuctrError):
+            euctr_client(body)[0].search(other="x")
+
+
+def test_the_eu_register_retries_a_busy_server_but_not_a_refusal():
+    for code, tries in ((404, 1), (503, 3)):
+        found, http = euctr_client(urllib.error.HTTPError("u", code, "no", {}, None))
+        with pytest.raises(euctr.EuctrError):
+            found.search(other="x")
+        assert len(http.urls) == tries
+    with pytest.raises(ValueError):
+        euctr_client(euctr_html())[0].search()
+
+
+def test_an_eu_register_trial_and_its_who_record_are_one_trial():
+    from_register = euctr_client(euctr_html("2023-001004-33"))[0].search(other="x")
+    who = ictrp.parse(export(trial("EUCTR2023-001004-33-Outside-EU/EEA",
+                                   euctr.REGISTER, Secondary_ID="NCT00000001")))["trials"]
+    built = merge.build(PubMedFake(), "S", [], who, "", from_register["trials"])
+    assert len(built["trials"]) == 1
+    assert {r["source"] for r in built["trials"][0]["records"]} == {merge.WHO, merge.EUCTR}
+
+
+def test_the_section_names_the_register_and_the_access_date():
+    keep = {}
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
+                         euctr_client=euctr_client(euctr_html("2015-004207-22"))[0])
+    assert "From the EU register search" in html and "accessed 20" in html
+    assert "has no programming interface" in html and keep["euctr"]["trials_taken"] == 1
+
+
+def test_a_failed_eu_register_search_is_said_and_kept_for_the_receipt():
+    keep = {}
+    html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
+                         euctr_client=euctr_client(b"<html/>")[0])
+    assert "The EU Clinical Trials Register is not in this list" in html and "euctr_error" in keep
+    assert receipt.build(euctr_asked=True, euctr_error="x")["eu_clinical_trials_register"] == {
+        "failed": "x"}
+
+
+def test_a_run_with_the_eu_register_box_shows_its_trials_and_keeps_the_choice(server):
+    srv, url, _ = server
+    srv.euctr = lambda: euctr_client(euctr_html("2015-004207-22"))[0]
+    body, kind = multipart({"strategy": TEXT, "known": "", "condition": "asthma", "euctr": "1"})
+    status, html = post(url + "/run", body, kind)
+    assert status == 200 and "From the EU register search" in html
+    saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
+    assert saved["eu_clinical_trials_register"]["trials_taken"] == 1
+    assert "name='euctr' hidden" in html
