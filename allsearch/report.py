@@ -45,7 +45,7 @@ def _range(interval):
 
 def _test_section(r):
     held = r.get("held_out")
-    out = ["<h2>How much these numbers can bear</h2><div class='card'>"]
+    out = ["<h2>How much these numbers can bear</h2><div class='card caveat'>"]
     if not held and r["known"]["recall"] is None:
         return out[0] + ("<p>No known studies were given, so this search has not been tested. "
                          "The record count alone does not show whether it finds what it "
@@ -106,9 +106,11 @@ def render(r):
     out.append(
         "<div class='tiles'>"
         f"<div class='tile'><span class='mut'>Records to screen</span><b>{r['records']:,}</b></div>"
-        f"<div class='tile'><span class='mut'>Known studies found</span><b class='{tone}'>{shown}</b>"
-        f"<span class='mut'>{_range(known.get('interval'))}</span></div>"
-        "<div class='tile'><span class='mut'>Known studies missed</span><b>"
+        f"<div class='tile{' gap' if recall is None else ''}'><span class='mut'>Known studies "
+        f"found</span><b class='{tone}'>{shown}</b>"
+        f"<span class='mut'>{_range(known.get('interval')) if recall is not None else 'You gave no PubMed IDs in step 2, so this search has not been tested.'}</span></div>"
+        f"<div class='tile{' gap' if recall is None else ''}'><span class='mut'>Known studies "
+        "missed</span><b>"
         f"{'not tested' if recall is None else known['in_pubmed'] - len(known['found'])}</b></div>"
         f"<div class='tile'><span class='mut'>Strategy faults</span><b>"
         f"{_many(errors, 'error')}, {_many(len(r['lint']) - errors, 'warning')}"
@@ -199,7 +201,9 @@ def render(r):
                    f"<p>line {n['line']} · <b>{escape(n['effect'])}</b> · {escape(n['text'])}</p>"
                    for n in r["notes"]) + "</details>")
     if r["pubmed_warnings"]:
-        out.append(f"<details class='card'><summary>{len(r['pubmed_warnings'])} messages from PubMed"
+        out.append(f"<details class='card'><summary>{len(r['pubmed_warnings'])} "
+                   f"message{'' if len(r['pubmed_warnings']) == 1 else 's'} from PubMed (usually "
+                   "routine, for example a note that a large result list was cut at 10,000)"
                    "</summary>" + "".join(
                        f"<p>{escape(w['kind'])}: <code>{escape(str(w['value']))}</code></p>"
                        for w in r["pubmed_warnings"]) + "</details>")

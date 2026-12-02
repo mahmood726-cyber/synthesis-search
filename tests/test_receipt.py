@@ -117,7 +117,7 @@ def test_a_search_can_use_a_dropped_file_and_keeps_the_choice(server):
     status, html = post(url + "/run", body, kind)
     assert status == 200 and "One list of trials" in html and "Download the receipt" in html
     assert "name='who' hidden" in html and "upload:" in html
-    link = re.search(r"base64,([^']+)'", html).group(1)
+    link = re.search(r"data:application/json;base64,([^']+)'", html).group(1)
     saved = json.loads(base64.b64decode(link))
     assert saved["who_ictrp_export"]["file_name"] == "drop.xml"
     assert saved["clinicaltrials_gov"]["trials_taken"] == 1 and saved["pubmed"]["query"]

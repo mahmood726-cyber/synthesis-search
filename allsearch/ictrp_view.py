@@ -91,7 +91,11 @@ def start(exports, folder=""):
                "<label class='check'><input type='checkbox' name='link' value='1' checked>"
                "Find published papers in PubMed (sends the trial numbers to NCBI)</label>"
                "<button>Show these trials</button></form>")
-    return ("<h2>WHO trial registers (many countries; ChiCTR and CTIS tested)</h2>"
+    return ("<h2>Trials from WHO's register of registers (optional)</h2>"
+            "<p class='mut'>Adds trials from registers that ClinicalTrials.gov and the EU do not "
+            "cover (China, India, Iran, Japan and others). It takes about five minutes and you "
+            "do the clicks on WHO's site. Skip it if PubMed and the US and EU registers are "
+            "enough: the search page works without it.</p>"
             "<p class='card'><b>Quickest:</b> <a href='/who/capture'>one-button capture</a>: you "
             "do the portal clicks, AllSearch notices the file and does the rest.</p>"
             "<div class='card'>"

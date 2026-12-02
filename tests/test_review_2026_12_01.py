@@ -152,7 +152,7 @@ def test_the_heading_and_groups_do_not_claim_a_systematic_search_or_a_missed_pap
     html = merged_section()
     assert "not a systematic search of all registers" in html
     assert "all registry sources" not in html
-    assert "the trial may be off-topic: check" in html
+    assert "Papers linked to these trials that your PubMed search did not return" in html
     assert "1 record became 1 trial." in html
 
 

@@ -121,5 +121,5 @@ def card(receipt):
     return ("<div class='card'><p><b>Receipt: not a signature, not proof.</b> It records what "
             f"this run read, sent and found, and when. <a download='allsearch-receipt-{day}"
             f".json' href='{link}'>Download the receipt ({len(data):,} bytes)</a></p>"
-            f"{file_line}{left_out}<p class='mut'>Receipt SHA-256 <code>{digest}</code>. "
+            f"{file_line}{left_out}<p class='mut'>Fingerprint (SHA-256; it shows only that the file is unchanged) <code>{digest}</code>. "
             f"{escape(NOTE)}</p></div>")

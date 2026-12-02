@@ -138,6 +138,33 @@ def examples():
         return {}
 
 
+CSS += """
+:root{--field:#6b7685;--good:#0a6b46}
+@media (prefers-color-scheme:dark){:root{--field:#8795a8;--good:#4cc38a}}
+textarea,input,select{border-color:var(--field)}
+::placeholder{color:var(--mut);opacity:1}
+textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:3px solid var(--accent);
+outline-offset:2px;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);
+outline-offset:2px}
+input[type=checkbox]{width:20px;height:20px;margin-top:3px}
+summary{padding:6px 0}a{text-underline-offset:3px}
+.tag.mut{color:var(--mut)}
+.card.warn{border-left:5px solid var(--warn);font-size:1.02rem}
+.card.caveat{border-left:5px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--card))}
+.tile.gap b{color:var(--mut);font-size:1.15rem;letter-spacing:0}
+.pagehead{font-size:1.7rem;line-height:1.25;margin:26px 0 6px;letter-spacing:-.3px}
+.busy:focus{outline:none}
+@media (max-width:640px){
+table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr:first-child{display:none}
+table.stack tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 12px}
+table.stack td{border:0;padding:6px 0}
+table.stack td::before{content:attr(data-l);display:block;font-size:.72rem;
+text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}}
+"""
+
+
 GUIDE = (
     "<details class='card'><summary>New here? What to paste and what you get</summary><ul>"
     "<li>Paste an <b>Ovid MEDLINE search strategy</b>: the numbered list of search lines "
@@ -153,8 +180,8 @@ GUIDE = (
 
 
 HEADER = ("<header class='top'><div class='wrap'><a class='brand' href='/'>"
-          "<span class='logo'>A</span>AllSearch</a><nav><a href='/'>Search</a>"
-          "<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Scoreboard</a>"
+          "<span class='logo' aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a>"
+          "<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Self-test</a>"
           "</nav></div></header>")
 FOOT = ("<p class='foot'>AllSearch runs on this computer. Nothing you type is stored. "
         "Early test version: it does not replace a trained searcher.</p>")
@@ -163,9 +190,16 @@ SCRIPT = ("(function(){var b=document.getElementById('busy');if(!b)return;"
           "for(var i=0;i<x.length;i++)x[i].disabled=f}"
           "document.addEventListener('submit',function(e){var s=e.submitter,"
           "a=(s&&s.getAttribute('formaction'))||e.target.getAttribute('action');"
-          "if(a==='/run'){b.classList.add('on');setTimeout(function(){all(true)},0)}});"
-          "window.addEventListener('pageshow',function(){b.classList.remove('on');all(false)})})();")
+          "if(a==='/run'){b.classList.add('on');setTimeout(function(){all(true);"
+          "var m=document.querySelector('main'),h=document.querySelector('header');"
+          "if(m)m.inert=true;if(h)h.inert=true;b.focus()},0)}});"
+          "window.addEventListener('pageshow',function(){b.classList.remove('on');all(false);"
+          "var m=document.querySelector('main'),h=document.querySelector('header');"
+          "if(m)m.inert=false;if(h)h.inert=false})})();")
 SCRIPT_HASH = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
+
+
+GUIDE_OPEN = GUIDE.replace("<details class='card'>", "<details class='card' open>", 1)
 
 
 def who_chooser(exports, who, portal=("", "")):
@@ -185,7 +219,7 @@ def who_chooser(exports, who, portal=("", "")):
 
 def page(body, strategy="", known="", terms=None, words="", form=True, counts=False,
          exports=(), who="", portal=("", ""), isrctn_on=None, ctis_on=None, refresh="",
-         euctr_on=None):
+         euctr_on=None, heading=""):
     links = []
     for name, topic in examples().items():
         links.append(f"<li><a href='/?example={escape(name)}'>{escape(topic['title'])}</a></li>")
@@ -236,20 +270,26 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             f"{pmc}{who_chooser(exports, who, portal)}</details>")
     search = (f"<form method='post' action='/translate' enctype='multipart/form-data'>"
               "<fieldset><legend><span class='num'>1</span>Your Ovid MEDLINE strategy</legend>"
+              "<p class='mut'>Paste the numbered search lines from the appendix of a published "
+              "review (an <b>Ovid MEDLINE</b> strategy). A plain-English question will not work. "
+              "No strategy yet? Open <b>Load an example strategy</b> above.</p>"
               "<label for='s'>Search strategy, one line per row</label>"
-              f"<textarea id='s' name='strategy' rows='12' spellcheck='false' required "
+              f"<textarea id='s' name='strategy' rows='12' spellcheck='false' "
               f"placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n{escape(strategy)}</textarea>"
               "</fieldset>"
               "<fieldset><legend><span class='num'>2</span>Studies you know are relevant "
               "<span class='opt'>optional</span></legend>"
-              "<label for='k'>PubMed IDs, one per row</label>"
+              "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one "
+              "per row. They show which known papers your search misses.</label>"
               f"<textarea id='k' name='known' rows='4'>\n{escape(known)}</textarea></fieldset>"
               f"{trials}{more}"
               "<div class='actions'><label class='check'><input type='checkbox' name='counts' "
               f"value='1'{' checked' if counts else ''}>Count the records for every line, to "
               "compare with Ovid (one more request per line; slower)</label>"
               "<button formaction='/run'>Run the search</button>"
-              "<button class='second' formaction='/translate'>Check the translation</button>"
+              "<button class='second' formaction='/translate#translation'>Check the translation"
+              "</button><noscript><p class='mut'>A search takes about half a minute; the page "
+              "looks unchanged while it works.</p></noscript>"
               "<p class='mut'>Checking happens on this computer. Running sends the strategy "
               "and the trial numbers it finds to NCBI (PubMed); the words for the trial "
               "registers to ClinicalTrials.gov and to each register ticked above; and the "
@@ -264,11 +304,14 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             "<span class='chip'>EU CTIS</span><span class='chip'>EU Clinical Trials Register"
             "</span><span class='chip'>Europe PMC</span><span class='chip'>WHO ICTRP files"
             "</span></div><p class='mut'>Early test version: not yet reliable for every "
-            f"strategy.</p></section>{GUIDE}{chooser}") if form else ""
-    busy = ("<div class='busy' id='busy' role='status' aria-live='polite'><div class='spin'>"
+            f"strategy.</p></section>{GUIDE_OPEN}{chooser}") if (form and not body) else (
+        f"<h1 class='pagehead'>{escape(heading or 'Translation and checks')}</h1>{chooser}"
+        if form else f"<h1 class='pagehead'>{escape(heading or 'AllSearch')}</h1>")
+    busy = ("<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div class='spin'>"
             "</div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registers are "
             "asked politely, one request at a time, so this takes about half a minute. Keep "
-            "this tab open.</p></div>")
+            "this tab open.</p><p><a href='/'>Cancel</a></p></div>")
+    body = body.replace("<th>", "<th scope='col'>")
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'>"
             "<meta name='viewport' content='width=device-width,initial-scale=1'>"
             f"{refresh}"
@@ -351,12 +394,36 @@ def counts_note(count, notes=0):
     return "".join(f"<div class='card'><p class='warn'>{s}</p></div>" for s in said)
 
 
+ROUTINE = ("title/abstract/keyword fields searched", "Ovid keyword fields",
+           "PubMed [sh] also includes", "also searched as a pharmacological action",
+           "Ovid original title", "searched as author and corporate author",
+           "searched as registry number", "exploded subheading", "wildcard before the word")
+
+
+def _weight(note):
+    """3: part of what was written is not searched; 2: wider or different in a way worth
+    reading; 1: the usual difference between Ovid and PubMed."""
+    if note.dropped or note.effect == "may lose records":
+        return 3
+    return 1 if any(k in note.text for k in ROUTINE) else 2
+
+
+NO_FIELD = ("No Ovid field label: searched everywhere in PubMed ([all]). Ovid lines end in a "
+            "field such as .ti,ab. or /; is this an Ovid line?")
+
+
+def _unlabelled(row):
+    return (not row["refused"] and not row["combines"]
+            and not re.search(r"[./]|\blimit\b|\buse\b", row["text"], re.IGNORECASE))
+
+
 def translation_view(raw):
     rows = translation(raw)
     final = rows[-1]
     faults = lint.lint(raw)
     unused = lint.unused(faults)
     missing = left_out(rows)
+    bare = [r["number"] for r in rows if _unlabelled(r)]
     if final["query"] and unused:
         head = ("<p class='big bad'>Only part of this strategy would be searched</p>"
                 "<p>The last line never uses line(s) "
@@ -365,22 +432,52 @@ def translation_view(raw):
     elif final["query"] and missing:
         head = ("<p class='big bad'>Searchable, but not as it is written</p>"
                 f"{_left_out_list(missing)}")
+    elif final["query"] and bare:
+        head = ("<p class='big warn'>Searchable, but check line(s) "
+                f"{', '.join(map(str, bare))}</p>"
+                f"<p>{escape(NO_FIELD)}</p>")
     elif final["query"]:
         head = "<p class='big good'>The strategy can be searched</p>"
     else:
         head = ("<p class='big bad'>The strategy cannot be searched yet</p>"
                 f"<p>{escape(final['refused'])}</p>"
-                "<p class='mut'>A line that is not understood stops the search.</p>")
-    out = [f"<h2>Translation</h2><div class='card'>{head}</div>",
-           "<div class='card scroll'><table><tr><th>Line</th><th>Ovid</th><th>In PubMed</th></tr>"]
+                "<p class='mut'>A line that is not understood stops the search. Ovid lines look "
+                "like <code>exp Heart Failure/</code> or <code>sacubitril.ti,ab.</code>; "
+                "load an example above to see a whole strategy.</p>")
+    classes = {0: 0, 1: 0, 2: 0, 3: 0, "refused": 0}
+    read_first = []
+    for r in rows:
+        if r["refused"]:
+            classes["refused"] += 1
+            read_first.append(r["number"])
+            continue
+        w = max([_weight(n) for n in r["notes"]] + ([2] if _unlabelled(r) else []) + [0])
+        classes[w] += 1
+        if w >= 2:
+            read_first.append(r["number"])
+    summary = (f"<p class='mut'>{len(rows)} lines: {classes[0]} translated exactly, "
+               f"{classes[1]} with the usual PubMed differences, {classes[2]} wider or different "
+               f"than Ovid, {classes[3]} with a part not searched, {classes['refused']} refused."
+               + (f" Read these first: line(s) {', '.join(map(str, read_first[:30]))}"
+                  f"{' and more' if len(read_first) > 30 else ''}." if read_first else "")
+               + "</p>")
+    out = [f"<h2 id='translation'>Translation</h2><div class='card'>{head}{summary}</div>",
+           "<div class='card scroll'><table class='stack'><tr><th>Line</th><th>Ovid</th>"
+           "<th>In PubMed</th></tr>"]
     for r in rows:
         if r["refused"]:
             cell = f"<span class='tag bad'>Refused</span><p class='bad'>{escape(r['refused'])}</p>"
         else:
-            differs = bool(r["notes"])
-            tone, label = (("bad", "Translated, may lose records")
-                           if any(n.effect == "may lose records" for n in r["notes"]) else
-                           ("warn", "Translated, differs") if differs else ("good", "Translated"))
+            weight = max([_weight(n) for n in r["notes"]] + [0])
+            if _unlabelled(r):
+                weight = max(weight, 2)
+            limit_dropped = any(n.dropped and n.text.startswith("limit not translated")
+                                for n in r["notes"])
+            tone, label = {0: ("good", "Translated"),
+                           1: ("mut", "Translated (usual PubMed difference)"),
+                           2: ("warn", "Translated, wider or different than Ovid"),
+                           3: ("bad", "Limit NOT applied" if limit_dropped
+                               else "Part of this line is not searched")}[weight]
             cell = f"<span class='tag {tone}'>{label}</span>"
             if r["combines"]:
                 cell += "<p class='mut'>Joins earlier lines</p>"
@@ -392,10 +489,20 @@ def translation_view(raw):
             if r["heading"]:
                 cell += ("<p class='warn'>Subject heading: whether PubMed recognises it is "
                          "checked only when you run the search.</p>")
-            cell += "".join(f"<p class='mut'>{escape(n.effect)}: {report._short(n.text)}</p>"
-                            for n in r["notes"])
-        out.append(f"<tr{' class=refused' if r['refused'] else ''}><td>{r['number']}</td>"
-                   f"<td><code>{report._short(r['text'])}</code></td><td>{cell}</td></tr>")
+            if _unlabelled(r):
+                cell += f"<p class='warn'>{escape(NO_FIELD)}</p>"
+            usual = [n for n in r["notes"] if _weight(n) == 1]
+            cell += "".join(f"<p class='{'bad' if _weight(n) == 3 else 'warn'}'>"
+                            f"{escape(n.effect)}: {report._short(n.text)}</p>"
+                            for n in r["notes"] if _weight(n) > 1)
+            if usual:
+                cell += (f"<details><summary class='mut'>{len(usual)} usual PubMed "
+                         f"difference{'' if len(usual) == 1 else 's'}</summary>"
+                         + "".join(f"<p class='mut'>{escape(n.effect)}: {report._short(n.text)}</p>"
+                                   for n in usual) + "</details>")
+        out.append(f"<tr{' class=refused' if r['refused'] else ''}><td data-l='Line'>{r['number']}"
+                   f"</td><td data-l='Ovid'><code>{report._short(r['text'])}</code></td>"
+                   f"<td data-l='In PubMed'>{cell}</td></tr>")
     out.append("</table></div>")
     if faults:
         out.append("<h2>Strategy faults</h2><div class='card'>" + "".join(
@@ -530,7 +637,8 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         isrctn_client = Ahead(isrctn_client, asked) if isrctn_client else None
         ctis_client = Ahead(ctis_client, asked) if ctis_client else None
         euctr_client = Ahead(euctr_client, asked) if euctr_client else None
-    result = xray.xray(raw, known, client, title="Your search", line_counts=line_counts)
+    result = xray.xray(raw, known, client, title="Results for your search",
+                       line_counts=line_counts)
     listed = records_view(client, result)
     limit = xray.date_limit(ovid.parse(raw))
     if words.strip():
@@ -556,7 +664,7 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
     html = html.replace("</main></body></html>", f"{FOOT}</main></body></html>", 1)
     typed = "\n".join(raw) if typed is None else typed
     found = next((f for f, _ in getattr(registry_client, "kept", {}).values() if f), None)
-    back = note + receipt.card(receipt.build(
+    receipt_html = receipt.card(receipt.build(
         search=result, ctgov=found, who=who, trials=keep.get("trials"), words=words,
         ctgov_error=keep.get("ctgov_error", ""), asked=bool(asked),
         isrctn=keep.get("isrctn"), isrctn_error=keep.get("isrctn_error", ""),
@@ -564,14 +672,25 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         ctis=keep.get("ctis"), ctis_error=keep.get("ctis_error", ""),
         ctis_asked=bool(ctis_client and asked), euctr=keep.get("euctr"),
         euctr_error=keep.get("euctr_error", ""), euctr_asked=bool(euctr_client and asked)))
-    back += edit_form(typed, known, terms, words, line_counts, who_value, portal,
-                      bool(isrctn_client), bool(ctis_client), bool(euctr_client))
+    back = note + edit_form(typed, known, terms, words, line_counts, who_value, portal,
+                            bool(isrctn_client), bool(ctis_client), bool(euctr_client))
     back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
-    return (html.replace("<main>", f"<main>{back}", 1)
-            .replace("<h2>How much these numbers can bear</h2>",
-                     f"{listed}<h2>How much these numbers can bear</h2>", 1))
+    # The caveats come straight after the numbers; the long lists follow them; the receipt,
+    # a technical record, comes last.
+    html = html.replace("<main>", f"<main>{back}", 1)
+    marks = [i for i in (html.find(h) for h in ("<h2>Terms PubMed does not recognise</h2>",
+                                                "<h2>Records for each line</h2>",
+                                                "<h2>Why studies were missed</h2>")) if i >= 0]
+    if marks:
+        at = min(marks)
+        html = html[:at] + listed + html[at:]
+    else:
+        html = html.replace("<h2>How much these numbers can bear</h2>",
+                            f"{listed}<h2>How much these numbers can bear</h2>", 1)
+    return html.replace(FOOT, "<details class='card'><summary>Technical record (receipt)"
+                              f"</summary>{receipt_html}</details>{FOOT}", 1)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -702,7 +821,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, OSError) as error:
             body = problem(str(error)) + ictrp_view.start(self._exports(),
                                                           self.server.downloads)
-        self._send(page(note + body, form=False))
+        self._send(page(note + body, form=False, heading="WHO trial registers"))
 
     def _capture(self, query):
         """The one-button WHO capture: wait for the file the person saves, then carry on."""
@@ -799,7 +918,8 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/scoreboard":
             return self._send(page(scoreboard_view.render(SCOREBOARD)
                                    + coverage_view.render(COVERAGE)
-                                   + coverage_view.gaps(GAPS), form=False))
+                                   + coverage_view.gaps(GAPS), form=False,
+                                   heading="How well does it work? A self-test"))
         if url.path == "/who/capture":
             # A page on another site may not start a capture, which reads a file and can call NCBI.
             if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
@@ -807,7 +927,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._capture(parse_qs(url.query))
         if url.path == "/who":
             return self._send(page(ictrp_view.start(self._exports(), self.server.downloads),
-                                   form=False))
+                                   form=False, heading="WHO trial registers"))
         if url.path != "/":
             return self._send(page(problem("there is no such page")), 404)
         wanted = parse_qs(url.query).get("example", [""])[0]
@@ -879,7 +999,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if bad:
                 raise ValueError(bad)
-            raw = inputs.strategy_lines(strategy)
+            try:
+                raw = inputs.strategy_lines(strategy)
+            except ValueError as error:
+                if not strategy.strip():
+                    raise ValueError("Paste your Ovid search lines in step 1 (the numbered "
+                                     "lines from a published review's appendix), or open Load "
+                                     "an example strategy.") from error
+                raise
             if len(raw) > MAX_LINES:
                 raise ValueError(f"a strategy can have at most {MAX_LINES} lines here")
             if any(len(line) > MAX_LINE_CHARS for line in raw):

@@ -49,8 +49,8 @@ def _sent_text(sent):
         return " | ".join(_sent_text(s) for s in sent["searches"])
     return "; ".join(f"{k}: {v}" for k, v in sent.items())
 GROUPS = (
-    ("not_retrieved", "A linked paper is not in your PubMed results (the trial may be "
-                      "off-topic: check)", "bad", True),
+    ("not_retrieved", "Papers linked to these trials that your PubMed search did not return",
+     "warn", True),
     ("retrieved", "A linked paper is in your PubMed results", "good", False),
     ("no_paper", "No PubMed record carries this trial's number (this does not mean "
                  "unpublished)", "warn", False),
@@ -161,7 +161,7 @@ def _row(trial, papers):
     for pmid in trial["papers"][:ictrp_view.PAPERS]:
         paper = papers.get(pmid, {})
         state = ("<span class='tag good'>in your search</span>" if pmid in trial["retrieved"]
-                 else "<span class='tag bad'>not in your search</span>")
+                 else "<span class='tag warn'>not in your search</span>")
         link = ictrp_view.paper_link(
             {"pmid": pmid, "title": paper.get("title", ""), "year": paper.get("year", "")})
         because = escape("; ".join(sorted(trial["evidence"][pmid])))
@@ -169,14 +169,15 @@ def _row(trial, papers):
     if len(trial["papers"]) > ictrp_view.PAPERS:
         shown.append(f"and {len(trial['papers']) - ictrp_view.PAPERS} more")
     none = "<span class='mut'>no PubMed record carries this number</span>"
-    return (f"<tr><td>{_numbers(trial['records'])}</td><td>{title}</td>"
-            f"<td>{'<br>'.join(shown) or none}</td></tr>")
+    return (f"<tr><td data-l='Trial numbers'>{_numbers(trial['records'])}</td>"
+            f"<td data-l='Title'>{title}</td>"
+            f"<td data-l='PubMed papers'>{'<br>'.join(shown) or none}</td></tr>")
 
 
 def _table(trials, papers):
     more = (f"<p class='mut'>{len(trials) - ROWS_SHOWN:,} more trials are not shown; the "
             "downloads and the receipt list them all.</p>" if len(trials) > ROWS_SHOWN else "")
-    return ("<div style='overflow-x:auto'><table><tr><th>Trial numbers</th><th>Title</th>"
+    return ("<div style='overflow-x:auto'><table class='stack'><tr><th>Trial numbers</th><th>Title</th>"
             "<th>PubMed papers</th></tr>"
             + "".join(_row(t, papers) for t in trials[:ROWS_SHOWN]) + f"</table></div>{more}")
 
@@ -225,13 +226,15 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     """
     if keep is None:
         keep = {}
-    chosen = [s for s, on in (("a ClinicalTrials.gov search", bool(terms)),
-                              ("an ISRCTN search", bool(isrctn_client and terms)),
-                              ("a CTIS search", bool(ctis_client and terms)),
-                              ("an EU register search", bool(euctr_client and terms)),
-                              ("WHO ICTRP exports", export is not None)) if on]
+    chosen = [s for s, on in (("ClinicalTrials.gov", bool(terms)),
+                              ("ISRCTN", bool(isrctn_client and terms)),
+                              ("EU CTIS", bool(ctis_client and terms)),
+                              ("the EU Clinical Trials Register", bool(euctr_client and terms)),
+                              ("WHO ICTRP files", export is not None)) if on]
     head = ("<h2>One list of trials from " + (", ".join(chosen) or "the sources you chose")
-            + ", joined on recorded numbers</h2><p class='card warn'>This is <b>not a "
+            + "</h2><p class='mut'>A trial found in several sources is counted once, matched on "
+            "its registered trial numbers and never on titles.</p>"
+            "<p class='card warn'><b>Warning:</b> this is <b>not a "
             "systematic search of all registers.</b> A WHO file holds what the WHO portal's own "
             "search returned; the register-search parts what your words asked "
             "for. None was chosen by your PubMed strategy.</p>")
@@ -304,7 +307,8 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
     day = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     sent = []
     if terms:
-        given = "; ".join(f"{k}: {v.strip()}" for k, v in terms.items() if v.strip())
+        names = {"other": "words", "condition": "condition", "intervention": "treatment"}
+        given = "; ".join(f"{names.get(k, k)}: {v.strip()}" for k, v in terms.items() if v.strip())
         got = (f"taken {len(ctgov):,} of {ct_total:,} reported (limit {registry.LIMIT:,})"
                if ct_total is not None else "not searched: see above")
         sent.append(f"<li><b>ClinicalTrials.gov</b> (its API): your words, {escape(given)}; "
@@ -331,7 +335,10 @@ def section(client, query, name, export, terms, registry_client, limit=None, kee
         chosen_trials = [t for t in trials if t["group"] == key]
         html += (f"<details class='card'{' open' if open_ else ''}><summary class='{tone}'>"
                  f"{escape(title)} ({len(chosen_trials)})</summary>"
-                 f"{_table(chosen_trials, built['papers']) if chosen_trials else '<p>None.</p>'}"
+                 + ("<p class='mut'>This is normal when a register search is wider than your "
+                    "review question: skim the titles, because a trial may simply be off-topic."
+                    "</p>" if key == "not_retrieved" and chosen_trials else "")
+                 + f"{_table(chosen_trials, built['papers']) if chosen_trials else '<p>None.</p>'}"
                  "</details>")
     sources = []
     if export is not None:

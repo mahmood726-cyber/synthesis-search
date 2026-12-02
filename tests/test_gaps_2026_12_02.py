@@ -158,7 +158,7 @@ def test_the_section_names_isrctn_and_keeps_what_the_receipt_needs():
     keep = {}
     html = merge.section(PubMedFake(), "S", "", None, {"other": "x"}, NoRegistry(), keep=keep,
                          isrctn_client=client(isrctn_xml(RECORD))[0])
-    assert "an ISRCTN search" in html and "From the ISRCTN search" in html
+    assert "ISRCTN" in html and "From the ISRCTN search" in html
     assert "isrctn.com" in html and "not stored" in html and "ISRCTN12345678" in html
     assert keep["isrctn"]["trials_taken"] == 1 and keep["isrctn"]["sent"]["q"] == "x"
 
@@ -232,7 +232,7 @@ def test_a_combined_export_shows_in_the_page_and_the_receipt():
     combined = ictrp.combine([one, two])
     html = ictrp_view.results(combined, "a.xml, b.xml", None, ("tuberculosis", "2026-12-02"))
     assert "2 files combined" in html and "1 repeated record" in html
-    link = re.search(r"base64,([^']+)'", html).group(1)
+    link = re.search(r"data:application/json;base64,([^']+)'", html).group(1)
     saved = json.loads(base64.b64decode(link))
     assert len(saved["who_ictrp_export"]["files"]) == 2
     assert saved["who_portal_search_as_typed_by_user"]["words"] == "tuberculosis"
@@ -312,7 +312,7 @@ def test_a_run_with_the_isrctn_box_shows_its_trials_and_the_receipt_records_it(s
     body, kind = multipart({"strategy": TEXT, "known": "", "condition": "asthma", "isrctn": "1"})
     status, html = post(url + "/run", body, kind)
     assert status == 200 and "From the ISRCTN search" in html and "ISRCTN12345678" in html
-    link = re.search(r"base64,([^']+)'", html).group(1)
+    link = re.search(r"data:application/json;base64,([^']+)'", html).group(1)
     saved = json.loads(base64.b64decode(link))
     assert saved["isrctn"]["trials_taken"] == 1
     assert "name='isrctn' hidden" in html  # kept when the search is changed
@@ -351,7 +351,7 @@ def test_the_portal_words_typed_by_the_user_reach_the_receipt(server):
     body, kind = multipart({"who": "ICTRP-Results.xml", "who_terms": "dapagliflozin",
                             "who_date": "2026-12-02"})
     _, html = post(url + "/who", body, kind)
-    saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
+    saved = json.loads(base64.b64decode(re.search(r"data:application/json;base64,([^']+)'", html).group(1)))
     assert saved["who_portal_search_as_typed_by_user"]["date"] == "2026-12-02"
 
 
@@ -484,7 +484,7 @@ def test_a_run_with_the_ctis_box_shows_its_trials_and_keeps_the_choice(server):
     body, kind = multipart({"strategy": TEXT, "known": "", "condition": "asthma", "ctis": "1"})
     status, html = post(url + "/run", body, kind)
     assert status == 200 and "From the CTIS search" in html and "2024-515323-11-00" in html
-    saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
+    saved = json.loads(base64.b64decode(re.search(r"data:application/json;base64,([^']+)'", html).group(1)))
     assert saved["ctis"]["trials_taken"] == 1 and "name='ctis' hidden" in html
 
 
@@ -657,7 +657,7 @@ def test_a_run_with_the_eu_register_box_shows_its_trials_and_keeps_the_choice(se
     body, kind = multipart({"strategy": TEXT, "known": "", "condition": "asthma", "euctr": "1"})
     status, html = post(url + "/run", body, kind)
     assert status == 200 and "From the EU register search" in html
-    saved = json.loads(base64.b64decode(re.search(r"base64,([^']+)'", html).group(1)))
+    saved = json.loads(base64.b64decode(re.search(r"data:application/json;base64,([^']+)'", html).group(1)))
     assert saved["eu_clinical_trials_register"]["trials_taken"] == 1
     assert "name='euctr' hidden" in html
 
