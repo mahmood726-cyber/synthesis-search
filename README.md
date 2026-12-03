@@ -38,27 +38,21 @@ It opens your browser at http://127.0.0.1:8000/ (or the next free port). The lon
 `python -m allsearch serve`. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. The page is only reachable from your computer.
 
-**Browser-only version (working, not yet packaged).** `python scripts/build_single_page.py`
-writes `dist/allsearch.html`: one file that runs the same pages and the same Python in the
-browser (Pyodide, loaded from a CDN, about 10 MB on first use; a bundled copy is the next
-step). Serve it over http or open it from a web host. Checked in Chrome on 3 December 2026:
-the front page, an example, the translation view, a full PubMed run (CD010355: 58 records, 6 of
-6 known studies found, as the local version gives; 24 seconds), the record download, the
-self-test page, a dropped WHO file (contact details not shown), and ClinicalTrials.gov, Europe
-PMC and ISRCTN searches from the page. **Not available in the browser:** the EU register and
-CTIS (their sites do not allow requests from a web page; the results page says so) and the WHO
-"capture" (it reads a Downloads folder). **Known limits:** the page is unresponsive while a
-search runs (no background worker yet), it needs the internet, and **opening it by
-double-click from disk was not tested.**
+**One file, no install: `app/allsearch.html`.** Open it in a browser (or put it on any web
+host, GitHub Pages included). It is a JavaScript port of the translator, the PubMed client, the
+X-ray and the record download, bundled into one 211 KB page with nothing to download or
+install: it starts at once, works from a double-click, and makes no request except to PubMed
+(NCBI) when you run a search. **Searches PubMed only; no trial registers, Europe PMC, WHO files
+or receipts yet** (those stay in the local Python version above).
 
-**Folder build with the Python runtime bundled (written, not yet run in a browser).**
-`python scripts/fetch_pyodide.py` (a pinned, checksum-verified download of about 13.8 MB) then
-`python scripts/build_app.py` writes `dist/app/`: a page, a background worker, the package and
-the runtime, with no CDN, for any static web host such as GitHub Pages. It cannot be opened by
-double-click (Chrome does not let a page opened from a file start a worker or WebAssembly). The
-checks on 3 December were interrupted: the computer was at 100% CPU from other programs and the
-test browser tab froze while the runtime started, so **this build has only structure tests, and
-the single-file build above is the one that was seen working.**
+How it is checked: the port must reproduce the Python exactly on recorded cases
+(`node js/test_golden.mjs`: 2,558 strategies, 3,548 lines, 65 texts; `node js/test_golden2.mjs`:
+958 translation pages, 277 replayed PubMed runs with the same requests in the same order and the
+same HTML; `node js/test_bundle.mjs`: the same cases through the shipped bundle). The tests run
+with the suite when Node is installed. Seen working in Chrome on 3 December 2026, served over http:
+the example CD010355 gives 58 records, 6 of 6 known studies found and a 58-record download of the
+same size as the Python's. **Opening it by double-click from disk was not tested** (my browser tool
+cannot open `file://` pages). Rebuild with `python scripts/build_html.py`.
 
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
