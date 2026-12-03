@@ -127,6 +127,38 @@ reads WHO ICTRP only from files the user exports, because the portal's robots.tx
 automation (docs/known-faults.md), and driving it through a browser would be the same thing.
 Testing that route needs the owner to export ICTRP results by hand for a set of topics.
 
+### Does Europe PMC close the gap?
+
+No. 26 of the 32 missing journal papers have a DOI (the other 6 have none in Embase). Europe PMC
+holds none of the 26 by DOI. The query was checked on a paper known to be there (a NEJM
+article: found), so the empty result is real, not a query fault.
+
+### Would dropping ISRCTN, the EU register and CTIS lose published trials?
+
+Two measures, both for randomised trial papers from 2016 to 2024.
+
+**What the papers cite (Embase, strict set of 136,210 papers with "randomised" in the title).**
+Papers carrying a number in the Embase trial-number field (a paper can carry several, so the
+rows do not add up):
+
+| Number type | Papers | Share |
+| --- | --- | --- |
+| ClinicalTrials.gov (NCT) | 44,969 | 33.0% |
+| WHO-route registers (CTRI, IRCT, ChiCTR, ACTRN, jRCT, UMIN, TCTR, DRKS, NTR, RBR, CRIS) | 19,181 | 14.1% |
+| ISRCTN | 4,394 | 3.2% |
+| EU register (EudraCT, EUCTR, CTIS) | 2,258 | 1.7% |
+
+**What the missing papers cite (the 448 random-sample journal papers).** 32 were not in
+PubMed. By register number: ClinicalTrials.gov 1, IRCT 7, TCTR 1, UMIN 1, **ISRCTN 0, EU
+register 0**, none or not shown 22. (The one ISRCTN number belonged to a conference abstract,
+which is out of scope.) So among published randomised trial papers, ISRCTN, EudraCT and CTIS
+recovered none of the papers PubMed lacks. With 0 of 448, the upper bound at roughly 95%
+confidence is about 0.7 points (rule of three); that is a statement about this sample only.
+
+What this does not measure: trials that have no paper yet (ongoing or unpublished), which is
+where registers matter most and which the owner's question about published randomised
+trials leaves out; and whether the same holds for non-randomised designs.
+
 ### Verdict on the 95% target
 
 On this sample AllSearch's PubMed route covers about 92 to 93% of Embase journal randomised
