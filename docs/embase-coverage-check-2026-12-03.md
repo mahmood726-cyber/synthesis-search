@@ -70,6 +70,54 @@ absences that is the figure; if some are matching misses it is a little higher. 
 - Sample: 450 records, first page of each area, not random. Treat the percentages as
   indications, not estimates with an interval.
 
+## Second run: random start, matched by DOI, registers checked (same day)
+
+Same nine areas, 50 records each, but starting at a random position in each list (seeded
+once; the rehabilitation page started at record 6 because the jump did not take, so that one is
+near the top of its list). Each record was opened in Embase to read its DOI and any trial
+registry number; PubMed was searched by DOI first, then by title for what was left.
+
+| Area | In PubMed of 50 |
+| --- | --- |
+| Oncology | 49 |
+| Infection | 49 |
+| Mental health | 48 |
+| Cardiology | 46 |
+| Diabetes and obesity | 46 |
+| Neurology and pain | 45 |
+| Children and pregnancy | 44 |
+| Surgery and anaesthesia | 47 |
+| Exercise and rehabilitation | 42 |
+| **All** | **416 of 450 (92.4%)** |
+
+Of the 34 not found, 2 are conference abstracts (Alzheimer's and Dementia supplement); the other
+32 are journal articles from small regional or society journals (for example Journal of
+Clinical and Diagnostic Research, Iranian, Egyptian, Indian, Turkish, Latin American journals).
+22 of the 34 had a DOI that PubMed does not hold. **Excluding the 2 abstracts: 416 of 448,
+92.9%.** The first run gave 91.9% on journal papers. Both are under 95%, by two to three points.
+(The random run had far fewer abstracts than the first page of each list, which is why the
+journal-paper figure barely moved.)
+
+### Would the registers close the gap?
+
+Registry numbers found in the Embase record of the missing journal papers: Iranian IRCT 6,
+Thai TCTR 1, Japanese UMIN 1, ClinicalTrials.gov 1, none for the rest (about 9 of 32, and one
+record was not read). So about a quarter of the missing trials are registered somewhere.
+
+AllSearch reaches ClinicalTrials.gov, ISRCTN, the EU register and CTIS live. IRCT, TCTR and
+UMIN come only through a WHO ICTRP export that the user supplies. So automatically only the
+one ClinicalTrials.gov trial is reachable (about 0.2 points); with an ICTRP export up to about
+eight more (about 1.8 points) **if** a register search for the topic also finds them, which
+is not measured. Registered does not mean retrieved.
+
+### Verdict on the 95% target
+
+On this sample AllSearch's PubMed route covers about 92 to 93% of Embase journal randomised
+trials from 2016 to 2024, and about 94 to 95% only if every missing trial is registered in a
+register it can search and the search finds it. That is borderline, not demonstrated. It also
+says nothing about whether reviews include these trials (many are small regional-journal
+studies that a reviewer may or may not want) or about search recall.
+
 ## To close the gap
 
 1. Re-run with a random start in each area and a hand check of every miss.
