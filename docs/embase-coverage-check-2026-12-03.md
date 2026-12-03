@@ -110,6 +110,23 @@ one ClinicalTrials.gov trial is reachable (about 0.2 points); with an ICTRP expo
 eight more (about 1.8 points) **if** a register search for the topic also finds them, which
 is not measured. Registered does not mean retrieved.
 
+### Does a register search find the registered missing trial? (one trial, live route)
+
+The only missing trial on a live route is NCT03860831 (ketamine and midazolam for procedural
+sedation in children). ClinicalTrials.gov API, same day, words a reviewer might use:
+
+| Words searched | Results | NCT03860831 found |
+| --- | --- | --- |
+| ketamine midazolam sedation children | 44 | yes |
+| ketamine midazolam | 337 | not in the first 100 |
+| ketamine midazolam procedural sedation children randomized | 9 | no |
+
+So a register entry is found only if the search words happen to match its record; one trial
+is too few to say how often. The IRCT, TCTR and UMIN trials were **not** tested: the project
+reads WHO ICTRP only from files the user exports, because the portal's robots.txt bars
+automation (docs/known-faults.md), and driving it through a browser would be the same thing.
+Testing that route needs the owner to export ICTRP results by hand for a set of topics.
+
 ### Verdict on the 95% target
 
 On this sample AllSearch's PubMed route covers about 92 to 93% of Embase journal randomised
