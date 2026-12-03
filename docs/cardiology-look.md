@@ -86,7 +86,7 @@ PMC10806408 (CC BY) prints Ovid's count for each of its 32 lines. PubMed was cou
 
 | Line | Ovid | PubMed | Likely reason |
 |---|---|---|---|
-| `controlled clinical trial.pt.` | 94,229 | 668,631 | PubMed's `[pt]` also takes in narrower types, such as randomised trials |
+| `controlled clinical trial.pt.` | 94,229 | 668,631 | PubMed's `[pt]` also took in narrower types, such as randomised trials (since 3 December 2026 `.pt.` is searched as `[pt:noexp]`; this table is from before) |
 | `((novel or new) adj5 anticoagulant*).tw.` | 5,210 | 13,529 | Adjacency with a wildcard becomes AND |
 | `heart attack*.tw.` | 5,811 | 12,681 | The phrase becomes two words joined by AND |
 

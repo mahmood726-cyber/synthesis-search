@@ -273,11 +273,9 @@ class Compiler:
                     f"line {line}: {text!r}: a wildcard or a list is not understood in "
                     f".{'/'.join(sorted(fields))}.")
         if fields <= {"pt"}:
-            if not wanted:
-                return f'"{text}"[pt:noexp]'
-            self.note(line, "may add records",
-                      "PubMed [pt] also includes narrower publication types")
-            return f'"{text}"[pt]'
+            # Ovid's .pt. is the exact type. Measured 3 December 2026 on 29 strategies:
+            # no original record lost, 389 of 221,671 records fewer (reports/pt-exact.json).
+            return f'"{text}"[pt:noexp]'
         if fields <= {"sh"}:
             return f'"{text}"[mh:noexp]'
         if fields <= {"fs", "xs"}:

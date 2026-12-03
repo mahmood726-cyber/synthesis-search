@@ -38,9 +38,11 @@ found several. There are probably others.
 - No other free tool has been properly compared: one strategy has been tried on the
   [OpenAlex website](openalex-first-look.md). The plan is in the
   [second review](review-2026-11-30.md).
-- `.pt.` is searched with PubMed's `[pt]`, which adds narrower publication types: one line
-  returned 7 times Ovid's count. The exact search is close to Ovid but is not yet checked
-  for lost records ([cardiology look](cardiology-look.md)).
+- `.pt.` is searched as the exact publication type (`[pt:noexp]`) since 3 December 2026.
+  Before, `[pt]` also took in narrower types: one line returned 7 times Ovid's count. Checked
+  on 29 saved strategies (`reports/pt-exact.json`; development and held-out topics already
+  scored): no original record lost, 389 of 221,671 records fewer. Exactness against Ovid's own
+  counts has not been measured again.
 - Above 250 truncated terms, truncated words are widened to their stems, which adds
   records. The limit is judged from one failure, not published by PubMed.
 - `.dt.` is refused.

@@ -1,0 +1,275 @@
+{
+ "code_commit": "242501a",
+ "status": "development",
+ "totals": {
+  "strategies": 29,
+  "newly_lost": 0,
+  "strategies_losing": 0,
+  "included_lost": 0,
+  "records_before": 221671,
+  "records_after": 221282
+ },
+ "strategies": [
+  {
+   "set": "dev",
+   "id": "CD005139",
+   "newly_lost": 0,
+   "records_before": 6024,
+   "records_after": 6024,
+   "included_before": 68,
+   "included_after": 68
+  },
+  {
+   "set": "dev",
+   "id": "CD005253",
+   "newly_lost": 0,
+   "records_before": 2114,
+   "records_after": 2114,
+   "included_before": 3,
+   "included_after": 3
+  },
+  {
+   "set": "dev",
+   "id": "CD008018",
+   "newly_lost": 0,
+   "records_before": 1336,
+   "records_after": 1336,
+   "included_before": 13,
+   "included_after": 13
+  },
+  {
+   "set": "dev",
+   "id": "CD008170",
+   "newly_lost": 0,
+   "records_before": 15808,
+   "records_after": 15808,
+   "included_before": 81,
+   "included_after": 81
+  },
+  {
+   "set": "dev",
+   "id": "CD010019",
+   "newly_lost": 0,
+   "records_before": 1500,
+   "records_after": 1500,
+   "included_before": 1,
+   "included_after": 1
+  },
+  {
+   "set": "dev",
+   "id": "CD010355",
+   "newly_lost": 0,
+   "records_before": 52,
+   "records_after": 52,
+   "included_before": 6,
+   "included_after": 6
+  },
+  {
+   "set": "dev",
+   "id": "CD010526",
+   "newly_lost": 0,
+   "records_before": 1612,
+   "records_after": 1612,
+   "included_before": 8,
+   "included_after": 8
+  },
+  {
+   "set": "dev",
+   "id": "CD011380",
+   "newly_lost": 0,
+   "records_before": 68,
+   "records_after": 68,
+   "included_before": 4,
+   "included_after": 4
+  },
+  {
+   "set": "dev",
+   "id": "CD011436",
+   "newly_lost": 0,
+   "records_before": 446,
+   "records_after": 446,
+   "included_before": 19,
+   "included_after": 19
+  },
+  {
+   "set": "dev",
+   "id": "CD011571",
+   "newly_lost": 0,
+   "records_before": 154,
+   "records_after": 154,
+   "included_before": 6,
+   "included_after": 6
+  },
+  {
+   "set": "dev",
+   "id": "CD012164",
+   "newly_lost": 0,
+   "records_before": 90,
+   "records_after": 85,
+   "included_before": 3,
+   "included_after": 3
+  },
+  {
+   "set": "dev",
+   "id": "CD012223",
+   "newly_lost": 0,
+   "records_before": 2640,
+   "records_after": 2640,
+   "included_before": 5,
+   "included_after": 5
+  },
+  {
+   "set": "dev",
+   "id": "CD012347",
+   "newly_lost": 0,
+   "records_before": 115422,
+   "records_after": 115422,
+   "included_before": 9,
+   "included_after": 9
+  },
+  {
+   "set": "testing",
+   "id": "CD000996",
+   "newly_lost": 0,
+   "records_before": 259,
+   "records_after": 259,
+   "included_before": 6,
+   "included_after": 6
+  },
+  {
+   "set": "testing",
+   "id": "CD001261",
+   "newly_lost": 0,
+   "records_before": 618,
+   "records_after": 618,
+   "included_before": 22,
+   "included_after": 22
+  },
+  {
+   "set": "testing",
+   "id": "CD004414",
+   "newly_lost": 0,
+   "records_before": 420,
+   "records_after": 349,
+   "included_before": 7,
+   "included_after": 7
+  },
+  {
+   "set": "testing",
+   "id": "CD006468",
+   "newly_lost": 0,
+   "records_before": 4040,
+   "records_after": 4039,
+   "included_before": 12,
+   "included_after": 12
+  },
+  {
+   "set": "testing",
+   "id": "CD007867",
+   "newly_lost": 0,
+   "records_before": 2339,
+   "records_after": 2339,
+   "included_before": 9,
+   "included_after": 9
+  },
+  {
+   "set": "testing",
+   "id": "CD009069",
+   "newly_lost": 0,
+   "records_before": 2105,
+   "records_after": 2072,
+   "included_before": 5,
+   "included_after": 5
+  },
+  {
+   "set": "testing",
+   "id": "CD009642",
+   "newly_lost": 0,
+   "records_before": 2394,
+   "records_after": 2115,
+   "included_before": 50,
+   "included_after": 50
+  },
+  {
+   "set": "testing",
+   "id": "CD010038",
+   "newly_lost": 0,
+   "records_before": 24366,
+   "records_after": 24366,
+   "included_before": 9,
+   "included_after": 9
+  },
+  {
+   "set": "testing",
+   "id": "CD010558",
+   "newly_lost": 0,
+   "records_before": 12021,
+   "records_after": 12021,
+   "included_before": 10,
+   "included_after": 10
+  },
+  {
+   "set": "testing",
+   "id": "CD010753",
+   "newly_lost": 0,
+   "records_before": 4825,
+   "records_after": 4825,
+   "included_before": 20,
+   "included_after": 20
+  },
+  {
+   "set": "testing",
+   "id": "CD011140",
+   "newly_lost": 0,
+   "records_before": 338,
+   "records_after": 338,
+   "included_before": 0,
+   "included_after": 0
+  },
+  {
+   "set": "testing",
+   "id": "CD011977",
+   "newly_lost": 0,
+   "records_before": 411,
+   "records_after": 411,
+   "included_before": 37,
+   "included_after": 37
+  },
+  {
+   "set": "testing",
+   "id": "CD012069",
+   "newly_lost": 0,
+   "records_before": 4182,
+   "records_after": 4182,
+   "included_before": 245,
+   "included_after": 245
+  },
+  {
+   "set": "testing",
+   "id": "CD012342",
+   "newly_lost": 0,
+   "records_before": 10923,
+   "records_after": 10923,
+   "included_before": 0,
+   "included_after": 0
+  },
+  {
+   "set": "testing",
+   "id": "CD012455",
+   "newly_lost": 0,
+   "records_before": 4499,
+   "records_after": 4499,
+   "included_before": 5,
+   "included_after": 5
+  },
+  {
+   "set": "testing",
+   "id": "CD012551",
+   "newly_lost": 0,
+   "records_before": 665,
+   "records_after": 665,
+   "included_before": 29,
+   "included_after": 29
+  }
+ ]
+}

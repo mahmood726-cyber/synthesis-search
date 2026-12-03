@@ -111,8 +111,8 @@ def test_wildcards_and_code_lists_in_exact_fields_are_refused(line):
 
 
 def test_a_truncated_publication_type_is_truncated_not_sent_as_a_symbol():
-    assert translate("randomi$.pt.")[0] == '"randomi*"[pt]'
-    assert translate('"case report*".pt.')[0] == '"case report*"[pt]'
+    assert translate("randomi$.pt.")[0] == '"randomi*"[pt:noexp]'
+    assert translate('"case report*".pt.')[0] == '"case report*"[pt:noexp]'
 
 
 def test_a_wildcard_before_a_word_is_ignored_and_said():
@@ -121,7 +121,7 @@ def test_a_wildcard_before_a_word_is_ignored_and_said():
 
 
 def test_a_publication_type_may_contain_a_comma():
-    assert translate('"clinical trial, phase iii".pt.')[0] == '"clinical trial, phase iii"[pt]'
+    assert translate('"clinical trial, phase iii".pt.')[0] == '"clinical trial, phase iii"[pt:noexp]'
 
 
 @pytest.mark.parametrize("line", [
@@ -198,9 +198,10 @@ def test_an_excluded_subheading_or_publication_type_is_not_exploded():
     assert "exclusion narrowed" in effects(notes)
 
 
-def test_wanted_subheadings_and_publication_types_say_they_may_add():
-    for line in ("th.fs.", "clinical trial.pt."):
-        assert "may add records" in effects(translate(line)[1])
+def test_wanted_subheadings_say_they_may_add_and_publication_types_are_exact():
+    assert "may add records" in effects(translate("th.fs.")[1])
+    query, notes = translate("clinical trial.pt.")
+    assert query == '"clinical trial"[pt:noexp]' and "may add records" not in effects(notes)
 
 
 def test_a_dropped_limited_truncation_is_noted():
