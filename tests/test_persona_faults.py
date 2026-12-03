@@ -30,9 +30,9 @@ def page(lines):
 
 @pytest.mark.parametrize("lines", [
     EXCLUDED,
-    ["asthma.ti.", "limit 1 to english language", "1 not 2"],
+    ["asthma.ti.", "limit 1 to abstracts", "1 not 2"],
     VANISHED,
-    ["asthma.ti.", "limit 1 to humans"],
+    ["asthma.ti.", "limit 1 to abstracts"],
     ["hepatitis a.mp."],
     ["brain dea*.tw."],
 ])

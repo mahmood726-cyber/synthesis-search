@@ -352,6 +352,11 @@ def _limit(match, number):
     if year:
         end = "3000" if year.group(2).lower() == "current" else year.group(2)
         return Bool("and", (Ref(target), Dates("yr", f"{year.group(1)}/01/01", f"{end}/12/31")))
+    named = [part.strip().lower() for part in re.split(r"\s+and\s+", spec.strip("(). "), flags=re.I)]
+    if named and all(part in ("english language", "humans") for part in named):
+        wanted = [Term("english", ("la",)) if part == "english language"
+                  else Term("humans", ("sh",)) for part in dict.fromkeys(named)]
+        return Bool("and", (Ref(target), *wanted))
     return UnsupportedLimit(Ref(target), spec)
 
 

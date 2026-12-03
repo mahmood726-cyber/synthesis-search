@@ -87,3 +87,15 @@ def test_mp_review_words_never_prove_a_record_does_not_match():
     from allsearch import refine
     assert not refine.strict(ovid.Term("systematic review", ("mp",)))
     assert refine.strict(ovid.Term("asthma", ("mp",)))
+
+
+def test_english_and_human_limits_are_applied_not_dropped():
+    query, notes = q(["asthma.ti.", "limit 1 to (english language and humans)"])
+    assert query == '(asthma[ti] AND english[la] AND "humans"[mh:noexp])'
+    assert not any(n.dropped for n in notes)
+    assert any("not yet given MeSH" in n.text for n in notes)
+
+
+def test_an_unknown_limit_is_still_reported_as_not_applied():
+    _, notes = q(["asthma.ti.", "limit 1 to abstracts"])
+    assert any(n.dropped and "limit not translated" in n.text for n in notes)

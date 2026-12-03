@@ -69,9 +69,9 @@ def test_date_limits():
 
 
 def test_unknown_limit_widens_and_says_so():
-    query, notes = one("limit 1 to humans", "aaaa.ti.")
+    query, notes = one("limit 1 to abstracts", "aaaa.ti.")
     assert query == "aaaa[ti]"
-    assert any(n.effect == "may add records" and "humans" in n.text for n in notes)
+    assert any(n.effect == "may add records" and "abstracts" in n.text for n in notes)
 
 
 @pytest.mark.parametrize("text,earlier", [

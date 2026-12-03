@@ -154,7 +154,7 @@ def test_the_translation_says_how_many_lines_differ_and_which_to_read_first():
 
 
 def test_a_dropped_limit_is_red_and_says_it_was_not_applied():
-    html = web.translation_view(["asthma.ti,ab.", "limit 1 to english language"])
+    html = web.translation_view(["asthma.ti,ab.", "limit 1 to abstracts"])
     assert "Limit NOT applied" in html and "tag bad" in html
 
 

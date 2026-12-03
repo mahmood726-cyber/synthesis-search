@@ -277,6 +277,9 @@ class Compiler:
             # no original record lost, 389 of 221,671 records fewer (reports/pt-exact.json).
             return f'"{text}"[pt:noexp]'
         if fields <= {"sh"}:
+            if wanted and text.lower() == "humans":
+                self.note(line, "may differ", "PubMed records not yet given MeSH headings "
+                          "(recent ones) have no Humans heading, so this narrows them out")
             return f'"{text}"[mh:noexp]'
         if fields <= {"fs", "xs"}:
             if "xs" in fields:
@@ -308,9 +311,12 @@ class Compiler:
                 raise Untranslatable(f"line {line}: cannot read entry date {text!r}")
             return self.entry_date(f"{year.group(1)}/01/01", f"{year.group(1)}/12/31",
                                    wanted, line)
+        if fields <= {"la"}:
+            self.note(line, "may differ", "Ovid English-language limit searched as PubMed [la]")
+            return "english[la]"
         if fields <= {"yr", "dp"}:
             return self.years(text, fields, wanted, line)
-        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au", "yr", "dp"}:
+        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au", "yr", "dp", "la"}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.

@@ -33,8 +33,9 @@ found several. There are probably others.
 
 - Something written in a strategy is often not searched: 30 of 63 translatable benchmark
   strategies are headed "not as it is written".
-- Common limits (`english language`, `humans`, a single year) are not translated, and
-  PubMed strategies cannot be pasted.
+- `limit to english language` and `humans` are translated since 3 December 2026 (`[la]`;
+  `Humans[mh:noexp]`, which leaves out recent records not yet given MeSH); other limits are
+  not, and PubMed strategies cannot be pasted. The effect on recall has not been re-measured.
 - No other free tool has been properly compared: one strategy has been tried on the
   [OpenAlex website](openalex-first-look.md). The plan is in the
   [second review](review-2026-11-30.md).
