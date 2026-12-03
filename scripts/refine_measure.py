@@ -177,6 +177,8 @@ def main(argv=None):
                 raise
             except (ValueError, RuntimeError, KeyError) as error:
                 print(f"{ident} error: {error}", flush=True)
+                if __import__("os").environ.get("REFINE_TRACE"):
+                    __import__("traceback").print_exc()
     except (ValueError, RuntimeError, OSError, KeyError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2

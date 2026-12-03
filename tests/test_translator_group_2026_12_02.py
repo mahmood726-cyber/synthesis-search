@@ -75,3 +75,15 @@ def test_the_register_preview_is_empty_without_words_and_refuses_bad_ones():
 
 def test_a_field_label_with_no_words_says_so():
     assert "has no word before it" in ovid.parse(["asthma.ti.", ".ab.", "1 and 2"])[1].error
+
+
+def test_a_condition_gathered_from_only_outside_parts_does_not_loop_forever():
+    from allsearch import refine
+    parts = (ovid.Heading("Asthma"), ovid.Heading("Wheezing"))
+    assert refine._parts(ovid.Bool("or", parts)) == parts
+
+
+def test_mp_review_words_never_prove_a_record_does_not_match():
+    from allsearch import refine
+    assert not refine.strict(ovid.Term("systematic review", ("mp",)))
+    assert refine.strict(ovid.Term("asthma", ("mp",)))

@@ -146,12 +146,22 @@ class Record:
                        for name, texts in fields.items()}
 
 
+# On 3 December 2026 all 21 originals the rules removed from CD011436 were reviews, kept by
+# the words "review" or "meta analysis" on a .mp. line: the record text read here has no
+# publication type, so such a word proves nothing about absence.
+PUBLICATION_TYPE_WORD = re.compile(
+    r"review|meta[\s?\-]*analy|trial|case report|guideline|editorial|letter|comment|"
+    r"comparative|evaluation stud|validation stud|randomi[sz]ed", re.I)
+
+
 def strict(node):
     """May a record that lacks these words be judged not to match? See STRICT."""
     if isinstance(node, ovid.Term):
         labels = node.fields or ("mp",)
         # A truncation limit ("exercise*1") is a digit but not a registry number.
         digits = re.search(r"\d", re.sub(r"[*$:]\d*", "", node.text))
+        if "mp" in labels and PUBLICATION_TYPE_WORD.search(node.text):
+            return False  # Ovid's .mp. also matched the publication type (measured 3 Dec 2026)
         return all(label in STRICT or (label == "mp" and not digits) for label in labels)
     if isinstance(node, (ovid.Adj, ovid.Bool)):
         return all(strict(part) for part in node.parts)
@@ -185,8 +195,8 @@ def _parts(node):
     if node.op != "or":
         return node.parts
     outside = tuple(p for p in node.parts if _outside(p))
-    if len(outside) < 2:
-        return node.parts
+    if len(outside) < 2 or len(outside) == len(node.parts):
+        return node.parts  # all outside: gathering them again would never end
     return tuple(p for p in node.parts if not _outside(p)) + (ovid.Bool("or", outside),)
 
 
@@ -238,11 +248,22 @@ class Judge:
         return self._patterns[text]
 
     def line(self, number, record, seen):
-        if number not in seen:
-            target = self.lines[number]
+        """Value of a line. Earlier lines it needs are worked out first, in order, so a long
+        chain of lines referring to lines never nests deeper than one line."""
+        if number in seen:
+            return seen[number]
+        needed, todo = set(), [number]
+        while todo:
+            n = todo.pop()
+            if n in needed or n in seen:
+                continue
+            needed.add(n)
+            target = self.lines[n]
             if target.error:
-                raise ValueError(f"line {number}: {target.error}")
-            seen[number] = self.node(target.node, record, seen)
+                raise ValueError(f"line {n}: {target.error}")
+            todo += [r.line for r in ovid._walk(target.node) if isinstance(r, ovid.Ref)]
+        for n in sorted(needed):
+            seen[n] = self.node(self.lines[n].node, record, seen)
         return seen[number]
 
     def node(self, node, record, seen):
