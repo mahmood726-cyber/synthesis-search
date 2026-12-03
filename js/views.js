@@ -7,7 +7,9 @@ import * as inputs from "./inputs.js";
 import * as lint from "./lint.js";
 import * as ovid from "./ovid.js";
 import * as receipt from "./receipt.js";
+import { Once, ahead } from "./registry.js";
 import * as report from "./report.js";
+import * as studiesView from "./studies_view.js";
 import * as xray from "./xray.js";
 import { translation } from "./translation.js";
 import { link as downloadLink } from "./downloads.js";
@@ -262,25 +264,50 @@ export function editForm(typed, known, terms, words, counts, who = [], portal = 
 }
 
 /**
- * The results page for PubMed alone. `known` is the list of PMIDs (strings). The registers,
- * Europe PMC and WHO files are not part of this build: asking for them throws.
+ * What each register would be sent for the words typed, before anything runs. Only
+ * ClinicalTrials.gov is part of this build (the other registers are ticked boxes in the Python).
  */
-export async function runView(raw, known, client, { terms = null, words = "", typed = null,
+export function registerPreview(terms) {
+  terms = terms || {};
+  const names = ["condition", "intervention", "other"];
+  const boxes = names.map((k) => pyStrip(terms[k] || ""));
+  if (!boxes.some((b) => b)) return "";
+  const text = names.map((k, i) => [k, boxes[i]]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" | ");
+  return "<details class='card' open><summary>What each register would be sent</summary>" +
+    `<ul><li><b>${escape("ClinicalTrials.gov")}</b>: <code>${escape(text)}</code></li></ul>` +
+    "<p class='mut'>An OR is run as separate searches (shown with &ldquo;|&rdquo; between them) " +
+    "whose trials are joined. PubMed is sent the query above.</p></details>";
+}
+
+/**
+ * The results page. `known` is the list of PMIDs (strings). terms ({condition, intervention,
+ * other}) with registry (a Registry) adds the ClinicalTrials.gov trials, grouped by their linked
+ * papers. The other registers, Europe PMC and WHO files are not part of this build: asking for
+ * them throws.
+ */
+export async function runView(raw, known, client, { terms = null, registry = null, words = "", typed = null,
   lineCounts = false, who = null, whoValue = [], note = "", portal = ["", ""] } = {}) {
   const asked = terms && Object.values(terms).some((v) => pyStrip(v)) ? terms : null;
-  if (asked || pyStrip(words) || who) {
+  if (pyStrip(words) || who || (asked && !registry)) {
     throw new ValueError("searching registers, Europe PMC or WHO files is not part of the browser build");
   }
+  let registryClient = null;
+  if (asked) {
+    registryClient = new Once(registry); // both uses of the trial list share one search
+    ahead(registryClient, asked); // the registry is asked while PubMed is read
+  }
   const result = await xray.xray(raw, known, client, { title: "Results for your search", lineCounts });
-  const listed = await recordsView(client, result);
-  xray.dateLimit(ovid.parse(raw)); // as the Python page computes it (it raises the same errors)
+  let listed = await recordsView(client, result);
+  const limit = xray.dateLimit(ovid.parse(raw)); // as the Python page computes it (it raises the same errors)
+  if (asked) listed = (await studiesView.section(client, result.query, asked, registryClient, limit)) + listed;
   result.requests = client.used; // the receipt counts the listing and linking too
   let html = report.render(result);
   // The same look and header as every other page (the report module's own page stays plain).
   html = replace1(html, `<style>${report.CSS}</style></head><body><main>`, `<style>${CSS}</style></head><body>${HEADER}<main>`);
   html = replace1(html, "</main></body></html>", `${FOOT}</main></body></html>`);
   typed = typed === null ? raw.join("\n") : typed;
-  const receiptHtml = receipt.card(receipt.build({ search: result, words }));
+  const receiptHtml = receipt.card(receipt.build({ search: result, ctgov: registryClient ? registryClient.firstFound() : null,
+    words, asked: Boolean(asked) }));
   let back = note + editForm(typed, known, terms, words, lineCounts, whoValue, portal, false, false, false);
   back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed));
   back += leftOutCard(translation(raw));

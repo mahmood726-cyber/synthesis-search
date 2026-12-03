@@ -26,6 +26,11 @@ def test_the_client_xray_report_and_views_match_the_python():
     assert code == 0 and "ALL MATCH" in out, out[-1500:]
 
 
+def test_the_clinicaltrials_gov_search_and_trial_grouping_match_the_python():
+    code, out = run("js/test_golden3.mjs")
+    assert code == 0 and "ALL MATCH" in out, out[-1500:]
+
+
 def test_the_bundled_page_code_matches_too(tmp_path):
     build = subprocess.run([sys.executable, "scripts/build_html.py"], cwd=ROOT,
                            capture_output=True, text=True, timeout=300)

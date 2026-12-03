@@ -3,8 +3,11 @@
 The JavaScript port in js/ (checked against the Python by js/test_golden.mjs and
 js/test_golden2.mjs) is bundled into the page together with a small shell: the form, the
 routes and the download. It translates an Ovid MEDLINE strategy to PubMed, runs it on PubMed from
-the browser (NCBI allows that), reports which known studies it misses, and saves the records.
-Not in this version: trial registers, Europe PMC, WHO files, receipts, the self-test page.
+the browser (NCBI allows that), reports which known studies it misses, and saves the records. With
+words in the "What to look for" boxes it also searches ClinicalTrials.gov (its API allows browser
+requests) and groups the trials by their linked PubMed papers.
+Not in this version: the other trial registers (ISRCTN, CTIS, the EU register), Europe PMC, WHO files,
+the self-test page.
 
     python scripts/build_html.py        writes app/allsearch.html and dist/bundle.js
 """
@@ -119,9 +122,10 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'><span class='logo' " +
   "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a></nav></div></header>";
 const FOOT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored or sent anywhere " +
-  "except to PubMed (NCBI) when you run a search. Early test version: it does not replace a trained searcher.</p>";
+  "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
+  "test version: it does not replace a trained searcher.</p>";
 const BUSY = "<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div " +
-  "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed is asked politely, one request " +
+  "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registry are asked politely, one request " +
   "at a time, so this takes about half a minute. Keep this tab open.</p><p><a href='/'>Cancel</a></p></div>";
 
 function chooser() {
@@ -130,7 +134,28 @@ function chooser() {
     `<ul>${links}</ul></details>` : "";
 }
 
-function form(strategy, known, counts) {
+const MAX_FIELD = 500;
+const TERM_NAMES = ["other", "condition", "intervention"];
+
+// The trial-register boxes, as web.page writes them (the ticks for the other registers are not here).
+function trialsFieldset(terms) {
+  const v = (n) => esc((terms || {})[n] || "");
+  return "<fieldset><legend><span class='num'>3</span>Trial registers <span class='opt'>optional</span></legend>" +
+    "<p class='mut'>Type what you are looking for, as in PubMed: words (all must appear), &quot;exact phrases&quot;, " +
+    "and OR between alternatives. Leave it empty to search PubMed only.</p>" +
+    "<label for='other'>What to look for</label>" +
+    `<input id='other' name='other' maxlength='${MAX_FIELD}' placeholder='sacubitril &quot;heart failure&quot; OR entresto' ` +
+    `value='${v("other")}'>` +
+    "<details><summary>Narrow by condition or treatment (optional)</summary>" +
+    "<label for='condition'>Condition or disease (words kept together as a phrase)</label>" +
+    `<input id='condition' name='condition' maxlength='${MAX_FIELD}' value='${v("condition")}'>` +
+    "<label for='intervention'>Intervention or treatment (words kept together as a phrase)</label>" +
+    `<input id='intervention' name='intervention' maxlength='${MAX_FIELD}' value='${v("intervention")}'></details>` +
+    "<p class='mut'>ClinicalTrials.gov is searched when you type words. The other registers are not in this " +
+    "version.</p></fieldset>";
+}
+
+function form(strategy, known, counts, terms) {
   return "<form method='post' action='/translate'>" +
     "<fieldset><legend><span class='num'>1</span>Your Ovid MEDLINE strategy</legend>" +
     "<p class='mut'>Paste the numbered search lines from the appendix of a published review (an " +
@@ -142,27 +167,28 @@ function form(strategy, known, counts) {
     "<fieldset><legend><span class='num'>2</span>Studies you know are relevant <span class='opt'>optional</span></legend>" +
     "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one per row. They show which " +
     "known papers your search misses.</label><textarea id='k' name='known' rows='4'>\n" + esc(known) +
-    "</textarea></fieldset>" +
+    "</textarea></fieldset>" + trialsFieldset(terms) +
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
     "per line; slower)</label><button formaction='/run'>Run the search</button>" +
     "<button class='second' formaction='/translate#translation'>Check the translation</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
-    "(PubMed). Nothing is stored. It takes about half a minute.</p></div></form>";
+    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored. It takes about " +
+    "half a minute.</p></div></form>";
 }
 
-function shell(body, { strategy = "", known = "", counts = false, heading = "" } = {}) {
+function shell(body, { strategy = "", known = "", counts = false, terms = {}, heading = "" } = {}) {
   const hero = !body ?
     "<section class='hero'><h1>Check an Ovid strategy and run it on PubMed</h1><p class='lede'>Paste an Ovid " +
     "MEDLINE strategy to see how each line translates, and run it on PubMed. Free, with no Embase and no paid " +
-    "sources. This version searches PubMed only: no trial registers yet.</p><div class='chips'>" +
-    "<span class='chip'>PubMed</span></div><p class='mut'>Early test version: not yet reliable for every " +
+    "sources. This version searches PubMed and, if you give it words, ClinicalTrials.gov.</p><div class='chips'>" +
+    "<span class='chip'>PubMed</span><span class='chip'>ClinicalTrials.gov</span></div><p class='mut'>Early test version: not yet reliable for every " +
     "strategy.</p></section>" + G.GUIDE_OPEN + chooser() :
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
     "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + "</style></head><body>" +
-    HEADER + "<main>" + hero + form(strategy, known, counts) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
+    HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
 }
 
 let started = false;
@@ -189,6 +215,7 @@ function save(reply) {
 }
 
 const client = () => A.makeClient(A.fetchTransport(), { polite: true });
+const registryClient = () => A.makeRegistry(A.fetchGet());
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
   const data = new FormData(formEl, submitter || undefined), out = {};
@@ -202,9 +229,11 @@ function front(exampleId) {
 }
 
 async function post(path, f) {
-  const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1" };
+  const terms = {};
+  for (const n of TERM_NAMES) terms[n] = f[n] || "";
+  const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };
   if (path === "/translate") {
-    const r = A.translateView(f.strategy || "");
+    const r = A.translateView(f.strategy || "", { terms });
     return showShell(r.html, state);
   }
   const busy = document.getElementById("busy");
@@ -212,7 +241,7 @@ async function post(path, f) {
   await later();
   try {
     if (path === "/run") {
-      const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts });
+      const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
       return r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
     }
     if (path === "/export") {

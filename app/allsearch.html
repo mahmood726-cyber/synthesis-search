@@ -2287,6 +2287,253 @@ function pmids(text, where = "the PMID list") {
 
 return { countsRemoved, notesRemoved, strategyLines, pmids };
 })();
+__m.pynum = (() => {
+// Python's int() for the values json.loads gives, and for strings. No Node-only APIs.
+const {ValueError} = __m.errors;
+const {pyInt, pyRepr, pyStrip} = __m.pystr;
+
+/** int(s) for a str, as a BigInt: surrounding space, a sign, digits of any script, single underscores. */
+function intFromString(s) {
+  const m = /^([+-]?)(\p{Nd}+(?:_\p{Nd}+)*)$/u.exec(pyStrip(s));
+  if (!m) throw new ValueError(`invalid literal for int() with base 10: ${pyRepr(s)}`);
+  const v = pyInt(m[2].replace(/_/g, ""));
+  return m[1] === "-" ? -v : v;
+}
+
+/** int(x) for a JSON value, as a Number (bool is 0 or 1, a float is truncated). */
+function intOf(x) {
+  if (typeof x === "boolean") return x ? 1 : 0;
+  if (typeof x === "number") {
+    if (Number.isNaN(x)) throw new ValueError("cannot convert float NaN to integer");
+    if (!Number.isFinite(x)) {
+      const error = new Error("cannot convert float infinity to integer");
+      error.name = "OverflowError";
+      throw error;
+    }
+    return Math.trunc(x);
+  }
+  if (typeof x === "string") return Number(intFromString(x));
+  throw new TypeError(`int() argument must be a string or a number, not '${x === null ? "NoneType" : Array.isArray(x) ? "list" : "dict"}'`);
+}
+
+return { intFromString, intOf };
+})();
+__m.registry = (() => {
+// Port of allsearch/registry.py: the ClinicalTrials.gov API v2 client. It fails closed. Every
+// request is `await transport(url)`, which returns the reply body as a string (a GET) and throws
+// eutils.HttpError / eutils.NetworkError as the PubMed transport does. Also Once and ahead(),
+// web.py's way of asking the registry once and while PubMed is being read.
+const {HttpError, NetworkError} = __m.eutils;
+const {ValueError} = __m.errors;
+const {intOf} = __m.pynum;
+const {pyStr, quotePlus} = __m.pyfmt;
+const {cpSlice, isDecimal, pyRepr, pyStrip} = __m.pystr;
+const {utf8} = __m.bytes;
+
+const BASE = "https://clinicaltrials.gov/api/v2/";
+const SITE = "https://clinicaltrials.gov/study/";
+const FIELDS = ["NCTId", "BriefTitle", "OverallStatus", "StudyType", "DesignAllocation",
+  "EnrollmentCount", "EnrollmentType", "PrimaryCompletionDate", "HasResults", "Reference"];
+const QUERIES = { condition: "query.cond", intervention: "query.intr", other: "query.term" };
+const NCT = /^NCT\p{Nd}{8}$/u;
+const PAGE = 200;
+const LIMIT = 500; // trials taken from one search; more are reported, never silently dropped
+const MAX_BYTES = 20_000_000;
+const MAX_FIELD = 500;
+
+class RegistryError extends Error {
+  constructor(message) { super(message); this.name = "RegistryError"; }
+}
+
+// ---- reading JSON the way Python's dict/list access fails ---------------------------------------
+const isDict = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+/** o[key]: a missing key, or something that is not a dict, is an error (Python's KeyError/TypeError). */
+function idx(o, key) {
+  if (!isDict(o)) throw new TypeError("not a dict");
+  if (!has(o, key)) throw new Error(`KeyError: ${key}`);
+  return o[key];
+}
+/** o.get(key, dflt) */
+function dget(o, key, dflt) {
+  if (!isDict(o)) throw new TypeError("not a dict");
+  return has(o, key) ? o[key] : dflt;
+}
+/** What `for x in value` visits for a JSON value. */
+function iterate(v) {
+  if (Array.isArray(v)) return v;
+  if (typeof v === "string") return Array.from(v);
+  if (isDict(v)) return Object.keys(v);
+  throw new TypeError("not iterable");
+}
+/** Python truthiness of a JSON value. */
+const truthy = (v) => !(v === null || v === undefined || v === false || v === 0 || v === "" ||
+  (Array.isArray(v) && !v.length) || (isDict(v) && !Object.keys(v).length));
+
+const utf8Size = (s) => (s.length * 3 <= MAX_BYTES ? 0 : utf8(s).length);
+
+/** A trial reduced to the fields used; RegistryError for a malformed number or unreadable results flag. */
+function trialOf(study) {
+  const protocol = idx(study, "protocolSection");
+  const identity = idx(protocol, "identificationModule");
+  const nct = idx(identity, "nctId");
+  if (typeof nct !== "string") throw new TypeError("expected string");
+  if (!NCT.test(nct)) throw new RegistryError(`ClinicalTrials.gov sent a malformed trial number: ${pyRepr(nct)}`);
+  const hasResults = idx(study, "hasResults");
+  if (typeof hasResults !== "boolean") throw new RegistryError(`${nct}: whether results are posted is not readable`);
+  const design = dget(protocol, "designModule", {});
+  const status = dget(protocol, "statusModule", {});
+  const enrolment = dget(design, "enrollmentInfo", {});
+  const references = [];
+  for (const r of iterate(dget(dget(protocol, "referencesModule", {}), "references", []))) {
+    if (!isDict(r)) throw new TypeError("no attribute get");
+    if (isDecimal(pyStr(dget(r, "pmid", "")))) references.push([pyStr(r.pmid), pyStr(dget(r, "type", ""))]);
+  }
+  return {
+    nct, title: pyStr(dget(identity, "briefTitle", "")),
+    status: pyStr(dget(status, "overallStatus", "")),
+    completion: pyStr(dget(dget(status, "primaryCompletionDateStruct", {}), "date", "")),
+    type: pyStr(dget(design, "studyType", "")),
+    allocation: pyStr(dget(dget(design, "designInfo", {}), "allocation", "")),
+    enrolment: dget(enrolment, "count", null),
+    enrolment_type: pyStr(dget(enrolment, "type", "")),
+    has_results: hasResults, references,
+  };
+}
+
+const defaultSleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+const urlencode = (params) => Object.entries(params).map(([k, v]) => `${quotePlus(String(k))}=${quotePlus(String(v))}`).join("&");
+
+class Registry {
+  constructor({ transport, delay = 0.5, retries = 3, sleep = defaultSleep } = {}) {
+    if (typeof transport !== "function") throw new RegistryError("no transport was given to the registry client");
+    this.transport = transport; this.delay = delay; this.retries = retries; this.sleep = sleep;
+    this.used = 0;
+  }
+
+  async _get(path, params = null) {
+    const url = BASE + path + (params && Object.keys(params).length ? "?" + urlencode(params) : "");
+    let problem = "";
+    for (let attempt = 0; attempt < this.retries; attempt++) {
+      this.used += 1;
+      await this.sleep(this.delay);
+      let body;
+      try {
+        body = await this.transport(url);
+      } catch (error) {
+        if (error instanceof HttpError) {
+          if (error.status !== 429 && error.status < 500) {
+            throw new RegistryError(`ClinicalTrials.gov refused the search (HTTP ${error.status}); check ` +
+              "brackets and AND/OR in the registry fields");
+          }
+          problem = `HTTP ${error.status}`;
+        } else if (error instanceof NetworkError) {
+          problem = `${error.errorName}: ${error.message}`;
+        } else throw error;
+        await this.sleep(2 ** attempt);
+        continue;
+      }
+      if (typeof body !== "string") throw new RegistryError("the transport did not return text");
+      if (utf8Size(body) > MAX_BYTES) throw new RegistryError("the registry reply was larger than the size limit");
+      let data;
+      try { data = JSON.parse(body); } catch { throw new RegistryError("the registry reply was not readable data"); }
+      if (!isDict(data)) throw new RegistryError("the registry reply had an unexpected shape");
+      return data;
+    }
+    throw new RegistryError(`ClinicalTrials.gov unavailable after ${this.retries} attempts: ${problem}`);
+  }
+
+  /** {sent, data_timestamp, total, trials}. terms: {condition, intervention, other, limit}. */
+  async search({ condition = "", intervention = "", other = "", limit = LIMIT } = {}) {
+    const sent = {};
+    for (const [k, v] of [["condition", condition], ["intervention", intervention], ["other", other]]) {
+      const text = pyStrip(v);
+      if (text) sent[QUERIES[k]] = cpSlice(text, 0, MAX_FIELD);
+    }
+    if (!Object.keys(sent).length) throw new ValueError("give the registry a condition, an intervention or other words");
+    const timestamp = pyStr(dget(await this._get("version"), "dataTimestamp", ""));
+    if (!timestamp) throw new RegistryError("the registry did not say how current its data are");
+    let params = { ...sent, fields: FIELDS.join("|"), pageSize: Math.min(PAGE, limit), countTotal: "true" };
+    const trials = new Map(), tokens = new Set();
+    let total = null;
+    while (trials.size < limit) {
+      const data = await this._get("studies", params);
+      try {
+        if (total === null) total = intOf(idx(data, "totalCount"));
+        for (const study of iterate(idx(data, "studies"))) {
+          const trial = trialOf(study);
+          if (trials.size < limit) trials.set(trial.nct, trial);
+        }
+      } catch (error) {
+        if (error instanceof RegistryError || error?.name === "OverflowError") throw error;
+        throw new RegistryError("the registry reply did not have the expected fields");
+      }
+      const token = has(data, "nextPageToken") ? data.nextPageToken : null;
+      if (!truthy(token) || !truthy(data.studies)) break;
+      if (typeof token === "object") {
+        const unhashable = new TypeError(`unhashable type: '${Array.isArray(token) ? "list" : "dict"}'`);
+        throw unhashable;
+      }
+      const key = typeof token === "string" ? `s:${token}` : `n:${Number(token)}`;
+      if (tokens.has(key)) throw new RegistryError("the registry repeated a page of results");
+      tokens.add(key);
+      params = { ...params, pageToken: pyStr(token) };
+    }
+    if (total === null) throw new TypeError("'<' not supported between instances of 'int' and 'NoneType'");
+    if (trials.size < Math.min(total, limit)) {
+      throw new RegistryError(`the registry reported ${total} trials but sent only ${trials.size}`);
+    }
+    return { sent, data_timestamp: timestamp, total, trials: [...trials.values()] };
+  }
+}
+
+/**
+ * A registry client that sends one search once and keeps the answer or the failure (web.Once).
+ * `kept` holds [found, error] for every search that has finished.
+ */
+class Once {
+  constructor(client) { this.client = client; this.pending = new Map(); this.kept = new Map(); }
+
+  async search(terms) {
+    const name = JSON.stringify(Object.entries(terms).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)));
+    if (!this.pending.has(name)) {
+      const run = (async () => {
+        try {
+          const found = await this.client.search(terms);
+          this.kept.set(name, [found, null]);
+        } catch (error) {
+          if (!(error instanceof RegistryError || error instanceof ValueError)) {
+            this.pending.delete(name); // anything else is not kept: asking again asks again
+            throw error;
+          }
+          this.kept.set(name, [null, error]);
+        }
+        return this.kept.get(name);
+      })();
+      this.pending.set(name, run);
+    }
+    const [found, error] = await this.pending.get(name);
+    if (error) throw error;
+    return found;
+  }
+
+  /** The first search that found something, or null (the receipt's ClinicalTrials.gov part). */
+  firstFound() {
+    for (const [found] of this.kept.values()) if (found) return found;
+    return null;
+  }
+}
+
+/**
+ * Starts the search now, so the registry is asked while PubMed is read (web.Ahead). The answer
+ * or the failure is kept by `once`; whoever asks for it later gets it (or the error).
+ */
+function ahead(once, terms) {
+  once.search(terms).catch(() => {});
+}
+
+return { BASE, SITE, FIELDS, QUERIES, PAGE, LIMIT, MAX_BYTES, MAX_FIELD, RegistryError, trialOf, Registry, Once, ahead };
+})();
 __m.translation = (() => {
 // Port of allsearch/web.py translation(raw): per-line PubMed translation rows.
 const ovid = __m.ovid;
@@ -2450,9 +2697,10 @@ function lint(rawLines) {
 return { UNUSED, references, reachable, unused, lint };
 })();
 __m.receipt = (() => {
-// Port of allsearch/receipt.py for a PubMed-only run: build() takes the search (and the words
-// typed for Europe PMC, which only appear as text); card() renders it. The other registers'
-// parts of build() (ClinicalTrials.gov, WHO, ISRCTN, CTIS, EUCTR, merged trials) are not ported.
+// Port of allsearch/receipt.py for a PubMed run, with or without ClinicalTrials.gov: build() takes
+// the search, the ClinicalTrials.gov answer (or that it was asked and gave none) and the words
+// typed for Europe PMC, which only appear as text; card() renders it. The other registers'
+// parts of build() (WHO, ISRCTN, CTIS, EUCTR, merged trials) are not ported.
 const {base64, sha256Hex, utf8} = __m.bytes;
 const {stampSeconds} = __m.clock;
 const {commas, escape, jsonDumps} = __m.pyfmt;
@@ -2468,11 +2716,17 @@ const NOT_SEARCHED = "Not searched by this run: other registers and databases, r
   "databases, and any source not named in this receipt.";
 
 /** The receipt as an object. */
-function build({ search = null, words = "" } = {}) {
+function build({ search = null, ctgov = null, words = "", ctgovError = "", asked = false } = {}) {
   const out = { schema: SCHEMA, created_utc: stampSeconds(), not_proof: NOT_PROOF, note: NOTE, not_searched: NOT_SEARCHED };
   if (search) {
     out.pubmed = { query: search.query, records: search.records, requests: search.requests,
                    run_at: search.run_at, receipt: search.receipt };
+  }
+  if (ctgov) {
+    out.clinicaltrials_gov = { sent: ctgov.sent, data_timestamp: ctgov.data_timestamp,
+                               trials_taken: ctgov.trials.length, trials_reported: ctgov.total };
+  } else if (asked) {
+    out.clinicaltrials_gov = { failed: ctgovError || "no answer was recorded" };
   }
   if (pyStrip(words)) out.europe_pmc_words = pyStrip(words);
   return out;
@@ -2843,6 +3097,218 @@ function render(r) {
 
 return { link, _link, short, _short, render, CSS };
 })();
+__m.studies = (() => {
+// Port of allsearch/studies.py: put PubMed records and registry trials together, one entry per
+// trial. A paper is linked to a trial only on a recorded identifier: the registry entry lists the
+// PubMed ID (as a results paper or as one it linked automatically), or the PubMed record carries
+// the trial number as a secondary source ID. Nothing is matched on titles or text.
+const eutils = __m.eutils;
+const {intFromString} = __m.pynum;
+const {cmpCodePoints} = __m.pystr;
+
+const EVIDENCE = { RESULT: "registry names it as a results paper",
+                          DERIVED: "registry links it automatically" };
+const CARRIED = "PubMed record carries the trial number";
+const BATCH = 100; // trial numbers per PubMed request
+const NAMED_LIMIT = 400; // papers in the search read for trial numbers the registry search missed
+const ID_LIMIT = 10_000;
+
+/** sorted(items, key=int): the keys are worked out first, so a bad one fails before anything is sorted. */
+function sortedByInt(items) {
+  const keyed = items.map((p) => [intFromString(p), p]);
+  return keyed.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((k) => k[1]);
+}
+const entries = (record) => new Map(Object.entries(record));
+
+/** Group trials by whether the PubMed query retrieves a paper linked to them. */
+async function link(pubmed, query, trials, namedLimit = NAMED_LIMIT) {
+  const numbers = trials.map((t) => t.nct);
+  const links = new Map(numbers.map((n) => [n, new Map()]));
+  const add = (number, pmid, why) => {
+    const found = links.get(number);
+    if (!found.has(pmid)) found.set(pmid, new Set());
+    found.get(pmid).add(why);
+  };
+  for (const trial of trials) {
+    for (const [pmid, kind] of trial.references) {
+      if (Object.prototype.hasOwnProperty.call(EVIDENCE, kind)) add(trial.nct, pmid, EVIDENCE[kind]);
+    }
+  }
+  const carrying = new Set();
+  for (let start = 0; start < numbers.length; start += BATCH) {
+    const term = numbers.slice(start, start + BATCH).map((n) => `${n}[si]`).join(" OR ");
+    const [count, ids] = await pubmed.search(term, ID_LIMIT);
+    if (count !== ids.length) throw new eutils.PubMedError("too many papers carry these trial numbers to list");
+    for (const id of ids) carrying.add(id);
+  }
+  const papers = entries(await pubmed.describe(sortedByInt([...carrying])));
+  for (const [pmid, paper] of papers) {
+    for (const number of paper.ncts) if (links.has(number)) add(number, pmid, CARRIED);
+  }
+
+  // The other direction: papers in the search naming trials the registry search missed.
+  const [namedTotal, namedIds] = await pubmed.search(`(${query}) AND clinicaltrials.gov[si]`, namedLimit);
+  const named = entries(await pubmed.describe(namedIds));
+  const others = new Map();
+  for (const pmid of namedIds) {
+    for (const number of (named.get(pmid) ?? { ncts: [] }).ncts) {
+      if (!links.has(number)) {
+        if (!others.has(number)) others.set(number, []);
+        others.get(number).push(pmid);
+      }
+    }
+  }
+  for (const [pmid, paper] of named) papers.set(pmid, paper);
+
+  const linked = sortedByInt([...new Set([...links.values()].flatMap((found) => [...found.keys()]))]);
+  const inside = await pubmed.matching(query, linked);
+  for (const [pmid, paper] of entries(await pubmed.describe(linked.filter((p) => !papers.has(p))))) papers.set(pmid, paper);
+  const groups = { retrieved: [], not_retrieved: [], no_paper: [] };
+  for (const trial of trials) {
+    const found = [...links.get(trial.nct)].map(([pmid, why]) => ({
+      pmid, evidence: [...why].sort(cmpCodePoints), retrieved: inside.has(pmid) }));
+    found.sort((a, b) => (Number(a.retrieved) === Number(b.retrieved) ? 0 : a.retrieved ? -1 : 1) ||
+      (b.evidence.length - a.evidence.length) ||
+      (() => { const x = intFromString(a.pmid), y = intFromString(b.pmid); return x < y ? 1 : x > y ? -1 : 0; })());
+    const results = found.filter((f) => f.evidence.includes(EVIDENCE.RESULT));
+    const missed = results.length > 0 && !results.some((f) => f.retrieved);
+    const name = !found.length ? "no_paper" : missed || !found[0].retrieved ? "not_retrieved" : "retrieved";
+    groups[name].push({ ...trial, papers: found });
+  }
+  return { groups, papers, other_trials: others, named_total: namedTotal, named_read: namedIds.length };
+}
+
+return { EVIDENCE, CARRIED, BATCH, NAMED_LIMIT, ID_LIMIT, link };
+})();
+__m.studies_view = (() => {
+// Port of allsearch/studies_view.py: the trial-by-trial part of a results page. HTML strings
+// identical to Python's.
+const eutils = __m.eutils;
+const registry = __m.registry;
+const report = __m.report;
+const studies = __m.studies;
+const {stampMinutes} = __m.clock;
+const {ValueError} = __m.errors;
+const {commas, escape, pyStr, replace1} = __m.pyfmt;
+const {cmpCodePoints} = __m.pystr;
+
+const PAPERS_SHOWN = 6;
+const GROUPS = [
+  ["not_retrieved", "Linked paper your PubMed search did not retrieve", "bad", true,
+   "Worth a look: your search retrieved no linked paper, or missed every paper the " +
+   "registry names as the trial's results. A paper may fall outside your filters."],
+  ["retrieved", "Linked paper your PubMed search retrieved", "good", false,
+   "The links come from identifiers the sources record; their accuracy has not been " +
+   "measured."],
+  ["no_paper", "No linked paper found", "warn", false,
+   "This does not mean unpublished: neither source records a link."],
+];
+
+const trialLink = (number) => {
+  const n = escape(number);
+  return `<a href="${registry.SITE}${n}" rel="noopener noreferrer">${n}</a>`;
+};
+
+const words = (code) => escape(code.replace(/_/g, " ").toLowerCase());
+
+function paper(found, papers) {
+  const record = papers.get(found.pmid) ?? {};
+  const state = found.retrieved ? "<span class='tag good'>in your search</span>"
+    : "<span class='tag bad'>not in your search</span>";
+  return `<li>${state} ${escape(record.title || "Title unavailable")} ` +
+    `<span class='mut'>${escape(record.year ?? "")}</span> ` +
+    `${report.link(found.pmid)}<br><span class='mut'>Link: ` +
+    `${escape(found.evidence.join("; "))}</span></li>`;
+}
+
+function card(trial, papers) {
+  const facts = [words(trial.status), words(trial.type)];
+  if (trial.allocation === "RANDOMIZED") facts.push("randomised");
+  if (trial.enrolment !== null) {
+    facts.push(`${escape(pyStr(trial.enrolment))} participants ` +
+      `(${words(trial.enrolment_type) || "type not given"})`);
+  }
+  if (trial.completion) facts.push(`primary completion ${escape(trial.completion)}`);
+  const posted = trial.has_results ? "<span class='tag good'>results posted on the registry</span>" : "";
+  let shown = trial.papers.slice(0, PAPERS_SHOWN).map((f) => paper(f, papers)).join("");
+  const more = trial.papers.length - PAPERS_SHOWN;
+  if (more > 0) shown += `<li class='mut'>${more} more linked papers not shown here.</li>`;
+  return `<div class='card'><b>${escape(trial.title) || "Untitled"}</b>` +
+    `<p class='mut'>${trialLink(trial.nct)} · ${facts.filter((f) => f).join(" · ")}</p>` +
+    `${posted}${shown ? `<ul>${shown}</ul>` : ""}</div>`;
+}
+
+/** found: Registry.search(); linked: studies.link(). */
+function render(found, linked) {
+  const { groups } = linked, shown = found.trials.length, total = found.total;
+  const out = ["<h2>Trials: PubMed and ClinicalTrials.gov together</h2>"];
+  if (total > shown) {
+    out.push(`<p class='card bad'><b>Incomplete:</b> the registry reports ${commas(total)} trials ` +
+      `and only the first ${commas(shown)} were taken. Narrow the registry search.</p>`);
+  }
+  const tiles = [["Trials from the registry", shown]];
+  for (const [key, title] of GROUPS) tiles.push([title, groups[key].length]);
+  out.push("<div class='tiles'>" + tiles.map(([t, n]) =>
+    `<div class='tile'><span class='mut'>${escape(t)}</span><b>${commas(n)}</b></div>`).join("") + "</div>");
+  for (const [key, title, tone, open, meaning] of GROUPS) {
+    const cards = groups[key].map((t) => card(t, linked.papers)).join("");
+    out.push(`<details class='card'${open ? " open" : ""}><summary class='${tone}'>` +
+      `${escape(title)} (${groups[key].length})</summary><p class='mut'>${meaning}</p>` +
+      `${cards || "<p>None.</p>"}</details>`);
+  }
+  const others = linked.other_trials;
+  const items = [...others.entries()].sort((a, b) => cmpCodePoints(a[0], b[0])).map(([n, ids]) =>
+    `<li>${trialLink(n)} named by ` + ids.slice(0, 5).map((p) => report.link(p)).join(", ") +
+    (ids.length > 5 ? ` and ${ids.length - 5} more` : "") + "</li>").join("");
+  const scope = linked.named_read >= linked.named_total ? `all ${commas(linked.named_total)}`
+    : `only ${commas(linked.named_read)} of ${commas(linked.named_total)}`;
+  out.push(`<details class='card'><summary class='warn'>Trials your PubMed results name that ` +
+    `the registry search did not return (${others.size})</summary><p class='mut'>Read ` +
+    `from ${scope} of your results that carry a ClinicalTrials.gov number. Some may be ` +
+    `outside your topic.</p><ul>${items || "<li>None.</li>"}</ul></details>`);
+  const sent = Object.entries(found.sent).map(([k, v]) => `${k}=${pyStr(v)}`).join("; ");
+  const when = stampMinutes();
+  out.push(
+    "<div class='card'><p><b>Registry receipt.</b> Sent: <code>" + escape(sent) + "</code></p>" +
+    `<p class='mut'>Registry data processed ${escape(found.data_timestamp)}; retrieved ` +
+    `${when}. Source: ClinicalTrials.gov, U.S. National Library of Medicine. Only selected ` +
+    "fields are shown, and AllSearch added the links and grouping. Links come only from " +
+    "identifiers the two sources record; their accuracy has not been measured here. " +
+    "<b>Not searched:</b> WHO ICTRP and other registries (load a WHO export on the " +
+    "<a href='/who'>WHO trial registers</a> page), regional databases and other " +
+    "literature sources.</p></div>");
+  return out.join("");
+}
+
+/** The HTML for one run. A failure is shown in place; it never hides PubMed results. */
+async function section(client, query, terms, registryClient, limit = null) {
+  const dated = !limit ? "" :
+    `<p class='card warn'><b>Your strategy has a date limit</b> (${escape(limit[0])} to ` +
+    `${escape(limit[1])}); the registry search has none. Papers outside it show as not ` +
+    "retrieved.</p>";
+  let found;
+  try {
+    found = await registryClient.search(terms);
+  } catch (error) {
+    if (!(error instanceof registry.RegistryError || error instanceof ValueError)) throw error;
+    return "<h2>Trials: PubMed and ClinicalTrials.gov together</h2><p class='card bad'><b>" +
+      `ClinicalTrials.gov was not searched.</b> ${escape(error.message)}</p>`;
+  }
+  let linked;
+  try {
+    linked = await studies.link(client, query, found.trials);
+  } catch (error) {
+    if (!(error instanceof eutils.PubMedError)) throw error;
+    const items = found.trials.map((t) => `<li>${trialLink(t.nct)} ${escape(t.title)}</li>`).join("");
+    return "<h2>Trials from ClinicalTrials.gov, not linked to PubMed</h2><p class='card bad'>" +
+      `<b>Linking did not finish.</b> ${escape(error.message)}</p><div class='card'>` +
+      `<p>${found.trials.length} of ${found.total} trials</p><ul>${items}</ul></div>`;
+  }
+  return replace1(render(found, linked), "</h2>", `</h2>${dated}`);
+}
+
+return { PAPERS_SHOWN, GROUPS, render, section };
+})();
 __m.xray = (() => {
 // Port of allsearch/xray.py: what a strategy catches, why it misses, and what each part costs.
 const {VERSION} = __m.generated;
@@ -3080,7 +3546,9 @@ const inputs = __m.inputs;
 const lint = __m.lint;
 const ovid = __m.ovid;
 const receipt = __m.receipt;
+const {Once, ahead} = __m.registry;
 const report = __m.report;
+const studiesView = __m.studies_view;
 const xray = __m.xray;
 const {translation} = __m.translation;
 const {link: downloadLink} = __m.downloads;
@@ -3335,25 +3803,50 @@ function editForm(typed, known, terms, words, counts, who = [], portal = ["", ""
 }
 
 /**
- * The results page for PubMed alone. `known` is the list of PMIDs (strings). The registers,
- * Europe PMC and WHO files are not part of this build: asking for them throws.
+ * What each register would be sent for the words typed, before anything runs. Only
+ * ClinicalTrials.gov is part of this build (the other registers are ticked boxes in the Python).
  */
-async function runView(raw, known, client, { terms = null, words = "", typed = null,
+function registerPreview(terms) {
+  terms = terms || {};
+  const names = ["condition", "intervention", "other"];
+  const boxes = names.map((k) => pyStrip(terms[k] || ""));
+  if (!boxes.some((b) => b)) return "";
+  const text = names.map((k, i) => [k, boxes[i]]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" | ");
+  return "<details class='card' open><summary>What each register would be sent</summary>" +
+    `<ul><li><b>${escape("ClinicalTrials.gov")}</b>: <code>${escape(text)}</code></li></ul>` +
+    "<p class='mut'>An OR is run as separate searches (shown with &ldquo;|&rdquo; between them) " +
+    "whose trials are joined. PubMed is sent the query above.</p></details>";
+}
+
+/**
+ * The results page. `known` is the list of PMIDs (strings). terms ({condition, intervention,
+ * other}) with registry (a Registry) adds the ClinicalTrials.gov trials, grouped by their linked
+ * papers. The other registers, Europe PMC and WHO files are not part of this build: asking for
+ * them throws.
+ */
+async function runView(raw, known, client, { terms = null, registry = null, words = "", typed = null,
   lineCounts = false, who = null, whoValue = [], note = "", portal = ["", ""] } = {}) {
   const asked = terms && Object.values(terms).some((v) => pyStrip(v)) ? terms : null;
-  if (asked || pyStrip(words) || who) {
+  if (pyStrip(words) || who || (asked && !registry)) {
     throw new ValueError("searching registers, Europe PMC or WHO files is not part of the browser build");
   }
+  let registryClient = null;
+  if (asked) {
+    registryClient = new Once(registry); // both uses of the trial list share one search
+    ahead(registryClient, asked); // the registry is asked while PubMed is read
+  }
   const result = await xray.xray(raw, known, client, { title: "Results for your search", lineCounts });
-  const listed = await recordsView(client, result);
-  xray.dateLimit(ovid.parse(raw)); // as the Python page computes it (it raises the same errors)
+  let listed = await recordsView(client, result);
+  const limit = xray.dateLimit(ovid.parse(raw)); // as the Python page computes it (it raises the same errors)
+  if (asked) listed = (await studiesView.section(client, result.query, asked, registryClient, limit)) + listed;
   result.requests = client.used; // the receipt counts the listing and linking too
   let html = report.render(result);
   // The same look and header as every other page (the report module's own page stays plain).
   html = replace1(html, `<style>${report.CSS}</style></head><body><main>`, `<style>${CSS}</style></head><body>${HEADER}<main>`);
   html = replace1(html, "</main></body></html>", `${FOOT}</main></body></html>`);
   typed = typed === null ? raw.join("\n") : typed;
-  const receiptHtml = receipt.card(receipt.build({ search: result, words }));
+  const receiptHtml = receipt.card(receipt.build({ search: result, ctgov: registryClient ? registryClient.firstFound() : null,
+    words, asked: Boolean(asked) }));
   let back = note + editForm(typed, known, terms, words, lineCounts, whoValue, portal, false, false, false);
   back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed));
   back += leftOutCard(translation(raw));
@@ -3373,7 +3866,7 @@ async function runView(raw, known, client, { terms = null, words = "", typed = n
     `</summary>${receiptHtml}</details>${FOOT}`);
 }
 
-return { problem, leftOut, leftOutList, leftOutCard, countsNote, weight, unlabelled, translationRecord, translationView, recordsView, downloadCard, editForm, runView, translation, CSS, FOOT, HEADER };
+return { problem, leftOut, leftOutList, leftOutCard, countsNote, weight, unlabelled, translationRecord, translationView, recordsView, downloadCard, editForm, registerPreview, runView, translation, CSS, FOOT, HEADER };
 })();
 __m.app_api = (() => {
 // The small surface the browser app calls. Each function returns {status, html} (or, for a
@@ -3383,13 +3876,14 @@ const {MAX_LINES, MAX_LINE_CHARS, MAX_PMIDS, MOST} = __m.generated;
 const eutils = __m.eutils;
 const exportMod = __m.export;
 const inputs = __m.inputs;
+const registry = __m.registry;
 const {StrategyError} = __m.ovid;
 const {Untranslatable} = __m.pubmed;
 const views = __m.views;
 const {today} = __m.clock;
 const {ValueError} = __m.errors;
 const {commas} = __m.pyfmt;
-const {pyStrip} = __m.pystr;
+const {pyStrip, stripChars} = __m.pystr;
 
 
 
@@ -3421,14 +3915,29 @@ function readStrategy(text) {
   return raw;
 }
 
-function checked(text, raw) {
-  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw);
+// web.REGISTRY_FIELDS, in its order (the edit form keeps the boxes in this order).
+const REGISTRY_FIELDS = ["condition", "intervention", "other"];
+
+// The three registry boxes as the Python form reads them: a missing box is empty, and only line
+// breaks are trimmed from the ends (the registry search strips the rest).
+function readTerms(terms) {
+  const out = {};
+  for (const name of REGISTRY_FIELDS) out[name] = stripChars(String(terms?.[name] ?? ""), "\r\n");
+  return out;
 }
 
-/** The translation page for what was typed: {status, html}. Nothing is sent anywhere. */
-function translateView(text) {
+function checked(text, raw, terms) {
+  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw) +
+    views.registerPreview(terms);
+}
+
+/**
+ * The translation page for what was typed: {status, html}. Nothing is sent anywhere. options.terms is
+ * {other, condition, intervention}: the registry boxes, shown back as what the registry would be sent.
+ */
+function translateView(text, options = {}) {
   try {
-    return { status: 200, html: checked(text, readStrategy(text)) };
+    return { status: 200, html: checked(text, readStrategy(text), readTerms(options.terms)) };
   } catch (error) {
     if (isExpected(error)) return { status: 200, html: views.problem(error.message) };
     return fault(error);
@@ -3437,15 +3946,19 @@ function translateView(text) {
 
 /**
  * Run the search on PubMed: {status, html}. knownText is one PMID per line; options:
- * {counts: count the records of every line}. client comes from makeClient.
+ * {counts: count the records of every line, terms: {other, condition, intervention}, registry: a client
+ * from makeRegistry}. client comes from makeClient. With words in any of the three boxes (and a registry)
+ * ClinicalTrials.gov is searched too and its trials are grouped by their linked PubMed papers.
  */
 async function runView(text, knownText, client, options = {}) {
   try {
     const raw = readStrategy(text);
     const studies = inputs.pmids(knownText ?? "", "Known studies");
     if (studies.length > MAX_PMIDS) throw new ValueError(`at most ${MAX_PMIDS} known studies can be given here`);
-    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw) };
-    return { status: 200, html: await views.runView(raw, studies, client, { typed: text, lineCounts: Boolean(options.counts), note: options.note ?? "" }) };
+    const terms = readTerms(options.terms);
+    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw, terms) };
+    return { status: 200, html: await views.runView(raw, studies, client, { typed: text, lineCounts: Boolean(options.counts),
+      note: options.note ?? "", terms, registry: options.registry ?? null }) };
   } catch (error) {
     if (isExpected(error)) return { status: 200, html: views.problem(error.message) };
     return fault(error);
@@ -3459,7 +3972,7 @@ async function runView(text, knownText, client, options = {}) {
 async function exportRecords(text, format, client) {
   try {
     const raw = readStrategy(text);
-    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw) };
+    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw, readTerms(null)) };
     const [body, count] = await exportMod.exportRecords(client, raw, format);
     return { status: 200, kind: "file", text: body,
              name: `allsearch-pubmed-${today()}-${count}-records.${exportMod.FORMATS[format]}` };
@@ -3498,7 +4011,132 @@ function makeClient(transport = fetchTransport(), options = {}) {
   return new eutils.PubMed({ ...options, transport });
 }
 
-return { translateView, runView, exportRecords, fetchTransport, makeClient, MOST };
+/**
+ * A fetch-based GET transport for makeRegistry: returns the body text. No User-Agent, no e-mail address
+ * and no custom header are sent (ClinicalTrials.gov's API v2 answers browser requests).
+ */
+function fetchGet(fetchImpl = globalThis.fetch) {
+  return async (url) => {
+    let response;
+    try {
+      response = await fetchImpl(url);
+    } catch (error) {
+      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+    }
+    if (!response.ok) throw new eutils.HttpError(response.status, response.statusText);
+    try {
+      return await response.text();
+    } catch (error) {
+      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+    }
+  };
+}
+
+/** A ClinicalTrials.gov client: transport(url) -> body text. options: delay, retries, sleep. */
+function makeRegistry(transport = fetchGet(), options = {}) {
+  return new registry.Registry({ ...options, transport });
+}
+
+return { translateView, runView, exportRecords, fetchTransport, makeClient, fetchGet, makeRegistry, MOST };
+})();
+__m.terms = (() => {
+// Port of allsearch/terms.py: the "What to look for" words, written the way people write them
+// in PubMed. Brackets and NOT are refused with a message rather than turned into something else.
+const {ValueError} = __m.errors;
+const {NSP, cmpCodePoints, cpLen, splitWS, stripChars} = __m.pystr;
+
+const MAX_ALTERNATIVES = 5;
+const MAX_TOKENS = 12;
+const MAX_CHARS = 300;
+// \S is Python's (Unicode white space); no u flag, so a surrogate pair is two non-space units.
+const TOKEN = () => new RegExp(`"([^"]*)"|(${NSP}+)`, "g");
+const OR_ALONE = new RegExp(`(?<!${NSP})OR(?!${NSP})`);
+
+/**
+ * [[[text, isPhrase], ...], ...]: alternatives, each a list of terms that must all appear.
+ * phrase = true keeps a box without quotes or OR together as one phrase.
+ */
+function parse(text, phrase = false) {
+  text = splitWS((text || "").replace(/“/g, '"').replace(/”/g, '"')).join(" ");
+  if (!text) return [];
+  if (cpLen(text) > MAX_CHARS) throw new ValueError(`a box can hold at most ${MAX_CHARS} characters for the registers`);
+  if (text.includes("(") || text.includes(")")) {
+    throw new ValueError("brackets are not read by the registers here: write alternatives as A OR B");
+  }
+  if (text.split('"').length - 1 & 1) throw new ValueError('a quotation mark is not closed: write "like this"');
+  if (!text.includes('"') && !OR_ALONE.test(text) && phrase) {
+    const words = splitWS(text.replace(/[,;]/g, " "));
+    return words.length ? [[[words.join(" "), true]]] : [];
+  }
+  const alternatives = [];
+  let current = [];
+  for (const match of text.matchAll(TOKEN())) {
+    const quoted = match[1], bare0 = match[2];
+    if (quoted !== undefined) {
+      const words = splitWS(quoted).join(" ");
+      if (words) current.push([words, true]);
+      continue;
+    }
+    const bare = stripChars(bare0, ",;");
+    if (bare === "OR") {
+      if (!current.length) throw new ValueError("OR needs words on both sides");
+      alternatives.push(current);
+      current = [];
+    } else if (bare === "AND" || bare === "") {
+      continue;
+    } else if (bare === "NOT") {
+      throw new ValueError("NOT is not read by the registers here: remove it and look through the results");
+    } else {
+      current.push([bare, false]);
+    }
+  }
+  if (!current.length) throw new ValueError("OR needs words on both sides");
+  alternatives.push(current);
+  if (alternatives.some((a) => a.length > MAX_TOKENS)) {
+    throw new ValueError(`use at most ${MAX_TOKENS} words or phrases between ORs`);
+  }
+  return alternatives;
+}
+
+/**
+ * The searches to run: [{condition: [terms], rest: [terms]}]. The condition and intervention
+ * boxes keep plain words together as a phrase; the other box takes them as separate words.
+ */
+function expand(condition = "", intervention = "", other = "") {
+  const boxes = [parse(condition, true), parse(intervention, true), parse(other)].map((b) => (b.length ? b : [[]]));
+  const out = [];
+  for (const c of boxes[0]) for (const i of boxes[1]) for (const o of boxes[2]) {
+    if (c.length || i.length || o.length) out.push({ condition: c, rest: [...i, ...o] });
+  }
+  if (out.length > MAX_ALTERNATIVES) {
+    throw new ValueError(`these words make ${out.length} searches; at most ${MAX_ALTERNATIVES} are run: use fewer ORs`);
+  }
+  return out;
+}
+
+/** Terms as a registry reads them: a phrase of several words in quotes. */
+function quoted(terms) {
+  return terms.map(([t, isPhrase]) => (isPhrase && t.includes(" ") ? `"${t}"` : t));
+}
+
+/** All terms of one search joined by AND. */
+function anded(alternative) {
+  return quoted([...alternative.condition, ...alternative.rest]).join(" AND ");
+}
+
+/** One reply from the replies of several searches: trials joined (the first copy of a number kept). */
+function combine(replies) {
+  if (replies.length === 1) return replies[0];
+  const seen = new Map();
+  for (const reply of replies) for (const trial of reply.trials) if (!seen.has(trial.id)) seen.set(trial.id, trial);
+  const left = replies.reduce((n, r) => n + Math.max(0, r.total - r.trials.length), 0);
+  const stamps = replies.map((r) => r.data_timestamp);
+  if (!stamps.length) throw new ValueError("max() iterable argument is empty");
+  return { trials: [...seen.values()], total: seen.size + left, sent: { searches: replies.map((r) => r.sent) },
+           data_timestamp: stamps.reduce((a, b) => (cmpCodePoints(b, a) > 0 ? b : a)) };
+}
+
+return { MAX_ALTERNATIVES, MAX_TOKENS, MAX_CHARS, parse, expand, quoted, anded, combine };
 })();
 
 const EXAMPLES = [{"id": "CD005139", "title": "CD005139: Anti‐vascular endothelial growth factor for neovascular age‐related macular degeneration", "lines": ["randomized controlled trial.pt.", "(randomized or randomised).ab,ti.", "placebo.ab,ti.", "dt.fs.", "randomly.ab,ti.", "trial.ab,ti.", "groups.ab,ti.", "or/1-7", "exp animals/", "exp humans/", "9 not (9 and 10)", "8 not 11", "exp macular degeneration/", "exp retinal degeneration/", "exp retinal neovascularization/", "exp choroidal neovascularization/", "exp macula lutea/", "maculopath$.tw.", "((macul$ or retina$ or choroid$) adj3 degener$).tw.", "((macul$ or retina$ or choroid$) adj3 neovasc$).tw.", "(macula$ adj2 lutea).tw.", "(AMD or ARMD or CNV).tw.", "or/13-22", "exp angiogenesis inhibitors/", "angiogenesis inducing agents/", "endothelial growth factors/", "exp vascular endothelial growth factors/", "(anti adj2 VEGF$).tw.", "(endothelial adj2 growth adj2 factor$).tw.", "(anti adj1 angiogen$).tw.", "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or aflibercept$ or conbercept$).tw.", "VEGF TRAP$.tw.", "or/24-32", "23 and 33", "12 and 34", "limit 35 to ED=19460101-20180131"], "included": ["15843677", "16138964", "16138974", "16647134", "16828500", "17021318", "17021319", "17270674", "17419956", "17509689", "17585313", "17628683", "17949673", "17998507", "18222192", "18573218", "18614570", "19118696", "19139332", "19169239", "19800611", "20189654", "20378094", "20399931", "20538634", "20598667", "20670740", "20683380", "20885427", "20920825", "20924261", "21310910", "21400056", "21526923", "21586838", "21872935", "21951567", "22281826", "22512984", "22555112", "22578446", "22754971", "23009891", "23011184", "23073338", "23292928", "23453513", "23706946", "23870813", "23916488", "24070809", "24314839", "24696051", "25307130", "25542520", "25600198", "25824327", "26143666", "26383996", "26445075", "26681392", "26778329", "26783095", "26802717", "27073205", "27203434", "28079023", "28866675"]}, {"id": "CD005253", "title": "CD005253: Iodine supplementation for the prevention of mortality and adverse neurodevelopmental outcomes in preterm infants", "lines": ["Iodine/", "Iodine$.ti,ab.", "Iodides/", "Iodide$.ti,ab.", "Potassium Iodide/", "exp Thyroid Hormones/", "(thyroid adj2 hormone$).ti,ab.", "exp dextrothyroxine/ or exp diiodotyrosine/ or exp monoiodotyrosine/ or exp \"thyroid (usp)\"/ or exp thyronines/ or exp thyroxine/ or triiodothyronine/", "dextrothyroxine$.ti,ab.", "diiodotyrosine$.ti,ab.", "monoiodotyrosine$.ti,ab.", "(thyroid adj2 usp).ti,ab.", "thyronine$.ti,ab.", "thyroxine$.ti,ab.", "L-thyroxine therap$.ti,ab.", "hypothyroxin$.ti,ab.", "triiodothyronine$.ti,ab.", "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17", "exp Infant, Newborn/", "Premature Birth/", "(neonat$ or neo nat$).ti,ab.", "(newborn$ or new born$ or newly born$).ti,ab.", "(preterm or preterms or pre term or pre terms).ti,ab.", "(preemie$ or premie or premies).ti,ab.", "(prematur$ adj3 (birth$ or born or deliver$)).ti,ab.", "(low adj3 (birthweight$ or birth weight$)).ti,ab.", "(lbw or vlbw or elbw).ti,ab.", "infan$.ti,ab.", "(baby or babies).ti,ab.", "19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29", "18 and 30", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "32 or 33 or 34 or 35 or 36 or 37 or 38 or 39", "exp animals/ not humans.sh.", "40 not 41", "31 and 42", "limit 43 to ED=19460101-20180227"], "included": ["10952698", "24576827", "28557747"]}, {"id": "CD006715", "title": "CD006715: Epidural analgesia for adults undergoing cardiac surgery with or without cardiopulmonary bypass", "lines": ["(Cardiac Surgical Procedures or cardiopulmonary bypass or Coronary Artery Bypass or ((coronary or heart or cardio* or cardiac* or valve) adj5 (surg* or graft* or bypass or plasty or replacement)) or cabg).af.", "(Epidural* or peridural* or extradural* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.", "(randomized controlled trial or controlled clinical trial or randomi? or placebo or drug therapy or randomly or trial or groups).af.", "1 and 2 and 3", "limit 4 to ED=20120101-20181119"], "included": ["21835638", "22762307", "22770692", "22770758", "23357523", "23461638", "23531633", "25918718", "26139745"]}, {"id": "CD007868", "title": "CD007868: Fluoride toothpastes of different concentrations for preventing dental caries", "lines": ["Dental Caries.mp. or exp Dental Caries/", "Dental Caries Activity Tests/", "Dental Caries Susceptibility/", "carie$.mp.", "DMF$.mp.", "exp Fluorides/", "exp Fluorides, Topical/", "FLUOR$.mp.", "AMF.mp.", "AMINE F.mp.", "SNF2.mp.", "STANNOUS F.mp.", "NAF.mp.", "SODIUM F.mp.", "SMFP.mp.", "MFP.mp.", "monofluor$.mp.", "exp Cariostatic Agents/", "exp Dentifrices/", "toothpaste$.mp.", "paste$.mp.", "dentrifice$.mp.", "4 or 1 or 3 or 2 or 5", "6 or 11 or 7 or 9 or 17 or 12 or 15 or 14 or 8 or 18 or 19 or 16 or 10 or 13", "22 or 21 or 23 or 20", "25 and 24 and 26", "limit 27 to ED=19460101-20180815"], "included": ["6365424", "7960166", "15470832"]}, {"id": "CD008018", "title": "CD008018: Adjuvant gonadotropin‐releasing hormone analogues for the prevention of chemotherapy‐induced premature ovarian failure in premenopausal women", "lines": ["exp Ovarian Failure, Premature/", "(ovar* and (failure or function or damage)).mp.", "exp Fertility/", "fertility.mp.", "1 or 2 or 3 or 4", "chemotherap*.mp.", "(gonadal toxicity or gonadotoxic*).mp.", "exp Antineoplastic Agents/", "exp Antineoplastic Combined Chemotherapy Protocols/", "6 or 7 or 8 or 9", "exp Gonadotropin-Releasing Hormone/", "GnRH.mp.", "gonadotropin-releasing hormone.mp.", "LHRH.mp.", "luteinizing-hormone releasing hormone.mp.", "11 or 12 or 13 or 14 or 15", "5 and 10 and 16", "\"randomized controlled trial\".pt.", "\"controlled clinical trial\".pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "18 or 19 or 20 or 21 or 22 or 23 or 24 or 25", "17 and 26", "Animals/", "Humans/", "28 not (28 and 29)", "27 not 30", "limit 31 to ED=19460101-20181119"], "included": ["3105906", "17454195", "18675959", "21537042", "21771987", "22231041", "23262931", "23805216", "23904400", "24654464", "25738668", "26720025", "28472240"]}, {"id": "CD008170", "title": "CD008170: First‐line drugs inhibiting the renin angiotensin system versus other first‐line antihypertensive drug classes for hypertension", "lines": ["exp Angiotensin-Converting Enzyme Inhibitors/", "((angiotensin$ or dipeptidyl$ or kininase ii) adj3 (convert$ or enzyme or inhibit$ or recept$ or block$)).tw,kf.", "(ace adj2 inhibit$).tw,kf.", "acei.tw,kf.", "(alacepril or altiopril or ancovenin or benazepril or captopril or ceranapril or ceronapril or cilazapril or deacetylalacepril or delapril or derapril or enalapril or enalaprilat or epicaptopril or fasidotril or fosinopril or foroxymithine or gemopatrilat or idapril or imidapril or indolapril or libenzapril or lisinopril or moexipril or moveltipril or omapatrilat or pentopril$ or perindopril$ or pivopril or quinapril$ or ramipril$ or rentiapril or saralasin or s nitrosocaptopril or spirapril$ or temocapril$ or teprotide or trandolapril$ or utibapril$ or zabicipril$ or zofenopril$ or Aceon or Accupril or Altace or Capoten or Lotensin or Mavik or Monopril or Prinivil or Univas or Vasotec or Zestril).tw,kf.", "or/1-5", "exp Angiotensin Receptor Antagonists/", "(angiotensin adj3 (receptor antagon$ or receptor block$)).tw,kf.", "(arb or arbs).tw,kf.", "(abitesartan or azilsartan or candesartan or elisartan or embusartan or eprosartan or forasartan or irbesartan or KT3-671 or losartan or milfasartan or olmesartan or saprisartan or tasosartan or telmisartan or valsartan or zolasartan).tw,kf.", "or/7-10", "renin/ai", "(aliskiren or ciprokiren or ditekiren or enalkiren or remikiren or rasilez or tekturna or terlakiren or zankiren).mp.", "((RAS or renin) adj2 inhibit$).tw,kf.", "or/12-14", "6 or 11 or 15", "exp calcium channel blockers/", "(amlodipine or aranidipine or barnidipine or bencyclane or benidipine or bepridil or cilnidipine or cinnarizine or clentiazem or darodipine or diltiazem or efonidipine or elgodipine or etafenone or fantofarone or felodipine or fendiline or flunarizine or gallopamil or isradipine or lacidipine or lercanidipine or lidoflazine or lomerizine or manidipine or mibefradil or nicardipine or nifedipine or niguldipine or nilvadipine or nimodipine or nisoldipine or nitrendipine or perhexiline or prenylamine or semotiadil or terodiline or tiapamil or verapamil or Cardizem CD or Dilacor XR or Tiazac or Cardizem Calan or Isoptin or Calan SR or Isoptin SR Coer or Covera HS or Verelan PM).tw,kf.", "(calcium adj2 (antagonist? or block$ or inhibit$)).tw,kf.", "or/17-19", "(methyldopa or alphamethyldopa or amodopa or dopamet or dopegyt or dopegit or dopegite or emdopa or hyperpax or hyperpaxa or methylpropionic acid or dopergit or meldopa or methyldopate or medopa or medomet or sembrina or aldomet or aldometil or aldomin or hydopa or methyldihydroxyphenylalanine or methyl dopa or mulfasin or presinol or presolisin or sedometil or sembrina or taquinil or dihydroxyphenylalanine or methylphenylalanine or methylalanine or alpha methyl dopa).mp.", "(reserpine or serpentina or rauwolfia or serpasil).mp.", "(clonidine or adesipress or arkamin or caprysin or catapres$ or catasan or chlofazolin or chlophazolin or clinidine or clofelin$ or clofenil or clomidine or clondine or clonistada or clonnirit or clophelin$ or dichlorophenylaminoimidazoline or dixarit or duraclon or gemiton or haemiton or hemiton or imidazoline or isoglaucon or klofelin or klofenil or m-5041t or normopresan or paracefan or st-155 or st 155 or tesno timelets).mp.", "exp hydralazine/", "(dihydralazine or hydralazin$ or hydrallazin$ or hydralizine or hydrazinophtalazine or hydrazinophthalazine or hydrazinophtalizine or dralzine or hydralacin or hydrolazine or hypophthalin or hypoftalin or hydrazinophthalazine or idralazina or 1-hydrazinophthalazine or apressin or nepresol or apressoline or apresoline or apresolin or alphapress or alazine or idralazina or lopress or plethorit or praeparat).tw,kf.", "or/21-25", "exp adrenergic beta-antagonists/", "(acebutolol or adimolol or afurolol or alprenolol or amosulalol or arotinolol or atenolol or befunolol or betaxolol or bevantolol or bisoprolol or bopindolol or bornaprolol or brefonalol or bucindolol or bucumolol or bufetolol or bufuralol or bunitrolol or bunolol or bupranolol or butofilolol or butoxamine or carazolol or carteolol or carvedilol or celiprolol or cetamolol or chlortalidone cloranolol or cyanoiodopindolol or cyanopindolol or deacetylmetipranolol or diacetolol or dihydroalprenolol or dilevalol or epanolol or esmolol or exaprolol or falintolol or flestolol or flusoxolol or hydroxybenzylpinodolol or hydroxycarteolol or hydroxymetoprolol or indenolol or iodocyanopindolol or iodopindolol or iprocrolol or isoxaprolol or labetalol or landiolol or levobunolol or levomoprolol or medroxalol or mepindolol or methylthiopropranolol or metipranolol or metoprolol or moprolol or nadolol or oxprenolol or penbutolol or pindolol or nadolol or nebivolol or nifenalol or nipradilol or oxprenolol or pafenolol or pamatolol or penbutolol or pindolol or practolol or primidolol or prizidilol or procinolol or pronetalol or propranolol or proxodolol or ridazolol or salcardolol or soquinolol or sotalol or spirendolol or talinolol or tertatolol or tienoxolol or tilisolol or timolol or tolamolol or toliprolol or tribendilol or xibenolol).tw,kf.", "(beta adj2 (adrenergic? or antagonist? or block$ or receptor?)).tw,kf.", "or/27-29", "exp adrenergic alpha antagonists/", "(alfuzosin or bunazosin or doxazosin or metazosin or neldazosin or prazosin or silodosin or tamsulosin or terazosin or tiodazosin or trimazosin).tw,kf.", "(adrenergic adj2 (alpha or antagonist?)).tw,kf.", "((adrenergic or alpha or receptor?) adj2 block$).tw,kf.", "or/31-34", "exp thiazides/", "exp sodium potassium chloride symporter inhibitors/", "((loop or ceiling) adj diuretic?).tw,kf.", "(amiloride or benzothiadiazine or bendroflumethiazide or bumetanide or chlorothiazide or cyclopenthiazide or furosemide or hydrochlorothiazide or hydroflumethiazide or methyclothiazide or metolazone or polythiazide or trichlormethiazide or veratide or thiazide?).tw,kf.", "(chlorthalidone or chlortalidone or phthalamudine or chlorphthalidolone or oxodoline or thalitone or hygroton or indapamide or metindamide).tw,kf.", "or/36-40", "hypertension/", "hypertens$.tw,kf.", "((high or elevat$ or rais$) adj2 blood pressure).tw,kf.", "or/42-44", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "or/46-53", "animals/ not (humans/ and animals/)", "Pregnancy/ or Hypertension, Pregnancy-Induced/ or Pregnancy Complications, Cardiovascular/ or exp Ocular Hypertension/", "(pregnancy-induced or ocular hypertens$ or preeclampsia or pre-eclampsia).ti.", "54 not (55 or 56 or 57)", "16 and 45 and 58 and (20 or 26 or 30 or 35 or 41)", "limit 59 to ed = 19460101-20171201"], "included": ["8223847", "8282334", "8336373", "8354977", "8879340", "9234823", "9458489", "9486993", "9607375", "9679720", "9758088", "9797181", "9822137", "9831696", "9856962", "10095796", "10097934", "10604491", "11315826", "11393383", "11403367", "11551875", "11565517", "11937178", "11937179", "12195129", "12423712", "12479763", "12667024", "12899584", "14639093", "15028365", "15184349", "15201546", "15207952", "15257186", "15326083", "15476904", "15516697", "15583076", "15647778", "15785156", "15811979", "15851647", "15897788", "16116047", "16139123", "16295047", "16651474", "16864741", "16864749", "16888272", "17053536", "17101936", "17444886", "17612909", "17984104", "18000186", "18212314", "18227370", "18259029", "18370544", "18405787", "18622251", "19001024", "19139391", "19262226", "19352213", "19562573", "19631946", "19663521", "19751458", "19926008", "20395941", "22412114", "22470539", "22522403", "23126349", "23350899", "23403268", "24635387"]}, {"id": "CD008201", "title": "CD008201: Interventions for implementation of thromboprophylaxis in hospitalized patients at risk for venous thromboembolism", "lines": ["exp Thrombosis/pc", "exp Embolism/pc", "(thrombosis or thrombotic or thrombus or thrombi or thromboembol*).tw.", "(emboli* or embolus).tw.", "clot?.tw.", "(DVT or VTE or PE).tw.", "or/1-6", "exp Anticoagulants/", "anticoagulant*.tw.", "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.", "exp Stockings, Compression/", "exp Intermittent Pneumatic Compression Devices/", "((compression* or thromboembolism-deterrent or anti-embolism or TED) adj3 (stocking* or hose or hosiery or device*)).tw.", "(prophylaxis or prophylactic).tw.", "pc.fs.", "(prevent* or reduce or reduction or diminish or decrease* or inhibit*).tw.", "or/8-16", "exp Medical Order Entry Systems/", "exp Reminder Systems/", "exp Drug Therapy, Computer-Assisted/", "((\"computeri?ed physician\" or system) adj5 \"order entry\").tw.", "CPOE.tw.", "((computeri?ed or automat* or medicat* or electronic*) adj5 (alert* or reminder*)).tw.", "sticker?.tw.", "prescription aid?.tw.", "exp Decision Support Systems, Clinical/", "decision support.tw.", "CDS.tw.", "e-iatrogenesis.tw.", "alert fatigue.tw.", "electronic tool?.tw.", "exp Guideline/", "exp Guidelines as Topic/", "exp Guideline Adherence/", "exp Clinical Protocols/", "protocol*.tw.", "guideline*.tw.", "adhere*.tw.", "(comply or compliance).tw.", "or/18-39", "exp Inpatients/ or exp Hospitalization/ or exp Hospitals/", "(inpatient* or \"in?patient*\").tw.", "exp Adolescent, Hospitalized/ or exp Child, Hospitalized/", "(hospitali?e* or hospitali?ation).tw.", "(admitted adj3 (hospital or patient*)).tw.", "(\"high risk\" or \"at risk\").tw.", "or/41-46", "thromboprophyla*.mp.", "7 and 17 and 40 and 47", "47 and 48", "49 or 50", "limit 51 to ed = 19800101-20170107"], "included": ["15758007", "16961674", "17238677", "19364975", "19584716", "20189089", "23279972", "27115264"]}, {"id": "CD010019", "title": "CD010019: Outpatient versus inpatient treatment for acute pulmonary embolism", "lines": ["THROMBOSIS/", "THROMBOEMBOLISM/", "Venous Thromboembolism/", "exp Venous Thrombosis/", "(thrombus* or thrombotic* or thrombolic* or thromboemboli* or thrombos* or embol*).ti,ab.", "exp Pulmonary Embolism/", "(PE or DVT or VTE).ti,ab.", "((vein* or ven*) adj thromb*).ti,ab.", "(blood adj3 clot*).ti,ab.", "or/1-9", "exp OUTPATIENTS/", "exp Patient Care/", "exp Ambulatory Care/", "exp Home Nursing/", "exp Outpatient Clinics, Hospital/", "in-patient.ti,ab.", "inpatient.ti,ab.", "bed-ridden.ti,ab.", "exp INPATIENTS/", "Home Nursing/", "Outpatient Clinics, Hospital/", "in-patient.ti,ab.", "Inpatient*.ti,ab.", "bed-ridden.ti,ab.", "out-patient.ti,ab.", "outpatient.ti,ab.", "ambulatory*.ti,ab.", "domicil*.ti,ab.", "or/11-28", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "or/30-37", "(2017* or 2018*).ed.", "10 and 29 and 38 and 39", "limit 40 to ED=19460101-20180326"], "included": ["27537530"]}, {"id": "CD010355", "title": "CD010355: Non‐invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients", "lines": ["exp Positive-Pressure Respiration/", "positive pressure ventilation.ti,ab,kf", "pressure support ventilation.ti,ab,kf", "noninvasive ventilatory support.ti,ab,kf", "non invasive ventilatory support.ti,ab,kf", "NIVS.ti,ab,kf", "NPPV.ti,ab,kf", "NIPSV.ti,ab,kf", "#1 OR #2 OR #3 OR #4 OR #5 OR #6 OR #7 OR #8", "exp Pneumonectomy/", "lung resection*.ti,ab,kf", "lobectom*.ti,ab,kf", "pneumonectom*.ti,ab,kf", "#10 OR #11 OR #12 OR #13", "#9 AND #14", "(randomized controlled trial.pt OR controlled clinical trial.pt OR randomized.ti,ab,kf OR placebo.ti,ab,kf OR drug therapy.fs OR randomly.ti,ab,kf OR trial.ti,ab,kf OR groups.ti,ab,kf) NOT (exp animals/ NOT (humans/ AND exp animals/))", "#15 AND #16", "limit 17 to ED=19460101-20181221"], "included": ["11673215", "17257820", "21357311", "22613197", "24474079", "24496783"]}, {"id": "CD010526", "title": "CD010526: Dental cavity liners for Class I and Class II resin‐based composite restorations", "lines": ["Dental cavity liners/", "((dental or cavit$) adj3 (liner$ or lining$)).ti,ab.", "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.", "((liner$ or lining$ or base$) adj3 (\"zinc oxide-eugenol\" or \"zinc oxide eugenol\" or \"zinc phosphate\" or polycarboxylate or \"glass ionomer\" or glassionomer or  glass-ionomer or \"calcium hydroxide\")).ti,ab.", "or/1-4", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "or/6-13", "exp animals/ not humans.sh.", "14 not 15", "5 AND 16", "limit 17 to ED=19460101-20181112"], "included": ["16683683", "16708724", "19492715", "19953773", "22532941", "23355492", "23904575", "25427330"]}, {"id": "CD010778", "title": "CD010778: Intralesional treatment versus wide resection for central low‐grade chondrosarcoma of the long bones", "lines": ["exp Chondrosarcoma/", "chondrosarcoma*.mp.", "exp Chondroma/", "(enchondroma* or chondroma*).mp.", "1 or 2 or 3 or 4", "(intra-lesion* or intralesion*).mp.", "exp Curettage/", "curettage.mp.", "(phenol* or ethanol or bone cement).mp.", "Cryotherapy/", "cryotherapy.mp.", "6 or 7 or 8 or 9 or 10 or 11", "surgery.fs.", "Amputation/", "(resect* or surgery or amputat*).mp.", "13 or 14 or 15", "5 and 12 and 16", "limit 17 to ED=19460101-20180430"], "included": ["7604716", "15880247", "17632422", "18668642", "19142690", "19570648", "19727994", "20574801", "20803012", "22187844", "22760388", "23462877", "23926738", "25382793", "25912950", "26888678", "27889461", "29437070"]}, {"id": "CD011380", "title": "CD011380: Interventions for infantile seborrhoeic dermatitis (including cradle cap)", "lines": ["cradle cap.ti,ab.", "crusta lactea.ti,ab.", "milk crust.ti,ab.", "honeycomb disease.ti,ab.", "or/1-4", "pityriasis capitis.ti,ab.", "seborrhea.ti,ab.", "Dermatitis, Seborrheic/", "seborrh$ dermatitis.ti,ab.", "scalp dermatos$.ti,ab.", "Scalp Dermatoses/", "scalp dermatitis.ti,ab.", "scalp eczema.ti,ab.", "seborrh$ eczema.ti,ab.", "or/6-14", "neonat$.mp.", "child$.ti,ab.", "infant$.mp.", "exp Infant/", "Child, Preschool/", "16 or 17 or 18 or 19 or 20", "15 and 21", "5 or 22", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "clinical trials as topic.sh.", "randomly.ab.", "trial.ti.", "24 or 25 or 26 or 27 or 28 or 29 or 30", "exp animals/ not humans.sh.", "31 not 32", "23 and 33", "limit 34 to ED=19460101-20180522"], "included": ["132601", "2444395", "6455969", "23652893"]}, {"id": "CD011436", "title": "CD011436: The use of ultrasound guidance for perioperative neuraxial and peripheral nerve blocks in children", "lines": ["exp ULTRASONOGRAPHY/ or ((ultrasound* or ultrasonog*) adj10 (guid* or assess* or assist*)).mp.", "exp Nerve Block/ or exp Anesthesia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.", "exp child/ or exp infant/ or (child* or neonat* or preschool* or adolescen* or infant* or p?ediatric*).af.", "((randomized controlled trial or controlled clinical trial).pt. or randomized.ab. or placebo.ab. or drug therapy.fs. or randomly.ab. or trial.ab. or groups.ab. or (meta?analysis or review or systematic review).mp.) not (animals not (humans and animals)).sh.", "1 and 2 and 3 and 4", "limit 5 to ED=19460101-20180307"], "included": ["15200537", "15923270", "16720672", "17449890", "19372326", "19448233", "20849498", "21856778", "22023417", "22781525", "23004225", "23278906", "23338056", "23760519", "24853314", "25412051", "26884660", "27041256", "28198572"]}, {"id": "CD011571", "title": "CD011571: Antistreptococcal interventions for guttate and chronic plaque psoriasis", "lines": ["psoria$.ti,ab. or exp PSORIASIS/", "Streptococcal Infections/", "exp Streptococcus/", "exp Streptococcal Vaccines/", "streptococc$.ti,ab.", "tonsillectomy.ti,ab.", "Tonsillectomy/", "exp Anti-Bacterial Agents/", "antibiotic$.ti,ab.", "or/2-9", "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "clinical trials as topic.sh.", "randomly.ab.", "trial.ti.", "11 or 12 or 13 or 14 or 15 or 16 or 17", "exp animals/ not humans.sh.", "18 not 19", "1 and 10 and 20", "limit 21 to ED=19460101-20190123"], "included": ["1564153", "12476481", "18937661", "20299307", "22491250", "27819714"]}, {"id": "CD012120", "title": "CD012120: Physical exercise training for type 3 spinal muscular atrophy", "lines": ["exp Muscular Atrophy, Spinal/", "muscular disorders, atrophic/", "spinal muscular atroph$.mp.", "(Kugelberg adj Welander).mp.", "or/1-4", "((aerobic or endurance or physical or strength or strengthening) adj5 (exercise or program or programme or training)).mp.", "((aerobic or anaerobic) adj5 conditioning).mp.", "((aquatic or functional or kinesio*) adj5 therapy).mp.", "((cardio or excessive or exercise or muscle or power) adj5 training).mp.", "(exercise adj5 (program or programme or therap*)).mp.", "((home or therapeutic) adj5 (exercise*1 or program or programme)).mp.", "((isokinetic or isometric or muscle or resistance) adj5 strength training).mp.", "((muscle or resistance or resistive) adj5 exercise).mp.", "(cycle ergometer or cycling or exercising or hydrotherapy or running or sports or swimming or treadmill).mp.", "(weight adj5 (training or lifting)).mp.", "whole body vibration.mp.", "(strengthen*3 adj5 therap*).mp.", "resistance training.mp.", "exp exercise/", "exp physical therapy modalities/", "or/6-20", "5 and 21", "limit 22 to ED=19460101-20180508"], "included": []}, {"id": "CD012164", "title": "CD012164: Subfascial endoscopic perforator surgery (SEPS) for treating venous leg ulcers", "lines": ["exp Leg Ulcer/", "((varicose adj ulcer*) or (venous adj ulcer*) or (leg adj ulcer*) or (foot adj ulcer*) or (stasis adj ulcer*) or (lower adj extremit* adj2 ulcer*) or (crural adj ulcer*) or \"ulcus cruris\" or \"ulcer cruris\").tw.", "or/1-2", "Minimally Invasive Surgical Procedures/", "Endovascular Procedures/", "exp Endoscopy/", "exp Angioscopy/", "Vascular Surgical Procedures/", "Saphenous Vein/su [Surgery]", "Veins/su and Leg/", "(endoscop* and (surger* or surgic* or ligation* or ligatur* or ablation*)).ti,ab.", "((endoscop* or subfascial) and perforat*).ti,ab.", "SEPS.ti,ab.", "4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13", "3 and 14", "randomised controlled trial.pt.", "controlled clinical trial.pt.", "randomi?ed.ab.", "placebo.ab.", "clinical trials as topic.sh.", "randomly.ab.", "trial.ti.", "or/16-22", "exp animals/ not humans.sh.", "23 not 24", "15 and 25", "limit 26 to ED=19460101-20180304"], "included": ["9423722", "16950434", "21656715"]}, {"id": "CD012223", "title": "CD012223: Cyclodestructive procedures for refractory glaucoma", "lines": ["Randomized Controlled Trial.pt.", "Controlled Clinical Trial.pt.", "(randomized or randomised).ab,ti.", "placebo.ab,ti.", "drug therapy.fs.", "randomly.ab,ti.", "trial.ab,ti.", "groups.ab,ti.", "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8", "exp animals/ not humans.sh.", "9 not 10", "exp glaucoma/", "glaucom*.tw.", "exp intraocular pressure/", "((intra?ocular or ocular) adj3 (hypertension* or tension* or pressur*)).tw.", "Ocular Hypertension/", "IOP.tw.", "or/12-17", "exp lasers/", "laser*.tw.", "laser coagulation/", "exp Light Coagulation/", "limit 22 to yr=\"1966 - 1992\"", "(photocoagulat* or cyclocoagulat*).tw.", "(coagulat* or argon* or diode*).tw.", "((ND* adj1 YAG) or (Neodymium* adj1 YAG) or ND*YAG or Neodymium*YAG or YAG*ND or YAG*Neodymium).tw.", "(cyclophotocoagulat* or cyclodestruct* or cycloablat* or endocyclophotocoagulat* or cryotherap*).tw.", "(ciliary adj3 (destruct* or ablat*)).tw.", "exp diathermy/", "exp electrolysis/", "(diatherm* or ultrasonic* or electrolys* or beta irradiat*).tw.", "or/19-21,23-31", "18 and 32", "11 and 33", "limit 34 to ED=19460101-20180921"], "included": ["7626573", "8470979", "9822227", "15118469", "24811050"]}, {"id": "CD012347", "title": "CD012347: Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease", "lines": ["eating disorders/ or anorexia nervosa/ or binge-eating disorder/ or bulimia nervosa/ or female athlete triad syndrome/ or pica/ or hyperphagia/ or bulimia/ or self-injurious behavior/ or self mutilation/ or suicide/ or suicidal ideation/ or suicide, attempted/ or mood disorders/ or affective disorders, psychotic/ or bipolar disorder/ or cyclothymic disorder/ or depressive disorder/ or depression, postpartum/ or depressive disorder, major/ or depressive disorder, treatment-resistant/ or dysthymic disorder/ or seasonal affective disorder/ or neurotic disorders/ or depression/ or adjustment disorders/ or exp antidepressive agents/ or anxiety disorders/ or agoraphobia/ or neurocirculatory asthenia/ or obsessive-compulsive disorder/ or obsessive hoarding/ or panic disorder/ or phobic disorders/ or stress disorders, traumatic/ or combat disorders/ or stress disorders, post-traumatic/ or stress disorders, traumatic, acute/ or anxiety/ or anxiety, castration/ or koro/ or anxiety, separation/ or panic/ or exp anti-anxiety agents/ or somatoform disorders/ or body dysmorphic disorders/ or conversion disorder/ or hypochondriasis/ or neurasthenia/ or hysteria/ or munchausen syndrome by proxy/ or munchausen syndrome/ or fatigue syndrome, chronic/ or obsessive behavior/ or compulsive behavior/ or behavior, addictive/ or impulse control disorders/ or firesetting behavior/ or gambling/ or trichotillomania/ or stress, psychological/ or burnout, professional/ or sexual dysfunctions, psychological/ or vaginismus/ or Anhedonia/ or Affective Symptoms/ or *Mental Disorders/", "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.", "(controlled clinical trial.pt. or randomized controlled trial.pt. or (randomi#ed or randomi#ation).ab,ti. or randomly.ab. or (random* adj3 (administ* or allocat* or assign* or class* or control* or determine* or divide* or distribut* or expose* or fashion or number* or place* or recruit* or subsitut* or treat*)).ab. or placebo*.ab,ti. or drug therapy.fs. or trial.ab,ti. or groups.ab. or (control* adj3 (trial* or study or studies)).ab,ti. or ((singl* or doubl* or tripl* or trebl*) adj3 (blind* or mask* or dummy*)).mp. or clinical trial, phase ii/ or clinical trial, phase iii/ or clinical trial, phase iv/ or randomized controlled trial/ or pragmatic clinical trial/ or (quasi adj (experimental or random*)).ti,ab. or ((waitlist* or wait* list* or treatment as usual or TAU) adj3 (control or group)).ab.)", "(1 and 2 and 3)", "limit 4 to ED=19460101-20181126"], "included": ["11352373", "12917854", "16790039", "17922939", "20346640", "22511399", "25322078", "25548124", "25774660", "26929616", "28544504"]}, {"id": "CD012521", "title": "CD012521: Interventions using social networking sites to promote contraception in women of reproductive age", "lines": ["CONTRACEPTION/ EXP", "CONTRACEPTIVE/", "CONTRACEPTIVE AGENT/", "CONTRACEPTIVE BEHAVIOUR/", "CONTRACEPTIVE DEVICE", "FAMILY PLANNING/", "Contracept*", "Condom*", "Contraceptive agent", "Barrier contracepti*", "Family planning", "Emergency contracept*", "Intrauterine contracept* device*", "Postcoital contracept*", "OR 1-14", "SOCIAL NETWORK/", "SOCIAL MEDIA/", "Social Media", "Social network*", "Facebook", "Twitter", "Instagram", "Snapchat", "Myspace", "OR 16-24", "15 AND 25", "limit 26 to ED=19460101-20180115"], "included": ["23079168"]}, {"id": "CD012930", "title": "CD012930: Once daily long‐acting beta2‐agonists and long‐acting muscarinic antagonists in a combined inhaler versus placebo for chronic obstructive pulmonary disease", "lines": ["Lung Diseases, Obstructive/", "exp Pulmonary Disease, Chronic Obstructive/", "emphysema$.mp.", "(chronic$ adj3 bronchiti$).mp.", "(obstruct$ adj3 (pulmonary or lung$ or airway$ or airflow$ or bronch$ or respirat$)).mp.", "COPD.mp.", "COAD.mp.", "COBD.mp.", "AECB.mp.", "or/1-9", "exp \"clinical trial [publication type]\"/", "(randomised or randomised).ab,.", "placebo.ab,ti.", "dt.fs.", "randomly.ab,ti.", "trial.ab,ti.", "groups.ab,ti.", "or/11-77", "Animals/", "Humans/", "19 not (19 and 20)", "18 not 21", "10 and 22", "limit 23 to ED=19460101-20181203"], "included": ["22955035", "23722616", "23830094", "23867808", "24176997", "24385182", "24534204", "25015176", "25452426", "25956072", "26320402", "26366068", "27044576", "27075841", "27274218", "27301417", "27316465", "27445468", "28424359"]}];
@@ -3509,9 +4147,10 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'><span class='logo' " +
   "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a></nav></div></header>";
 const FOOT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored or sent anywhere " +
-  "except to PubMed (NCBI) when you run a search. Early test version: it does not replace a trained searcher.</p>";
+  "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
+  "test version: it does not replace a trained searcher.</p>";
 const BUSY = "<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div " +
-  "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed is asked politely, one request " +
+  "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registry are asked politely, one request " +
   "at a time, so this takes about half a minute. Keep this tab open.</p><p><a href='/'>Cancel</a></p></div>";
 
 function chooser() {
@@ -3520,7 +4159,28 @@ function chooser() {
     `<ul>${links}</ul></details>` : "";
 }
 
-function form(strategy, known, counts) {
+const MAX_FIELD = 500;
+const TERM_NAMES = ["other", "condition", "intervention"];
+
+// The trial-register boxes, as web.page writes them (the ticks for the other registers are not here).
+function trialsFieldset(terms) {
+  const v = (n) => esc((terms || {})[n] || "");
+  return "<fieldset><legend><span class='num'>3</span>Trial registers <span class='opt'>optional</span></legend>" +
+    "<p class='mut'>Type what you are looking for, as in PubMed: words (all must appear), &quot;exact phrases&quot;, " +
+    "and OR between alternatives. Leave it empty to search PubMed only.</p>" +
+    "<label for='other'>What to look for</label>" +
+    `<input id='other' name='other' maxlength='${MAX_FIELD}' placeholder='sacubitril &quot;heart failure&quot; OR entresto' ` +
+    `value='${v("other")}'>` +
+    "<details><summary>Narrow by condition or treatment (optional)</summary>" +
+    "<label for='condition'>Condition or disease (words kept together as a phrase)</label>" +
+    `<input id='condition' name='condition' maxlength='${MAX_FIELD}' value='${v("condition")}'>` +
+    "<label for='intervention'>Intervention or treatment (words kept together as a phrase)</label>" +
+    `<input id='intervention' name='intervention' maxlength='${MAX_FIELD}' value='${v("intervention")}'></details>` +
+    "<p class='mut'>ClinicalTrials.gov is searched when you type words. The other registers are not in this " +
+    "version.</p></fieldset>";
+}
+
+function form(strategy, known, counts, terms) {
   return "<form method='post' action='/translate'>" +
     "<fieldset><legend><span class='num'>1</span>Your Ovid MEDLINE strategy</legend>" +
     "<p class='mut'>Paste the numbered search lines from the appendix of a published review (an " +
@@ -3532,27 +4192,28 @@ function form(strategy, known, counts) {
     "<fieldset><legend><span class='num'>2</span>Studies you know are relevant <span class='opt'>optional</span></legend>" +
     "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one per row. They show which " +
     "known papers your search misses.</label><textarea id='k' name='known' rows='4'>\n" + esc(known) +
-    "</textarea></fieldset>" +
+    "</textarea></fieldset>" + trialsFieldset(terms) +
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
     "per line; slower)</label><button formaction='/run'>Run the search</button>" +
     "<button class='second' formaction='/translate#translation'>Check the translation</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
-    "(PubMed). Nothing is stored. It takes about half a minute.</p></div></form>";
+    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored. It takes about " +
+    "half a minute.</p></div></form>";
 }
 
-function shell(body, { strategy = "", known = "", counts = false, heading = "" } = {}) {
+function shell(body, { strategy = "", known = "", counts = false, terms = {}, heading = "" } = {}) {
   const hero = !body ?
     "<section class='hero'><h1>Check an Ovid strategy and run it on PubMed</h1><p class='lede'>Paste an Ovid " +
     "MEDLINE strategy to see how each line translates, and run it on PubMed. Free, with no Embase and no paid " +
-    "sources. This version searches PubMed only: no trial registers yet.</p><div class='chips'>" +
-    "<span class='chip'>PubMed</span></div><p class='mut'>Early test version: not yet reliable for every " +
+    "sources. This version searches PubMed and, if you give it words, ClinicalTrials.gov.</p><div class='chips'>" +
+    "<span class='chip'>PubMed</span><span class='chip'>ClinicalTrials.gov</span></div><p class='mut'>Early test version: not yet reliable for every " +
     "strategy.</p></section>" + G.GUIDE_OPEN + chooser() :
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
     "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + "</style></head><body>" +
-    HEADER + "<main>" + hero + form(strategy, known, counts) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
+    HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
 }
 
 let started = false;
@@ -3579,6 +4240,7 @@ function save(reply) {
 }
 
 const client = () => A.makeClient(A.fetchTransport(), { polite: true });
+const registryClient = () => A.makeRegistry(A.fetchGet());
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
   const data = new FormData(formEl, submitter || undefined), out = {};
@@ -3592,9 +4254,11 @@ function front(exampleId) {
 }
 
 async function post(path, f) {
-  const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1" };
+  const terms = {};
+  for (const n of TERM_NAMES) terms[n] = f[n] || "";
+  const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };
   if (path === "/translate") {
-    const r = A.translateView(f.strategy || "");
+    const r = A.translateView(f.strategy || "", { terms });
     return showShell(r.html, state);
   }
   const busy = document.getElementById("busy");
@@ -3602,7 +4266,7 @@ async function post(path, f) {
   await later();
   try {
     if (path === "/run") {
-      const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts });
+      const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
       return r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
     }
     if (path === "/export") {

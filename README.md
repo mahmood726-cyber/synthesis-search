@@ -42,8 +42,7 @@ line is translated, and run it on PubMed. The page is only reachable from your c
 host, GitHub Pages included). It is a JavaScript port of the translator, the PubMed client, the
 X-ray and the record download, bundled into one 211 KB page with nothing to download or
 install: it starts at once, works from a double-click, and makes no request except to PubMed
-(NCBI) when you run a search. **Searches PubMed only; no trial registers, Europe PMC, WHO files
-or receipts yet** (those stay in the local Python version above).
+(NCBI) when you run a search. **Searches PubMed and ClinicalTrials.gov; no other registers, Europe PMC, WHO files or the full receipt yet** (those stay in the local Python version above).
 
 How it is checked: the port must reproduce the Python exactly on recorded cases
 (`node js/test_golden.mjs`: 2,558 strategies, 3,548 lines, 65 texts; `node js/test_golden2.mjs`:

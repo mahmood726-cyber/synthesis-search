@@ -1,6 +1,7 @@
-// Port of allsearch/receipt.py for a PubMed-only run: build() takes the search (and the words
-// typed for Europe PMC, which only appear as text); card() renders it. The other registers'
-// parts of build() (ClinicalTrials.gov, WHO, ISRCTN, CTIS, EUCTR, merged trials) are not ported.
+// Port of allsearch/receipt.py for a PubMed run, with or without ClinicalTrials.gov: build() takes
+// the search, the ClinicalTrials.gov answer (or that it was asked and gave none) and the words
+// typed for Europe PMC, which only appear as text; card() renders it. The other registers'
+// parts of build() (WHO, ISRCTN, CTIS, EUCTR, merged trials) are not ported.
 import { base64, sha256Hex, utf8 } from "./bytes.js";
 import { stampSeconds } from "./clock.js";
 import { commas, escape, jsonDumps } from "./pyfmt.js";
@@ -16,11 +17,17 @@ export const NOT_SEARCHED = "Not searched by this run: other registers and datab
   "databases, and any source not named in this receipt.";
 
 /** The receipt as an object. */
-export function build({ search = null, words = "" } = {}) {
+export function build({ search = null, ctgov = null, words = "", ctgovError = "", asked = false } = {}) {
   const out = { schema: SCHEMA, created_utc: stampSeconds(), not_proof: NOT_PROOF, note: NOTE, not_searched: NOT_SEARCHED };
   if (search) {
     out.pubmed = { query: search.query, records: search.records, requests: search.requests,
                    run_at: search.run_at, receipt: search.receipt };
+  }
+  if (ctgov) {
+    out.clinicaltrials_gov = { sent: ctgov.sent, data_timestamp: ctgov.data_timestamp,
+                               trials_taken: ctgov.trials.length, trials_reported: ctgov.total };
+  } else if (asked) {
+    out.clinicaltrials_gov = { failed: ctgovError || "no answer was recorded" };
   }
   if (pyStrip(words)) out.europe_pmc_words = pyStrip(words);
   return out;

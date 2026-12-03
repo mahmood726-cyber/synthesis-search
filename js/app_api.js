@@ -5,13 +5,14 @@ import { MAX_LINES, MAX_LINE_CHARS, MAX_PMIDS, MOST } from "./generated.js";
 import * as eutils from "./eutils.js";
 import * as exportMod from "./export.js";
 import * as inputs from "./inputs.js";
+import * as registry from "./registry.js";
 import { StrategyError } from "./ovid.js";
 import { Untranslatable } from "./pubmed.js";
 import * as views from "./views.js";
 import { today } from "./clock.js";
 import { ValueError } from "./errors.js";
 import { commas } from "./pyfmt.js";
-import { pyStrip } from "./pystr.js";
+import { pyStrip, stripChars } from "./pystr.js";
 
 export { MOST };
 
@@ -43,14 +44,29 @@ function readStrategy(text) {
   return raw;
 }
 
-function checked(text, raw) {
-  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw);
+// web.REGISTRY_FIELDS, in its order (the edit form keeps the boxes in this order).
+const REGISTRY_FIELDS = ["condition", "intervention", "other"];
+
+// The three registry boxes as the Python form reads them: a missing box is empty, and only line
+// breaks are trimmed from the ends (the registry search strips the rest).
+function readTerms(terms) {
+  const out = {};
+  for (const name of REGISTRY_FIELDS) out[name] = stripChars(String(terms?.[name] ?? ""), "\r\n");
+  return out;
 }
 
-/** The translation page for what was typed: {status, html}. Nothing is sent anywhere. */
-export function translateView(text) {
+function checked(text, raw, terms) {
+  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw) +
+    views.registerPreview(terms);
+}
+
+/**
+ * The translation page for what was typed: {status, html}. Nothing is sent anywhere. options.terms is
+ * {other, condition, intervention}: the registry boxes, shown back as what the registry would be sent.
+ */
+export function translateView(text, options = {}) {
   try {
-    return { status: 200, html: checked(text, readStrategy(text)) };
+    return { status: 200, html: checked(text, readStrategy(text), readTerms(options.terms)) };
   } catch (error) {
     if (isExpected(error)) return { status: 200, html: views.problem(error.message) };
     return fault(error);
@@ -59,15 +75,19 @@ export function translateView(text) {
 
 /**
  * Run the search on PubMed: {status, html}. knownText is one PMID per line; options:
- * {counts: count the records of every line}. client comes from makeClient.
+ * {counts: count the records of every line, terms: {other, condition, intervention}, registry: a client
+ * from makeRegistry}. client comes from makeClient. With words in any of the three boxes (and a registry)
+ * ClinicalTrials.gov is searched too and its trials are grouped by their linked PubMed papers.
  */
 export async function runView(text, knownText, client, options = {}) {
   try {
     const raw = readStrategy(text);
     const studies = inputs.pmids(knownText ?? "", "Known studies");
     if (studies.length > MAX_PMIDS) throw new ValueError(`at most ${MAX_PMIDS} known studies can be given here`);
-    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw) };
-    return { status: 200, html: await views.runView(raw, studies, client, { typed: text, lineCounts: Boolean(options.counts), note: options.note ?? "" }) };
+    const terms = readTerms(options.terms);
+    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw, terms) };
+    return { status: 200, html: await views.runView(raw, studies, client, { typed: text, lineCounts: Boolean(options.counts),
+      note: options.note ?? "", terms, registry: options.registry ?? null }) };
   } catch (error) {
     if (isExpected(error)) return { status: 200, html: views.problem(error.message) };
     return fault(error);
@@ -81,7 +101,7 @@ export async function runView(text, knownText, client, options = {}) {
 export async function exportRecords(text, format, client) {
   try {
     const raw = readStrategy(text);
-    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw) };
+    if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw, readTerms(null)) };
     const [body, count] = await exportMod.exportRecords(client, raw, format);
     return { status: 200, kind: "file", text: body,
              name: `allsearch-pubmed-${today()}-${count}-records.${exportMod.FORMATS[format]}` };
@@ -118,4 +138,30 @@ export function fetchTransport(fetchImpl = globalThis.fetch) {
 /** A PubMed client: transport(endpoint, params) -> body text. options: budget, delay, retries, sleep, clock, polite. */
 export function makeClient(transport = fetchTransport(), options = {}) {
   return new eutils.PubMed({ ...options, transport });
+}
+
+/**
+ * A fetch-based GET transport for makeRegistry: returns the body text. No User-Agent, no e-mail address
+ * and no custom header are sent (ClinicalTrials.gov's API v2 answers browser requests).
+ */
+export function fetchGet(fetchImpl = globalThis.fetch) {
+  return async (url) => {
+    let response;
+    try {
+      response = await fetchImpl(url);
+    } catch (error) {
+      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+    }
+    if (!response.ok) throw new eutils.HttpError(response.status, response.statusText);
+    try {
+      return await response.text();
+    } catch (error) {
+      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+    }
+  };
+}
+
+/** A ClinicalTrials.gov client: transport(url) -> body text. options: delay, retries, sleep. */
+export function makeRegistry(transport = fetchGet(), options = {}) {
+  return new registry.Registry({ ...options, transport });
 }
