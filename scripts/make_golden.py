@@ -21,6 +21,7 @@ from allsearch import inputs, ovid, pubmed, web  # noqa: E402
 OUT = ROOT / "js" / "golden" / "golden.json"
 DEV = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 MAX_CHARS = 600
+NOTE = "sentinel:skip-file generated test data (a scanner reads the text 'Pids:' + backslash-n as a path); see the script that writes this file"
 
 
 def dump(node):
@@ -102,6 +103,7 @@ def build():
 if __name__ == "__main__":
     data = build()
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    data = {"_note": NOTE, **data}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=0), encoding="utf-8")
     ok = sum("rows" in s for s in data["strategies"])
     print(f"{len(data['strategies'])} strategies ({ok} parsed as a whole), "

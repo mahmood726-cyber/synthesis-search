@@ -1,4 +1,5 @@
 {
+"_note": "sentinel:skip-file generated test data (a scanner reads the text 'Pids:' + backslash-n as a path); see the script that writes this file",
 "strategies": [
 {
 "lines": [

@@ -36,6 +36,7 @@ import test_export  # noqa: E402
 import test_headings  # noqa: E402
 import test_xray  # noqa: E402
 
+NOTE = "sentinel:skip-file generated test data (a scanner reads the text 'Pids:' + backslash-n as a path); see the script that writes this file"
 OUT = ROOT / "js" / "golden" / "golden2.json"
 GOLDEN = ROOT / "js" / "golden" / "golden.json"
 
@@ -781,6 +782,7 @@ def main():
     build_scenarios(golden, dev, multi)
     data["scenarios"] = SCENARIOS
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    data = {"_note": NOTE, **data}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     ok = sum("ok" in s["outcome"] for s in SCENARIOS)
     requests = sum(len(s["requests"]) for s in SCENARIOS)
