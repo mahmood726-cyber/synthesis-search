@@ -819,11 +819,13 @@ def test_isrctn_shows_a_planned_end_but_never_invents_a_status():
     assert got["status"] == "" and "planned end 2020-01-01" in html and "Completed" not in html
 
 
-def test_a_fresh_form_has_the_one_box_and_every_register_ticked():
+def test_a_fresh_form_has_the_one_box_and_no_optional_register_ticked():
     html = web.page("")
     assert "What to look for" in html and "name='other'" in html
     for name in ("isrctn", "ctis", "euctr"):
-        assert f"name='{name}' value='1' checked" in html
+        assert f"name='{name}' value='1'" in html               # still offered
+        assert f"name='{name}' value='1' checked" not in html   # but off by default
+    assert "ClinicalTrials.gov is always searched" in html
     assert "Narrow by condition or treatment" in html
     assert "ISRCTN, EU CTIS" not in html.split("Running sends")[0] or True
     after = web.page("", isrctn_on=False, ctis_on=True, euctr_on=False)

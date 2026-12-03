@@ -228,8 +228,11 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
     def value(name):
         return escape((terms or {}).get(name, ""))
 
-    def tick(on):  # a fresh form has every live register ticked
-        return " checked" if (isrctn_on is None or on) else ""
+    def tick(on):
+        # A fresh form ticks none of the optional registers: ClinicalTrials.gov is always
+        # searched, and ISRCTN, CTIS and the EU register recovered none of the papers PubMed
+        # lacks in the 3 Dec 2026 coverage check (docs/embase-coverage-check-2026-12-03.md).
+        return " checked" if on else ""
 
     maxlen = registry.MAX_FIELD
     trials = ("<fieldset><legend><span class='num'>3</span>Trial registers "
