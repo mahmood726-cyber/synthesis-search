@@ -765,92 +765,66 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
                               f"</summary>{receipt_html}</details>{FOOT}", 1)
 
 
-class Handler(BaseHTTPRequestHandler):
-    server_version = "AllSearch"
-    timeout = 30
+class Reply:
+    """What a page request produced. The HTTP handler writes it to a connection; the build
+    that runs in a browser shows it. kind is "html" or "file" (a download called name)."""
 
-    def log_message(self, *args):  # searches are not written to the console
-        pass
+    def __init__(self, body, status=200, kind="html", name=""):
+        self.body, self.status, self.kind, self.name = body, status, kind, name
+
+
+class Pages:
+    """Every page of the tool as plain functions of the request: no sockets and no HTTP
+    server, so the same code serves the local server and a page that runs in a browser.
+    state holds the search clients, the held WHO files and the locks (Server has them)."""
+
+    def __init__(self, state):
+        self.state = state
 
     def _send(self, html, status=200):
-        body = html.encode("utf-8", "replace")
-        self.send_response(status)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Referrer-Policy", "same-origin")
-        self.end_headers()
-        self.wfile.write(body)
+        return Reply(html, status)
 
     def _send_file(self, text, name):
-        body = text.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Disposition", f'attachment; filename="{name}"')
-        self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.end_headers()
-        self.wfile.write(body)
+        return Reply(text, 200, "file", name)
 
     def _download(self, raw, form):
         """The file of records for a strategy: its name holds only a date and a count."""
-        if not self.server.busy.acquire(blocking=False):
+        if not self.state.busy.acquire(blocking=False):
             raise ValueError("another search is still running; try again when it has finished")
         try:
-            text, count = export.export(self.server.client(), raw, form)
+            text, count = export.export(self.state.client(), raw, form)
         finally:
-            self.server.busy.release()
+            self.state.busy.release()
         today = dt.date.today().isoformat()
-        self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
+        return self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
 
     def _exports(self):
         """[(value, label)]: exports in Downloads, newest first, then files dropped here."""
         out = []
-        for p in ictrp_view.files(self.server.downloads):
+        for p in ictrp_view.files(self.state.downloads):
             try:
                 saved = dt.datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
             except OSError:
                 continue
             out.append((p.name, f"{p.name} (saved {saved})"))
-        with self.server.lock:
-            held = list(reversed(self.server.uploads.items()))
+        with self.state.lock:
+            held = list(reversed(self.state.uploads.items()))
         return out + [(f"upload:{sha}", f"{name} (dropped here)") for sha, (name, _) in held]
 
     def _export(self, value):
         """(name, parsed export). Only a file that is in the list may be named."""
         if value.startswith("upload:"):
-            with self.server.lock:
-                held = self.server.uploads.get(value[len("upload:"):])
+            with self.state.lock:
+                held = self.state.uploads.get(value[len("upload:"):])
             if held is None:
                 raise ValueError("that file is no longer held here: drop it again")
             return held
-        path = next((p for p in ictrp_view.files(self.server.downloads) if p.name == value), None)
+        path = next((p for p in ictrp_view.files(self.state.downloads) if p.name == value), None)
         if path is None:
             raise ValueError("that export is no longer in your Downloads folder")
         if path.stat().st_size > ictrp.MAX_BYTES:
             raise ValueError("the file is too large to be an ICTRP export")
         return path.name, ictrp.parse(path.read_bytes())
-
-    def _body(self):
-        """(fields, dropped files). Text forms stay small; an export may be large."""
-        kind = self.headers.get("Content-Type", "")
-        multipart = kind.lower().startswith("multipart/form-data")
-        length = self.headers.get("Content-Length", "")
-        if not length.isdecimal():
-            raise OverflowError
-        if int(length) > (MAX_UPLOAD if multipart else MAX_BODY):
-            self._discard(int(length))
-            raise OverflowError
-        raw = self.rfile.read(int(length))
-        if not multipart:
-            return parse_qs(raw.decode("utf-8", "replace")), []
-        fields, files = forms.parse(kind, raw)
-        if sum(len(v) for values in fields.values() for v in values) > MAX_BODY:
-            raise OverflowError  # the text of a form stays small; only the file may be large
-        return fields, files.get("upload", [])
 
     def _combined(self, values):
         """(names, one export) from the chosen files, or None if none was chosen."""
@@ -859,16 +833,6 @@ class Handler(BaseHTTPRequestHandler):
             return None
         named = [self._export(value) for value in values]
         return ", ".join(n for n, _ in named)[:300], ictrp.combine(named)
-
-    def _discard(self, length, cap=200_000_000):
-        """Read and drop an oversized body, so the browser can read the reply."""
-        left = min(length, cap)
-        while left > 0:
-            chunk = self.rfile.read(min(left, 1 << 20))
-            if not chunk:
-                break
-            left -= len(chunk)
-        self.close_connection = True
 
     def _who(self, form, problem_text="", note=""):
         """Show the chosen exports, combined."""
@@ -882,18 +846,18 @@ class Handler(BaseHTTPRequestHandler):
             link = form.get("link", [""])[0] == "1"
             portal = (form.get("who_terms", [""])[0].strip()[:300],
                       form.get("who_date", [""])[0].strip()[:40])
-            if link and not self.server.busy.acquire(blocking=False):
+            if link and not self.state.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
-                body = ictrp_view.results(found, name, self.server.client() if link else None,
+                body = ictrp_view.results(found, name, self.state.client() if link else None,
                                           portal)
             finally:
                 if link:
-                    self.server.busy.release()
+                    self.state.busy.release()
         except (ValueError, OSError) as error:
             body = problem(str(error)) + ictrp_view.start(self._exports(),
-                                                          self.server.downloads)
-        self._send(page(note + body, form=False, heading="WHO trial registers"))
+                                                          self.state.downloads)
+        return self._send(page(note + body, form=False, heading="WHO trial registers"))
 
     def _capture(self, query):
         """The one-button WHO capture: wait for the file the person saves, then carry on."""
@@ -913,7 +877,7 @@ class Handler(BaseHTTPRequestHandler):
         since = max(since, now - (ictrp_view.CAPTURE_MINUTES * 60 + 120))
         waited = now - since
         arrived = []
-        for p in ictrp_view.files(self.server.downloads):
+        for p in ictrp_view.files(self.state.downloads):
             try:
                 if p.stat().st_mtime >= since - 1:
                     arrived.append(p)
@@ -935,27 +899,27 @@ class Handler(BaseHTTPRequestHandler):
             qs = "&".join(f"{k}={quote_plus(v)}" for k, v in params)
             refresh = f"<meta http-equiv='refresh' content='4;url=/who/capture?{qs}'>"
             return self._send(page(ictrp_view.capture_waiting(
-                f"/who/capture?{qs}", words, left, len(keep), self.server.downloads),
+                f"/who/capture?{qs}", words, left, len(keep), self.state.downloads),
                 form=False, refresh=refresh))
         try:
             values, read = list(keep), []
             for path in arrived[:4]:  # every export saved since Start, newest first
                 name, found = self._export(path.name)
-                self.server.hold(found["sha256"], name, found)
+                self.state.hold(found["sha256"], name, found)
                 values.append(f"upload:{found['sha256']}")
                 read.append(name)
             values = list(dict.fromkeys(values))
             combined = self._combined(values)
             body = ""
-            if link and not self.server.busy.acquire(blocking=False):
+            if link and not self.state.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
                 body = ictrp_view.results(
-                    combined[1], combined[0], self.server.client() if link else None,
+                    combined[1], combined[0], self.state.client() if link else None,
                     (words, dt.date.today().isoformat()))
             finally:
                 if link:
-                    self.server.busy.release()
+                    self.state.busy.release()
             body = (f"<p class='mut'>Read {len(read)} new file(s): "
                     f"{escape(', '.join(n[:60] for n in read))}.</p>" if len(read) > 1 else "") + body
             qs = "&".join(["go=1", f"words={quote_plus(words)}"]
@@ -969,58 +933,42 @@ class Handler(BaseHTTPRequestHandler):
                      "<a href='/'>Use these trials in a search</a></p></form>")
         except (ValueError, OSError) as error:
             body = problem(str(error)) + ictrp_view.capture_start(words, link)
-        self._send(page(body, form=False))
+        return self._send(page(body, form=False))
 
-    def _local(self):
-        """Only this computer's own pages may use the server."""
-        port = self.server.server_address[1]
-        host = self.headers.get("Host", "")
-        if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
-            return False
-        origin = self.headers.get("Origin")
-        if origin is not None and origin != f"http://{host}":
-            return False
-        return self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none") \
-            or self.command == "GET"
-
-    def do_GET(self):
-        if not self._local():
-            return self._send(page(problem("this address is not allowed")), 403)
-        url = urlsplit(self.path)
-        if url.path == "/scoreboard":
+    def get(self, path, query, site=None):
+        """A page. query is parse_qs's {name: [values]}; site is the Sec-Fetch-Site header."""
+        if path == "/scoreboard":
             return self._send(page(scoreboard_view.render(SCOREBOARD)
                                    + coverage_view.render(COVERAGE)
                                    + coverage_view.gaps(GAPS), form=False,
                                    heading="How well does it work? A self-test"))
-        if url.path == "/who/capture":
+        if path == "/who/capture":
             # A page on another site may not start a capture, which reads a file and can call NCBI.
-            if self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none"):
+            if site not in (None, "same-origin", "none"):
                 return self._send(page(problem("this address is not allowed")), 403)
-            return self._capture(parse_qs(url.query))
-        if url.path == "/who":
-            return self._send(page(ictrp_view.start(self._exports(), self.server.downloads),
+            return self._capture(query)
+        if path == "/who":
+            return self._send(page(ictrp_view.start(self._exports(), self.state.downloads),
                                    form=False, heading="WHO trial registers"))
-        if url.path != "/":
+        if path != "/":
             return self._send(page(problem("there is no such page")), 404)
-        wanted = parse_qs(url.query).get("example", [""])[0]
+        wanted = query.get("example", [""])[0]
         topic = examples().get(wanted)
         if not topic:
             return self._send(page("", exports=self._exports()))
-        self._send(page("", "\n".join(topic["query_lines"]), "\n".join(topic["included"]),
-                        exports=self._exports()))
+        return self._send(page("", "\n".join(topic["query_lines"]), "\n".join(topic["included"]),
+                               exports=self._exports()))
 
-    def do_POST(self):
-        if not self._local():
-            return self._send(page(problem("this request did not come from this page")), 403)
-        if self.path not in ("/translate", "/run", "/export", "/who"):
+    def post(self, path, read_body, big=False):
+        """A form. read_body() gives (fields, dropped files) or raises OverflowError or
+        forms.FormError; big says the body may hold a large file (one is read at a time)."""
+        if path not in ("/translate", "/run", "/export", "/who"):
             return self._send(page(problem("there is no such page")), 404)
-        big = int(self.headers.get("Content-Length", "0") or 0) > MAX_BODY \
-            if self.headers.get("Content-Length", "").isdecimal() else False
-        if big and not self.server.gate.acquire(blocking=False):
+        if big and not self.state.gate.acquire(blocking=False):
             return self._send(page(problem("another file is still being read; try again in a "
                                            "moment")), 503)
         try:
-            form, dropped = self._body()
+            form, dropped = read_body()
             bad, note = "", ""
             ticked = [w for w in form.get("who", []) if w]
             for name, data in dropped:
@@ -1029,7 +977,7 @@ class Handler(BaseHTTPRequestHandler):
                 except ictrp.IctrpError as error:
                     bad = f"{name[:80]}: {error}"
                     break
-                self.server.hold(parsed["sha256"], name, parsed)
+                self.state.hold(parsed["sha256"], name, parsed)
                 ticked.append(f"upload:{parsed['sha256']}")
             form["who"] = list(dict.fromkeys(ticked))
         except OverflowError:
@@ -1040,8 +988,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(page(problem(str(error))), 400)
         finally:
             if big:
-                self.server.gate.release()
-        if self.path == "/who":
+                self.state.gate.release()
+        if path == "/who":
             return self._who(form, bad, note)
         strategy = form.get("strategy", [""])[0]
         known = form.get("known", [""])[0]
@@ -1059,7 +1007,7 @@ class Handler(BaseHTTPRequestHandler):
         want_euctr = form.get("euctr", [""])[0] == "1"
 
         def shown(body, status=200):
-            self._send(page(body, strategy, known, terms, words, counts=counts,
+            return self._send(page(body, strategy, known, terms, words, counts=counts,
                             exports=self._exports(), who=who, portal=portal,
                             isrctn_on=want_isrctn, ctis_on=want_ctis,
                             euctr_on=want_euctr), status)
@@ -1085,9 +1033,9 @@ class Handler(BaseHTTPRequestHandler):
             if any(len(line) > MAX_LINE_CHARS for line in raw):
                 raise ValueError(f"a strategy line can have at most {MAX_LINE_CHARS:,} "
                                  "characters here")
-            if self.path == "/translate":
+            if path == "/translate":
                 return shown(checked(raw))
-            if self.path == "/export":
+            if path == "/export":
                 if not translation(raw)[-1]["query"]:
                     return shown(checked(raw))
                 return self._download(raw, form.get("format", [""])[0])
@@ -1097,39 +1045,119 @@ class Handler(BaseHTTPRequestHandler):
             if not translation(raw)[-1]["query"]:
                 return shown(checked(raw))
             added = self._combined(who)
-            if not self.server.busy.acquire(blocking=False):
+            if not self.state.busy.acquire(blocking=False):
                 raise ValueError("another search is still running; try again when it has finished")
             try:
-                return self._send(run_view(raw, studies, self.server.client(), terms,
-                                           self.server.registry(), words,
-                                           self.server.europepmc(), typed=strategy,
+                return self._send(run_view(raw, studies, self.state.client(), terms,
+                                           self.state.registry(), words,
+                                           self.state.europepmc(), typed=strategy,
                                            line_counts=counts, who=added, who_value=who,
                                            note=note, portal=portal,
-                                           isrctn_client=(self.server.isrctn()
+                                           isrctn_client=(self.state.isrctn()
                                                           if want_isrctn else None),
-                                           ctis_client=(self.server.ctis()
+                                           ctis_client=(self.state.ctis()
                                                         if want_ctis else None),
-                                           euctr_client=(self.server.euctr()
+                                           euctr_client=(self.state.euctr()
                                                          if want_euctr else None)))
             finally:
-                self.server.busy.release()
+                self.state.busy.release()
         except (ValueError, eutils.PubMedError, OSError) as error:
-            shown(problem(str(error)))
+            return shown(problem(str(error)))
         except Exception as error:  # a fault of ours: say so, and keep serving
-            shown(problem(f"AllSearch failed ({type(error).__name__}: {error})"), 500)
+            return shown(problem(f"AllSearch failed ({type(error).__name__}: {error})"), 500)
 
 
-class Server(ThreadingHTTPServer):
-    # On Windows address reuse would let a second server share the port unnoticed.
-    allow_reuse_address = False
-    daemon_threads = True
+class Handler(BaseHTTPRequestHandler):
+    server_version = "AllSearch"
+    timeout = 30
 
-    def __init__(self, port=8000, client=eutils.PubMed, registry_client=registry.Registry,
+    def log_message(self, *args):  # searches are not written to the console
+        pass
+
+    def _write(self, reply):
+        body = reply.body.encode("utf-8", "replace")
+        self.send_response(reply.status)
+        if reply.kind == "file":
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Disposition", f'attachment; filename="{reply.name}"')
+        else:
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        if reply.kind != "file":
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "same-origin")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _body(self):
+        """(fields, dropped files). Text forms stay small; an export may be large."""
+        kind = self.headers.get("Content-Type", "")
+        multipart = kind.lower().startswith("multipart/form-data")
+        length = self.headers.get("Content-Length", "")
+        if not length.isdecimal():
+            raise OverflowError
+        if int(length) > (MAX_UPLOAD if multipart else MAX_BODY):
+            self._discard(int(length))
+            raise OverflowError
+        raw = self.rfile.read(int(length))
+        if not multipart:
+            return parse_qs(raw.decode("utf-8", "replace")), []
+        fields, files = forms.parse(kind, raw)
+        if sum(len(v) for values in fields.values() for v in values) > MAX_BODY:
+            raise OverflowError  # the text of a form stays small; only the file may be large
+        return fields, files.get("upload", [])
+
+    def _discard(self, length, cap=200_000_000):
+        """Read and drop an oversized body, so the browser can read the reply."""
+        left = min(length, cap)
+        while left > 0:
+            chunk = self.rfile.read(min(left, 1 << 20))
+            if not chunk:
+                break
+            left -= len(chunk)
+        self.close_connection = True
+
+    def _local(self):
+        """Only this computer's own pages may use the server."""
+        port = self.server.server_address[1]
+        host = self.headers.get("Host", "")
+        if host not in (f"127.0.0.1:{port}", f"localhost:{port}"):
+            return False
+        origin = self.headers.get("Origin")
+        if origin is not None and origin != f"http://{host}":
+            return False
+        return self.headers.get("Sec-Fetch-Site") in (None, "same-origin", "none") \
+            or self.command == "GET"
+
+    def do_GET(self):
+        if not self._local():
+            return self._write(Reply(page(problem("this address is not allowed")), 403))
+        url = urlsplit(self.path)
+        self._write(Pages(self.server).get(url.path, parse_qs(url.query),
+                                           self.headers.get("Sec-Fetch-Site")))
+
+    def do_POST(self):
+        if not self._local():
+            return self._write(Reply(page(problem("this request did not come from this page")),
+                                     403))
+        big = int(self.headers.get("Content-Length", "0") or 0) > MAX_BODY \
+            if self.headers.get("Content-Length", "").isdecimal() else False
+        self._write(Pages(self.server).post(self.path, self._body, big))
+
+
+
+class State:
+    """What the pages share: how to make a search client (a new one, with its own request
+    budget, per search), the WHO files read so far (memory only) and the locks. No sockets, so
+    a page that runs in a browser can use it too."""
+
+    def __init__(self, client=eutils.PubMed, registry_client=registry.Registry,
                  europepmc_client=europepmc.EuropePMC, downloads=None,
                  isrctn_client=isrctn.Isrctn, ctis_client=ctis.Ctis,
                  euctr_client=euctr.Euctr):
-        super().__init__(("127.0.0.1", port), Handler)
-        self.client = client  # a new client, with its own request budget, per search
+        self.client = client
         self.registry = registry_client
         self.europepmc = europepmc_client
         self.isrctn = isrctn_client
@@ -1142,19 +1170,25 @@ class Server(ThreadingHTTPServer):
         self.downloads = Path(downloads) if downloads else Path.home() / "Downloads"
         self.busy = threading.Lock()
 
+    def hold(self, sha, name, parsed):
+        """Keep what was read from a dropped file (not the file) for later steps of the same
+        search; the oldest are let go."""
+        name = "".join(c for c in name.replace("\\", "/").split("/")[-1] if c.isprintable())[:80]
+        with self.lock:
+            self.uploads.pop(sha, None)
+            self.uploads[sha] = (name or "export.xml", parsed)
+            while len(self.uploads) > KEPT_UPLOADS:
+                self.uploads.popitem(last=False)
 
-def _hold(self, sha, name, parsed):
-    """Keep what was read from a dropped file (not the file) for later steps of the same
-    search; the oldest are let go."""
-    name = "".join(c for c in name.replace("\\", "/").split("/")[-1] if c.isprintable())[:80]
-    with self.lock:
-        self.uploads.pop(sha, None)
-        self.uploads[sha] = (name or "export.xml", parsed)
-        while len(self.uploads) > KEPT_UPLOADS:
-            self.uploads.popitem(last=False)
 
+class Server(State, ThreadingHTTPServer):
+    # On Windows address reuse would let a second server share the port unnoticed.
+    allow_reuse_address = False
+    daemon_threads = True
 
-Server.hold = _hold
+    def __init__(self, port=8000, **options):
+        ThreadingHTTPServer.__init__(self, ("127.0.0.1", port), Handler)
+        State.__init__(self, **options)
 
 
 def serve(port=8000):
