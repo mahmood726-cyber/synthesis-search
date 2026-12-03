@@ -26,11 +26,16 @@ two by trial. It is not yet reliable for every strategy.**
 
 ## Try it in your browser
 
+Needs [Python](https://www.python.org/downloads/) (written and tested on 3.13; nothing else
+to install). Download or clone this folder, then **on Windows double-click `start.bat`**, or
+anywhere run:
+
 ```
-python -m allsearch serve
+python start.py
 ```
 
-Then open http://127.0.0.1:8000/. Paste a strategy (or load an example), check how each
+It opens your browser at http://127.0.0.1:8000/ (or the next free port). The longer form is
+`python -m allsearch serve`. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. The page is only reachable from your computer.
 
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
