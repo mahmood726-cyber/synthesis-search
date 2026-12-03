@@ -17,3 +17,4 @@ sentinel-findings.jsonl
 sentinel-findings.sarif
 review-findings.md
 review-findings.jsonl
+dist/

@@ -38,6 +38,14 @@ It opens your browser at http://127.0.0.1:8000/ (or the next free port). The lon
 `python -m allsearch serve`. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. The page is only reachable from your computer.
 
+**One-page version (proof of concept).** `python scripts/build_single_page.py` writes
+`dist/allsearch-poc.html`: one file that runs the same Python in the browser (Pyodide, loaded
+from a CDN, about 10 MB on first use), translates an Ovid strategy and counts it on PubMed
+straight from the browser. It has no trial registers, Europe PMC, WHO import, CSV or receipts,
+and needs the internet. Tested when served over http on 3 December 2026 (same translation and
+the same count, 109 records, as the local version); **opening it by double-click from disk was
+not tested.**
+
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
 linked paper it did not retrieve, no linked paper found, and trials your PubMed results
