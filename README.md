@@ -38,13 +38,18 @@ It opens your browser at http://127.0.0.1:8000/ (or the next free port). The lon
 `python -m allsearch serve`. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. The page is only reachable from your computer.
 
-**One-page version (proof of concept).** `python scripts/build_single_page.py` writes
-`dist/allsearch-poc.html`: one file that runs the same Python in the browser (Pyodide, loaded
-from a CDN, about 10 MB on first use), translates an Ovid strategy and counts it on PubMed
-straight from the browser. It has no trial registers, Europe PMC, WHO import, CSV or receipts,
-and needs the internet. Tested when served over http on 3 December 2026 (same translation and
-the same count, 109 records, as the local version); **opening it by double-click from disk was
-not tested.**
+**Browser-only version (working, not yet packaged).** `python scripts/build_single_page.py`
+writes `dist/allsearch.html`: one file that runs the same pages and the same Python in the
+browser (Pyodide, loaded from a CDN, about 10 MB on first use; a bundled copy is the next
+step). Serve it over http or open it from a web host. Checked in Chrome on 3 December 2026:
+the front page, an example, the translation view, a full PubMed run (CD010355: 58 records, 6 of
+6 known studies found, as the local version gives; 24 seconds), the record download, the
+self-test page, a dropped WHO file (contact details not shown), and ClinicalTrials.gov, Europe
+PMC and ISRCTN searches from the page. **Not available in the browser:** the EU register and
+CTIS (their sites do not allow requests from a web page; the results page says so) and the WHO
+"capture" (it reads a Downloads folder). **Known limits:** the page is unresponsive while a
+search runs (no background worker yet), it needs the internet, and **opening it by
+double-click from disk was not tested.**
 
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a

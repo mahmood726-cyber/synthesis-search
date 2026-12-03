@@ -677,17 +677,25 @@ class Ahead:
 
     def __init__(self, client, terms):
         self.terms, self.found, self.error = dict(terms), None, None
-        self.thread = threading.Thread(target=self._go, args=(client,), daemon=True)
-        self.thread.start()
-
-    def _go(self, client):
+        self.client, self.asked = client, False
         try:
-            self.found = client.search(**self.terms)
+            self.thread = threading.Thread(target=self._go, daemon=True)
+            self.thread.start()
+        except RuntimeError:  # no threads here (a page in a browser): ask when it is wanted
+            self.thread = None
+
+    def _go(self):
+        self.asked = True
+        try:
+            self.found = self.client.search(**self.terms)
         except Exception as error:  # given back, in the run's own thread, when it is asked for
             self.error = error
 
     def search(self, **terms):
-        self.thread.join()
+        if self.thread is not None:
+            self.thread.join()
+        elif not self.asked:
+            self._go()
         if terms != self.terms:
             raise ValueError("this search was started with other words")
         if self.error is not None:

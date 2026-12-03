@@ -117,3 +117,26 @@ def test_a_busy_search_is_refused_not_queued():
         assert "another search is still running" in reply.body
     finally:
         p.state.busy.release()
+
+
+def test_registers_are_still_asked_when_threads_are_not_available(monkeypatch):
+    """A page in a browser cannot start threads: each register is asked when its answer is wanted."""
+    import threading
+
+    def no_threads(self):
+        raise RuntimeError("can't start new thread")
+    monkeypatch.setattr(threading.Thread, "start", no_threads)
+
+    class Reg:
+        calls = 0
+
+        def search(self, **terms):
+            Reg.calls += 1
+            return {"terms": terms}
+    ahead = web.Ahead(Reg(), {"condition": "asthma"})
+    assert Reg.calls == 0                       # nothing is asked until the answer is wanted
+    assert ahead.search(condition="asthma") == {"terms": {"condition": "asthma"}}
+    assert ahead.search(condition="asthma") == {"terms": {"condition": "asthma"}}
+    assert Reg.calls == 1                       # and only once
+    with pytest.raises(ValueError):
+        ahead.search(condition="other words")
