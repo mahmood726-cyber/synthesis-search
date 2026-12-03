@@ -51,6 +51,15 @@ CTIS (their sites do not allow requests from a web page; the results page says s
 search runs (no background worker yet), it needs the internet, and **opening it by
 double-click from disk was not tested.**
 
+**Folder build with the Python runtime bundled (written, not yet run in a browser).**
+`python scripts/fetch_pyodide.py` (a pinned, checksum-verified download of about 13.8 MB) then
+`python scripts/build_app.py` writes `dist/app/`: a page, a background worker, the package and
+the runtime, with no CDN, for any static web host such as GitHub Pages. It cannot be opened by
+double-click (Chrome does not let a page opened from a file start a worker or WebAssembly). The
+checks on 3 December were interrupted: the computer was at 100% CPU from other programs and the
+test browser tab froze while the runtime started, so **this build has only structure tests, and
+the single-file build above is the one that was seen working.**
+
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
 linked paper it did not retrieve, no linked paper found, and trials your PubMed results
