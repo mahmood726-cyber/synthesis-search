@@ -81,6 +81,17 @@ const o = b.removeLine(odd, 2);
 eq(o.lines && o.lines[1], "wheeze adj3 cough.ti.", "adj kept");
 eq(o.lines && o.lines[2], "1 or 2", "renumbered");
 
-console.log(`builder: ${total - bad}/${total} checks passed (${removed} removals, ${inserted} insert-then-remove, ${kept} refusals)`);
+// Colouring never changes the text: every corpus line comes back exactly from its tokens.
+let coloured = 0;
+for (const s of first.strategies) for (const t of s.lines) {
+  for (const joins of [false, true]) { total++; coloured++; if (b.highlight(t, joins).map((x) => x.text).join("") !== t) fail("highlight changed " + JSON.stringify(t).slice(0, 80)); }
+}
+const kinds = (t, j) => b.highlight(t, j).filter((x) => x.kind !== "plain").map((x) => x.kind + ":" + x.text);
+eq(kinds("exp Asthma/", false), ["heading:exp", "heading:/"], "exp heading");
+eq(kinds("asthma*.ti,ab.", false), ["tag:.ti,ab."], "field tag");
+eq(kinds("1 or 2", true), ["ref:1", "op:or", "ref:2"], "join line");
+eq(kinds("2020.yr.", false), ["tag:.yr."], "year is not a ref");
+eq(kinds("wheeze adj3 cough.ti.", false), ["op:adj3", "tag:.ti."], "adjacency");
+console.log(`builder: ${total - bad}/${total} checks passed (${removed} removals, ${inserted} insert-then-remove, ${coloured} colourings, ${kept} refusals)`);
 console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);

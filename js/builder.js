@@ -113,3 +113,30 @@ export function addLine(lines, text) {
   if (t.length > ovid.MAX_LINE) return { error: "that line is too long" };
   return { lines: [...lines, t] };
 }
+
+const TOKEN = new RegExp([
+  String.raw`(?<quote>"[^"]*"?)`,
+  String.raw`(?<op>\b(?:adj\d*|or|and|not)\b)`,
+  String.raw`(?<heading>\bexp\b|(?<=\S)/(?:[a-z]{2}(?:,[a-z]{2})*)?(?=\s|$|\)))`,
+  String.raw`(?<tag>\.(?:[a-z]{2}(?:,[a-z]{2})*)\.)`,
+  String.raw`(?<ref>(?<![\w.])\d+(?![\w.]))`,
+  String.raw`(?<paren>[()])`,
+].join("|"), "gi");
+
+/**
+ * An Ovid line cut into [{text, kind}] for colouring: operators, headings, field labels, line
+ * numbers (only in lines that join lines), brackets, quoted phrases. Joining the texts gives the
+ * line back exactly, so nothing is ever lost or changed by the colouring.
+ */
+export function highlight(text, joins = false) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(TOKEN)) {
+    const kind = Object.entries(m.groups).find(([, v]) => v !== undefined)[0];
+    if (m.index > last) out.push({ text: text.slice(last, m.index), kind: "plain" });
+    out.push({ text: m[0], kind: kind === "ref" && !joins ? "plain" : kind });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), kind: "plain" });
+  return out;
+}

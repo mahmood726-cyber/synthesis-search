@@ -131,6 +131,8 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   "padding:2px 0;text-align:center}.ltext{font:13.5px/1.5 ui-monospace,'SF Mono',Consolas,monospace;overflow-wrap:anywhere}" +
   ".lpub{grid-column:3;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mut);overflow-wrap:anywhere}" +
   ".lstat{grid-column:3;font-size:.82rem}.lstat .ok{color:var(--good)}.lstat .diff{color:var(--warn)}.lstat .no{color:var(--bad)}" +
+  ".k-op{font-weight:700;color:var(--accent)}.k-tag{color:var(--good);text-decoration:underline dotted;text-underline-offset:3px}" +
+  ".k-heading{color:var(--warn);font-weight:600}.k-ref{background:var(--soft);border-radius:3px;padding:0 3px}.k-quote,.k-paren{color:var(--mut)}" +
   ".lcount{margin-left:10px;color:var(--mut);font-variant-numeric:tabular-nums}.lcount.diff{color:var(--warn)}" +
   ".lbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}" +
   ".lbar button,.lrow button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--accent);" +
@@ -244,6 +246,9 @@ function readLines() {
 const counted = new Map();       // PubMed query -> records, kept while the page is open
 let counting = false;
 const MAX_COUNT = 40;
+const paint = (text, joins) => B.highlight(text, joins).map((t) => t.kind === "plain" ? esc(t.text) :
+  `<span class='k-${t.kind}'>${esc(t.text)}</span>`).join("");
+const past = [], future = [];     // earlier and later box texts, for the buttons' undo and redo
 function showLines(message) {
   const host = document.getElementById("lines");
   if (!host) return;
@@ -261,7 +266,7 @@ function showLines(message) {
     const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
     const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
-      `<span class='lnum'>${r.number}</span><div class='ltext'>${esc(r.text)}</div>` +
+      `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
       `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}</div></div>`;
   }).join("");
@@ -279,19 +284,44 @@ function showLines(message) {
       "<input type='text' id='y1' class='yr' inputmode='numeric' maxlength='4' size='4' style='width:5.5ch' placeholder='2016'>" +
       "<input type='text' id='y2' class='yr' inputmode='numeric' maxlength='4' size='4' style='width:5.5ch' aria-label='Last year' placeholder='2024'>" +
       "<button type='button' data-act='years'>Add years</button></div>" : "") +
+    (past.length || future.length ? "<div class='lbar'><button type='button' data-act='undo'" + (past.length ? "" : " disabled") +
+      ">Undo</button><button type='button' data-act='redo'" + (future.length ? "" : " disabled") + ">Redo</button>" +
+      "<span class='mut'>Undoes changes made with these buttons.</span></div>" : "") +
     (rows.length ? "<div class='lbar'><button type='button' data-act='count'" + (counting ? " disabled" : "") + ">" +
       (counting ? "Counting…" : "Count records for each line") + "</button><span class='mut'>One PubMed request per line, " +
       "at most " + MAX_COUNT + " lines.</span></div>" : "") +
-    `<p class='lmsg ${problem ? "bad" : "mut"}' id='lmsg' role='status'>${esc(problem || message)}</p>`;
+    `<p class='lmsg ${problem ? "bad" : "mut"}' id='lmsg' role='status'>${esc(problem || message)}</p>` +
+    "<p class='mut' style='font-size:.82rem;margin:4px 0 0'>Keys: Enter adds the line you typed &middot; Ctrl+Enter runs the search &middot; " +
+    "Ctrl+Z undoes a change made with these buttons.</p>";
 }
 function setLines(lines) {
   const box = document.getElementById("s");
+  past.push(box.value); future.length = 0;
   box.value = "\n" + lines.join("\n");
   showLines("");
 }
 let lineTimer = null;
 document.addEventListener("input", (e) => {
   if (e.target && e.target.id === "s") { clearTimeout(lineTimer); lineTimer = setTimeout(() => showLines(""), 250); }
+});
+function stepHistory(from, to) {
+  const box = document.getElementById("s");
+  if (!from.length) return;
+  to.push(box.value); box.value = from.pop(); showLines("");
+}
+document.addEventListener("keydown", (e) => {
+  const t = e.target, field = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.key === "Enter" && t && t.id === "newline") { e.preventDefault(); document.querySelector("[data-act=add]").click(); return; }
+  if (e.key === "Enter" && t && (t.id === "y1" || t.id === "y2")) { e.preventDefault(); document.querySelector("[data-act=years]").click(); return; }
+  if (e.key === "Enter" && mod && t && t.id === "s") {
+    e.preventDefault();
+    const form = t.form, run = form && form.querySelector("button[formaction='/run']");
+    if (form && run) form.requestSubmit(run);
+    return;
+  }
+  if (mod && !field && (e.key === "z" || e.key === "Z") && !e.shiftKey) { e.preventDefault(); stepHistory(past, future); }
+  else if (mod && !field && (e.key === "y" || ((e.key === "z" || e.key === "Z") && e.shiftKey))) { e.preventDefault(); stepHistory(future, past); }
 });
 async function countLines(lines) {
   const todo = T.translation(lines).filter((r) => r.query && !counted.has(r.query));
@@ -310,6 +340,8 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const { lines } = readLines();
   if (b.dataset.act === "count") { if (!counting) countLines(lines); return; }
+  if (b.dataset.act === "undo") return stepHistory(past, future);
+  if (b.dataset.act === "redo") return stepHistory(future, past);
   const ticked = [...document.querySelectorAll("#lines input[data-line]:checked")].map((c) => Number(c.dataset.line));
   let r;
   let note = "";
