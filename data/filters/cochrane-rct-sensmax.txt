@@ -1,0 +1,11 @@
+randomized controlled trial.pt.
+controlled clinical trial.pt.
+randomized.ab.
+placebo.ab.
+drug therapy.fs.
+randomly.ab.
+trial.ab.
+groups.ab.
+1 or 2 or 3 or 4 or 5 or 6 or 7 or 8
+exp animals/ not humans.sh.
+9 not 10

@@ -4213,6 +4213,28 @@ const FILTERS = [
     caveat: "Its sensitivity was measured on Ovid MEDLINE. What is searched here is its PubMed translation, which differs " +
       "(see the notes on its lines), so the published figures do not carry over.",
   },
+  {
+    id: "sign-rct-medline",
+    name: "SIGN RCT filter (Medline)",
+    database: "Ovid MEDLINE",
+    source: "SIGN search filters: randomised controlled trials (adapted by SIGN from the Cochrane Collaboration RCT strategy)",
+    url: "https://www.sign.ac.uk/assets/search-filters-randomised-controlled-trials.docx",
+    retrieved: "2026-12-04",
+    sha256: "3357cd3f056bc7d73b9cddcd1cc7308d7a264156b5bffee8933c3f304fbe29e5",
+    lines: ["Randomized Controlled Trials as Topic/", "randomized controlled trial/", "Random Allocation/", "Double Blind Method/", "Single Blind Method/", "clinical trial/", "clinical trial, phase i.pt", "clinical trial, phase ii.pt", "clinical trial, phase iii.pt", "clinical trial, phase iv.pt", "controlled clinical trial.pt", "randomized controlled trial.pt", "multicenter study.pt", "clinical trial.pt", "exp Clinical Trials as topic/", "or/1-15", "(clinical adj trial$).tw", "((singl$ or doubl$ or treb$ or tripl$) adj (blind$3 or mask$3)).tw", "PLACEBOS/", "placebo$.tw", "randomly allocated.tw", "(allocated adj2 random$).tw", "or/17-22", "16 or 23", "case report.tw", "letter/", "historical article/", "or/25-27", "24 not 28"],
+    caveat: "Written for Ovid MEDLINE; no sensitivity figure is claimed here. What is searched is its PubMed translation, which differs (see the notes on its lines).",
+  },
+  {
+    id: "sign-sr-medline",
+    name: "SIGN systematic reviews filter (Medline)",
+    database: "Ovid MEDLINE",
+    source: "SIGN search filters: systematic reviews (adapted by SIGN from the McMaster Health Information Research Unit filter; emphasises specificity)",
+    url: "https://www.sign.ac.uk/assets/search-filters-systematic-reviews.docx",
+    retrieved: "2026-12-04",
+    sha256: "feaf55970237b04cc8c472e11b997fd869e46eb38e40466a58f70384147afa61",
+    lines: ["Meta-Analysis as Topic/", "meta analy$.tw.", "metaanaly$.tw.", "Meta-Analysis/", "(systematic adj (review$1 or overview$1)).tw.", "exp Review Literature as Topic/", "or/1-6", "cochrane.ab.", "embase.ab.", "(psychlit or psyclit).ab.", "(psychinfo or psycinfo).ab.", "(cinahl or cinhal).ab.", "science citation index.ab.", "bids.ab.", "cancerlit.ab.", "or/8-15", "reference list$.ab.", "bibliograph$.ab.", "hand-search$.ab.", "relevant journals.ab.", "manual search$.ab.", "or/17-21", "selection criteria.ab.", "data extraction.ab.", "23 or 24", "Review/", "25 and 26", "Comment/", "Letter/", "Editorial/", "animal/", "human/", "31 not (31 and 32)", "or/28-30,33", "7 or 16 or 22 or 27", "35 not 34"],
+    caveat: "Written for Ovid MEDLINE and tuned for specificity, so it will miss reviews. What is searched is its PubMed translation, which differs (see the notes on its lines).",
+  },
 ];
 
 

@@ -1,0 +1,36 @@
+Meta-Analysis as Topic/
+meta analy$.tw.
+metaanaly$.tw.
+Meta-Analysis/
+(systematic adj (review$1 or overview$1)).tw.
+exp Review Literature as Topic/
+or/1-6
+cochrane.ab.
+embase.ab.
+(psychlit or psyclit).ab.
+(psychinfo or psycinfo).ab.
+(cinahl or cinhal).ab.
+science citation index.ab.
+bids.ab.
+cancerlit.ab.
+or/8-15
+reference list$.ab.
+bibliograph$.ab.
+hand-search$.ab.
+relevant journals.ab.
+manual search$.ab.
+or/17-21
+selection criteria.ab.
+data extraction.ab.
+23 or 24
+Review/
+25 and 26
+Comment/
+Letter/
+Editorial/
+animal/
+human/
+31 not (31 and 32)
+or/28-30,33
+7 or 16 or 22 or 27
+35 not 34

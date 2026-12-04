@@ -1,0 +1,29 @@
+Randomized Controlled Trials as Topic/
+randomized controlled trial/
+Random Allocation/
+Double Blind Method/
+Single Blind Method/
+clinical trial/
+clinical trial, phase i.pt
+clinical trial, phase ii.pt
+clinical trial, phase iii.pt
+clinical trial, phase iv.pt
+controlled clinical trial.pt
+randomized controlled trial.pt
+multicenter study.pt
+clinical trial.pt
+exp Clinical Trials as topic/
+or/1-15
+(clinical adj trial$).tw
+((singl$ or doubl$ or treb$ or tripl$) adj (blind$3 or mask$3)).tw
+PLACEBOS/
+placebo$.tw
+randomly allocated.tw
+(allocated adj2 random$).tw
+or/17-22
+16 or 23
+case report.tw
+letter/
+historical article/
+or/25-27
+24 not 28
