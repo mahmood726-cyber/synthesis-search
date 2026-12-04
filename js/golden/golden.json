@@ -844,6 +844,27 @@ false
 },
 {
 "lines": [
+"\"Animals\"[mh:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\"Asthma\"[Mesh] AND wheeze[tiab]"
 ],
 "parsed": [
@@ -942,6 +963,27 @@ false
 {
 "lines": [
 "\"Dental cavity liners\"[mh:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"\"Humans\"[mh:noexp]"
 ],
 "parsed": [
 {
@@ -1193,6 +1235,27 @@ true
 },
 {
 "lines": [
+"\"Meta-Analysis\"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\"Neoplasms, Germ Cell and Embryonal\"/dt, th"
 ],
 "parsed": [
@@ -1217,6 +1280,27 @@ true
 "number": 1,
 "query": "(\"Neoplasms, Germ Cell and Embryonal/drug therapy\"[mh:noexp] OR \"Neoplasms, Germ Cell and Embryonal/therapy\"[mh:noexp])",
 "refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"\"Review\"[pt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
 "notes": []
 }
 ]
@@ -2111,6 +2195,27 @@ false
 },
 {
 "lines": [
+"\"letter\"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\"liners\"[ti]"
 ],
 "parsed": [
@@ -2257,6 +2362,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"\"randomized controlled trial\"[pt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
 "notes": []
 }
 ]
@@ -3441,6 +3567,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[dp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"(\"Asthma\"[mh] OR \"Asthma\"[pa])"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[mh]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[mh]'): paste the Ovid MEDLINE strategy",
 "notes": []
 }
 ]
@@ -7675,6 +7822,38 @@ false
 "query": "",
 "refused": "line 1: a field label '.hw.' has no word before it: write the words first, as in asthma.hw.",
 "notes": []
+}
+]
+},
+{
+"lines": [
+".json"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": ".json",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": ".json[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+]
+]
 }
 ]
 },
@@ -24339,6 +24518,40 @@ false
 },
 {
 "lines": [
+"Meta-Analysis/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Meta-Analysis",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Meta-Analysis\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Meta-Analysis/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Methylphenidate/"
 ],
 "parsed": [
@@ -30080,6 +30293,61 @@ true
 },
 {
 "lines": [
+"The re-measure script never touches the protocol reports and starts from files that exist. No network."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "The re-measure script never touches the protocol reports",
+"fields": []
+},
+{
+"t": "Term",
+"text": "starts from files that exist. No network.",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((re-measure[all] AND script[all] AND never[all] AND touches[all] AND protocol[all] AND reports[all]) AND (starts[all] AND files[all] AND that[all] AND exist.[all] AND No[all] AND network.[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: The re-measure script never touches the protocol reports",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: starts from files that exist. No network.",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "The receipt and the file drop. Invented records only."
 ],
 "parsed": [
@@ -31670,6 +31938,48 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[pa]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"[pt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
 "notes": []
 }
 ]
@@ -34275,6 +34585,40 @@ true
 "query": "anaemia[ti]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"animal/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "animal",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Animals\"[mh:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"animal/ is the check tag Animals in PubMed",
+false
+]
+]
 }
 ]
 },
@@ -44749,6 +45093,40 @@ false
 },
 {
 "lines": [
+"exp Review/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Review",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Review\"[pt]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Review/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "exp Sternum/ or exp Thorax/"
 ],
 "parsed": [
@@ -44931,6 +45309,40 @@ false
 1,
 "may add records",
 "exp X/ also searched as a pharmacological action [pa]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"exp randomized controlled trial/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "randomized controlled trial",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"randomized controlled trial\"[pt]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"randomized controlled trial/ is a publication type in PubMed, searched as [pt]",
 false
 ]
 ]
@@ -48091,6 +48503,40 @@ false
 },
 {
 "lines": [
+"human/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "human",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Humans\"[mh:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"human/ is the check tag Humans in PubMed",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "humans.sh."
 ],
 "parsed": [
@@ -49542,6 +49988,27 @@ false
 },
 {
 "lines": [
+"is a publication type in PubMed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a question, not an Ovid search line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a question, not an Ovid search line",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "is aspirin or clopidogrel better after stroke"
 ],
 "parsed": [
@@ -50004,6 +50471,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: unexpected 'test_golden3.mjs'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"js/test_tools.mjs"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'test_tools.mjs'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'test_tools.mjs'",
 "notes": []
 }
 ]
@@ -50742,6 +51230,40 @@ false
 "query": "\"letter\"[pt:noexp]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"letter/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "letter",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"letter\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"letter/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
 }
 ]
 },
@@ -51643,6 +52165,38 @@ false
 {
 "number": 1,
 "query": "line,expected[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"line,want"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "line,want",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "line,want[all]",
 "refused": "",
 "notes": [
 [
@@ -55011,6 +55565,27 @@ false
 },
 {
 "lines": [
+"not an unseen test"
+],
+"parsed": [
+{
+"number": 1,
+"error": "expected a term, found 'not'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: expected a term, found 'not'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "not as it is written"
 ],
 "parsed": [
@@ -55527,6 +56102,38 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: note ignored",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"notes"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "notes",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "notes[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
 false
 ]
 ]
@@ -58429,6 +59036,44 @@ false
 },
 {
 "lines": [
+"publication type in PubMed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "publication type in PubMed",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(publication[all] AND type[all] AND PubMed[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: publication type in PubMed",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "publication-year"
 ],
 "parsed": [
@@ -59463,6 +60108,40 @@ false
 "query": "\"randomized controlled trial\"[pt:noexp]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"randomized controlled trial/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "randomized controlled trial",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"randomized controlled trial\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"randomized controlled trial/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
 }
 ]
 },
@@ -60506,6 +61185,38 @@ false
 },
 {
 "lines": [
+"remeasure-"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "remeasure-",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "remeasure-[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "remove duplicates from 3"
 ],
 "parsed": [
@@ -61356,6 +62067,35 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"review/ae"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "review",
+"explode": false,
+"major": false,
+"subheadings": [
+"ae"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"review/adverse effects\"[mh:noexp]",
+"refused": "",
+"notes": []
 }
 ]
 },
@@ -78584,6 +79324,335 @@ false
 "number": 3,
 "query": "(asthma[ti] NOT \"letter\"[pt:noexp])",
 "refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp randomized controlled trial/",
+"\"randomized controlled trial\"[pt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "randomized controlled trial",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"randomized controlled trial\"[pt]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"randomized controlled trial/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"randomized controlled trial/",
+"\"randomized controlled trial\"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "randomized controlled trial",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"randomized controlled trial\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"randomized controlled trial/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Meta-Analysis/",
+"\"Meta-Analysis\"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Meta-Analysis",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Meta-Analysis\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Meta-Analysis/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Review/",
+"\"Review\"[pt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Review",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Review\"[pt]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Review/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[pt]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"letter/",
+"\"letter\"[pt:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "letter",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"letter\"[pt:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"letter/ is a publication type in PubMed, searched as [pt]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[pt:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"animal/",
+"\"Animals\"[mh:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "animal",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Animals\"[mh:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"animal/ is the check tag Animals in PubMed",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"human/",
+"\"Humans\"[mh:noexp]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "human",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Humans\"[mh:noexp]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"human/ is the check tag Humans in PubMed",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('[mh:noexp]'): paste the Ovid MEDLINE strategy",
 "notes": []
 }
 ]
@@ -113278,6 +114347,17 @@ false
 {
 "text": "Ovid MEDLINE ALL\n1. exp Asthma/\n2. wheez*.tw.\n3. 1 or 2",
 "error": "line numbers do not fit: text line 1 ('Ovid MEDLINE ALL') has no line number although other lines do. Number every line 1, 2, 3 with nothing missing, or remove all the numbers. A heading, or a line wrapped onto two, causes this.",
+"counts_removed": 0,
+"notes_removed": 0
+},
+{
+"text": "Ovid headings that are publication types or check tags in PubMed. No network.\n\nMeasured against PubMed on 2026-12-04: \"randomized controlled trial\"[mh] finds 0 records and\n\"randomized controlled trial\"[pt] finds 676,416; \"animal\"[mh] finds 0 and \"Animals\"[mh] finds 8 million.\nBefore this fix the 2023 Cochrane RCT filter lost its main term in translation.\n",
+"lines": [
+"Ovid headings that are publication types or check tags in PubMed. No network.",
+"Measured against PubMed on 2026-12-04: \"randomized controlled trial\"[mh] finds 0 records and",
+"\"randomized controlled trial\"[pt] finds 676,416; \"animal\"[mh] finds 0 and \"Animals\"[mh] finds 8 million.",
+"Before this fix the 2023 Cochrane RCT filter lost its main term in translation."
+],
 "counts_removed": 0,
 "notes_removed": 0
 },

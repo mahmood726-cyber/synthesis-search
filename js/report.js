@@ -78,7 +78,7 @@ export function render(r) {
   if (r.status !== "complete") {
     out.push(`<p class='card bad'><b>Incomplete report.</b> ${escape(r.incomplete_reason)}</p>`);
   }
-  const tone = recall === null ? "mut" : recall === 1 ? "" : "bad";
+  const tone = recall === null ? "mut" : recall === 1 ? "" : "warn";
   const shown = recall === null ? "no known studies" : `${known.found.length} of ${known.in_pubmed}`;
   const errors = r.lint.filter((f) => f.level === "error").length;
   out.push(
@@ -86,15 +86,14 @@ export function render(r) {
     `<div class='tile'><span class='mut'>Records to screen</span><b>${commas(r.records)}</b></div>` +
     `<div class='tile${recall === null ? " gap" : ""}'><span class='mut'>Known studies ` +
     `found</span><b class='${tone}'>${shown}</b>` +
-    `<span class='mut'>${recall !== null ? range(known.interval ?? null) : "You gave no PubMed IDs in step 2, so this search has not been tested."}</span></div>` +
+    `<span class='mut'>${recall !== null ? range(known.interval ?? null) + (known.not_in_pubmed.length ? ` ${known.not_in_pubmed.length} of the IDs you gave are not in PubMed and are left out of this count.` : "") : "You gave no PubMed IDs in step 2, so this search has not been tested."}</span></div>` +
     `<div class='tile${recall === null ? " gap" : ""}'><span class='mut'>Known studies ` +
     "missed</span><b>" +
     `${recall === null ? "not tested" : known.in_pubmed - known.found.length}</b></div>` +
     "<div class='tile'><span class='mut'>Strategy faults</span><b>" +
     `${many(errors, "error")}, ${many(r.lint.length - errors, "warning")}` +
     "</b></div></div>");
-  out.push("<p class='mut'>Finding every known study does not show the search is complete: " +
-    "studies nobody knows about, and studies outside PubMed, are not counted.</p>");
+  out.push("<p class='mut'>Searched: PubMed only (not Embase, CENTRAL or Web of Science); lines written for another database were not run. \"Records to screen\" counts PubMed records matching this translation, which Ovid would not count the same way. A missed known study is a finding, not an error: it shows where the search or its translation differs from what the authors meant. Finding every known study does not show the search is complete: studies nobody knows about, and studies outside PubMed, are not counted.</p>");
   const leftOut = lint.unused(r.lint);
   if (leftOut.length) {
     out.push("<div class='card bad'><b>Part of this strategy was not searched.</b><p>The " +
