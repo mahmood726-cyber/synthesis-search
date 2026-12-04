@@ -120,7 +120,21 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
   .replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 
 const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'><span class='logo' " +
-  "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a></nav></div></header>";
+  "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a>" +
+  "<button type='button' class='theme' id='theme' aria-label='Switch between light and dark colours'>Theme</button></nav></div></header>";
+const THEME_CSS = ".top .theme{margin:0 0 0 6px;padding:5px 12px;background:transparent;color:var(--mut);" +
+  "border:1px solid var(--line);font-weight:500;font-size:.88rem}.top .theme:hover{background:var(--soft);opacity:1}";
+const THEME_KEY = "allsearch-theme";
+function setTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  try { if (t) localStorage.setItem(THEME_KEY, t); } catch (e) { /* storage may be blocked: the choice then lasts for this visit */ }
+}
+function currentTheme() {
+  const t = document.documentElement.getAttribute("data-theme");
+  if (t) return t;
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { /* no stored choice */ }
 const FOOT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored or sent anywhere " +
   "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
   "test version: it does not replace a trained searcher.</p>";
@@ -187,7 +201,7 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
-    "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + "</style></head><body>" +
+    "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + THEME_CSS + "</style></head><body>" +
     HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
 }
 
@@ -256,6 +270,7 @@ async function post(path, f) {
 }
 
 document.addEventListener("click", (e) => {
+  if (e.target.closest && e.target.closest("#theme")) { setTheme(currentTheme() === "dark" ? "light" : "dark"); return; }
   const a = e.target.closest && e.target.closest("a[href]");
   const href = a && a.getAttribute("href");
   if (!href || !href.startsWith("/")) return;

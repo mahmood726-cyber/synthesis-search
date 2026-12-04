@@ -3121,38 +3121,6 @@ true
 },
 {
 "lines": [
-"''"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "''",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "''[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "'+1"
 ],
 "parsed": [
@@ -15884,6 +15852,56 @@ false
 },
 {
 "lines": [
+"<script src="
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "<script src=",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: nothing in it can be expressed in PubMed",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: <script src=",
+false
+],
+[
+1,
+"may add records",
+"<script left out: symbol not understood",
+true
+],
+[
+1,
+"may add records",
+"src= left out: symbol not understood",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
 "<script>"
 ],
 "parsed": [
@@ -16201,27 +16219,6 @@ false
 },
 {
 "lines": [
-"<title>AllSearch</title>"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'title>'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'title>'",
-"notes": []
-}
-]
-},
-{
-"lines": [
 "<tr><td data-l='Line'>"
 ],
 "parsed": [
@@ -16291,38 +16288,6 @@ true
 "number": 1,
 "query": "",
 "refused": "line 1: '<tr><td>': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"="
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "=",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: '=': symbol not understood",
 "notes": [
 [
 1,
@@ -17358,6 +17323,44 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"ALL MATCH"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "ALL MATCH",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(ALL[all] AND MATCH[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: ALL MATCH",
 false
 ]
 ]
@@ -25190,6 +25193,64 @@ false
 },
 {
 "lines": [
+"Node is not installed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Not",
+"keep": {
+"t": "Term",
+"text": "Node is",
+"fields": []
+},
+"drop": {
+"t": "Term",
+"text": "installed",
+"fields": []
+}
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Node[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Node is",
+false
+],
+[
+1,
+"exclusion narrowed",
+"excluded term in a wider PubMed field left out",
+true
+],
+[
+1,
+"may add records",
+"nothing is excluded on this line: the exclusion could not be expressed in PubMed",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
 "Non-invasive ventilation"
 ],
 "parsed": [
@@ -25387,38 +25448,6 @@ false
 "query": "",
 "refused": "line 1: expected a term, found 'OR'",
 "notes": []
-}
-]
-},
-{
-"lines": [
-"OUT"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "OUT",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "OUT[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
 }
 ]
 },
@@ -25772,38 +25801,6 @@ false
 "may add records",
 "Ovid's word rules applied on this computer* a record goes only if it cannot match.: the letter 'a' is left out, because PubMed does not search it on its own",
 true
-]
-]
-}
-]
-},
-{
-"lines": [
-"PKG_B64"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "PKG_B64",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "PKG_B64[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
 ]
 ]
 }
@@ -29651,6 +29648,27 @@ false
 },
 {
 "lines": [
+"The JavaScript port must match the Python: the oracles run under Node (skipped without it)."
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected '('",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected '('",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "The OpenAlex counts must follow the protocol and fail closed."
 ],
 "parsed": [
@@ -29779,27 +29797,6 @@ true
 "number": 1,
 "query": "",
 "refused": "line 1: unexpected 'term'",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"The folder build: structure only. It has NOT been run in a browser (see README)."
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected '('",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected '('",
 "notes": []
 }
 ]
@@ -29976,61 +29973,6 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: The look at studies in neither source, without the network.",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"The one-page build: the package travels inside the page and the page names its pinned CDN."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "and",
-"parts": [
-{
-"t": "Term",
-"text": "The one-page build: the package travels inside the page",
-"fields": []
-},
-{
-"t": "Term",
-"text": "the page names its pinned CDN.",
-"fields": []
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "((one-page[all] AND build*[all] AND package[all] AND travels[all] AND inside[all] AND page[all]) AND (page[all] AND names[all] AND its[all] AND pinned[all] AND CDN.[all]))",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: The one-page build* the package travels inside the page",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: the page names its pinned CDN.",
 false
 ]
 ]
@@ -31962,102 +31904,6 @@ true
 "number": 1,
 "query": "",
 "refused": "line 1: '\\\\s+': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"__BOOT__"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "__BOOT__",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "__BOOT__[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"__PKG__"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "__PKG__",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "__PKG__[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"__PYODIDE__"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "__PYODIDE__",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "__PYODIDE__[all]",
-"refused": "",
 "notes": [
 [
 1,
@@ -34092,38 +33938,6 @@ false
 },
 {
 "lines": [
-"allsearch-pkg.zip"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "allsearch-pkg.zip",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "allsearch-pkg.zip[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "allsearch-pubmed-"
 ],
 "parsed": [
@@ -34156,106 +33970,33 @@ false
 },
 {
 "lines": [
-"allsearch/eutils.py"
+"allsearch.html"
 ],
 "parsed": [
 {
 "number": 1,
-"error": "unexpected 'eutils.py'",
+"error": "",
 "notes": [],
-"node": null
+"node": {
+"t": "Term",
+"text": "allsearch.html",
+"fields": []
+}
 }
 ],
 "rows": [
 {
 "number": 1,
-"query": "",
-"refused": "line 1: unexpected 'eutils.py'",
-"notes": []
-}
+"query": "allsearch.html[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
 ]
-},
-{
-"lines": [
-"allsearch/inputs.py"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'inputs.py'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'inputs.py'",
-"notes": []
-}
 ]
-},
-{
-"lines": [
-"allsearch/ovid.py"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'ovid.py'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'ovid.py'",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"allsearch/pubmed.py"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'pubmed.py'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'pubmed.py'",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"allsearch/web.py"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'web.py'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'web.py'",
-"notes": []
 }
 ]
 },
@@ -34759,38 +34500,6 @@ false
 {
 "number": 1,
 "query": "app[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"app.html"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "app.html",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "app.html[all]",
 "refused": "",
 "notes": [
 [
@@ -37357,38 +37066,6 @@ false
 },
 {
 "lines": [
-"boot"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "boot",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "boot[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "both"
 ],
 "parsed": [
@@ -38696,38 +38373,6 @@ true
 "query": "cccc[ti]",
 "refused": "",
 "notes": []
-}
-]
-},
-{
-"lines": [
-"cdn."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "cdn.",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "cdn.[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
 }
 ]
 },
@@ -40332,62 +39977,6 @@ false
 },
 {
 "lines": [
-"const PKG = \"([A-Za-z0-9+/=]+)\""
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "const PKG = ([A-Za-z0-9+/=]+)",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(const[all] AND PKG[all] AND +[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: const PKG = A-Za-z0-9+/= +",
-false
-],
-[
-1,
-"may add records",
-"= left out: symbol not understood",
-true
-],
-[
-1,
-"may add records",
-"A-Za-z0-9+/= left out: symbol not understood",
-true
-],
-[
-1,
-"may add records",
-"a part of this AND could not be expressed and was left out",
-true
-]
-]
-}
-]
-},
-{
-"lines": [
 "containAll"
 ],
 "parsed": [
@@ -41845,27 +41434,6 @@ true
 true
 ]
 ]
-}
-]
-},
-{
-"lines": [
-"data/benchmark/clef2019-intervention-dev.json"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'benchmark'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'benchmark'",
-"notes": []
 }
 ]
 },
@@ -44579,38 +44147,6 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: exclusion narrowed",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"exec"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "exec",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "exec[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
 false
 ]
 ]
@@ -48349,6 +47885,27 @@ false
 },
 {
 "lines": [
+"https://cdn"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected '/'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected '/'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "https://doi.org/"
 ],
 "parsed": [
@@ -49020,48 +48577,6 @@ false
 },
 {
 "lines": [
-"importScripts(\"http"
-],
-"parsed": [
-{
-"number": 1,
-"error": "a bracket has no partner: the line may be cut short or wrapped onto two",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"importScripts(\"pyodide/pyodide.js\")"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected '('",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected '('",
-"notes": []
-}
-]
-},
-{
-"lines": [
 "in the future"
 ],
 "parsed": [
@@ -49470,38 +48985,6 @@ false
 {
 "number": 1,
 "query": "index[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"index.html"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "index.html",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "index.html[all]",
 "refused": "",
 "notes": [
 [
@@ -50337,6 +49820,90 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"js/test_bundle.mjs"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'test_bundle.mjs'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'test_bundle.mjs'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"js/test_golden.mjs"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'test_golden.mjs'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'test_golden.mjs'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"js/test_golden2.mjs"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'test_golden2.mjs'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'test_golden2.mjs'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"js/test_golden3.mjs"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'test_golden3.mjs'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'test_golden3.mjs'",
+"notes": []
 }
 ]
 },
@@ -52410,56 +51977,6 @@ true
 1,
 "may add records",
 "nothing is excluded on this line: the exclusion could not be expressed in PubMed",
-true
-]
-]
-}
-]
-},
-{
-"lines": [
-"location.protocol === \"file:\""
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "location.protocol === file:",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(location.protocol[all] AND file*[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: location.protocol === file*",
-false
-],
-[
-1,
-"may add records",
-"=== left out: symbol not understood",
-true
-],
-[
-1,
-"may add records",
-"a part of this AND could not be expressed and was left out",
 true
 ]
 ]
@@ -55119,6 +54636,38 @@ false
 {
 "number": 1,
 "query": "no_paper[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"node"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "node",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "node[all]",
 "refused": "",
 "notes": [
 [
@@ -58913,65 +58462,6 @@ false
 },
 {
 "lines": [
-"pyodide/v\\d+\\.\\d+\\.\\d+/full/"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'v\\\\d+\\\\.\\\\d+\\\\.\\\\d+'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'v\\\\d+\\\\.\\\\d+\\\\.\\\\d+'",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"python -m http.server"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "python -m http.server",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(python[all] AND -m[all] AND http.server[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: python -m http.server",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "python.org"
 ],
 "parsed": [
@@ -61176,27 +60666,6 @@ false
 },
 {
 "lines": [
-"reports/scoreboard.json"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'scoreboard.json'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'scoreboard.json'",
-"notes": []
-}
-]
-},
-{
-"lines": [
 "request limit"
 ],
 "parsed": [
@@ -63352,6 +62821,27 @@ false
 },
 {
 "lines": [
+"scripts/build_html.py"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected 'build_html.py'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected 'build_html.py'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "se"
 ],
 "parsed": [
@@ -64694,27 +64184,6 @@ false
 false
 ]
 ]
-}
-]
-},
-{
-"lines": [
-"src=\"http"
-],
-"parsed": [
-{
-"number": 1,
-"error": "cannot read from: '\"http'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: cannot read from: '\"http'",
-"notes": []
 }
 ]
 },
@@ -70720,27 +70189,6 @@ false
 },
 {
 "lines": [
-"worker.js"
-],
-"parsed": [
-{
-"number": 1,
-"error": "field label not understood: 'worker.js'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: field label not understood: 'worker.js'",
-"notes": []
-}
-]
-},
-{
-"lines": [
 "works"
 ],
 "parsed": [
@@ -72355,111 +71803,6 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"index.html",
-"worker.js"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "index.html",
-"fields": []
-}
-},
-{
-"number": 2,
-"error": "field label not understood: 'worker.js'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "index.html[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all]",
-false
-]
-]
-},
-{
-"number": 2,
-"query": "",
-"refused": "line 2: field label not understood: 'worker.js'",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"allsearch/web.py",
-"allsearch/ovid.py",
-"reports/scoreboard.json",
-"data/benchmark/clef2019-intervention-dev.json"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'web.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 2,
-"error": "unexpected 'ovid.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 3,
-"error": "unexpected 'scoreboard.json'",
-"notes": [],
-"node": null
-},
-{
-"number": 4,
-"error": "unexpected 'benchmark'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'web.py'",
-"notes": []
-},
-{
-"number": 2,
-"query": "",
-"refused": "line 2: unexpected 'ovid.py'",
-"notes": []
-},
-{
-"number": 3,
-"query": "",
-"refused": "line 3: unexpected 'scoreboard.json'",
-"notes": []
-},
-{
-"number": 4,
-"query": "",
-"refused": "line 4: unexpected 'benchmark'",
 "notes": []
 }
 ]
@@ -83802,105 +83145,6 @@ true
 true
 ]
 ]
-}
-]
-},
-{
-"lines": [
-"allsearch/ovid.py",
-"allsearch/pubmed.py",
-"allsearch/web.py",
-"allsearch/eutils.py",
-"allsearch/inputs.py",
-"data/benchmark/clef2019-intervention-dev.json",
-"reports/scoreboard.json"
-],
-"parsed": [
-{
-"number": 1,
-"error": "unexpected 'ovid.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 2,
-"error": "unexpected 'pubmed.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 3,
-"error": "unexpected 'web.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 4,
-"error": "unexpected 'eutils.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 5,
-"error": "unexpected 'inputs.py'",
-"notes": [],
-"node": null
-},
-{
-"number": 6,
-"error": "unexpected 'benchmark'",
-"notes": [],
-"node": null
-},
-{
-"number": 7,
-"error": "unexpected 'scoreboard.json'",
-"notes": [],
-"node": null
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "",
-"refused": "line 1: unexpected 'ovid.py'",
-"notes": []
-},
-{
-"number": 2,
-"query": "",
-"refused": "line 2: unexpected 'pubmed.py'",
-"notes": []
-},
-{
-"number": 3,
-"query": "",
-"refused": "line 3: unexpected 'web.py'",
-"notes": []
-},
-{
-"number": 4,
-"query": "",
-"refused": "line 4: unexpected 'eutils.py'",
-"notes": []
-},
-{
-"number": 5,
-"query": "",
-"refused": "line 5: unexpected 'inputs.py'",
-"notes": []
-},
-{
-"number": 6,
-"query": "",
-"refused": "line 6: unexpected 'benchmark'",
-"notes": []
-},
-{
-"number": 7,
-"query": "",
-"refused": "line 7: unexpected 'scoreboard.json'",
-"notes": []
 }
 ]
 },

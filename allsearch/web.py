@@ -43,47 +43,50 @@ REGISTRY_FIELDS = (("condition", "Condition or disease"),
                    ("other", "Other words"))
 
 CSS = report.CSS + """
-:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#5a6578;--line:#e2e6ef;--good:#0b7d52;
---bad:#c0262d;--warn:#946200;--accent:#3b5bdb;--accent2:#5f3dc4;--on:#fff;--soft:#eef2ff;
---shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1320;--card:#171e2e;--ink:#e8ecf6;--mut:#9aa6bd;
---line:#273049;--good:#4cc38a;--bad:#ff8f8a;--warn:#e5b454;--accent:#8fa8ff;--accent2:#b197fc;
---on:#0e1320;--soft:#1d2744;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
-body{font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#f7f8fa;--card:#fff;--ink:#111827;--mut:#4b5563;--line:#d9dee8;--good:#0a6b46;
+--bad:#b3202a;--warn:#8a5a00;--accent:#2f4ac2;--accent2:#2f4ac2;--on:#fff;--soft:#eef1fb;
+--shadow:0 1px 2px rgba(16,24,40,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--card:#161b22;
+--ink:#e6edf3;--mut:#9aa4b2;--line:#2a313c;--good:#4cc38a;--bad:#ff8f8a;--warn:#e5b454;
+--accent:#8fa8ff;--accent2:#8fa8ff;--on:#0d1117;--soft:#1b2433;--shadow:0 1px 2px rgba(0,0,0,.5)}}
+:root[data-theme=dark]{--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--mut:#9aa4b2;--line:#2a313c;
+--good:#4cc38a;--bad:#ff8f8a;--warn:#e5b454;--accent:#8fa8ff;--accent2:#8fa8ff;--on:#0d1117;
+--soft:#1b2433;--shadow:0 1px 2px rgba(0,0,0,.5);--field:#8795a8}
+body{font:15px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+font-variant-numeric:tabular-nums}
 main{max-width:1040px;padding:8px 20px 56px}
-.top{background:linear-gradient(120deg,#1b2559,#3b5bdb 62%,#5f3dc4);color:#fff}
+.top{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
 .top .wrap{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;
 gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;
-font-size:1.15rem;letter-spacing:.2px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;
+font-size:1.1rem;letter-spacing:-.01em}
 .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;
-background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-weight:800}
+background:var(--accent);color:var(--on);font-weight:800}
 .top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.top nav a{color:#fff;text-decoration:none;padding:6px 13px;border-radius:99px;font-size:.92rem;
-opacity:.9;transition:background .15s}
-.top nav a:hover,.top nav a:focus-visible{background:rgba(255,255,255,.18);opacity:1}
-.hero{padding:30px 0 6px}.hero h1{font-size:2rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.4px}
+.top nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:6px;font-size:.92rem;
+transition:background .15s}
+.top nav a:hover,.top nav a:focus-visible{background:var(--soft);color:var(--ink)}
+.hero{padding:28px 0 4px}.hero h1{font-size:1.75rem;line-height:1.2;margin:0 0 8px;font-weight:600;letter-spacing:-.02em}
 .lede{font-size:1.05rem;color:var(--mut);max-width:62ch;margin:0 0 12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
 .chip{background:var(--soft);color:var(--accent);border-radius:99px;padding:3px 12px;
 font-size:.82rem;font-weight:600}
 h2{font-size:1.2rem;margin:34px 0 12px;letter-spacing:-.2px}
-.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;
 padding:16px 18px;box-shadow:var(--shadow)}
 .tile b{font-size:1.9rem;color:var(--accent);letter-spacing:-.5px}
 textarea,input,select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);
-border-radius:10px;padding:11px 13px;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;
+border-radius:6px;padding:10px 12px;font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;
 transition:border-color .15s,box-shadow .15s}
-textarea{font:13.5px/1.55 ui-monospace,Consolas,monospace}
+textarea{font:13.5px/1.6 ui-monospace,'SF Mono',Consolas,monospace}
 textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);
 box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 label{display:block;font-weight:600;margin:16px 0 5px;font-size:.93rem}
 input.drop{border:2px dashed var(--accent);padding:26px 10px;background:var(--soft)}
-button{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border:0;
-border-radius:11px;padding:12px 24px;font:700 .97rem system-ui,sans-serif;cursor:pointer;
-margin:14px 10px 0 0;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);
-transition:transform .12s,box-shadow .12s,opacity .12s}
-button:hover{transform:translateY(-1px)}button:active{transform:none}
+button{background:var(--accent);color:var(--on);border:0;
+border-radius:6px;padding:11px 22px;font:600 .95rem system-ui,sans-serif;cursor:pointer;
+margin:14px 10px 0 0;transition:opacity .12s,background .12s}
+button:hover{opacity:.9}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid
 color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 button:disabled{opacity:.55;cursor:wait;transform:none}
@@ -91,22 +94,22 @@ button.second{background:var(--card);color:var(--accent);border:1px solid var(--
 box-shadow:none}
 tr.refused td{background:color-mix(in srgb,var(--bad) 9%,transparent)}
 .big{font-size:1.15rem;font-weight:700}li{margin:5px 0}
-fieldset{border:1px solid var(--line);border-radius:14px;padding:6px 20px 18px;margin:16px 0 0;
+fieldset{border:1px solid var(--line);border-radius:10px;padding:6px 20px 18px;margin:16px 0 0;
 background:var(--card);box-shadow:var(--shadow)}
 legend{font-weight:700;padding:0 8px;font-size:1.02rem}
 .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
-background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);font-size:.82rem;
+background:var(--accent);color:var(--on);font-size:.8rem;font-weight:600;
 margin-right:9px}
 .opt{font-weight:500;font-size:.74rem;color:var(--mut);border:1px solid var(--line);
 border-radius:99px;padding:1px 9px;margin-left:9px;vertical-align:middle}
 .more{margin:16px 0 0}.more>summary{padding:12px 16px;background:var(--card);
-border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);color:var(--accent)}
+border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);color:var(--accent)}
 .more[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.more>fieldset:first-of-type{margin-top:0;border-radius:0 0 14px 14px;box-shadow:none}
+.more>fieldset:first-of-type{margin-top:0;border-radius:0 0 10px 10px;box-shadow:none}
 .actions{margin:20px 0 0;padding:6px 0}
 .row{display:grid;grid-template-columns:minmax(150px,2fr) 3fr minmax(90px,auto);gap:10px;
 align-items:center;margin:10px 0}.track{background:var(--line);border-radius:6px;height:16px}
-.fill{background:linear-gradient(90deg,var(--accent),var(--accent2));height:16px;border-radius:6px}
+.fill{background:var(--accent);height:16px;border-radius:4px}
 .n{text-align:right}label.check{font-weight:400;display:flex;gap:9px;align-items:flex-start;
 margin:9px 0}label.check input{width:auto;margin-top:5px}
 .tag{background:color-mix(in srgb,currentColor 9%,transparent);border-color:transparent}
@@ -125,7 +128,7 @@ background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(4px
 border-top-color:var(--accent);animation:sp .9s linear infinite;margin-bottom:16px}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:640px){.hero h1{font-size:1.5rem}.row{grid-template-columns:1fr}
+@media (max-width:640px){.hero h1{font-size:1.4rem}.row{grid-template-columns:1fr}
 fieldset{padding:4px 14px 14px}.top nav{margin-left:0}}
 """
 
@@ -140,7 +143,7 @@ def examples():
 
 CSS += """
 :root{--field:#6b7685;--good:#0a6b46}
-@media (prefers-color-scheme:dark){:root{--field:#8795a8;--good:#4cc38a}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--field:#8795a8;--good:#4cc38a}}
 textarea,input,select{border-color:var(--field)}
 ::placeholder{color:var(--mut);opacity:1}
 textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:3px solid var(--accent);
