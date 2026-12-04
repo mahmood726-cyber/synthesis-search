@@ -137,7 +137,11 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   ".lbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}" +
   ".lbar button,.lrow button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--accent);" +
   "border:1px solid var(--accent)}.lrow button:disabled{opacity:.4;cursor:not-allowed;color:var(--mut);border-color:var(--line)}" +
-  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lbar input.yr{flex:none;width:6.5ch;padding:6px 8px}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}";
+  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lbar input.yr{flex:none;width:6.5ch;padding:6px 8px}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}" +
+  ".lprev{grid-column:3;font-size:.85rem;margin:2px 0 0}.lprev ol{margin:4px 0 4px 1.2em;padding:0}.lprev li{margin:2px 0}" +
+  ".tools{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}.tools summary{cursor:pointer;font-weight:600}" +
+  ".mhit{padding:8px 0;border-top:1px solid var(--line)}.mhit:first-child{border-top:0}.mgrid{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}" +
+  ".mgrid th,.mgrid td{text-align:left;padding:5px 8px;border-top:1px solid var(--line)}.mgrid button{margin:0;padding:3px 10px;font-size:.8rem}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
@@ -167,10 +171,17 @@ function keyPanel() {
     "<div class='lbar'><button type='button' data-key='save'>Use this key</button>" +
     "<button type='button' data-key='clear'>Remove key</button></div><p class='lmsg' id='keymsg' role='status'></p></details>";
 }
-const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored (except an API key, only if you tick Remember) or sent anywhere " +
+const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored (except an API key or your strategy draft, only if you tick Remember or Keep) or sent anywhere " +
   "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
   "test version: it does not replace a trained searcher.</p>";
 const foot = () => keyPanel() + FOOT_TEXT;
+const TOOLS = "<details class='tools' id='tools'><summary>Find MeSH headings &middot; MeSH of your known studies</summary>" +
+  "<div class='lbar'><label for='meshq' class='mut' style='margin:0;font-weight:500'>Find a MeSH heading</label>" +
+  "<input type='text' id='meshq' maxlength='80' placeholder='e.g. heart failure' autocomplete='off'><button type='button' data-tool='mesh'>Find</button></div>" +
+  "<div id='meshres' class='mut' role='status'></div>" +
+  "<div class='lbar'><button type='button' data-tool='grid'>MeSH headings of my known studies</button>" +
+  "<span class='mut'>Reads the studies in step 2 from PubMed (one request) and shows which headings they share and whether your strategy uses them.</span></div>" +
+  "<div id='gridres' role='status'></div></details>";
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-key]");
   if (!b) return;
@@ -229,17 +240,18 @@ function form(strategy, known, counts, terms) {
     "<b>Load an example strategy</b> above.</p>" +
     "<label for='s'>Search strategy, one line per row</label>" +
     "<textarea id='s' name='strategy' rows='12' spellcheck='false' placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n" +
-    esc(strategy) + "</textarea><div class='lines' id='lines'></div></fieldset>" +
+    esc(strategy) + "</textarea><div class='lines' id='lines'></div>" + TOOLS + "</fieldset>" +
     "<fieldset><legend><span class='num'>2</span>Studies you know are relevant <span class='opt'>optional</span></legend>" +
     "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one per row. They show which " +
     "known papers your search misses.</label><textarea id='k' name='known' rows='4'>\n" + esc(known) +
     "</textarea></fieldset>" + trialsFieldset(terms) +
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
-    "per line; slower)</label><button formaction='/run'>Run the search</button>" +
+    "per line; slower)</label><label class='check'><input type='checkbox' id='keepdraft'>Keep my strategy and PubMed IDs in this browser (saved only if you tick this)</label>" +
+    "<button formaction='/run'>Run the search</button>" +
     "<button class='second' formaction='/translate#translation'>Check the translation</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
-    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored. It takes about " +
+    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored unless you tick Keep. It takes about " +
     "half a minute.</p></div></form>";
 }
 
@@ -271,11 +283,12 @@ function render(html) {
   started = true;
 }
 
-function showShell(body, state) { render(shell(body, state)); showLines(""); }
+function showShell(body, state) { render(shell(body, state)); showLines(restoreDraft()); }
 
 // ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
 // rewrites its text, and the lines are read again by the same parser and translator as a paste.
 const B = __m.builder, T = __m.translation, IN = __m.inputs, FL = __m.filters;
+const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft;
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
@@ -290,6 +303,7 @@ const past = [], future = [];     // earlier and later box texts, for the button
 function showLines(message) {
   const host = document.getElementById("lines");
   if (!host) return;
+  keepDraft();
   const kept = new Set([...host.querySelectorAll("input[data-line]:checked")].map((c) => c.dataset.line));
   const { lines, error } = readLines();
   let rows = [], can = [], problem = error || "";
@@ -303,10 +317,17 @@ function showLines(message) {
     const n = counted.get(r.query);
     const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
     const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
+    const pv = r.query ? previews.get(r.query) : undefined;
+    const pbtn = r.query ? ` <button type='button' data-act='preview' data-line='${r.number}'>${pv ? "Hide records" : "Preview records"}</button>` : "";
+    const prev = !pv ? "" : "<div class='lprev'>" + (pv.items.length ? "<ol>" + pv.items.map((i) => {
+      const href = PV.pubmedLink(i.pmid);
+      return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
+    }).join("") + "</ol>" : "<div class='mut'>PubMed found no records for this line.</div>") +
+      `<span class='mut'>The first ${pv.items.length} of ${pv.count.toLocaleString("en-GB")}, in PubMed's own order.</span></div>`;
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}</div></div>`;
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
@@ -341,6 +362,7 @@ function setLines(lines) {
 let lineTimer = null;
 document.addEventListener("input", (e) => {
   if (e.target && e.target.id === "s") { clearTimeout(lineTimer); lineTimer = setTimeout(() => showLines(""), 250); }
+  if (e.target && (e.target.id === "s" || e.target.id === "k")) keepDraft();
 });
 function stepHistory(from, to) {
   const box = document.getElementById("s");
@@ -350,6 +372,7 @@ function stepHistory(from, to) {
 document.addEventListener("keydown", (e) => {
   const t = e.target, field = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
   const mod = e.ctrlKey || e.metaKey;
+  if (e.key === "Enter" && t && t.id === "meshq") { e.preventDefault(); findMesh(); return; }
   if (e.key === "Enter" && t && t.id === "newline") { e.preventDefault(); document.querySelector("[data-act=add]").click(); return; }
   if (e.key === "Enter" && t && (t.id === "y1" || t.id === "y2")) { e.preventDefault(); document.querySelector("[data-act=years]").click(); return; }
   if (e.key === "Enter" && mod && t && t.id === "s") {
@@ -361,6 +384,98 @@ document.addEventListener("keydown", (e) => {
   if (mod && !field && (e.key === "z" || e.key === "Z") && !e.shiftKey) { e.preventDefault(); stepHistory(past, future); }
   else if (mod && !field && (e.key === "y" || ((e.key === "z" || e.key === "Z") && e.shiftKey))) { e.preventDefault(); stepHistory(future, past); }
 });
+// ---- Look at the first records of a line (Ovid "display", PubMed's result list).
+const previews = new Map();      // PubMed query -> {count, items}, kept while the page is open
+let previewing = false;
+async function previewLine(n, lines) {
+  if (previewing) return;
+  let row;
+  try { row = T.translation(lines)[n - 1]; } catch (e) { return; }
+  if (!row || !row.query) return showLines("That line is not searched, so there is nothing to preview.");
+  if (previews.has(row.query)) { previews.delete(row.query); return showLines(""); }
+  previewing = true; showLines("Fetching the first records…");
+  try { previews.set(row.query, await PV.previewRecords(client(), row.query)); showLines(""); }
+  catch (err) { showLines("Preview stopped: " + (err && err.message || err)); }
+  previewing = false;
+}
+
+// ---- Find MeSH headings (Ovid "map term to subject heading", MeSH on Demand).
+let meshHits = [], gridRows = [];
+async function findMesh() {
+  const box = document.getElementById("meshq"), out = document.getElementById("meshres");
+  if (!box || !out) return;
+  out.textContent = "Looking…";
+  try {
+    meshHits = await MF.findHeadings(client(), box.value);
+    out.innerHTML = meshHits.length ? meshHits.map((h, i) => {
+      const scope = h.scope.length > 300 ? h.scope.slice(0, 300) + " …" : h.scope;
+      const words = MF.wordsLine(h.heading, h.entry);
+      return `<div class='mhit'><b>${esc(h.heading)}</b> <span class='mut'>MeSH ${esc(h.ui)}${h.year ? ", since " + esc(h.year) : ""}</span>` +
+        (scope ? `<div class='mut'>${esc(scope)}</div>` : "") +
+        `<div class='lbar'><button type='button' data-mesh='heading' data-i='${i}'>Add exp ${esc(h.heading)}/</button>` +
+        (words ? `<button type='button' data-mesh='words' data-i='${i}' title='${esc(words)}'>Add its names as words</button>` : "") + "</div></div>";
+    }).join("") : "No MeSH heading found. Try another word.";
+  } catch (err) { out.textContent = "Could not look up MeSH: " + (err && err.message || err); }
+}
+// ---- The MeSH headings the known studies carry (Yale MeSH Analyzer).
+async function knownGrid() {
+  const out = document.getElementById("gridres"), k = document.getElementById("k");
+  if (!out || !k) return;
+  let ids;
+  try { ids = IN.pmids(k.value, "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  if (!ids.length) { out.textContent = "Give the PubMed IDs of studies you know in step 2 first."; return; }
+  if (ids.length > 100) { out.textContent = "Up to 100 known studies at a time (this has " + ids.length + ")."; return; }
+  out.textContent = "Reading the records…";
+  try {
+    const info = await client().describe(ids);
+    const g = KM.meshGrid(info, readLines().lines);
+    gridRows = g.rows.slice(0, 30);
+    const head = `<p class='mut'>${g.indexed} of ${g.total} known studies have MeSH headings` +
+      (g.unindexed.length ? ` (no headings yet: PMID ${esc(g.unindexed.join(", "))}).` : ".") +
+      " A heading counts as used only when your strategy names it exactly; a broader exploded heading may already cover it.</p>";
+    out.innerHTML = !gridRows.length ? head : head + "<table class='mgrid'><tr><th scope='col'>Heading</th><th scope='col'>Known studies</th><th scope='col'>In your strategy</th></tr>" +
+      gridRows.map((r, i) => `<tr><td>${esc(r.heading)}</td><td>${r.count} of ${g.indexed}</td><td>` +
+        (r.inStrategy ? "Yes" : `<button type='button' data-mesh='gridadd' data-i='${i}'>Add exp ${esc(r.heading)}/</button>`) + "</td></tr>").join("") + "</table>";
+  } catch (err) { out.textContent = "Could not read the records: " + (err && err.message || err); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-tool],[data-mesh]");
+  if (!b) return;
+  if (b.dataset.tool === "mesh") { findMesh(); return; }
+  if (b.dataset.tool === "grid") { knownGrid(); return; }
+  const i = Number(b.dataset.i);
+  let text = null;
+  if (b.dataset.mesh === "heading" && meshHits[i]) text = MF.headingLine(meshHits[i].heading);
+  else if (b.dataset.mesh === "words" && meshHits[i]) text = MF.wordsLine(meshHits[i].heading, meshHits[i].entry);
+  else if (b.dataset.mesh === "gridadd" && gridRows[i]) text = MF.headingLine(gridRows[i].heading);
+  if (!text) return;
+  const r = B.addLine(readLines().lines, text);
+  if (r.error) return showLines(r.error);
+  setLines(r.lines);
+});
+
+// ---- Keep my work: a draft saved in this browser only when the box is ticked.
+function draftStore() { try { return window.localStorage; } catch (e) { return null; } }
+function keepDraft() {
+  const tick = document.getElementById("keepdraft"), st = draftStore();
+  const s = document.getElementById("s"), k = document.getElementById("k");
+  if (tick && tick.checked && st && s && k) DR.saveDraft(st, s.value, k.value);
+}
+function restoreDraft() {
+  const st = draftStore(), s = document.getElementById("s"), k = document.getElementById("k"), tick = document.getElementById("keepdraft");
+  if (!st || !s || !k || !tick) return "";
+  const d = DR.loadDraft(st);
+  if (!d || s.value.trim() || k.value.trim()) return "";   // never replace what is already in the boxes
+  s.value = d.strategy; k.value = d.known; tick.checked = true;
+  return "Restored the strategy you kept in this browser" + (d.saved ? " (" + d.saved.slice(0, 10) + ")" : "") + ". Untick Keep to forget it.";
+}
+document.addEventListener("change", (e) => {
+  if (!e.target || e.target.id !== "keepdraft") return;
+  const st = draftStore();
+  if (!st) return;
+  if (e.target.checked) keepDraft(); else DR.clearDraft(st);
+});
+
 async function countLines(lines) {
   const todo = T.translation(lines).filter((r) => r.query && !counted.has(r.query));
   if (!todo.length) return showLines("Every line is already counted.");
@@ -378,6 +493,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const { lines } = readLines();
   if (b.dataset.act === "count") { if (!counting) countLines(lines); return; }
+  if (b.dataset.act === "preview") { previewLine(Number(b.dataset.line), lines); return; }
   if (b.dataset.act === "undo") return stepHistory(past, future);
   if (b.dataset.act === "redo") return stepHistory(future, past);
   const ticked = [...document.querySelectorAll("#lines input[data-line]:checked")].map((c) => Number(c.dataset.line));
