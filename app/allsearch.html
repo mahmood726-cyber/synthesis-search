@@ -4655,7 +4655,8 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   ".lprev{grid-column:3;font-size:.85rem;margin:2px 0 0}.lprev ol{margin:4px 0 4px 1.2em;padding:0}.lprev li{margin:2px 0}" +
   ".tools{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}.tools summary{cursor:pointer;font-weight:600}" +
   ".mhit{padding:8px 0;border-top:1px solid var(--line)}.mhit:first-child{border-top:0}.mgrid{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}" +
-  ".mgrid th,.mgrid td{text-align:left;padding:5px 8px;border-top:1px solid var(--line)}.mgrid button{margin:0;padding:3px 10px;font-size:.8rem}";
+  ".mgrid th,.mgrid td{text-align:left;padding:5px 8px;border-top:1px solid var(--line)}.mgrid button{margin:0;padding:3px 10px;font-size:.8rem}" +
+  "@media (max-width:560px){.lrow{grid-template-columns:auto 2.2rem 1fr}.lrow>button[data-act=remove]{grid-column:3;justify-self:start}}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
