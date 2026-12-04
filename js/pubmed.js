@@ -428,19 +428,25 @@ export class Compiler {
       return null;
     }
     if (meets(fields, "mp", "af")) {
-      this.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]");
+      this.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields");
       return "all";
     }
     if (meets(fields, "ot", "hw", "nm")) {
       this.note(line, "may differ", "Ovid original title, heading word and substance " +
-        "name fields searched in PubMed [all]");
+        "name fields searched in PubMed [all], which is much wider: every field is searched, " +
+        "including author, affiliation and journal");
       return "all";
     }
     if (subset(fields, new Set(["kw", "kf"]))) {
       this.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]");
       return "ot";
     }
-    this.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)");
+    if (fields.has("tw")) {
+      this.note(line, "may differ", "Ovid .tw. also searches heading words and substance names, " +
+        "which PubMed [tiab] does not: this line may lose records");
+    } else {
+      this.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)");
+    }
     return "tiab";
   }
 
