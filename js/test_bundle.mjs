@@ -13,6 +13,8 @@ vm.runInContext(code + "\nglobalThis.__m = __m;", ctx);
 const m = ctx.__m;
 const golden = JSON.parse(readFileSync(join(here, "golden", "golden2.json"), "utf-8"));
 const first = JSON.parse(readFileSync(join(here, "golden", "golden.json"), "utf-8"));
+// Pin the clock to the day the oracle was recorded (pages print the date).
+m.clock.setClock({ now: () => new Date(golden.clock.now), today: () => golden.clock.today });
 
 let bad = 0, total = 0;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
