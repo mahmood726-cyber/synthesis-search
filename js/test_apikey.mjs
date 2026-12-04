@@ -1,0 +1,39 @@
+import * as A from "./app_api.js";
+let bad = 0, total = 0;
+const ok = (c, what) => { total++; if (!c) { bad++; console.log("FAIL", what); } };
+
+const seen = [];
+const fake = async (url, init) => { seen.push({ url, body: String(init.body), init }); return { ok: true, text: async () => "{}" }; };
+const KEY = "abcDEF0123456789abcDEF0123456789";
+
+// no key: nothing extra is sent
+await A.fetchTransport(fake)("esearch.fcgi", { term: "asthma" });
+ok(!seen[0].body.includes("api_key"), "no key, no api_key field");
+
+// with a key: in the POST body, not the address, and only to NCBI
+await A.fetchTransport(fake, () => KEY)("esearch.fcgi", { term: "asthma" });
+ok(new URLSearchParams(seen[1].body).get("api_key") === KEY, "key sent in the body");
+ok(!seen[1].url.includes(KEY) && seen[1].url.startsWith("https://eutils.ncbi.nlm.nih.gov/"), "key not in the address; host is NCBI");
+ok(seen[1].init.method === "POST", "still a POST");
+ok(!JSON.stringify(seen[1].init.headers).includes(KEY), "key not in a header");
+
+// the key can change between requests (set, then removed)
+let k = KEY; const t = A.fetchTransport(fake, () => k);
+await t("esummary.fcgi", {}); k = ""; await t("esummary.fcgi", {});
+ok(seen[2].body.includes("api_key") && !seen[3].body.includes("api_key"), "key follows the current setting");
+
+// the registry transport never carries it
+ok(A.fetchGet.length <= 1, "registry transport takes no key");
+
+// what counts as a key; pacing
+for (const good of [KEY, "a".repeat(20), "0".repeat(64)]) ok(A.validKey(good), `valid ${good.length}`);
+for (const badKey of ["", "short", " " + KEY, KEY + "&x=1", "a".repeat(65), "key with spaces 1234567890", null, undefined, "abc%20def1234567890abcdef"]) ok(!A.validKey(badKey), `invalid ${String(badKey)}`);
+ok(A.DELAY_WITH_KEY < A.DELAY_NO_KEY && 1 / A.DELAY_NO_KEY <= 3 && 1 / A.DELAY_WITH_KEY <= 10, "pacing stays within 3/s without a key and 10/s with one");
+
+// a key error is a plain HTTP error, not a leak of the key
+const failing = async () => ({ ok: false, status: 400, statusText: "Bad Request" });
+try { await A.fetchTransport(failing, () => KEY)("esearch.fcgi", {}); ok(false, "should throw"); }
+catch (e) { ok(!String(e.message).includes(KEY), "error text does not hold the key"); }
+
+console.log(`apikey: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
+process.exit(bad ? 1 : 0);

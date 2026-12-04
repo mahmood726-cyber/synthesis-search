@@ -3986,12 +3986,15 @@ async function exportRecords(text, format, client) {
  * A fetch-based transport for makeClient: POSTs the parameters (form-encoded, as the Python
  * client does) and returns the body text. No User-Agent and no e-mail address are sent.
  */
-function fetchTransport(fetchImpl = globalThis.fetch) {
+function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "") {
   return async (endpoint, params) => {
     let response;
     try {
+      // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
+      const key = getKey();
+      const all = key ? { ...params, api_key: key } : params;
       response = await fetchImpl(eutils.BASE + endpoint, {
-        method: "POST", body: new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])),
+        method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
     } catch (error) {
@@ -4005,6 +4008,11 @@ function fetchTransport(fetchImpl = globalThis.fetch) {
     }
   };
 }
+
+/** NCBI allows 3 requests a second without a key and 10 with one: the pause between requests. */
+const DELAY_NO_KEY = 0.4, DELAY_WITH_KEY = 0.11;
+/** True for something that looks like an NCBI API key (letters and digits only, a sensible length). */
+const validKey = (k) => /^[A-Za-z0-9]{20,64}$/.test(String(k ?? ""));
 
 /** A PubMed client: transport(endpoint, params) -> body text. options: budget, delay, retries, sleep, clock, polite. */
 function makeClient(transport = fetchTransport(), options = {}) {
@@ -4037,7 +4045,7 @@ function makeRegistry(transport = fetchGet(), options = {}) {
   return new registry.Registry({ ...options, transport });
 }
 
-return { translateView, runView, exportRecords, fetchTransport, makeClient, fetchGet, makeRegistry, MOST };
+return { translateView, runView, exportRecords, fetchTransport, DELAY_NO_KEY, validKey, makeClient, fetchGet, makeRegistry, MOST };
 })();
 __m.builder = (() => {
 // The line-by-line editor's logic. The strategy TEXT stays the only truth: every action here
@@ -4406,9 +4414,47 @@ function currentTheme() {
   return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 try { setTheme(localStorage.getItem(THEME_KEY)); } catch (e) { /* no stored choice */ }
-const FOOT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored or sent anywhere " +
+const KEY_STORE = "allsearch-ncbi-key";
+let apiKey = "";          // an NCBI API key, if the user gave one: kept in this tab, saved only if they ask
+const getKey = () => apiKey;
+const pause = () => (apiKey ? A.DELAY_WITH_KEY : A.DELAY_NO_KEY);
+try { const k = localStorage.getItem(KEY_STORE); if (k && A.validKey(k)) apiKey = k; } catch (e) { /* no stored key */ }
+function keyPanel() {
+  const state = apiKey ? "An NCBI API key is in use: searches may go three times faster (10 requests a second)."
+    : "No key: searches are paced at 3 requests a second, which is NCBI's limit without one.";
+  return "<details class='card keybox'><summary>NCBI API key (optional)</summary>" +
+    `<p class='mut' id='keystate'>${state}</p>` +
+    "<p class='mut'>A free key from your NCBI account (Settings, API Key Management) raises PubMed's limit. " +
+    "It is sent only to NCBI, in the body of each request, never in a web address, and is not put in any report or export. " +
+    "NCBI's rule still applies: jobs of more than 100 requests only at weekends or 9 PM to 5 AM US Eastern.</p>" +
+    "<label for='apikey'>API key</label><input id='apikey' type='password' autocomplete='off' spellcheck='false' maxlength='64'>" +
+    "<label class='inline'><input type='checkbox' id='keysave'> Remember it in this browser</label>" +
+    "<div class='lbar'><button type='button' data-key='save'>Use this key</button>" +
+    "<button type='button' data-key='clear'>Remove key</button></div><p class='lmsg' id='keymsg' role='status'></p></details>";
+}
+const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored (except an API key, only if you tick Remember) or sent anywhere " +
   "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
   "test version: it does not replace a trained searcher.</p>";
+const foot = () => keyPanel() + FOOT_TEXT;
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-key]");
+  if (!b) return;
+  const msg = document.getElementById("keymsg"), box = document.getElementById("apikey");
+  if (b.dataset.key === "clear") {
+    apiKey = ""; try { localStorage.removeItem(KEY_STORE); } catch (err) { /* nothing stored */ }
+    if (box) box.value = "";
+  } else {
+    const k = (box && box.value || "").trim();
+    if (!A.validKey(k)) { if (msg) msg.textContent = "That does not look like an NCBI API key (letters and digits only, 20 to 64 of them)."; return; }
+    apiKey = k; if (box) box.value = "";
+    const save = document.getElementById("keysave");
+    try { if (save && save.checked) localStorage.setItem(KEY_STORE, k); else localStorage.removeItem(KEY_STORE); }
+    catch (err) { /* storage blocked: the key lasts for this visit */ }
+  }
+  const st = document.getElementById("keystate");
+  if (st) st.textContent = apiKey ? "An NCBI API key is in use: searches may go three times faster (10 requests a second)." : "No key: searches are paced at 3 requests a second, which is NCBI's limit without one.";
+  if (msg) msg.textContent = apiKey ? "Key set." : "Key removed.";
+});
 const BUSY = "<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div " +
   "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registry are asked politely, one request " +
   "at a time, so this takes about half a minute. Keep this tab open.</p><p><a href='/'>Cancel</a></p></div>";
@@ -4473,7 +4519,7 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
     "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + THEME_CSS + LINES_CSS + "</style></head><body>" +
-    HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
+    HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + foot() + "</main>" + BUSY + "</body></html>";
 }
 
 let started = false;
@@ -4585,7 +4631,7 @@ async function countLines(lines) {
   if (!todo.length) return showLines("Every line is already counted.");
   if (todo.length > MAX_COUNT) return showLines(`Too many lines to count at once (${todo.length}; at most ${MAX_COUNT}). Use "Run the search" with the counts tick instead.`);
   counting = true; showLines("");
-  const c = A.makeClient(A.fetchTransport(), { polite: true });
+  const c = A.makeClient(A.fetchTransport(undefined, getKey), { polite: true, delay: pause() });
   let message = "";
   try {
     for (const r of todo) { counted.set(r.query, (await c.search(r.query))[0]); showLines(""); }
@@ -4623,7 +4669,7 @@ function save(reply) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-const client = () => A.makeClient(A.fetchTransport(), { polite: true });
+const client = () => A.makeClient(A.fetchTransport(undefined, getKey), { polite: true, delay: pause() });
 const registryClient = () => A.makeRegistry(A.fetchGet());
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {

@@ -115,12 +115,15 @@ export async function exportRecords(text, format, client) {
  * A fetch-based transport for makeClient: POSTs the parameters (form-encoded, as the Python
  * client does) and returns the body text. No User-Agent and no e-mail address are sent.
  */
-export function fetchTransport(fetchImpl = globalThis.fetch) {
+export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "") {
   return async (endpoint, params) => {
     let response;
     try {
+      // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
+      const key = getKey();
+      const all = key ? { ...params, api_key: key } : params;
       response = await fetchImpl(eutils.BASE + endpoint, {
-        method: "POST", body: new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])),
+        method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
       });
     } catch (error) {
@@ -134,6 +137,11 @@ export function fetchTransport(fetchImpl = globalThis.fetch) {
     }
   };
 }
+
+/** NCBI allows 3 requests a second without a key and 10 with one: the pause between requests. */
+export const DELAY_NO_KEY = 0.4, DELAY_WITH_KEY = 0.11;
+/** True for something that looks like an NCBI API key (letters and digits only, a sensible length). */
+export const validKey = (k) => /^[A-Za-z0-9]{20,64}$/.test(String(k ?? ""));
 
 /** A PubMed client: transport(endpoint, params) -> body text. options: budget, delay, retries, sleep, clock, polite. */
 export function makeClient(transport = fetchTransport(), options = {}) {

@@ -49,3 +49,8 @@ def test_the_line_editor_never_changes_what_the_remaining_lines_search():
 def test_the_filters_are_stored_verbatim_and_translate_when_added_to_a_strategy():
     code, out = run("js/test_filters.mjs")
     assert code == 0 and "ALL PASS" in out, out[-1500:]
+
+
+def test_an_ncbi_api_key_goes_only_in_the_request_body_to_ncbi():
+    code, out = run("js/test_apikey.mjs")
+    assert code == 0 and "ALL PASS" in out, out[-1500:]
