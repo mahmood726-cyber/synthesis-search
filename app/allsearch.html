@@ -13,7 +13,7 @@ const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'>
 const FOOT = "<p class='foot'>AllSearch runs on this computer. Nothing you type is stored. Early test version: it does not replace a trained searcher.</p>";
 const SCRIPT = "(function(){var b=document.getElementById('busy');if(!b)return;function all(f){var x=document.querySelectorAll('button');for(var i=0;i<x.length;i++)x[i].disabled=f}document.addEventListener('submit',function(e){var s=e.submitter,a=(s&&s.getAttribute('formaction'))||e.target.getAttribute('action');if(a==='/run'){b.classList.add('on');setTimeout(function(){all(true);var m=document.querySelector('main'),h=document.querySelector('header');if(m)m.inert=true;if(h)h.inert=true;b.focus()},0)}});window.addEventListener('pageshow',function(){b.classList.remove('on');all(false);var m=document.querySelector('main'),h=document.querySelector('header');if(m)m.inert=false;if(h)h.inert=false})})();";
 const SCRIPT_HASH = "yzm6YpAhM7Db/JZ4KNBoqng9iJfykilFTvp5EtkdxOo=";
-const ROUTINE = ["title/abstract fields searched", "Ovid keyword fields", "PubMed [sh] also includes", "also searched as a pharmacological action", "Ovid original title", "searched as author and corporate author", "searched as registry number", "exploded subheading", "wildcard before the word"];
+const ROUTINE = ["title/abstract fields searched", "Ovid keyword fields", "PubMed [sh] also includes", "also searched as a pharmacological action", "Ovid original title", "searched as author and corporate author", "searched as registry number", "exploded subheading", "wildcard before the word", "is a publication type in PubMed", "is the check tag"];
 const NO_FIELD = "No Ovid field label: searched everywhere in PubMed ([all]). Ovid lines end in a field such as .ti,ab. or /; is this an Ovid line?";
 const LISTED = 12;
 const SHOWN = 20;
@@ -683,6 +683,9 @@ const RENAMED = table({ ra: "diagnostic imaging", ri: "diagnostic imaging", us: 
   se: "metabolism", ut: "statistics and numerical data" });
 Object.assign(SUBHEADINGS, RENAMED);
 const RETIRED = table({ du: "diagnostic use" }); // no current subheading takes its place
+// Ovid lists these as subject headings; in PubMed they are publication types and "X"[mh] finds nothing.
+const PUBLICATION_TYPES = new Set(["biography", "case reports", "clinical trial", "clinical trial, phase i", "clinical trial, phase ii", "clinical trial, phase iii", "clinical trial, phase iv", "comment", "comparative study", "controlled clinical trial", "editorial", "equivalence trial", "evaluation study", "guideline", "historical article", "interview", "letter", "meta-analysis", "multicenter study", "news", "observational study", "practice guideline", "pragmatic clinical trial", "published erratum", "randomized controlled trial", "retracted publication", "review", "systematic review", "validation study"]);
+const CHECK_TAGS = table({ animal: "Animals", human: "Humans" });
 const has = (t, k) => k in t;
 
 class Untranslatable extends Error {
@@ -885,6 +888,14 @@ class Compiler {
     let tag = node.major ? "majr" : "mh";
     if (!node.explode) tag += ":noexp";
     let name = clean(node.name);
+    if (!node.subheadings.length && PUBLICATION_TYPES.has(name.toLowerCase())) {
+      this.note(line, "may differ", `${name}/ is a publication type in PubMed, searched as [pt]`);
+      return node.explode ? `"${name}"[pt]` : `"${name}"[pt:noexp]`;
+    }
+    if (!node.subheadings.length && has(CHECK_TAGS, name.toLowerCase())) {
+      this.note(line, "may differ", `${name}/ is the check tag ${CHECK_TAGS[name.toLowerCase()]} in PubMed`);
+      name = CHECK_TAGS[name.toLowerCase()];
+    }
     const found = wanted ? lookup(this.headings, name.toLowerCase()) : null;
     if (found) {
       this.note(line, "may add records", `${name}/ is not a heading PubMed recognises; searched as ${found}/`);
@@ -1294,7 +1305,7 @@ function translate(lines, final = null, headings = null, classes = null) {
   return [query, compiler.noteList()];
 }
 
-return { ALL, NONE, MIN_STEM, MAX_VARIANTS, MAX_QUERY, MAX_TRUNCATED, SUBHEADINGS, RENAMED, RETIRED, Untranslatable, Note, clean, Compiler, translate };
+return { ALL, NONE, MIN_STEM, MAX_VARIANTS, MAX_QUERY, MAX_TRUNCATED, SUBHEADINGS, RENAMED, RETIRED, PUBLICATION_TYPES, CHECK_TAGS, Untranslatable, Note, clean, Compiler, translate };
 })();
 __m.clock = (() => {
 // The clock the pages read (run time, receipt time, "today"). Tests set it; the app uses the default.
@@ -4207,19 +4218,36 @@ const {renumberText} = __m.builder;
 const FILTERS = [
   {
     id: "cochrane-rct-sensmax",
-    name: "Cochrane RCT filter (sensitivity-maximising)",
+    name: "Cochrane RCT filter (sensitivity-maximising, 2023)",
     database: "Ovid MEDLINE",
-    source: "Cochrane Handbook for Systematic Reviews of Interventions v6.3, Technical Supplement to Chapter 4",
+    source: "Cochrane Handbook for Systematic Reviews of Interventions v6.5 (2024), Technical Supplement to Chapter 4 (last updated September 2024), Box 3.c",
+    url: "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04-technical-supplement-searching-and-selecting-studies",
+    retrieved: "2026-12-04",
+    sha256: "dc90814597ce400982c00a70be1fb99e78de2d901a29494c88a1ba63888d657f",
+    lines: ["exp randomized controlled trial/", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8", "exp animals/ not humans.sh.", "9 not 10"],
+    caveat: "Its sensitivity was measured on Ovid MEDLINE. What is searched here is its PubMed translation, which differs (see the notes on its lines), so the published figures do not carry over.",
+  },
+  {
+    id: "cochrane-rct-sensprec",
+    name: "Cochrane RCT filter (sensitivity- and precision-maximising, 2023)",
+    database: "Ovid MEDLINE",
+    source: "Cochrane Handbook for Systematic Reviews of Interventions v6.5 (2024), Technical Supplement to Chapter 4 (last updated September 2024), Box 3.d",
+    url: "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04-technical-supplement-searching-and-selecting-studies",
+    retrieved: "2026-12-04",
+    sha256: "0e298d3bf2aed58cd527c1864f408e9a2b2dc42ac1797c662522b95afd9a7357",
+    lines: ["exp randomized controlled trial/", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "clinical trials as topic.sh.", "randomly.ab.", "trial.ti.", "1 or 2 or 3 or 4 or 5 or 6 or 7", "exp animals/ not humans.sh.", "8 not 9"],
+    caveat: "Its sensitivity was measured on Ovid MEDLINE. What is searched here is its PubMed translation, which differs (see the notes on its lines), so the published figures do not carry over. It returns fewer records than the sensitivity-maximising version, and misses more trials.",
+  },
+  {
+    id: "cochrane-rct-sensmax-2008",
+    name: "Cochrane RCT filter (sensitivity-maximising, 2008, older)",
+    database: "Ovid MEDLINE",
+    source: "Cochrane Highly Sensitive Search Strategy, sensitivity-maximizing version (2008 revision), Ovid MEDLINE form (OvidGO); the Handbook's Box 3.a gives the same terms in PubMed format; replaced by the 2023 revision",
     url: "https://tools.ovid.com/ovidgo/searches/view.php?id=2",
     retrieved: "2026-12-04",
     sha256: "00b2c82d35e4f3ce5b72697ebd55e0c3456bdc51e5677c7babf83a4d6618b7c6",
-    lines: [
-      "randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.",
-      "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8",
-      "exp animals/ not humans.sh.", "9 not 10",
-    ],
-    caveat: "Its sensitivity was measured on Ovid MEDLINE. What is searched here is its PubMed translation, which differs " +
-      "(see the notes on its lines), so the published figures do not carry over.",
+    lines: ["randomized controlled trial.pt.", "controlled clinical trial.pt.", "randomized.ab.", "placebo.ab.", "drug therapy.fs.", "randomly.ab.", "trial.ab.", "groups.ab.", "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8", "exp animals/ not humans.sh.", "9 not 10"],
+    caveat: "Superseded: the 2023 revision explodes the publication type (the old line 1 misses the narrower trial types added in 2023). Use it only to match an older review. Its sensitivity was measured on Ovid MEDLINE. What is searched here is its PubMed translation, which differs (see the notes on its lines), so the published figures do not carry over.",
   },
   {
     id: "sign-rct-medline",

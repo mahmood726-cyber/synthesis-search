@@ -44,6 +44,9 @@ export const RENAMED = table({ ra: "diagnostic imaging", ri: "diagnostic imaging
   se: "metabolism", ut: "statistics and numerical data" });
 Object.assign(SUBHEADINGS, RENAMED);
 export const RETIRED = table({ du: "diagnostic use" }); // no current subheading takes its place
+// Ovid lists these as subject headings; in PubMed they are publication types and "X"[mh] finds nothing.
+export const PUBLICATION_TYPES = new Set(["biography", "case reports", "clinical trial", "clinical trial, phase i", "clinical trial, phase ii", "clinical trial, phase iii", "clinical trial, phase iv", "comment", "comparative study", "controlled clinical trial", "editorial", "equivalence trial", "evaluation study", "guideline", "historical article", "interview", "letter", "meta-analysis", "multicenter study", "news", "observational study", "practice guideline", "pragmatic clinical trial", "published erratum", "randomized controlled trial", "retracted publication", "review", "systematic review", "validation study"]);
+export const CHECK_TAGS = table({ animal: "Animals", human: "Humans" });
 const has = (t, k) => k in t;
 
 export class Untranslatable extends Error {
@@ -246,6 +249,14 @@ export class Compiler {
     let tag = node.major ? "majr" : "mh";
     if (!node.explode) tag += ":noexp";
     let name = clean(node.name);
+    if (!node.subheadings.length && PUBLICATION_TYPES.has(name.toLowerCase())) {
+      this.note(line, "may differ", `${name}/ is a publication type in PubMed, searched as [pt]`);
+      return node.explode ? `"${name}"[pt]` : `"${name}"[pt:noexp]`;
+    }
+    if (!node.subheadings.length && has(CHECK_TAGS, name.toLowerCase())) {
+      this.note(line, "may differ", `${name}/ is the check tag ${CHECK_TAGS[name.toLowerCase()]} in PubMed`);
+      name = CHECK_TAGS[name.toLowerCase()];
+    }
     const found = wanted ? lookup(this.headings, name.toLowerCase()) : null;
     if (found) {
       this.note(line, "may add records", `${name}/ is not a heading PubMed recognises; searched as ${found}/`);

@@ -1,4 +1,4 @@
-randomized controlled trial.pt.
+exp randomized controlled trial/
 controlled clinical trial.pt.
 randomized.ab.
 placebo.ab.

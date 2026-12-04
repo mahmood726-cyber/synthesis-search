@@ -55,6 +55,18 @@ RENAMED = {"ra": "diagnostic imaging", "ri": "diagnostic imaging", "us": "diagno
            "se": "metabolism", "ut": "statistics and numerical data"}
 SUBHEADINGS.update(RENAMED)
 RETIRED = {"du": "diagnostic use"}  # no current subheading takes its place
+# Ovid lists these as subject headings; in PubMed they are publication types, and "X"[mh] finds nothing
+# (measured: every name below has records as [pt] and none as [mh]). PubMed's [pt] also takes in narrower
+# types, which is what Ovid's exp does; [pt:noexp] is the unexploded form.
+PUBLICATION_TYPES = frozenset({
+    "randomized controlled trial", "controlled clinical trial", "clinical trial", "clinical trial, phase i",
+    "clinical trial, phase ii", "clinical trial, phase iii", "clinical trial, phase iv", "meta-analysis",
+    "systematic review", "review", "letter", "comment", "editorial", "historical article", "multicenter study",
+    "case reports", "practice guideline", "guideline", "news", "equivalence trial", "pragmatic clinical trial",
+    "observational study", "evaluation study", "comparative study", "validation study", "interview",
+    "biography", "published erratum", "retracted publication"})
+# Ovid's singular check tags are PubMed's plural headings.
+CHECK_TAGS = {"animal": "Animals", "human": "Humans"}
 
 
 class Untranslatable(ValueError):
@@ -213,6 +225,14 @@ class Compiler:
         if not node.explode:
             tag += ":noexp"
         name = clean(node.name)
+        if not node.subheadings and name.lower() in PUBLICATION_TYPES:
+            self.note(line, "may differ",
+                      f"{name}/ is a publication type in PubMed, searched as [pt]")
+            return f'"{name}"[pt]' if node.explode else f'"{name}"[pt:noexp]'
+        if not node.subheadings and name.lower() in CHECK_TAGS:
+            self.note(line, "may differ",
+                      f"{name}/ is the check tag {CHECK_TAGS[name.lower()]} in PubMed")
+            name = CHECK_TAGS[name.lower()]
         found = self.headings.get(name.lower()) if wanted else None
         if found:
             self.note(line, "may add records",

@@ -403,7 +403,8 @@ def counts_note(count, notes=0):
 ROUTINE = ("title/abstract fields searched", "Ovid keyword fields",
            "PubMed [sh] also includes", "also searched as a pharmacological action",
            "Ovid original title", "searched as author and corporate author",
-           "searched as registry number", "exploded subheading", "wildcard before the word")
+           "searched as registry number", "exploded subheading", "wildcard before the word",
+           "is a publication type in PubMed", "is the check tag")
 
 
 def _weight(note):

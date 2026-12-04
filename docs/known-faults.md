@@ -88,3 +88,15 @@ found several. There are probably others.
   downloaded.
 - Regional databases and OpenAlex are not searched: access or reuse terms are unresolved
   (see [source-register.md](source-register.md)).
+- **Publication-type headings (found and fixed 2026-12-04).** Ovid lists "Randomized Controlled
+  Trial", "Meta-Analysis", "Review", "Letter", "Comment", "Editorial", "Historical Article" and similar
+  as subject headings, and `animal/` and `human/` as check tags. The translator searched them as MeSH
+  (`"randomized controlled trial"[mh]`), which finds **0 records** in PubMed (measured the same day:
+  `[pt]` found 676,416 for the first). Such a line silently searched nothing. It is now searched as
+  `[pt]` (`[pt:noexp]` without `exp`) and the check tags as `Animals`/`Humans`, and the note says so.
+  Every heading line of the four stored filters now finds records (27 queries checked live). **Not
+  re-measured:** 14 of the 103 benchmark strategies use such a heading (DTA held-out 4 of 32, DTA
+  sealed 3 of 33, intervention dev 2 of 20, intervention held-out 5 of 18), so their recorded
+  results ([scoreboard.md](scoreboard.md), [dta-sealed-results.md](dta-sealed-results.md)) were
+  produced by the older translator and may change. The sealed set cannot count as unseen again.
+  The SIGN filters added earlier the same day carried the fault until this fix.

@@ -5,6 +5,14 @@ import { translation } from "./translation.js";
 let bad = 0, total = 0;
 const ok = (c, what) => { total++; if (!c) { bad++; console.log("FAIL", what); } };
 
+// A publication type searched as MeSH finds nothing in PubMed; no filter line may translate that way.
+import { PUBLICATION_TYPES } from "./pubmed.js";
+for (const x of f.FILTERS) {
+  translation(x.lines).forEach((row, i) => {
+    const bare = x.lines[i].toLowerCase().replace(/^exp\s+/, "").replace(/\/\s*$/, "").replace(/\.pt\.?$/, "");
+    if (PUBLICATION_TYPES.has(bare) && row.query) ok(!/\[(mh|majr)/.test(row.query), `${x.id} line ${i + 1}: ${bare} is a publication type, not a MeSH heading`);
+  });
+}
 for (const x of f.FILTERS) {
   ok(createHash("sha256").update(x.lines.join("\n")).digest("hex") === x.sha256, `${x.id}: stored text matches its recorded hash`);
   ok(x.url.startsWith("https://") && x.source && x.retrieved && x.caveat, `${x.id}: provenance present`);
