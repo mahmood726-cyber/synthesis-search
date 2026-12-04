@@ -42,7 +42,9 @@ export async function findHeadings(client, text) {
 }
 
 /** The Ovid line that searches the heading and everything under it. */
-export const headingLine = (heading) => `exp ${heading}/`;
+const BOOLISH = /\b(and|or|not|adj\d*)\b/i;
+const quoteIf = (t) => (BOOLISH.test(t) ? `"${t}"` : t);
+export const headingLine = (heading) => `exp ${quoteIf(heading)}/`;
 
 const PLAIN = /^[a-z0-9][a-z0-9 '\-]*$/i;
 
@@ -54,10 +56,10 @@ export function wordsLine(heading, entry) {
   const words = [];
   for (const w of [heading, ...entry]) {
     const t = String(w).trim().toLowerCase();
-    if (t.length > 60 || !PLAIN.test(t) || words.includes(t)) continue;
-    words.push(t);
+    if (t.length > 60 || !PLAIN.test(t) || words.includes(quoteIf(t))) continue;
+    words.push(quoteIf(t));
     if (words.length === MAX_WORDS) break;
   }
   if (!words.length) return null;
-  return words.length === 1 ? `${words[0]}.tw.` : `(${words.join(" or ")}).tw.`;
+  return words.length === 1 ? `${words[0]}.ti,ab.` : `(${words.join(" or ")}).ti,ab.`;
 }

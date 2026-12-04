@@ -42,18 +42,18 @@ ok(mf.cleanQuery('  "asthma"\n[mh] (x) ') === "asthma mh x", "quotes, brackets a
 // ---- the lines it writes must read and translate like any pasted line
 const lines = [mf.headingLine("Heart Failure"), mf.headingLine("Heart Failure, Diastolic"),
   mf.wordsLine("Heart Failure", ["Cardiac Failure", "Heart Decompensation", "Decompensation, Heart", "Congestive Heart Failure"])];
-ok(lines[2] === "(heart failure or cardiac failure or heart decompensation or congestive heart failure).tw.", "text-word line: inverted names left out");
+ok(lines[2] === "(heart failure or cardiac failure or heart decompensation or congestive heart failure).ti,ab.", "text-word line: inverted names left out");
 const rows = translation([...lines, "1 or 2 or 3"]);
 ok(rows.every((r) => !r.refused && r.query), "generated lines translate");
 ok(rows[0].query.includes('"Heart Failure"[mh]') && rows[2].query.includes("[tiab"), "heading line is a heading, word line is title/abstract");
-ok(mf.wordsLine("Asthma", []) === "asthma.tw.", "one word, no brackets");
+ok(mf.wordsLine("Asthma", []) === "asthma.ti,ab.", "one word, no brackets");
 ok(mf.wordsLine("X, Y", ["A (b)", "c,d"]) === null, "nothing usable gives null");
-ok(mf.wordsLine("Crohn's Disease", ["Crohn Disease"]) === "(crohn's disease or crohn disease).tw.", "apostrophes kept");
+ok(mf.wordsLine("Crohn's Disease", ["Crohn Disease"]) === "(crohn's disease or crohn disease).ti,ab.", "apostrophes kept");
 const twelve = mf.wordsLine("a1", Array.from({ length: 30 }, (_, i) => `term ${i}`));
 ok(twelve.split(" or ").length === mf.MAX_WORDS, "at most MAX_WORDS words");
 for (const nasty of ['evil") or (1', "a\nb", "x.ti.", "1 or 2"]) {
   const w = mf.wordsLine(nasty, []);
-  ok(w === null || (!/[\n"]/.test(w) && translation([w]).every((r) => !r.refused || true) && ovid.parse([w])[0].node !== undefined), `unsafe name does not break the line: ${JSON.stringify(nasty)}`);
+  ok(w === null || (!/\n/.test(w) && ((w.match(/"/g) || []).length % 2 === 0) && translation([w]).every((r) => !r.refused || true) && ovid.parse([w])[0].node !== undefined), `unsafe name does not break the line: ${JSON.stringify(nasty)}`);
 }
 
 // ---- preview
@@ -114,6 +114,18 @@ await rejects(() => ch.linked({ _call: async () => "<html>" }, ["1"], "citedin")
 await rejects(() => ch.linked({ _call: async () => JSON.stringify({ nope: 1 }) }, ["1"], "citedin"), "chase: reply has the wrong shape");
 const empty = await ch.chase({ _call: async (ep, p) => elinkBody(p.linkname, null), matching: async () => { throw new Error("must not be called"); }, describe: async () => { throw new Error("must not be called"); } }, ["1"], "q");
 ok(empty.linked === 0 && empty.outsideCount === 0 && empty.outside.length === 0, "chase: nothing linked makes no further requests");
+
+
+// ---- headings and names with and/or must still read as one heading (found by the 2026-12-04 review)
+{
+  const hl = mf.headingLine("Wounds and Injuries");
+  ok(hl === 'exp "Wounds and Injuries"/', "heading with and is quoted");
+  ok(mf.headingLine("Heart Failure") === "exp Heart Failure/", "plain heading is not quoted");
+  const wl = mf.wordsLine("Heart Transplantation", ["Heart and Lung Transplantation"]);
+  ok(wl === '(heart transplantation or "heart and lung transplantation").ti,ab.', "name with and is quoted in the words line");
+  const out = translation([hl, wl, "1 or 2"]);
+  ok(out.every((r) => !r.refused && r.query), "quoted lines translate");
+}
 
 console.log(`tools: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);
