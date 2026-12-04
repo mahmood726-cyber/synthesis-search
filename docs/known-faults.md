@@ -64,8 +64,9 @@ found several. There are probably others.
   it; the report lists such phrases.
 - Refused in the second test's strategies after the fixes: `du.fs.`, `V?Q` (translated
   since 2026-11-30), `CT*`, `.ti. ab .`, and one strategy file with a stray bracket.
-- The second test's pass mark has not been met on unseen strategies. 39 topics are sealed
-  for a retest.
+- The second test fell short on its own strategies. The retest on the sealed topics
+  (2026-12-04) passed: 29 of 33 translated, 869 of 869 included studies retrieved; see
+  [dta-sealed-results.md](dta-sealed-results.md). 4 of 33 are still refused.
 - Three of the 35 scoreboard strategies are refused (see [scoreboard.md](scoreboard.md)).
 - Record download covers PubMed only, at most 10,000 records for one search, and import
   into screening tools has not been tested.

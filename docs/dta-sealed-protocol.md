@@ -23,7 +23,7 @@ sealed topics and `sealed_half` the ones scored in the second test.
 |---|---|
 | Translator commit | `cb94b2c` |
 | Pass mark agreed | 2026-12-04 |
-| Date run | not yet run |
+| Date run | 2026-12-04; passed, see [dta-sealed-results.md](dta-sealed-results.md) |
 
 ## Outcomes and pass mark
 
