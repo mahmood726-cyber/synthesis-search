@@ -2,6 +2,7 @@ import * as mf from "./meshfind.js";
 import * as pv from "./preview.js";
 import * as km from "./knownmesh.js";
 import * as dr from "./draft.js";
+import * as ch from "./chase.js";
 import * as ovid from "./ovid.js";
 import { translation } from "./translation.js";
 import { PubMedError } from "./eutils.js";
@@ -85,6 +86,34 @@ s1.setItem(dr.KEY, JSON.stringify({ v: 1, strategy: 5, known: "" })); ok(dr.load
 const broken = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); }, removeItem() { throw new Error("blocked"); } };
 ok(dr.saveDraft(broken, "a", "") === false && dr.loadDraft(broken) === null && dr.clearDraft(broken) === false, "blocked storage never throws");
 ok(dr.saveDraft(s1, "keep", "") && dr.clearDraft(s1) && dr.loadDraft(s1) === null, "clear forgets the draft");
+
+
+// ---- citation chasing
+const elinkBody = (name, links) => JSON.stringify({ linksets: [{ dbfrom: "pubmed", ids: ["1"], linksetdbs: links === null ? [] : [{ dbto: "pubmed", linkname: name, links }] }] });
+const calls = [];
+const cclient = {
+  async _call(ep, params) {
+    calls.push([ep, params]);
+    return params.linkname === ch.LINKS.citedin ? elinkBody(params.linkname, [1, "10", "11", "12", 13]) : elinkBody(params.linkname, ["12", "20", "x; drop", "30"]);
+  },
+  async matching(q, ids) { return new Set(ids.filter((i) => ["10", "20"].includes(i))); },
+  async describe(ids) { return Object.fromEntries(ids.map((i) => [i, { title: `T${i}`, year: "2021" }])); },
+};
+const c = await ch.chase(cclient, ["1", "2"], "asthma[tiab]");
+ok(calls.length === 2 && calls[0][1].id === "1,2" && calls[0][1].cmd === "neighbor" && calls[0][1].dbfrom === "pubmed", "chase: one link request per kind, known studies joined");
+ok(c.citing === 4 && c.cited === 3, "chase: known study 1 dropped from the citing list; a malformed id dropped from the cited list");
+ok(c.linked === 6 && c.checked === 6 && !c.capped, "chase: the two lists are merged without repeats (12 is in both)");
+ok(c.retrieved === 2 && c.outsideCount === 4 && c.outside.map((o) => o.pmid).join() === "11,12,13,30" && c.outside[0].title === "T11", "chase: records outside the search, in order, with titles");
+const small = await ch.chase(cclient, ["1"], "q", { max: 3, show: 2 });
+ok(small.capped && small.checked === 3 && small.outside.length === 2 && small.outsideCount === small.checked - small.retrieved, "chase: capped lists say so; only `show` records are fetched");
+await rejects(() => ch.chase(cclient, [], "q"), "chase: no known studies");
+await rejects(() => ch.chase(cclient, ["1"], null), "chase: no searchable strategy");
+await rejects(() => ch.chase(cclient, Array.from({ length: ch.MAX_KNOWN + 1 }, (_, i) => String(i + 1)), "q"), "chase: too many known studies");
+await rejects(() => ch.linked(cclient, ["1"], "bogus"), "chase: unknown link kind");
+await rejects(() => ch.linked({ _call: async () => "<html>" }, ["1"], "citedin"), "chase: reply is not JSON");
+await rejects(() => ch.linked({ _call: async () => JSON.stringify({ nope: 1 }) }, ["1"], "citedin"), "chase: reply has the wrong shape");
+const empty = await ch.chase({ _call: async (ep, p) => elinkBody(p.linkname, null), matching: async () => { throw new Error("must not be called"); }, describe: async () => { throw new Error("must not be called"); } }, ["1"], "q");
+ok(empty.linked === 0 && empty.outsideCount === 0 && empty.outside.length === 0, "chase: nothing linked makes no further requests");
 
 console.log(`tools: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);

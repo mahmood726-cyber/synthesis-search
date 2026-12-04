@@ -4204,6 +4204,64 @@ function highlight(text, joins = false) {
 
 return { removable, renumberText, removeLine, combineText, addCombined, addLine, highlight };
 })();
+__m.chase = (() => {
+// Citation chasing for the studies you already know (as Citationchaser, Google Scholar's "cited by" and Ovid's
+// linked records do): which records cite them or are cited by them, and which of those does the strategy NOT
+// retrieve? Those are leads to read, not misses: most will not be eligible. Links come from PubMed's own
+// citation data, which covers references that publishers and PubMed Central deposited, so it is thin for
+// older papers and for references to non-PubMed items.
+const {PubMedError} = __m.eutils;
+
+const LINKS = { citedin: "pubmed_pubmed_citedin", refs: "pubmed_pubmed_refs" };
+const MAX_KNOWN = 100;     // known studies per look
+const MAX_CHECKED = 600;   // linked records tested against the strategy
+const SHOW = 15;           // records listed
+
+/** PMIDs linked to the known studies by one kind of link, known studies themselves left out. */
+async function linked(client, known, kind) {
+  const name = LINKS[kind];
+  if (!name) throw new PubMedError("unknown kind of link");
+  const body = await client._call("elink.fcgi", { dbfrom: "pubmed", linkname: name, cmd: "neighbor", id: known.join(","), retmode: "json" });
+  let data;
+  try { data = JSON.parse(body); } catch { throw new PubMedError("PubMed link reply was not readable"); }
+  if (!data || !Array.isArray(data.linksets)) throw new PubMedError("PubMed link reply was not readable");
+  const skip = new Set(known.map(String));
+  const out = new Set();
+  for (const set of data.linksets) {
+    for (const db of (set && set.linksetdbs) || []) {
+      if (db.linkname !== name) continue;
+      for (const id of db.links || []) { const s = String(id); if (/^\d{1,9}$/.test(s) && !skip.has(s)) out.add(s); }
+    }
+  }
+  return [...out];
+}
+
+/**
+ * known: PMIDs; query: the strategy's final PubMed query (null when it cannot be searched).
+ * Returns {known, citing, cited, linked, checked, capped, retrieved, outside: [{pmid, title, year}], outsideCount}.
+ */
+async function chase(client, known, query, { max = MAX_CHECKED, show = SHOW } = {}) {
+  if (!known.length) throw new PubMedError("give the PubMed IDs of studies you know first");
+  if (known.length > MAX_KNOWN) throw new PubMedError(`up to ${MAX_KNOWN} known studies at a time (this has ${known.length})`);
+  if (!query) throw new PubMedError("the strategy cannot be searched yet, so there is nothing to compare the linked records with");
+  const citing = await linked(client, known, "citedin");
+  const cited = await linked(client, known, "refs");
+  const all = [...new Set([...citing, ...cited])];
+  const capped = all.length > max;
+  const checked = all.slice(0, max);
+  const got = checked.length ? await client.matching(query, checked) : new Set();
+  const outsideIds = checked.filter((id) => !got.has(id));
+  const list = outsideIds.slice(0, show);
+  const info = list.length ? await client.describe(list) : {};
+  return {
+    known: known.length, citing: citing.length, cited: cited.length, linked: all.length, checked: checked.length, capped,
+    retrieved: got.size, outsideCount: outsideIds.length,
+    outside: list.map((id) => ({ pmid: id, title: (info[id] && info[id].title) || "", year: (info[id] && info[id].year) || "" })),
+  };
+}
+
+return { LINKS, MAX_KNOWN, MAX_CHECKED, SHOW, linked, chase };
+})();
 __m.draft = (() => {
 // "Keep my work": the strategy and the known PMIDs, saved in this browser only if the user asks. Ovid keeps a
 // search history until you sign out and PubMed for eight hours; this keeps one draft until the user clears it.
@@ -4637,7 +4695,10 @@ const TOOLS = "<details class='tools' id='tools'><summary>Find MeSH headings &mi
   "<div id='meshres' class='mut' role='status'></div>" +
   "<div class='lbar'><button type='button' data-tool='grid'>MeSH headings of my known studies</button>" +
   "<span class='mut'>Reads the studies in step 2 from PubMed (one request) and shows which headings they share and whether your strategy uses them.</span></div>" +
-  "<div id='gridres' role='status'></div></details>";
+  "<div id='gridres' role='status'></div>" +
+  "<div class='lbar'><button type='button' data-tool='chase'>Records citing or cited by my known studies</button>" +
+  "<span class='mut'>Citation chasing in PubMed's own links: which linked records your search does not retrieve (about 6 requests).</span></div>" +
+  "<div id='chaseres' role='status'></div></details>";
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-key]");
   if (!b) return;
@@ -4744,7 +4805,7 @@ function showShell(body, state) { render(shell(body, state)); showLines(restoreD
 // ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
 // rewrites its text, and the lines are read again by the same parser and translator as a paste.
 const B = __m.builder, T = __m.translation, IN = __m.inputs, FL = __m.filters;
-const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft;
+const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft, CH = __m.chase;
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
@@ -4873,6 +4934,29 @@ async function findMesh() {
     }).join("") : "No MeSH heading found. Try another word.";
   } catch (err) { out.textContent = "Could not look up MeSH: " + (err && err.message || err); }
 }
+// ---- Citation chasing for the known studies (Citationchaser, "cited by").
+let chasing = false;
+async function chaseKnown() {
+  const out = document.getElementById("chaseres"), k = document.getElementById("k");
+  if (!out || !k || chasing) return;
+  let ids, query = null;
+  try { ids = IN.pmids(k.value, "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  try { const rows = T.translation(readLines().lines); query = rows.length && !rows[rows.length - 1].refused ? rows[rows.length - 1].query : null; } catch (e) { query = null; }
+  chasing = true; out.textContent = "Following the links…";
+  try {
+    const r = await CH.chase(client(), ids, query);
+    const list = r.outside.length ? "<ol>" + r.outside.map((i) => {
+      const href = PV.pubmedLink(i.pmid);
+      return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
+    }).join("") + "</ol>" : "";
+    out.innerHTML = `<p>${r.citing.toLocaleString("en-GB")} records cite your known studies and ${r.cited.toLocaleString("en-GB")} are cited by them ` +
+      `(${r.linked.toLocaleString("en-GB")} different records${r.capped ? "; only the first " + r.checked + " were checked" : ""}). ` +
+      `Your search retrieves ${r.retrieved.toLocaleString("en-GB")} of the ${r.checked.toLocaleString("en-GB")} checked; <b>${r.outsideCount.toLocaleString("en-GB")} lie outside it</b>.</p>` +
+      (list ? `<p class='mut'>The first ${r.outside.length}, as leads to read (most will not be eligible):</p>${list}` : "") +
+      "<p class='mut'>These are PubMed's own citation links: thin for older papers and for references that are not in PubMed. A record outside your search is a lead, not a proven miss.</p>";
+  } catch (err) { out.textContent = "Could not follow the links: " + (err && err.message || err); }
+  chasing = false;
+}
 // ---- The MeSH headings the known studies carry (Yale MeSH Analyzer).
 async function knownGrid() {
   const out = document.getElementById("gridres"), k = document.getElementById("k");
@@ -4899,6 +4983,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   if (b.dataset.tool === "mesh") { findMesh(); return; }
   if (b.dataset.tool === "grid") { knownGrid(); return; }
+  if (b.dataset.tool === "chase") { chaseKnown(); return; }
   const i = Number(b.dataset.i);
   let text = null;
   if (b.dataset.mesh === "heading" && meshHits[i]) text = MF.headingLine(meshHits[i].heading);

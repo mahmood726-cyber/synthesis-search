@@ -181,7 +181,10 @@ const TOOLS = "<details class='tools' id='tools'><summary>Find MeSH headings &mi
   "<div id='meshres' class='mut' role='status'></div>" +
   "<div class='lbar'><button type='button' data-tool='grid'>MeSH headings of my known studies</button>" +
   "<span class='mut'>Reads the studies in step 2 from PubMed (one request) and shows which headings they share and whether your strategy uses them.</span></div>" +
-  "<div id='gridres' role='status'></div></details>";
+  "<div id='gridres' role='status'></div>" +
+  "<div class='lbar'><button type='button' data-tool='chase'>Records citing or cited by my known studies</button>" +
+  "<span class='mut'>Citation chasing in PubMed's own links: which linked records your search does not retrieve (about 6 requests).</span></div>" +
+  "<div id='chaseres' role='status'></div></details>";
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-key]");
   if (!b) return;
@@ -288,7 +291,7 @@ function showShell(body, state) { render(shell(body, state)); showLines(restoreD
 // ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
 // rewrites its text, and the lines are read again by the same parser and translator as a paste.
 const B = __m.builder, T = __m.translation, IN = __m.inputs, FL = __m.filters;
-const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft;
+const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft, CH = __m.chase;
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
@@ -417,6 +420,29 @@ async function findMesh() {
     }).join("") : "No MeSH heading found. Try another word.";
   } catch (err) { out.textContent = "Could not look up MeSH: " + (err && err.message || err); }
 }
+// ---- Citation chasing for the known studies (Citationchaser, "cited by").
+let chasing = false;
+async function chaseKnown() {
+  const out = document.getElementById("chaseres"), k = document.getElementById("k");
+  if (!out || !k || chasing) return;
+  let ids, query = null;
+  try { ids = IN.pmids(k.value, "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  try { const rows = T.translation(readLines().lines); query = rows.length && !rows[rows.length - 1].refused ? rows[rows.length - 1].query : null; } catch (e) { query = null; }
+  chasing = true; out.textContent = "Following the links…";
+  try {
+    const r = await CH.chase(client(), ids, query);
+    const list = r.outside.length ? "<ol>" + r.outside.map((i) => {
+      const href = PV.pubmedLink(i.pmid);
+      return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
+    }).join("") + "</ol>" : "";
+    out.innerHTML = `<p>${r.citing.toLocaleString("en-GB")} records cite your known studies and ${r.cited.toLocaleString("en-GB")} are cited by them ` +
+      `(${r.linked.toLocaleString("en-GB")} different records${r.capped ? "; only the first " + r.checked + " were checked" : ""}). ` +
+      `Your search retrieves ${r.retrieved.toLocaleString("en-GB")} of the ${r.checked.toLocaleString("en-GB")} checked; <b>${r.outsideCount.toLocaleString("en-GB")} lie outside it</b>.</p>` +
+      (list ? `<p class='mut'>The first ${r.outside.length}, as leads to read (most will not be eligible):</p>${list}` : "") +
+      "<p class='mut'>These are PubMed's own citation links: thin for older papers and for references that are not in PubMed. A record outside your search is a lead, not a proven miss.</p>";
+  } catch (err) { out.textContent = "Could not follow the links: " + (err && err.message || err); }
+  chasing = false;
+}
 // ---- The MeSH headings the known studies carry (Yale MeSH Analyzer).
 async function knownGrid() {
   const out = document.getElementById("gridres"), k = document.getElementById("k");
@@ -443,6 +469,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   if (b.dataset.tool === "mesh") { findMesh(); return; }
   if (b.dataset.tool === "grid") { knownGrid(); return; }
+  if (b.dataset.tool === "chase") { chaseKnown(); return; }
   const i = Number(b.dataset.i);
   let text = null;
   if (b.dataset.mesh === "heading" && meshHits[i]) text = MF.headingLine(meshHits[i].heading);
