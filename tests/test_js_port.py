@@ -39,3 +39,8 @@ def test_the_bundled_page_code_matches_too(tmp_path):
     assert code == 0 and "ALL MATCH" in out, out[-1500:]
     html = (ROOT / "app" / "allsearch.html").read_text(encoding="utf-8")
     assert "<script src=" not in html and "https://cdn" not in html   # nothing loaded from outside
+
+
+def test_the_line_editor_never_changes_what_the_remaining_lines_search():
+    code, out = run("js/test_builder.mjs")
+    assert code == 0 and "ALL PASS" in out, out[-1500:]

@@ -124,6 +124,17 @@ const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'>
   "<button type='button' class='theme' id='theme' aria-label='Switch between light and dark colours'>Theme</button></nav></div></header>";
 const THEME_CSS = ".top .theme{margin:0 0 0 6px;padding:5px 12px;background:transparent;color:var(--mut);" +
   "border:1px solid var(--line);font-weight:500;font-size:.88rem}.top .theme:hover{background:var(--soft);opacity:1}";
+const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 8px}" +
+  ".lrow{display:grid;grid-template-columns:auto 2.2rem 1fr auto;gap:4px 10px;align-items:start;padding:8px 0;" +
+  "border-top:1px solid var(--line)}.lrow:first-of-type{border-top:0}.lrow input[type=checkbox]{margin:3px 0 0}" +
+  ".lnum{font:600 .8rem ui-monospace,Consolas,monospace;background:var(--soft);color:var(--accent);border-radius:5px;" +
+  "padding:2px 0;text-align:center}.ltext{font:13.5px/1.5 ui-monospace,'SF Mono',Consolas,monospace;overflow-wrap:anywhere}" +
+  ".lpub{grid-column:3;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mut);overflow-wrap:anywhere}" +
+  ".lstat{grid-column:3;font-size:.82rem}.lstat.ok{color:var(--good)}.lstat.diff{color:var(--warn)}.lstat.no{color:var(--bad)}" +
+  ".lbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}" +
+  ".lbar button,.lrow button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--accent);" +
+  "border:1px solid var(--accent)}.lrow button:disabled{opacity:.4;cursor:not-allowed;color:var(--mut);border-color:var(--line)}" +
+  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
@@ -177,7 +188,7 @@ function form(strategy, known, counts, terms) {
     "<b>Load an example strategy</b> above.</p>" +
     "<label for='s'>Search strategy, one line per row</label>" +
     "<textarea id='s' name='strategy' rows='12' spellcheck='false' placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n" +
-    esc(strategy) + "</textarea></fieldset>" +
+    esc(strategy) + "</textarea><div class='lines' id='lines'></div></fieldset>" +
     "<fieldset><legend><span class='num'>2</span>Studies you know are relevant <span class='opt'>optional</span></legend>" +
     "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one per row. They show which " +
     "known papers your search misses.</label><textarea id='k' name='known' rows='4'>\n" + esc(known) +
@@ -201,7 +212,7 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
-    "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + THEME_CSS + "</style></head><body>" +
+    "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + THEME_CSS + LINES_CSS + "</style></head><body>" +
     HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + FOOT + "</main>" + BUSY + "</body></html>";
 }
 
@@ -219,7 +230,65 @@ function render(html) {
   started = true;
 }
 
-function showShell(body, state) { render(shell(body, state)); }
+function showShell(body, state) { render(shell(body, state)); showLines(""); }
+
+// ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
+// rewrites its text, and the lines are read again by the same parser and translator as a paste.
+const B = __m.builder, T = __m.translation, IN = __m.inputs;
+function readLines() {
+  const box = document.getElementById("s");
+  if (!box || !box.value.trim()) return { lines: [] };
+  try { return { lines: IN.strategyLines(box.value) }; } catch (e) { return { lines: [], error: e.message }; }
+}
+function showLines(message) {
+  const host = document.getElementById("lines");
+  if (!host) return;
+  const { lines, error } = readLines();
+  let rows = [], can = [], problem = error || "";
+  if (lines.length) {
+    try { rows = T.translation(lines); can = B.removable(lines); } catch (e) { problem = e.message; }
+  }
+  const items = rows.map((r) => {
+    const status = r.refused ? `<span class='lstat no'>Not searched: ${esc(r.refused)}</span>` :
+      r.notes.length ? `<span class='lstat diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid</span>` :
+      "<span class='lstat ok'>Translated</span>";
+    const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
+    return `<div class='lrow'><input type='checkbox' data-line='${r.number}' aria-label='Select line ${r.number}'>` +
+      `<span class='lnum'>${r.number}</span><div class='ltext'>${esc(r.text)}</div>` +
+      `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}${status}</div>`;
+  }).join("");
+  host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
+    "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
+    "<input type='text' id='newline' maxlength='2000' placeholder='e.g. asthma*.ti,ab.' autocomplete='off'>" +
+    "<button type='button' data-act='add'>Add</button></div>" +
+    (rows.length > 1 ? "<div class='lbar'><span class='mut'>Join the ticked lines:</span>" +
+      "<button type='button' data-act='and'>AND</button><button type='button' data-act='or'>OR</button>" +
+      "<button type='button' data-act='not'>NOT</button></div>" : "") +
+    `<p class='lmsg ${problem ? "bad" : "mut"}' id='lmsg' role='status'>${esc(problem || message)}</p>`;
+}
+function setLines(lines) {
+  const box = document.getElementById("s");
+  box.value = "\n" + lines.join("\n");
+  showLines("");
+}
+let lineTimer = null;
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "s") { clearTimeout(lineTimer); lineTimer = setTimeout(() => showLines(""), 250); }
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-act]");
+  if (!b) return;
+  const { lines } = readLines();
+  const ticked = [...document.querySelectorAll("#lines input[data-line]:checked")].map((c) => Number(c.dataset.line));
+  let r;
+  if (b.dataset.act === "remove") r = B.removeLine(lines, Number(b.dataset.line));
+  else if (b.dataset.act === "add") r = B.addLine(lines, document.getElementById("newline").value);
+  else r = B.addCombined(lines, ticked, b.dataset.act);
+  if (r.error) return showLines(r.error);
+  setLines(r.lines);
+  const f = document.getElementById("newline"); if (f && b.dataset.act === "add") f.focus();
+});
 
 function save(reply) {
   const url = URL.createObjectURL(new Blob([reply.text], { type: "text/plain;charset=utf-8" }));
