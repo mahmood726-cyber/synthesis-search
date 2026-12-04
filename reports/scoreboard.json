@@ -1,9 +1,9 @@
 {
- "run_at": "2026-11-29 13:04 UTC",
+ "run_at": "2026-12-04 02:45 UTC",
  "complete": true,
  "not_finished": 0,
  "stopped": "",
- "code_commit": "1702001",
+ "code_commit": "b356c90",
  "totals": {
   "topics": 35,
   "included": 787,
@@ -18,7 +18,7 @@
     ],
     "median_topic_share": 1.0,
     "topics_complete": 31,
-    "median_records": 1884.0
+    "median_records": 1867.5
    },
    "pubmed_title": {
     "searched": 35,
@@ -42,7 +42,7 @@
     ],
     "median_topic_share": 0.1111111111111111,
     "topics_complete": 0,
-    "median_records": 1240
+    "median_records": 1248
    }
   },
   "we_lose": [
@@ -68,7 +68,7 @@
     "ours": 0,
     "best_other": 0,
     "included": 1,
-    "why": "line 1: unexpected 'EXP'"
+    "why": "line 27: not searched because line 1 cannot be read: unexpected 'EXP'"
    },
    {
     "id": "CD012930",
@@ -76,7 +76,7 @@
     "ours": 0,
     "best_other": 8,
     "included": 19,
-    "why": "line 18: range 11-77 refers to lines that are not earlier lines"
+    "why": "line 24: not searched because line 18 cannot be read: range 11-77 refers to lines that are not earlier lines"
    }
   ]
  },
@@ -85,7 +85,7 @@
    "id": "CD005139",
    "title": "Anti\u2010vascular endothelial growth factor for neovascular age\u2010related macular degeneration",
    "status": "run",
-   "key": "2a614bc933448e745be576d5aa57739444b0a6462362d718cd567cab8fbb7fb2",
+   "key": "d8c9d8026f20453ce716943d364a0fc1913aad3b47f5d899bcf2ed8647dbfc3d",
    "words": "anti AND vascular AND endothelial AND growth AND factor AND neovascular AND age AND related AND macular AND degeneration",
    "included": 68,
    "original_records": 5392,
@@ -166,7 +166,7 @@
     },
     "pubmed_title": {
      "status": "run",
-     "records": 3289,
+     "records": 3293,
      "found": [
       "17509689",
       "17628683",
@@ -186,7 +186,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 14293,
+     "records": 14310,
      "found": [
       "17509689",
       "17628683",
@@ -229,7 +229,7 @@
    "id": "CD005253",
    "title": "Iodine supplementation for the prevention of mortality and adverse neurodevelopmental outcomes in preterm infants",
    "status": "run",
-   "key": "5c8b6abe825acbdc119afc1bfca2ade971ed18a9d3bad5640e0620fc751691eb",
+   "key": "ae9fdeb441ef934f53cf92b771254aedaefb61c87751bba70833e68147cd9431",
    "words": "iodine AND supplementation AND prevention AND mortality AND adverse AND neurodevelopmental AND outcomes AND preterm AND infants",
    "included": 3,
    "original_records": 2014,
@@ -250,7 +250,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 580,
+     "records": 583,
      "found": [],
      "holds": 3
     }
@@ -330,7 +330,7 @@
    "id": "CD008018",
    "title": "Adjuvant gonadotropin\u2010releasing hormone analogues for the prevention of chemotherapy\u2010induced premature ovarian failure in premenopausal women",
    "status": "run",
-   "key": "8775034bb2a82065e963eafec99a0894dff2cc4a70afffdb333ee307dcd71007",
+   "key": "9edf7c12cb2d3442cf88419d8017c5b95a3de1d47684f6cc5a6109b63d4f9277",
    "words": "adjuvant AND gonadotropin AND releasing AND hormone AND analogues AND prevention AND chemotherapy AND induced AND premature AND ovarian AND failure AND premenopausal AND women",
    "included": 13,
    "original_records": 739,
@@ -363,7 +363,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 176,
+     "records": 177,
      "found": [
       "21771987",
       "23805216",
@@ -377,14 +377,14 @@
    "id": "CD008170",
    "title": "First\u2010line drugs inhibiting the renin angiotensin system versus other first\u2010line antihypertensive drug classes for hypertension",
    "status": "run",
-   "key": "b77edc427d8f632a337380e87f85620282e671d33257f8a71e40d4c2127d33eb",
+   "key": "e866c4f61197d37f3f91381f05b69089f15aa583496f9ea6b3d6048322a25b36",
    "words": "first AND line AND drugs AND inhibiting AND renin AND angiotensin AND system AND antihypertensive AND drug AND classes AND hypertension",
    "included": 81,
    "original_records": 12320,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 15830,
+     "records": 15829,
      "found": [
       "8223847",
       "8282334",
@@ -476,7 +476,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 6478,
+     "records": 6500,
      "found": [],
      "holds": 81
     }
@@ -486,14 +486,14 @@
    "id": "CD008201",
    "title": "Interventions for implementation of thromboprophylaxis in hospitalized patients at risk for venous thromboembolism",
    "status": "run",
-   "key": "d2c2892c3ed0634a6d1b85138e18ea1bd046f2d0c14c42b3b5b2da21475ea69c",
+   "key": "8f1925195fbd35f826f93dd6028998108bccaa18422e1f948f6161afcad64d80",
    "words": "interventions AND implementation AND thromboprophylaxis AND hospitalized AND patients AND risk AND venous AND thromboembolism",
    "included": 8,
    "original_records": 3574,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 7751,
+     "records": 7526,
      "found": [
       "15758007",
       "16961674",
@@ -512,7 +512,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1807,
+     "records": 1814,
      "found": [
       "23279972"
      ],
@@ -524,7 +524,7 @@
    "id": "CD010019",
    "title": "Outpatient versus inpatient treatment for acute pulmonary embolism",
    "status": "run",
-   "key": "6876f2845276bbe5e924575d97e3cf2aa54544aba52aa9fc4997bde1122518a2",
+   "key": "186a18edb90fcbfd60bb8fdcbeae76389f302cb9e5524a672ff5751d03c57872",
    "words": "outpatient AND inpatient AND treatment AND acute AND pulmonary AND embolism",
    "included": 1,
    "original_records": 728,
@@ -543,7 +543,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 16689,
+     "records": 16735,
      "found": [],
      "holds": 1
     }
@@ -553,7 +553,7 @@
    "id": "CD010355",
    "title": "Non\u2010invasive positive pressure ventilation for prevention of complications after pulmonary resection in lung cancer patients",
    "status": "run",
-   "key": "595533070acc06867b7d3232e131e890bf062b9b2c8136b32bd84125ec91adbf",
+   "key": "14117dd3c689ce22c6cd9080a43b58df1ad11a60595155ad59ba04db4d93e88f",
    "words": "non AND invasive AND positive AND pressure AND ventilation AND prevention AND complications AND pulmonary AND resection AND lung AND cancer AND patients",
    "included": 6,
    "original_records": 43,
@@ -577,7 +577,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 2578,
+     "records": 2581,
      "found": [],
      "holds": 6
     }
@@ -587,7 +587,7 @@
    "id": "CD010526",
    "title": "Dental cavity liners for Class I and Class II resin\u2010based composite restorations",
    "status": "run",
-   "key": "4fd838333b8d097f4085d719d2f7f7ee267881ae1411a505d43d4ff2bc590ce4",
+   "key": "adf240ce0ab81483c386d0259ed6593587ea7be4cb331a498e8fdbbc2df45f88",
    "words": "dental AND cavity AND liners AND class AND ii AND resin AND based AND composite AND restorations",
    "included": 8,
    "original_records": 652,
@@ -615,7 +615,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 474,
+     "records": 477,
      "found": [
       "23904575"
      ],
@@ -678,7 +678,7 @@
    "id": "CD011380",
    "title": "Interventions for infantile seborrhoeic dermatitis (including cradle cap)",
    "status": "run",
-   "key": "7721ae4c3a5161a82bca58d6fd4a28f83986929acfa8fa8977c65645ad22eaae",
+   "key": "6f1051a336df11cebfbf1e96eedc7eb354584ee56574a27c7183ea07e9a3d7b9",
    "words": "interventions AND infantile AND seborrhoeic AND dermatitis AND including AND cradle AND cap",
    "included": 4,
    "original_records": 66,
@@ -710,7 +710,7 @@
    "id": "CD011436",
    "title": "The use of ultrasound guidance for perioperative neuraxial and peripheral nerve blocks in children",
    "status": "run",
-   "key": "23da3b7f5f2dda8620c07d97fbcc111bd418190cdfab07dee9c74cd52a00fbd8",
+   "key": "2884029278ae248110269610d50fdff19d5a6f56457e2dd444ec89c3d51224b9",
    "words": "ultrasound AND guidance AND perioperative AND neuraxial AND peripheral AND nerve AND blocks AND children",
    "included": 19,
    "original_records": 290,
@@ -747,7 +747,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 321,
+     "records": 324,
      "found": [],
      "holds": 19
     }
@@ -757,7 +757,7 @@
    "id": "CD011571",
    "title": "Antistreptococcal interventions for guttate and chronic plaque psoriasis",
    "status": "run",
-   "key": "ee003a6e488519e1c561f0b083336719b9da96bc13599da5fc3590356f49902b",
+   "key": "5abbf912d99b8d4714667ff13427fb2c912a95780fa9c85f556c6ae5b0129913",
    "words": "antistreptococcal AND interventions AND guttate AND chronic AND plaque AND psoriasis",
    "included": 6,
    "original_records": 146,
@@ -818,14 +818,14 @@
    "id": "CD012164",
    "title": "Subfascial endoscopic perforator surgery (SEPS) for treating venous leg ulcers",
    "status": "run",
-   "key": "971c2501eaa976ed640c56738ab4f90e311d1aba7a7afc98b5f3a90cc3b85e74",
+   "key": "b662b4b3a2f0b28f3679151eaa89d244f52609e6612a1d1124adb3abe57a87d8",
    "words": "subfascial AND endoscopic AND perforator AND surgery AND seps AND treating AND venous AND leg AND ulcers",
    "included": 3,
    "original_records": 55,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 94,
+     "records": 89,
      "found": [
       "9423722",
       "16950434",
@@ -842,7 +842,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 87,
+     "records": 88,
      "found": [
       "16950434"
      ],
@@ -854,7 +854,7 @@
    "id": "CD012223",
    "title": "Cyclodestructive procedures for refractory glaucoma",
    "status": "run",
-   "key": "98caaeebaf8685c3604f9835cd84a5565051cc0d975d1b892c5d52823fc4d1ac",
+   "key": "15d4ebbc96526b4241e0fedcb517ee6ef5826764d6eaa8cf29ec5d78bed8aa33",
    "words": "cyclodestructive AND procedures AND refractory AND glaucoma",
    "included": 5,
    "original_records": 2456,
@@ -892,7 +892,7 @@
    "id": "CD012347",
    "title": "Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease",
    "status": "run",
-   "key": "80169d3e158eb21e4b60c0a5eb36738435ecfde26ad085a750d64927d1f00865",
+   "key": "5697078c16668939701fb125a82bfe60e1ddc281a2a7cf37ca905669ef566807",
    "words": "psychological AND therapies AND treatment AND depression AND chronic AND obstructive AND pulmonary AND disease",
    "included": 11,
    "original_records": 1098,
@@ -927,7 +927,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 49974,
+     "records": 50074,
      "found": [
       "11352373",
       "12917854",
@@ -946,14 +946,14 @@
    "id": "CD012521",
    "title": "Interventions using social networking sites to promote contraception in women of reproductive age",
    "status": "run",
-   "key": "ea03212263f6c293680671d90cf7ac1642bd4ad35495ecfb0e2cb536a25060a8",
+   "key": "556b3ac9211041780b377d04e56ebc08bc4e4fb24525f1214057685fdf596e38",
    "words": "interventions AND social AND networking AND sites AND promote AND contraception AND women AND reproductive AND age",
    "included": 1,
    "original_records": 375,
    "arms": {
     "translation": {
      "status": "refused",
-     "reason": "line 1: unexpected 'EXP'",
+     "reason": "line 27: not searched because line 1 cannot be read: unexpected 'EXP'",
      "found": [],
      "records": null
     },
@@ -964,7 +964,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 11165,
+     "records": 11189,
      "found": [],
      "holds": 1
     }
@@ -974,14 +974,14 @@
    "id": "CD012930",
    "title": "Once daily long\u2010acting beta2\u2010agonists and long\u2010acting muscarinic antagonists in a combined inhaler versus placebo for chronic obstructive pulmonary disease",
    "status": "run",
-   "key": "6261df9fe2d72b5cc3461f69381c7d383eada4a1f2a205fd96791ca3a20f0112",
+   "key": "53639d79d7625d91036981d755656ae9b1261f18bc6dce133d990d9bcc32f260",
    "words": "once AND daily AND long AND acting AND beta2 AND agonists AND muscarinic AND antagonists AND combined AND inhaler AND placebo AND chronic AND obstructive AND pulmonary AND disease",
    "included": 19,
    "original_records": 740,
    "arms": {
     "translation": {
      "status": "refused",
-     "reason": "line 18: range 11-77 refers to lines that are not earlier lines",
+     "reason": "line 24: not searched because line 18 cannot be read: range 11-77 refers to lines that are not earlier lines",
      "found": [],
      "records": null
     },
@@ -1001,7 +1001,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 186,
+     "records": 187,
      "found": [],
      "holds": 19
     }
@@ -1011,7 +1011,7 @@
    "id": "CD000996",
    "title": "Inhaled corticosteroids for bronchiectasis",
    "status": "run",
-   "key": "bd15be5ce9c7cbc396d4c28d247dd423d8d5618e0332ed29e13c6c9e21ed6d9f",
+   "key": "f7f77ba4d9e770e09a0fb539460846ff937b054fe693f530eef5620237f3d682",
    "words": "inhaled AND corticosteroids AND bronchiectasis",
    "included": 6,
    "original_records": 281,
@@ -1040,7 +1040,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 8374,
+     "records": 8393,
      "found": [
       "9730996",
       "15581196",
@@ -1055,7 +1055,7 @@
    "id": "CD001261",
    "title": "Vaccines for preventing typhoid fever",
    "status": "run",
-   "key": "3b461847978d30984cfe460aac02b41db7dffab4e8bb5892c200f5caa3f0f9bb",
+   "key": "44f200efcef2d40037420846efc276df91e91fcd3974992e82a94f51cb122e13",
    "words": "vaccines AND preventing AND typhoid AND fever",
    "included": 22,
    "original_records": 571,
@@ -1090,7 +1090,7 @@
     },
     "pubmed_title": {
      "status": "run",
-     "records": 1776,
+     "records": 1777,
      "found": [
       "1681365",
       "1976928",
@@ -1115,7 +1115,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 13349,
+     "records": 13357,
      "found": [
       "1681365",
       "3657877",
@@ -1129,14 +1129,14 @@
    "id": "CD004414",
    "title": "Interventions for preventing occupational irritant hand dermatitis",
    "status": "run",
-   "key": "5b553e2044499ab17da06ac323ec00f0b63807f30afa074d593c1dd8f6d389ac",
+   "key": "3a8391f548f002bebae6ac4d28fd7c26ca0494ca0108426db7907c80e75535bc",
    "words": "interventions AND preventing AND occupational AND irritant AND hand AND dermatitis",
    "included": 7,
    "original_records": 336,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 426,
+     "records": 355,
      "found": [
       "7935145",
       "16650095",
@@ -1156,7 +1156,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1240,
+     "records": 1248,
      "found": [
       "21867490",
       "24828091"
@@ -1169,14 +1169,14 @@
    "id": "CD006468",
    "title": "Anticoagulation for people with cancer and central venous catheters",
    "status": "run",
-   "key": "b3fcfafd4a806fec6cbe8368fc0a76c10d0f9c672b5ffcf97dc4082927eb8847",
+   "key": "4b1610617b866f27a2ed4a567463571fd42632aa343ff71d5b7b78f908afd0d3",
    "words": "anticoagulation AND people AND cancer AND central AND venous AND catheters",
    "included": 12,
    "original_records": 3874,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 4059,
+     "records": 4058,
      "found": [
       "8815570",
       "11885848",
@@ -1212,7 +1212,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 5178,
+     "records": 5191,
      "found": [],
      "holds": 12
     }
@@ -1222,7 +1222,7 @@
    "id": "CD007867",
    "title": "Prescribed hypocaloric nutrition support for critically\u2010ill adults",
    "status": "run",
-   "key": "bc3747dff751764a94b8ac62e752de093df34ff58abbb485634cedfebc7e4bf6",
+   "key": "9a6e22e692c53e2c147af5a0eb4237b6d620391770028200cb3fc405a752a844",
    "words": "prescribed AND hypocaloric AND nutrition AND support AND critically AND ill AND adults",
    "included": 9,
    "original_records": 943,
@@ -1249,7 +1249,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 601,
+     "records": 603,
      "found": [],
      "holds": 9
     }
@@ -1259,14 +1259,14 @@
    "id": "CD009069",
    "title": "Prophylactic vaccination against human papillomaviruses to prevent cervical cancer and its precursors",
    "status": "run",
-   "key": "716656c5cb42ebf2691a5e7e8ceb95d046969e7d1669f7dfe812d312156190f2",
+   "key": "e29bed2650ad6a906a581d3005f6ba0eb31ebaa15b4aa118c1b11d56cadafcc9",
    "words": "prophylactic AND vaccination AND against AND human AND papillomaviruses AND prevent AND cervical AND cancer AND its AND precursors",
    "included": 5,
    "original_records": 1757,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 2120,
+     "records": 2087,
      "found": [
       "18008221",
       "19236277",
@@ -1282,7 +1282,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1501,
+     "records": 1505,
      "found": [
       "20647284"
      ],
@@ -1294,14 +1294,14 @@
    "id": "CD009642",
    "title": "Continuous intravenous perioperative lidocaine infusion for postoperative pain and recovery in adults",
    "status": "run",
-   "key": "51f2b22879ff306c7ceffff38ac41cc0da705ab87177514b18816ef8390c21d5",
+   "key": "b21f78353156d27a545efe008df8ea4ebac0b9340a01eed69f84514bde0256f9",
    "words": "continuous AND intravenous AND perioperative AND lidocaine AND infusion AND postoperative AND pain AND recovery AND adults",
    "included": 50,
    "original_records": 1922,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 2418,
+     "records": 2139,
      "found": [
       "2316883",
       "3631561",
@@ -1366,7 +1366,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1752,
+     "records": 1760,
      "found": [
       "24030782",
       "24869609",
@@ -1381,7 +1381,7 @@
    "id": "CD010038",
    "title": "Face\u2010to\u2010face interventions for informing or educating parents about early childhood vaccination",
    "status": "run",
-   "key": "fee28edc457dfbd00f2c2f76c33179d1a3f2233500265b5fabac02327109e688",
+   "key": "22dfde4ee4f3a27898a07ca9062d0bf82c2c680d695c72bf2535c2fee74e80eb",
    "words": "face AND interventions AND informing AND educating AND parents AND about AND early AND childhood AND vaccination",
    "included": 9,
    "original_records": 8867,
@@ -1408,7 +1408,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1535,
+     "records": 1537,
      "found": [
       "9458569"
      ],
@@ -1463,14 +1463,14 @@
    "id": "CD010558",
    "title": "Psychological therapies for treatment\u2010resistant depression in adults",
    "status": "run",
-   "key": "4eac8dd301d1eecc34335fada58797d16c7d3f07a6577df0f6fa3d217ccde4d6",
+   "key": "9261280032ed21591216892ef8406c2e8ff7c833323cf1958ffab01e0d7df7cc",
    "words": "psychological AND therapies AND treatment AND resistant AND depression AND adults",
    "included": 10,
    "original_records": 2815,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 12122,
+     "records": 12128,
      "found": [
       "18277222",
       "19232571",
@@ -1486,7 +1486,7 @@
     },
     "pubmed_title": {
      "status": "run",
-     "records": 876,
+     "records": 877,
      "found": [
       "18277222",
       "19232571"
@@ -1494,7 +1494,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 52979,
+     "records": 53073,
      "found": [
       "18277222",
       "19232571",
@@ -1509,7 +1509,7 @@
    "id": "CD010753",
    "title": "Antidepressants for insomnia in adults",
    "status": "run",
-   "key": "04d20af83cd748c8c8767dbb0081aebbe130b3ecc2eefb045b523a8e6c436e3e",
+   "key": "578edb9a26a67cb18cf1cd522da0dcc4fe4b3a826a4f6c137dd2db3488b61575",
    "words": "antidepressants AND insomnia AND adults",
    "included": 20,
    "original_records": 2539,
@@ -1564,7 +1564,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 20757,
+     "records": 20804,
      "found": [
       "2688037",
       "7491373",
@@ -1586,7 +1586,7 @@
    "id": "CD011140",
    "title": "Implantable miniature telescope (IMT) for vision loss due to end\u2010stage age\u2010related macular degeneration",
    "status": "run",
-   "key": "d6d17a6accac5b6545fbbdec018c0664560dcaa8f46e6d8804c1ddd1e53d4c27",
+   "key": "3b7ef149f0b662b7867a055e294338650c066d7cd4bc54df270e1e685e215242",
    "words": "implantable AND miniature AND telescope AND imt AND vision AND loss AND due AND end AND stage AND age AND related AND macular AND degeneration",
    "included": 0,
    "original_records": 289,
@@ -1670,7 +1670,7 @@
    "id": "CD011977",
    "title": "Blue\u2010light filtering intraocular lenses (IOLs) for protecting macular health",
    "status": "run",
-   "key": "3418ea14e1df58bae4e3f1e02331b130fea8ded13ba904e7fcc4983dee406065",
+   "key": "175e3adc5430d2a28afb7f550250855c17b8067fa084ceebe0c33be22cc860fd",
    "words": "blue AND light AND filtering AND intraocular AND lenses AND iols AND protecting AND macular AND health",
    "included": 37,
    "original_records": 195,
@@ -1735,7 +1735,7 @@
    "id": "CD012069",
    "title": "Methylphenidate for attention deficit hyperactivity disorder (ADHD) in children and adolescents \u2013 assessment of adverse events in non\u2010randomised studies",
    "status": "run",
-   "key": "1bf0a7ea8ab0a3469a4249b1a8d26f78ed7e82692eaa9afb6cecf3cd36f9883c",
+   "key": "b846ece90e6adaa12dfdaf7a9dd4b5efe96ffa0899eb825e7c6e38884df270eb",
    "words": "methylphenidate AND attention AND deficit AND hyperactivity AND disorder AND adhd AND children AND adolescents AND assessment AND adverse AND events AND non AND randomised AND studies",
    "included": 245,
    "original_records": 3479,
@@ -2016,14 +2016,14 @@
    "id": "CD012342",
    "title": "Comparison of a therapeutic\u2010only versus prophylactic platelet transfusion policy for people with congenital or acquired bone marrow failure disorders",
    "status": "run",
-   "key": "6ce1e76c7de1e02eaf63eb33bd9f40688f05a0048ff0e04fb8847c81ec1971cb",
+   "key": "939d1e0bd28de02fa4f90c4a1509d1d94ea9c94ed704088f2de00e09fdaa5bc8",
    "words": "comparison AND therapeutic AND only AND prophylactic AND platelet AND transfusion AND policy AND people AND congenital AND acquired AND bone AND marrow AND failure AND disorders",
    "included": 0,
    "original_records": 2353,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 9943,
+     "records": 10973,
      "found": []
     },
     "pubmed_title": {
@@ -2033,7 +2033,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 1143,
+     "records": 1145,
      "found": [],
      "holds": 0
     }
@@ -2043,7 +2043,7 @@
    "id": "CD012455",
    "title": "Melatonin for the promotion of sleep in adults in the intensive care unit",
    "status": "run",
-   "key": "8be9db85265435c6c488f52d95ef4cdecf8b1e8a131e0b06eb3a5a99bf7137be",
+   "key": "61d4bd415f9dea67b0d4724071122aa3f8aa31a4b5128f96abfb4a2714a3cd11",
    "words": "melatonin AND promotion AND sleep AND adults AND intensive AND care AND unit",
    "included": 5,
    "original_records": 1593,
@@ -2068,7 +2068,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 756,
+     "records": 762,
      "found": [],
      "holds": 5
     }
@@ -2078,7 +2078,7 @@
    "id": "CD012551",
    "title": "Non\u2010pharmacological interventions for treating chronic prostatitis/chronic pelvic pain syndrome",
    "status": "run",
-   "key": "9072c25e079224716f908929588ea2d44b2b3b2bd82aae14ea74c9fecaa7374c",
+   "key": "69700ec6e63adcde1bc170f7d1f47cc532660013b7a7a1128faaf3acc9b8245f",
    "words": "non AND pharmacological AND interventions AND treating AND chronic AND prostatitis AND pelvic AND pain AND syndrome",
    "included": 29,
    "original_records": 591,
@@ -2125,7 +2125,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 722,
+     "records": 723,
      "found": [],
      "holds": 29
     }
