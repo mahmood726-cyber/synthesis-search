@@ -127,5 +127,10 @@ ok(empty.linked === 0 && empty.outsideCount === 0 && empty.outside.length === 0,
   ok(out.every((r) => !r.refused && r.query), "quoted lines translate");
 }
 
+// ---- headings with brackets, slashes or quotes (adversarial review 2026-12-04)
+for (const h of ["Hepatitis A (Vaccine)", "Fe/Mn Superoxide", 'He said "hi"']) {
+  const line = mf.headingLine(h);
+  ok(!/"[^"]*"[^"]*"[^"]*"/.test(line) && translation([line, "1 or 1"]).every((r) => !r.refused), `heading line reads: ${line}`);
+}
 console.log(`tools: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);

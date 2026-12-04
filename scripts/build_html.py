@@ -295,6 +295,7 @@ const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft, C
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
+  if (tooLong(box.value)) return { lines: [], error: tooLong(box.value) };
   try { return { lines: IN.strategyLines(box.value) }; } catch (e) { return { lines: [], error: e.message }; }
 }
 const counted = new Map();       // PubMed query -> records, kept while the page is open
@@ -430,7 +431,7 @@ async function chaseKnown() {
   const out = document.getElementById("chaseres"), k = document.getElementById("k");
   if (!out || !k || chasing) return;
   let ids, query = null, lastNo = 0;
-  try { ids = IN.pmids(k.value, "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  try { ids = IN.pmids(normKnown(k.value), "the known studies"); } catch (e) { out.textContent = e.message; return; }
   try { const rows = T.translation(readLines().lines); query = rows.length && !rows[rows.length - 1].refused ? rows[rows.length - 1].query : null; lastNo = rows.length ? rows[rows.length - 1].number : 0; } catch (e) { query = null; }
   chasing = true; out.textContent = "Following the links…";
   try {
@@ -454,7 +455,7 @@ async function knownGrid() {
   if (!out || !k) return;
   const mine = ++gridSeq;
   let ids;
-  try { ids = IN.pmids(k.value, "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  try { ids = IN.pmids(normKnown(k.value), "the known studies"); } catch (e) { out.textContent = e.message; return; }
   if (!ids.length) { out.textContent = "Give the PubMed IDs of studies you know in step 2 first."; return; }
   if (ids.length > 100) { out.textContent = "Up to 100 known studies at a time (this has " + ids.length + ")."; return; }
   out.textContent = "Reading the records…";
@@ -575,6 +576,15 @@ function front(exampleId) {
   showShell("", topic ? { strategy: topic.lines.join("\n"), known: topic.included.join("\n") } : {});
 }
 
+// Known-study boxes: full-width and other digits become ASCII, and leading zeros go (PubMed returns 12345 for 0012345).
+const MAX_LINES = 400;
+function normKnown(text) {
+  return String(text || "").normalize("NFKC").split(/\r?\n/).map((l) => l.replace(/^(\s*(?:PMID\s*:?\s*)?)0+(?=[0-9])/i, "$1")).join("\n");
+}
+function tooLong(text) {
+  const n = String(text || "").split(/\r?\n/).filter((l) => l.trim()).length;
+  return n > MAX_LINES ? `This strategy has ${n} lines; the page handles up to ${MAX_LINES} at a time.` : "";
+}
 let runId = 0, wasOff = new Set(), running = Promise.resolve();
 const buttonsOutside = () => [...document.querySelectorAll("button")].filter((b) => !b.closest("#busy"));
 function lock() { wasOff = new Set(buttonsOutside().filter((b) => b.disabled)); buttonsOutside().forEach((b) => (b.disabled = true)); }
@@ -586,6 +596,9 @@ async function post(path, f) {
   try { await prev; return await postRun(path, f); } finally { done(); }
 }
 async function postRun(path, f) {
+  f = { ...f, known: normKnown(f.known) };
+  const long = tooLong(f.strategy);
+  if (long) return showShell("<div class='card bad'><p class='big'>Too long</p><p>" + esc(long) + "</p></div>", { strategy: f.strategy || "", known: f.known });
   const terms = {};
   for (const n of TERM_NAMES) terms[n] = f[n] || "";
   const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };

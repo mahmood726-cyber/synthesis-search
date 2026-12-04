@@ -44,7 +44,11 @@ export async function findHeadings(client, text) {
 /** The Ovid line that searches the heading and everything under it. */
 const BOOLISH = /\b(and|or|not|adj\d*)\b/i;
 const quoteIf = (t) => (BOOLISH.test(t) ? `"${t}"` : t);
-export const headingLine = (heading) => `exp ${quoteIf(heading)}/`;
+const NEEDS_QUOTES = /[()/]/;
+export const headingLine = (heading) => {
+  const h = String(heading).replace(/"/g, " ").replace(/\s+/g, " ").trim();
+  return NEEDS_QUOTES.test(h) || BOOLISH.test(h) ? `exp "${h}"/` : `exp ${h}/`;
+};
 
 const PLAIN = /^[a-z0-9][a-z0-9 '\-]*$/i;
 
