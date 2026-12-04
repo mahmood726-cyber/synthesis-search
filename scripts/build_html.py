@@ -130,11 +130,12 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   ".lnum{font:600 .8rem ui-monospace,Consolas,monospace;background:var(--soft);color:var(--accent);border-radius:5px;" +
   "padding:2px 0;text-align:center}.ltext{font:13.5px/1.5 ui-monospace,'SF Mono',Consolas,monospace;overflow-wrap:anywhere}" +
   ".lpub{grid-column:3;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mut);overflow-wrap:anywhere}" +
-  ".lstat{grid-column:3;font-size:.82rem}.lstat.ok{color:var(--good)}.lstat.diff{color:var(--warn)}.lstat.no{color:var(--bad)}" +
+  ".lstat{grid-column:3;font-size:.82rem}.lstat .ok{color:var(--good)}.lstat .diff{color:var(--warn)}.lstat .no{color:var(--bad)}" +
+  ".lcount{margin-left:10px;color:var(--mut);font-variant-numeric:tabular-nums}.lcount.diff{color:var(--warn)}" +
   ".lbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}" +
   ".lbar button,.lrow button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--accent);" +
   "border:1px solid var(--accent)}.lrow button:disabled{opacity:.4;cursor:not-allowed;color:var(--mut);border-color:var(--line)}" +
-  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}";
+  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lbar input.yr{flex:none;width:6.5ch;padding:6px 8px}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
@@ -234,29 +235,35 @@ function showShell(body, state) { render(shell(body, state)); showLines(""); }
 
 // ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
 // rewrites its text, and the lines are read again by the same parser and translator as a paste.
-const B = __m.builder, T = __m.translation, IN = __m.inputs;
+const B = __m.builder, T = __m.translation, IN = __m.inputs, FL = __m.filters;
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
   try { return { lines: IN.strategyLines(box.value) }; } catch (e) { return { lines: [], error: e.message }; }
 }
+const counted = new Map();       // PubMed query -> records, kept while the page is open
+let counting = false;
+const MAX_COUNT = 40;
 function showLines(message) {
   const host = document.getElementById("lines");
   if (!host) return;
+  const kept = new Set([...host.querySelectorAll("input[data-line]:checked")].map((c) => c.dataset.line));
   const { lines, error } = readLines();
   let rows = [], can = [], problem = error || "";
   if (lines.length) {
     try { rows = T.translation(lines); can = B.removable(lines); } catch (e) { problem = e.message; }
   }
   const items = rows.map((r) => {
-    const status = r.refused ? `<span class='lstat no'>Not searched: ${esc(r.refused)}</span>` :
-      r.notes.length ? `<span class='lstat diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid</span>` :
-      "<span class='lstat ok'>Translated</span>";
+    const status = r.refused ? `<span class='no'>Not searched: ${esc(r.refused)}</span>` :
+      r.notes.length ? `<span class='diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid</span>` :
+      "<span class='ok'>Translated</span>";
+    const n = counted.get(r.query);
+    const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
     const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
-    return `<div class='lrow'><input type='checkbox' data-line='${r.number}' aria-label='Select line ${r.number}'>` +
+    return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${esc(r.text)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}${status}</div>`;
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}</div></div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
@@ -265,6 +272,16 @@ function showLines(message) {
     (rows.length > 1 ? "<div class='lbar'><span class='mut'>Join the ticked lines:</span>" +
       "<button type='button' data-act='and'>AND</button><button type='button' data-act='or'>OR</button>" +
       "<button type='button' data-act='not'>NOT</button></div>" : "") +
+    (rows.length ? "<div class='lbar'><span class='mut'>Add:</span>" +
+      FL.FILTERS.map((f) => `<button type='button' data-act='filter' data-id='${esc(f.id)}' title='${esc(f.source)}'>${esc(f.name)}</button>`).join("") +
+      "<button type='button' data-act='humans'>Humans</button><button type='button' data-act='english'>English</button>" +
+      "<label for='y1' class='mut' style='margin:0;font-weight:500'>Years</label>" +
+      "<input type='text' id='y1' class='yr' inputmode='numeric' maxlength='4' size='4' style='width:5.5ch' placeholder='2016'>" +
+      "<input type='text' id='y2' class='yr' inputmode='numeric' maxlength='4' size='4' style='width:5.5ch' aria-label='Last year' placeholder='2024'>" +
+      "<button type='button' data-act='years'>Add years</button></div>" : "") +
+    (rows.length ? "<div class='lbar'><button type='button' data-act='count'" + (counting ? " disabled" : "") + ">" +
+      (counting ? "Counting…" : "Count records for each line") + "</button><span class='mut'>One PubMed request per line, " +
+      "at most " + MAX_COUNT + " lines.</span></div>" : "") +
     `<p class='lmsg ${problem ? "bad" : "mut"}' id='lmsg' role='status'>${esc(problem || message)}</p>`;
 }
 function setLines(lines) {
@@ -276,17 +293,37 @@ let lineTimer = null;
 document.addEventListener("input", (e) => {
   if (e.target && e.target.id === "s") { clearTimeout(lineTimer); lineTimer = setTimeout(() => showLines(""), 250); }
 });
+async function countLines(lines) {
+  const todo = T.translation(lines).filter((r) => r.query && !counted.has(r.query));
+  if (!todo.length) return showLines("Every line is already counted.");
+  if (todo.length > MAX_COUNT) return showLines(`Too many lines to count at once (${todo.length}; at most ${MAX_COUNT}). Use "Run the search" with the counts tick instead.`);
+  counting = true; showLines("");
+  const c = A.makeClient(A.fetchTransport(), { polite: true });
+  let message = "";
+  try {
+    for (const r of todo) { counted.set(r.query, (await c.search(r.query))[0]); showLines(""); }
+  } catch (err) { message = "Counting stopped: " + (err && err.message || err); }
+  counting = false; showLines(message);
+}
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-act]");
   if (!b) return;
   const { lines } = readLines();
+  if (b.dataset.act === "count") { if (!counting) countLines(lines); return; }
   const ticked = [...document.querySelectorAll("#lines input[data-line]:checked")].map((c) => Number(c.dataset.line));
   let r;
+  let note = "";
   if (b.dataset.act === "remove") r = B.removeLine(lines, Number(b.dataset.line));
+  else if (b.dataset.act === "filter") {
+    r = FL.withFilter(lines, b.dataset.id);
+    if (r.note) note = `Added: ${r.note.name}. Source: ${r.note.source} (${r.note.url}). ${r.note.caveat}`;
+  } else if (["humans", "english"].includes(b.dataset.act)) r = FL.withLimit(lines, b.dataset.act);
+  else if (b.dataset.act === "years") r = FL.withLimit(lines, "years", document.getElementById("y1").value, document.getElementById("y2").value);
   else if (b.dataset.act === "add") r = B.addLine(lines, document.getElementById("newline").value);
   else r = B.addCombined(lines, ticked, b.dataset.act);
   if (r.error) return showLines(r.error);
   setLines(r.lines);
+  if (note) showLines(note);
   const f = document.getElementById("newline"); if (f && b.dataset.act === "add") f.focus();
 });
 
