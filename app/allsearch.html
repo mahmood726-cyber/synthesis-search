@@ -4721,7 +4721,7 @@ document.addEventListener("click", (e) => {
 });
 const BUSY = "<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div " +
   "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registry are asked politely, one request " +
-  "at a time, so this takes about half a minute. Keep this tab open.</p><p><a href='/'>Cancel</a></p></div>";
+  "at a time, so this takes about half a minute. Keep this tab open.</p><p><button type='button' id='cancelrun'>Cancel (your strategy stays)</button></p></div>";
 
 function chooser() {
   const links = EXAMPLES.map((e) => `<li><a href='/?example=${esc(e.id)}'>${esc(e.title)}</a></li>`).join("");
@@ -4836,7 +4836,7 @@ function showLines(message) {
     const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
     const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
     const pv = r.query ? previews.get(r.query) : undefined;
-    const pbtn = r.query ? ` <button type='button' data-act='preview' data-line='${r.number}'>${pv ? "Hide records" : "Preview records"}</button>` : "";
+    const pbtn = r.query ? ` <button type='button' data-act='preview' data-line='${r.number}' aria-expanded='${pv ? "true" : "false"}' aria-label='${pv ? "Hide" : "Preview"} records for line ${r.number}'>${pv ? "Hide records" : "Preview records"}</button>` : "";
     const prev = !pv ? "" : "<div class='lprev'>" + (pv.items.length ? "<ol>" + pv.items.map((i) => {
       const href = PV.pubmedLink(i.pmid);
       return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
@@ -4845,7 +4845,7 @@ function showLines(message) {
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
@@ -4951,7 +4951,7 @@ async function chaseKnown() {
       return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
     }).join("") + "</ol>" : "";
     out.innerHTML = `<p>${r.citing.toLocaleString("en-GB")} records cite your known studies and ${r.cited.toLocaleString("en-GB")} are cited by them ` +
-      `(${r.linked.toLocaleString("en-GB")} different records${r.capped ? "; only the first " + r.checked + " were checked" : ""}). ` +
+      `(${r.linked.toLocaleString("en-GB")} different records${r.capped ? "; only " + r.checked + " were checked, citing records first, so cited references may be left out" : ""}). ` +
       `Your search retrieves ${r.retrieved.toLocaleString("en-GB")} of the ${r.checked.toLocaleString("en-GB")} checked; <b>${r.outsideCount.toLocaleString("en-GB")} lie outside it</b>.</p>` +
       (list ? `<p class='mut'>The first ${r.outside.length}, as leads to read (most will not be eligible):</p>${list}` : "") +
       "<p class='mut'>These are PubMed's own citation links: thin for older papers and for references that are not in PubMed. A record outside your search is a lead, not a proven miss.</p>";
@@ -4971,7 +4971,7 @@ async function knownGrid() {
     const info = await client().describe(ids);
     const g = KM.meshGrid(info, readLines().lines);
     gridRows = g.rows.slice(0, 30);
-    const head = `<p class='mut'>${g.indexed} of ${g.total} known studies have MeSH headings` +
+    const head = `<p class='mut'>${g.rows.length > 30 ? "The 30 most shared of " + g.rows.length + " headings. " : ""}${g.indexed} of ${g.total} known studies have MeSH headings` +
       (g.unindexed.length ? ` (no headings yet: PMID ${esc(g.unindexed.join(", "))}).` : ".") +
       " A heading counts as used only when your strategy names it exactly; a broader exploded heading may already cover it.</p>";
     out.innerHTML = !gridRows.length ? head : head + "<table class='mgrid'><tr><th scope='col'>Heading</th><th scope='col'>Known studies</th><th scope='col'>In your strategy</th></tr>" +
@@ -5076,6 +5076,7 @@ function front(exampleId) {
   showShell("", topic ? { strategy: topic.lines.join("\n"), known: topic.included.join("\n") } : {});
 }
 
+let runId = 0;
 async function post(path, f) {
   const terms = {};
   for (const n of TERM_NAMES) terms[n] = f[n] || "";
@@ -5085,25 +5086,38 @@ async function post(path, f) {
     return showShell(r.html, state);
   }
   const busy = document.getElementById("busy");
-  if (busy) { busy.classList.add("on"); document.querySelectorAll("button").forEach((b) => (b.disabled = true)); }
+  const myRun = ++runId;
+  const lockable = () => [...document.querySelectorAll("button")].filter((b) => !b.closest("#busy"));
+  if (busy) { busy.classList.add("on"); lockable().forEach((b) => (b.disabled = true)); busy.focus(); }
   await later();
   try {
     if (path === "/run") {
       const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
+      if (myRun !== runId) return;
       return r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
     }
     if (path === "/export") {
       const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client());
+      if (myRun !== runId) return;
       if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); document.querySelectorAll("button").forEach((b) => (b.disabled = false)); return; }
       return showShell(r.html, state);
     }
     front();
   } catch (e) {
-    showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p></div>", state);
+    if (myRun !== runId) return;
+    showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p>" +
+      "<p>Your strategy is still in the box. If PubMed did not answer, wait a minute and press Run again.</p></div>", state);
   }
 }
 
 document.addEventListener("click", (e) => {
+  if (e.target.closest && e.target.closest("#cancelrun")) {
+    runId++;
+    const b = document.getElementById("busy");
+    if (b) b.classList.remove("on");
+    document.querySelectorAll("button").forEach((x) => (x.disabled = false));
+    return;
+  }
   if (e.target.closest && e.target.closest("#theme")) { setTheme(currentTheme() === "dark" ? "light" : "dark"); return; }
   const a = e.target.closest && e.target.closest("a[href]");
   const href = a && a.getAttribute("href");
