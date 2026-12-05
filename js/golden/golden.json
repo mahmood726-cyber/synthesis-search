@@ -25603,6 +25603,27 @@ false
 },
 {
 "lines": [
+"Notes for rules that widen or narrow a line must not be filed as the usual PubMed difference (review 2026-12-04)."
+],
+"parsed": [
+{
+"number": 1,
+"error": "mixes OR with AND/NOT without brackets: order is ambiguous",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: mixes OR with AND/NOT without brackets: order is ambiguous",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Notes in square brackets must never be searched as words."
 ],
 "parsed": [
@@ -35024,6 +35045,40 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"aspirin.nm."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "aspirin",
+"fields": [
+"nm"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "aspirin[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid original title, heading word and substance name fields searched in PubMed [all], which is much wider: every field is searched, including author, affiliation and journal",
 false
 ]
 ]
@@ -70683,6 +70738,38 @@ false
 },
 {
 "lines": [
+"wider"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "wider",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "wider[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "wider PubMed field left out"
 ],
 "parsed": [
@@ -77627,6 +77714,79 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: not searched because line 1 cannot be read: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"asthma.mp.",
+"asthma.hw.",
+"aspirin.nm."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"mp"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"hw"
+]
+}
+},
+{
+"number": 3,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "asthma[all]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid original title, heading word and substance name fields searched in PubMed [all], which is much wider: every field is searched, including author, affiliation and journal",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
 "notes": []
 }
 ]
