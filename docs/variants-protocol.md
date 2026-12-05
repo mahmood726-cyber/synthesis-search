@@ -33,3 +33,11 @@ the interval on a small count is wide, and the rule is deliberately strict about
 
 Run off-peak (weekend or 9 PM to 5 AM US Eastern): `python scripts/variants.py --variant tw --wait`, then
 `--variant fields`. Results: `reports/variants-<variant>.json`.
+
+## Added before measuring: variant `union` (2026-12-05, after the first two results)
+Follows from the `fields` result: `.tw,ot.` and similar combinations searched as `[tiab]` OR `[ot]` (original title
+and keyword fields), so the one field `[tiab]` missed is searched too. Heading-word (`hw`) and substance-name (`nm`)
+fields are not searched in this variant; that is a known narrowing and the measurement shows whether it matters.
+Same topics rule, same rule for adoption (no topic loses anything; totals not lower; median ratio at most 1.10).
+Because the rule capped only the median, **the largest single-topic ratio is also reported** and judged by hand; a
+pass on the rule alone is not a recommendation. The `tw` and `fields` results are already recorded and unchanged.

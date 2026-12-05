@@ -27,6 +27,7 @@ FILES = ("clef2019-intervention-dev.json", "clef2019-intervention-heldout.json",
 VARIANTS = {
     # name: which Ovid fields change, and what they become (PubMed tag)
     "tw": {"tw": "tw"},                                  # .tw. searched as [tw] instead of [tiab]
+    "union": {},   # .tw,ot. searched as [tiab] OR [ot]; heading-word and substance-name fields are not searched
     "fields": {},  # combinations such as .tw,ot. or .ti,ab,hw. searched as [tiab], not [all]
 }
 _original_tag = pubmed.Compiler.tag
@@ -47,6 +48,26 @@ def _tag(self, fields, wanted, line):
 
 
 pubmed.Compiler.tag = _tag
+_original_term = pubmed.Compiler.term
+UNION_FIELDS = {"ti", "ab", "tw", "ot", "hw", "nm", "kf", "kw"}
+
+
+def _term(self, node, wanted, line):
+    if _active["variant"] == "union" and wanted and isinstance(node, ovid.Term):
+        f = set(node.fields or ())
+        if f & {"ot", "hw", "nm"} and not f & {"mp", "af"} and f <= UNION_FIELDS:
+            text = tuple(sorted(f - {"ot", "hw", "nm"} - {"kf", "kw"}))
+            parts = []
+            if text:
+                parts.append(_original_term(self, ovid.Term(node.text, text), wanted, line))
+            if "ot" in f or "kf" in f or "kw" in f:
+                parts.append(_original_term(self, ovid.Term(node.text, ("kf",)), wanted, line))
+            if parts:
+                return self.boolean("or", parts, line) if len(parts) > 1 else parts[0]
+    return _original_term(self, node, wanted, line)
+
+
+pubmed.Compiler.term = _term
 
 
 def translated(lines, variant):
