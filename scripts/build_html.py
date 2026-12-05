@@ -127,7 +127,7 @@ const THEME_CSS = ".runbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8
   "border:1px solid var(--line);font-weight:500;font-size:.88rem}.top .theme:hover{background:var(--soft);opacity:1}";
 const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 8px}" +
   ".lrow{display:grid;grid-template-columns:auto 2.2rem 1fr auto;gap:4px 10px;align-items:start;padding:8px 0;" +
-  "border-top:1px solid var(--line)}.lrow:first-of-type{border-top:0}.lrow input[type=checkbox]{margin:3px 0 0}" +
+  "border-top:1px solid var(--line)}.lrow:first-of-type{border-top:0}.lrow input[type=checkbox]{margin:0;width:24px;height:24px}" +
   ".lnum{font:600 .8rem ui-monospace,Consolas,monospace;background:var(--soft);color:var(--accent);border-radius:5px;" +
   "padding:2px 0;text-align:center}.ltext{font:13.5px/1.5 ui-monospace,'SF Mono',Consolas,monospace;overflow-wrap:anywhere}" +
   ".lpub{grid-column:3;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mut);overflow-wrap:anywhere}" +
@@ -606,8 +606,8 @@ function save(reply) {
 }
 
 let runAbort = new AbortController();   // Cancel aborts the requests of the run it was pressed on
-const client = () => { const sig = runAbort.signal; return A.makeClient(A.fetchTransport(undefined, getKey, { getSignal: () => sig }), { polite: true, delay: pause() }); };
-const registryClient = () => { const sig = runAbort.signal; return A.makeRegistry(A.fetchGet(undefined, { getSignal: () => sig })); };
+const client = (sig = runAbort.signal) => { return A.makeClient(A.fetchTransport(undefined, getKey, { getSignal: () => sig }), { polite: true, delay: pause() }); };
+const registryClient = (sig = runAbort.signal) => { return A.makeRegistry(A.fetchGet(undefined, { getSignal: () => sig })); };
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
   const data = new FormData(formEl, submitter || undefined), out = {};
@@ -634,6 +634,8 @@ const buttonsOutside = () => [...document.querySelectorAll("button")].filter((b)
 function lock() { wasOff = new Set(buttonsOutside().filter((b) => b.disabled)); buttonsOutside().forEach((b) => (b.disabled = true)); }
 function unlock() { buttonsOutside().forEach((b) => (b.disabled = wasOff.has(b))); }
 async function post(path, f) {
+  const shown = document.getElementById("busy");
+  if (shown && shown.classList.contains("on")) return;   // a run is on screen: a second Ctrl+Enter must not queue another
   if (path !== "/translate") { const b = document.getElementById("busy"); if (b) b.classList.add("on"); }   // no dead-looking wait behind an earlier run
   const prev = running;
   let done;
@@ -654,18 +656,20 @@ async function postRun(path, f) {
   }
   const busy = document.getElementById("busy");
   const myRun = ++runId;
+  const runSig = runAbort.signal;   // this run's own signal: a Cancel pressed before the first request still stops it
   if (busy) { busy.classList.add("on"); lock(); busy.focus(); announce("Searching. This takes about half a minute."); }
   await later();
+  if (myRun !== runId) return;   // cancelled while the busy notice was painting: send nothing
   try {
     if (path === "/run") {
-      const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
+      const r = await A.runView(f.strategy || "", f.known || "", client(runSig), { counts: state.counts, terms, registry: registryClient(runSig) });
       if (myRun !== runId) return;
       const shown = r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
       focusHeading(); announce("The results are ready.");
       return shown;
     }
     if (path === "/export") {
-      const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client());
+      const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client(runSig));
       if (myRun !== runId) return;
       if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); unlock(); return; }
       return showShell(r.html, state);
