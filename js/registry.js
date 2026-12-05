@@ -107,6 +107,7 @@ export class Registry {
           }
           problem = `HTTP ${error.status}`;
         } else if (error instanceof NetworkError) {
+          if (error.cancelled) throw new RegistryError("cancelled");   // a Cancel is never retried
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;
         await this.sleep(2 ** attempt);

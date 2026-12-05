@@ -131,6 +131,7 @@ export class PubMed {
           await this.sleep(Math.max(2 ** attempt, asked));
           continue;
         } else if (error instanceof NetworkError) {
+          if (error.cancelled) throw new PubMedError("cancelled");   // a Cancel is never retried
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;
         await this.sleep(2 ** attempt);

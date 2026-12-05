@@ -1,7 +1,6 @@
 # AllSearch (working name)
 
-A free search across PubMed, trial registries, regional databases and other open
-sources, with results grouped by study. No Embase and no paid sources. Today it covers
+A free search of PubMed and trial registries, with results grouped by study. No Embase and no paid sources. Today it covers
 PubMed, ClinicalTrials.gov and Europe PMC, and reads WHO ICTRP files that you export
 ([how](docs/who-import.md)).
 
@@ -19,7 +18,7 @@ two by trial. It is not yet reliable for every strategy.**
 - Ovid's word rules applied on this computer (**development**): [docs/word-rules.md](docs/word-rules.md)
 - Third review, 1 December (42 findings, fixed 2 December), and a fourth, six-persona review the same day: [docs/review-2026-12-01.md](docs/review-2026-12-01.md), [docs/review-2026-12-02.md](docs/review-2026-12-02.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
-- Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen): [docs/heldout-results.md](docs/heldout-results.md)
+- Held-out test of the translator (**fell short**; 2 of its 18 topics turned out to have been seen; re-measured 5 December in [known-faults](docs/known-faults.md)): [docs/heldout-results.md](docs/heldout-results.md)
 - Second translator test, on diagnostic-accuracy strategies (**fell short**: translated 24 of 32): [docs/dta-results.md](docs/dta-results.md), [protocol](docs/dta-protocol.md)
 - Published cardiology searches, first look: [docs/cardiology-look.md](docs/cardiology-look.md)
 - Research review: [docs/research/search-and-screening-2026-11.md](docs/research/search-and-screening-2026-11.md)
@@ -70,7 +69,7 @@ are tested on invented records only.
 
 Europe PMC takes its own words too. The page compares the first 100 records it returns
 with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
-`/scoreboard` shows the saved measurements, beginning with the two unseen tests.
+`/scoreboard` shows the saved measurements, beginning with the three held-back tests (two fell short, one passed; none counts as unseen any more).
 
 A finished run can save every PubMed record in PubMed's own `.nbib` format, which
 screening tools commonly accept (import into particular tools has not been tested), or as

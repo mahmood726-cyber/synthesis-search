@@ -1849,6 +1849,7 @@ class PubMed {
           await this.sleep(Math.max(2 ** attempt, asked));
           continue;
         } else if (error instanceof NetworkError) {
+          if (error.cancelled) throw new PubMedError("cancelled");   // a Cancel is never retried
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;
         await this.sleep(2 ** attempt);
@@ -2464,6 +2465,7 @@ class Registry {
           }
           problem = `HTTP ${error.status}`;
         } else if (error instanceof NetworkError) {
+          if (error.cancelled) throw new RegistryError("cancelled");   // a Cancel is never retried
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;
         await this.sleep(2 ** attempt);
@@ -4021,44 +4023,50 @@ async function exportRecords(text, format, client) {
  * A fetch-based transport for makeClient: POSTs the parameters (form-encoded, as the Python
  * client does) and returns the body text. No User-Agent and no e-mail address are sent.
  */
-function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", { timeoutMs = 30000, getSignal = () => undefined } = {}) {
-  return async (endpoint, params) => {
-    // One controller per request: it is aborted when the page's Cancel signal fires or when NCBI does not answer in time.
-    const control = new AbortController();
-    const outer = getSignal();
-    let timedOut = false;
-    if (outer) { if (outer.aborted) control.abort(); else outer.addEventListener("abort", () => control.abort(), { once: true }); }
-    const timer = setTimeout(() => { timedOut = true; control.abort(); }, timeoutMs);
-    const fail = (error) => new eutils.NetworkError(error?.name ?? "Error",
-      error?.name === "AbortError" ? (timedOut ? `no reply from PubMed within ${Math.round(timeoutMs / 1000)} seconds` : "cancelled") :
-        (error?.message ?? String(error)));
+/**
+ * fetch with a timeout and an abort signal, for every request this page makes. The timer and the listener are always
+ * released. A Cancel is flagged (`cancelled`) so the client does not retry it.
+ */
+async function guardedFetch(fetchImpl, url, init, { timeoutMs = 30000, getSignal = () => undefined } = {}) {
+  const control = new AbortController();
+  const outer = getSignal();
+  const onAbort = () => control.abort();
+  let timedOut = false;
+  if (outer) { if (outer.aborted) control.abort(); else outer.addEventListener("abort", onAbort, { once: true }); }
+  const timer = setTimeout(() => { timedOut = true; control.abort(); }, timeoutMs);
+  const fail = (error) => {
+    const aborted = error?.name === "AbortError";
+    const failure = new eutils.NetworkError(error?.name ?? "Error", aborted ?
+      (timedOut ? `no reply within ${Math.round(timeoutMs / 1000)} seconds` : "cancelled") : (error?.message ?? String(error)));
+    if (aborted && !timedOut) failure.cancelled = true;
+    return failure;
+  };
+  try {
     let response;
-    try {
-      // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
-      const key = getKey();
-      const all = key ? { ...params, api_key: key } : params;
-      response = await fetchImpl(eutils.BASE + endpoint, {
-        method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: control.signal,
-      });
-    } catch (error) {
-      clearTimeout(timer);
-      throw fail(error);
-    }
+    try { response = await fetchImpl(url, { ...init, signal: control.signal }); } catch (error) { throw fail(error); }
     if (!response.ok) {
-      clearTimeout(timer);
       const failure = new eutils.HttpError(response.status, response.statusText);
-      const asked = Number(response.headers?.get?.("Retry-After"));
+      const header = response.headers?.get?.("Retry-After");
+      const asked = header == null || String(header).trim() === "" ? NaN : Number(header);
       if (Number.isFinite(asked) && asked >= 0) failure.retryAfter = asked;   // whole seconds only; a date is ignored
       throw failure;
     }
-    try {
-      return await response.text();
-    } catch (error) {
-      throw fail(error);
-    } finally {
-      clearTimeout(timer);
-    }
+    try { return await response.text(); } catch (error) { throw fail(error); }
+  } finally {
+    clearTimeout(timer);
+    if (outer) outer.removeEventListener("abort", onAbort);
+  }
+}
+
+function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", guard = {}) {
+  return async (endpoint, params) => {
+    // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
+    const key = getKey();
+    const all = key ? { ...params, api_key: key } : params;
+    return guardedFetch(fetchImpl, eutils.BASE + endpoint, {
+      method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    }, guard);
   };
 }
 
@@ -4076,21 +4084,8 @@ function makeClient(transport = fetchTransport(), options = {}) {
  * A fetch-based GET transport for makeRegistry: returns the body text. No User-Agent, no e-mail address
  * and no custom header are sent (ClinicalTrials.gov's API v2 answers browser requests).
  */
-function fetchGet(fetchImpl = globalThis.fetch) {
-  return async (url) => {
-    let response;
-    try {
-      response = await fetchImpl(url);
-    } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
-    }
-    if (!response.ok) throw new eutils.HttpError(response.status, response.statusText);
-    try {
-      return await response.text();
-    } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
-    }
-  };
+function fetchGet(fetchImpl = globalThis.fetch, guard = {}) {
+  return async (url) => guardedFetch(fetchImpl, url, {}, guard);
 }
 
 /** A ClinicalTrials.gov client: transport(url) -> body text. options: delay, retries, sleep. */
@@ -4836,9 +4831,10 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
 
 let started = false;
 // A live region that survives page redraws, and focus helpers, so a screen-reader user hears that something happened.
-let liveNode = null;
+let liveNode = null, liveTimer = null;
 function announce(message) {
   if (!message) return;
+  clearTimeout(liveTimer);
   if (!liveNode) {
     liveNode = document.createElement("div");
     liveNode.id = "announce"; liveNode.setAttribute("role", "status"); liveNode.setAttribute("aria-live", "polite");
@@ -4846,7 +4842,7 @@ function announce(message) {
   }
   if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);
   liveNode.textContent = "";
-  setTimeout(() => {
+  liveTimer = setTimeout(() => {
     if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);   // the page may have been redrawn meanwhile
     liveNode.textContent = message;
   }, 60);
@@ -4942,8 +4938,7 @@ function showLines(message) {
     "Ctrl+Z undoes a change made with these buttons.</p>";
   if (had) {
     // The clicked control was replaced: put focus on its new copy, or on the list when it is gone.
-    const sel = hadAttrs.map(([a, v]) => `[${a}="${v.replace(/"/g, "")}"]`).join("");
-    const again = sel ? host.querySelector("button" + sel + ":not(:disabled), input" + sel) : null;
+    const again = hadAttrs.length ? [...host.querySelectorAll("button:not(:disabled), input")].find((el) => hadAttrs.every(([a, v]) => el.getAttribute(a) === v)) : null;
     if (again) again.focus({ preventScroll: true }); else { host.setAttribute("tabindex", "-1"); host.focus({ preventScroll: true }); }
   }
   if (message) announce(message);
@@ -5159,7 +5154,7 @@ function save(reply) {
 
 let runAbort = new AbortController();   // Cancel aborts the requests of the run it was pressed on
 const client = () => { const sig = runAbort.signal; return A.makeClient(A.fetchTransport(undefined, getKey, { getSignal: () => sig }), { polite: true, delay: pause() }); };
-const registryClient = () => A.makeRegistry(A.fetchGet());
+const registryClient = () => { const sig = runAbort.signal; return A.makeRegistry(A.fetchGet(undefined, { getSignal: () => sig })); };
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
   const data = new FormData(formEl, submitter || undefined), out = {};
@@ -5186,6 +5181,7 @@ const buttonsOutside = () => [...document.querySelectorAll("button")].filter((b)
 function lock() { wasOff = new Set(buttonsOutside().filter((b) => b.disabled)); buttonsOutside().forEach((b) => (b.disabled = true)); }
 function unlock() { buttonsOutside().forEach((b) => (b.disabled = wasOff.has(b))); }
 async function post(path, f) {
+  if (path !== "/translate") { const b = document.getElementById("busy"); if (b) b.classList.add("on"); }   // no dead-looking wait behind an earlier run
   const prev = running;
   let done;
   running = new Promise((r) => (done = r));

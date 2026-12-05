@@ -2,11 +2,11 @@
 
 Run 2026-12-05 02:14 UTC. Made by `scripts/scoreboard.py`; numbers in `reports/scoreboard.json`. Code: 1ede176. Topics whose translation had not changed are reused from earlier runs.
 
-These strategies were used to correct the translator. For the tests on unseen ones, both of which fell short, see [heldout-results.md](heldout-results.md) and [dta-results.md](dta-results.md).
+These strategies were used to correct the translator. For the tests on unseen ones: two tests fell short ([heldout-results.md](heldout-results.md), [dta-results.md](dta-results.md)) and a third passed ([dta-sealed-results.md](dta-sealed-results.md)). All three sets have since been looked at and can no longer count as unseen.
 
 35 Cochrane review topics (CLEF TAR 2019), 787 included studies in PubMed.
 
-| Way of searching | Searched | Included studies found | Share (95% interval) | Topics with all found | Median records |
+| Way of searching | Searched | Included studies found (of those in the original Ovid result) | Share (95% interval) | Topics with all found | Median records |
 |---|---|---|---|---|---|
 | Original Ovid search (reference, by construction) | 35 | 787 | 1.000 | 35 | 739 |
 | Review strategy, translated by AllSearch (PubMed) | 32 | 762 | 0.968 (0.953 to 0.979) | 31 | 1,868 |

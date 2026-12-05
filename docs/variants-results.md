@@ -1,8 +1,8 @@
 # Translator variants: results (2026-12-05)
 
 Protocol: [variants-protocol.md](variants-protocol.md), committed (70a9aa4) before any request. Code 70a9aa4, measured
-on a Saturday (off-peak), both arms in the same run on the same topics. Development topics only, so this is **not an
-unseen test**. Reports: `reports/variants-tw.json` (581 requests) and `reports/variants-fields.json` (116 requests).
+on a Saturday (off-peak), both arms in the same run on the same topics. Topics from the development sets and from the two
+former held-out sets (intervention and diagnostic-accuracy), all already looked at, so this is **not an unseen test**. Reports: `reports/variants-tw.json` (581 requests) and `reports/variants-fields.json` (116 requests).
 
 ## Variant `tw`: `.tw.` as `[tw]` instead of `[tiab]` (18 topics whose query changes)
 | | current | variant |
@@ -12,7 +12,8 @@ unseen test**. Reports: `reports/variants-tw.json` (581 requests) and `reports/v
 | Topics that lose anything | none | none |
 | Median records returned, variant / current | | 1.08 (individual topics up to 1.62: CD011768 24,192 to 39,232) |
 
-**Rule result: adopt (all conditions met).** My recommendation is **not** to adopt it, and this is judgement, not the rule:
+**Rule result: adopt (all conditions met), as written in the protocol before measuring.** I am not changing that result.
+My recommendation is **not** to adopt it, and this is judgement added afterwards, not the rule:
 the protocol expected `[tw]` might narrow the search, and it widens it. The gain is 15 of 78,342 original records (0.02%)
 and no included study, for a median 8% more records to screen and up to 62% more on single topics. The rule capped only
 the median, which hides the topics that widen most. The shipped translator is unchanged. If you want it, it is a
@@ -27,8 +28,9 @@ one-line change plus new goldens.
 | Median records returned, variant / current | | 0.98 (CD010173: 136,063 to 83,034, -39%) |
 
 **Rule result: not adopted.** Two topics lose original records, so the fixed rule rejects it. Records fall sharply on
-one topic, so the idea has value; it loses records because Ovid's `ot` and `hw` fields are real fields that `[tiab]`
-does not cover. A later variant could search `[tiab]` OR `[ot]` and be measured the same way; it has not been tried.
+one topic, so the idea has value. Why records are lost was not established at this point: the `union` variant below
+added the original-title field and recovered nothing, so the loss comes from something else the all-fields search
+reaches (heading words, substance names or other term fields).
 
 ## Limits
 Few topics (18 and 3), all development material; the three `fields` topics are too few to say how often the loss

@@ -274,9 +274,10 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
 
 let started = false;
 // A live region that survives page redraws, and focus helpers, so a screen-reader user hears that something happened.
-let liveNode = null;
+let liveNode = null, liveTimer = null;
 function announce(message) {
   if (!message) return;
+  clearTimeout(liveTimer);
   if (!liveNode) {
     liveNode = document.createElement("div");
     liveNode.id = "announce"; liveNode.setAttribute("role", "status"); liveNode.setAttribute("aria-live", "polite");
@@ -284,7 +285,7 @@ function announce(message) {
   }
   if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);
   liveNode.textContent = "";
-  setTimeout(() => {
+  liveTimer = setTimeout(() => {
     if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);   // the page may have been redrawn meanwhile
     liveNode.textContent = message;
   }, 60);
@@ -380,8 +381,7 @@ function showLines(message) {
     "Ctrl+Z undoes a change made with these buttons.</p>";
   if (had) {
     // The clicked control was replaced: put focus on its new copy, or on the list when it is gone.
-    const sel = hadAttrs.map(([a, v]) => `[${a}="${v.replace(/"/g, "")}"]`).join("");
-    const again = sel ? host.querySelector("button" + sel + ":not(:disabled), input" + sel) : null;
+    const again = hadAttrs.length ? [...host.querySelectorAll("button:not(:disabled), input")].find((el) => hadAttrs.every(([a, v]) => el.getAttribute(a) === v)) : null;
     if (again) again.focus({ preventScroll: true }); else { host.setAttribute("tabindex", "-1"); host.focus({ preventScroll: true }); }
   }
   if (message) announce(message);
@@ -597,7 +597,7 @@ function save(reply) {
 
 let runAbort = new AbortController();   // Cancel aborts the requests of the run it was pressed on
 const client = () => { const sig = runAbort.signal; return A.makeClient(A.fetchTransport(undefined, getKey, { getSignal: () => sig }), { polite: true, delay: pause() }); };
-const registryClient = () => A.makeRegistry(A.fetchGet());
+const registryClient = () => { const sig = runAbort.signal; return A.makeRegistry(A.fetchGet(undefined, { getSignal: () => sig })); };
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
   const data = new FormData(formEl, submitter || undefined), out = {};
@@ -624,6 +624,7 @@ const buttonsOutside = () => [...document.querySelectorAll("button")].filter((b)
 function lock() { wasOff = new Set(buttonsOutside().filter((b) => b.disabled)); buttonsOutside().forEach((b) => (b.disabled = true)); }
 function unlock() { buttonsOutside().forEach((b) => (b.disabled = wasOff.has(b))); }
 async function post(path, f) {
+  if (path !== "/translate") { const b = document.getElementById("busy"); if (b) b.classList.add("on"); }   // no dead-looking wait behind an earlier run
   const prev = running;
   let done;
   running = new Promise((r) => (done = r));

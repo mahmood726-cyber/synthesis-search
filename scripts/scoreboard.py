@@ -125,11 +125,13 @@ def markdown(result):
              f"{result.get('code_commit', 'not recorded')}. Topics whose translation had not "
              "changed are reused from earlier runs.", "",
              "These strategies were used to correct the translator. For the tests on unseen "
-             "ones, both of which fell short, see [heldout-results.md](heldout-results.md) "
-             "and [dta-results.md](dta-results.md).", "",
+             "ones: two tests fell short ([heldout-results.md](heldout-results.md), "
+             "[dta-results.md](dta-results.md)) and a third passed ([dta-sealed-results.md]"
+             "(dta-sealed-results.md)). All three sets have since been looked at and can no longer "
+             "count as unseen.", "",
              f"{t['topics']} Cochrane review topics (CLEF TAR 2019), {t['included']} included "
              "studies in PubMed.", "",
-             "| Way of searching | Searched | Included studies found | Share (95% interval) "
+             "| Way of searching | Searched | Included studies found (of those in the original Ovid result) | Share (95% interval) "
              "| Topics with all found | Median records |", "|---|---|---|---|---|---|",
              f"| Original Ovid search (reference, by construction) | {t['topics']} | "
              f"{t['included']} | 1.000 | {t['topics']} | "

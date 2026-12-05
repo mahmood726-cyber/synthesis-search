@@ -1,6 +1,6 @@
 # Faults and limits
 
-Kept so that nothing found is forgotten. State on 2026-11-30.
+Kept so that nothing found is forgotten. Entries run from 2026-11-30 to 2026-12-05.
 
 ## Measured
 
@@ -8,6 +8,7 @@ Kept so that nothing found is forgotten. State on 2026-11-30.
 |---|---|---|
 | Unseen test of the translator (scored once) | Fell short: 10 of 18 topics translated; 8 of 10 at 0.90 or above | [heldout-results.md](heldout-results.md) |
 | Second unseen test, diagnostic-accuracy strategies (scored once) | Fell short: 24 of 32 topics translated; 23 of 24 at 0.90 or above | [dta-results.md](dta-results.md) |
+| Third test, sealed diagnostic-accuracy set (scored once, 4 Dec) | Passed: 29 of 33 translated; 869 of 869 included studies found. Re-measured 5 Dec after the publication-type fix: no share changed (see below) | [dta-sealed-results.md](dta-sealed-results.md) |
 | Included studies found, 35 development topics | 762 of 787; the original searches found all | [scoreboard.md](scoreboard.md) |
 
 ## Silent faults found and fixed
@@ -108,7 +109,14 @@ DTA held-out reports are from 28-29 November, so the changes below mix this fix 
 change since, and cannot be credited to it alone:
 - Intervention held-out: all 18 topics translate (10 before), 17 at 0.90 or more (one at 0.883, CD000996),
   501 of 501 included studies found (145 of 146 before on the topics then translated). CD006468 went from share
-  0.137 to 0.980.
+  0.137 to 0.980 (that comes from the `:` truncation fix of 28 November, not from the publication-type fix).
 - DTA held-out: 28 of 32 translate (24 before), all 28 at 0.90 or more, 672 of 672 included studies found
   (528 of 529 before). CD009044 changed from a silent total loss (share 0.0 in the old report) to a refusal.
 These are re-measurements on topics already used for development or tests, so they are not unseen results.
+
+### About the `commit` field in the report files
+In `reports/fidelity-*.json` and `reports/remeasure-*.json` the top-level `commit` (dbc13d0...) is the commit of the
+CLEF TAR data repository the original result sets were read from (`data/external/clef-tar`), not a commit of this
+repository. The translator code is in `run.code_commit` (for example 1ede176 for the 5 December re-measurement,
+8ef36c2 for the sealed test). The sealed protocol freezes translator commit cb94b2c; 8ef36c2 is the protocol commit
+just after it, and `git diff cb94b2c 8ef36c2 -- allsearch` is empty, so the translator was the same.

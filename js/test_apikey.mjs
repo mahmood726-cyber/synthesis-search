@@ -42,7 +42,7 @@ const hangs = (url, init) => new Promise((_, reject) => {
   if (init.signal.aborted) stopNow(); else init.signal.addEventListener("abort", stopNow);
 });
 try { await A.fetchTransport(hangs, () => "", { timeoutMs: 40 })("esearch.fcgi", {}); ok(false, "should time out"); }
-catch (e) { ok(e.name === "NetworkError" && /no reply from PubMed within/.test(e.message), "timeout is a plain network error naming the wait"); }
+catch (e) { ok(e.name === "NetworkError" && /no reply within/.test(e.message), "timeout is a plain network error naming the wait"); }
 const stop = new AbortController();
 const pending = A.fetchTransport(hangs, () => "", { timeoutMs: 5000, getSignal: () => stop.signal })("esearch.fcgi", {});
 setTimeout(() => stop.abort(), 20);
@@ -61,6 +61,25 @@ for (const [header, want] of [[7, 7], [500, 30], [undefined, 1]]) {
     { retries: 2, delay: 0, sleep: async (n) => { waits.push(n); } });
   try { await client.search("asthma"); } catch { /* expected */ }
   ok(waits.includes(want), `429 with Retry-After ${header} waits ${want} s (waited ${JSON.stringify(waits)})`);
+}
+
+// ---- Cancel is flagged and never retried; no Retry-After header is no Retry-After; listeners are released
+{
+  const ctl = new AbortController();
+  const stuck = (url, init) => new Promise((_, reject) => init.signal.addEventListener("abort", () => reject(Object.assign(new Error("a"), { name: "AbortError" }))));
+  let tries = 0;
+  const client = A.makeClient(async (e, p) => { tries++; return A.fetchTransport(stuck, () => "", { getSignal: () => ctl.signal })(e, p); }, { retries: 3, delay: 0, sleep: async () => {} });
+  setTimeout(() => ctl.abort(), 20);
+  try { await client.search("asthma"); ok(false, "should stop"); } catch (e) { ok(tries === 1 && /cancelled/.test(e.message), `a cancelled request is tried once, not retried (tries ${tries})`); }
+  const noHeader = async () => ({ ok: false, status: 429, statusText: "x", headers: { get: () => null } });
+  try { await A.fetchTransport(noHeader)("e", {}); } catch (e) { ok(e.retryAfter === undefined, "a missing Retry-After header is not read as 0"); }
+  let added = 0, removed = 0;
+  const sig = { aborted: false, addEventListener() { added++; }, removeEventListener() { removed++; } };
+  const fine = async () => ({ ok: true, text: async () => "ok" });
+  await A.fetchTransport(fine, () => "", { getSignal: () => sig })("e", {});
+  ok(added === 1 && removed === 1, "the abort listener is removed after a request");
+  const getHangs = A.fetchGet(stuck, { timeoutMs: 30 });
+  try { await getHangs("https://example.test/x"); ok(false, "x"); } catch (e) { ok(/no reply within/.test(e.message), "registry requests time out too"); }
 }
 
 console.log(`apikey: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");

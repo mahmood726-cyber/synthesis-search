@@ -15,7 +15,10 @@ UNSEEN = (
     ("fidelity-heldout.json", "28 November 2026, treatment reviews",
      "Found afterwards: 2 of its 18 strategies had been seen before the run. The verdict "
      "is the same without them."),
-    ("fidelity-dta.json", "29 November 2026, diagnostic-accuracy reviews", ""))
+    ("fidelity-dta.json", "29 November 2026, diagnostic-accuracy reviews", ""),
+    ("fidelity-dta-sealed.json", "4 December 2026, diagnostic-accuracy reviews (sealed set)",
+     "Passed, but before the publication-type fault was found on 5 December; re-measured since with no change "
+     "in any share (docs/dta-sealed-results.md). All three sets have now been looked at and cannot count as unseen again."))
 
 
 def percent(share):
@@ -52,7 +55,7 @@ def unseen(folder):
         if lowest == 0:
             notes.append(f"{label}: one translation retrieved none of the original records "
                          "and gave no refusal.")
-    return ("<h2>Tests on unseen strategies</h2><div class='card scroll'><table><tr><th>Test"
+    return ("<h2>Tests on held-back strategies</h2><div class='card scroll'><table><tr><th>Test"
             "</th><th class='n'>Translated<br>(4 in 5 needed)</th><th class='n'>Kept 90%+ of "
             "original<br>(9 in 10 needed)</th><th class='n'>Median kept<br>(99% needed)</th>"
             "<th class='n'>Worst</th><th>Verdict</th></tr>" + "".join(rows) + "</table></div>"

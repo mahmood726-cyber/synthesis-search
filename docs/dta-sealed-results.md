@@ -23,7 +23,7 @@ shown or was unreadable.
 | Topics translated | 24 of 32 | 29 of 33 |
 | Median share | 0.9998 | 1.000 |
 | Lowest share | 0.000 | 0.993 |
-| Pooled share | 0.971 | 0.9995 (75 of 149,160 original records lost) |
+| Pooled share | 0.971 | 0.9995 (75 of the 149,158 original records still in PubMed lost; the originals number 149,160, 2 of them no longer in PubMed) |
 | Included studies retrieved | 528 of 529 | 869 of 869 (interval 0.996 to 1.000) |
 | Median widening | 1.35 | 1.37 |
 

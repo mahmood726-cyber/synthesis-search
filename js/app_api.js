@@ -115,44 +115,50 @@ export async function exportRecords(text, format, client) {
  * A fetch-based transport for makeClient: POSTs the parameters (form-encoded, as the Python
  * client does) and returns the body text. No User-Agent and no e-mail address are sent.
  */
-export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", { timeoutMs = 30000, getSignal = () => undefined } = {}) {
-  return async (endpoint, params) => {
-    // One controller per request: it is aborted when the page's Cancel signal fires or when NCBI does not answer in time.
-    const control = new AbortController();
-    const outer = getSignal();
-    let timedOut = false;
-    if (outer) { if (outer.aborted) control.abort(); else outer.addEventListener("abort", () => control.abort(), { once: true }); }
-    const timer = setTimeout(() => { timedOut = true; control.abort(); }, timeoutMs);
-    const fail = (error) => new eutils.NetworkError(error?.name ?? "Error",
-      error?.name === "AbortError" ? (timedOut ? `no reply from PubMed within ${Math.round(timeoutMs / 1000)} seconds` : "cancelled") :
-        (error?.message ?? String(error)));
+/**
+ * fetch with a timeout and an abort signal, for every request this page makes. The timer and the listener are always
+ * released. A Cancel is flagged (`cancelled`) so the client does not retry it.
+ */
+async function guardedFetch(fetchImpl, url, init, { timeoutMs = 30000, getSignal = () => undefined } = {}) {
+  const control = new AbortController();
+  const outer = getSignal();
+  const onAbort = () => control.abort();
+  let timedOut = false;
+  if (outer) { if (outer.aborted) control.abort(); else outer.addEventListener("abort", onAbort, { once: true }); }
+  const timer = setTimeout(() => { timedOut = true; control.abort(); }, timeoutMs);
+  const fail = (error) => {
+    const aborted = error?.name === "AbortError";
+    const failure = new eutils.NetworkError(error?.name ?? "Error", aborted ?
+      (timedOut ? `no reply within ${Math.round(timeoutMs / 1000)} seconds` : "cancelled") : (error?.message ?? String(error)));
+    if (aborted && !timedOut) failure.cancelled = true;
+    return failure;
+  };
+  try {
     let response;
-    try {
-      // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
-      const key = getKey();
-      const all = key ? { ...params, api_key: key } : params;
-      response = await fetchImpl(eutils.BASE + endpoint, {
-        method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: control.signal,
-      });
-    } catch (error) {
-      clearTimeout(timer);
-      throw fail(error);
-    }
+    try { response = await fetchImpl(url, { ...init, signal: control.signal }); } catch (error) { throw fail(error); }
     if (!response.ok) {
-      clearTimeout(timer);
       const failure = new eutils.HttpError(response.status, response.statusText);
-      const asked = Number(response.headers?.get?.("Retry-After"));
+      const header = response.headers?.get?.("Retry-After");
+      const asked = header == null || String(header).trim() === "" ? NaN : Number(header);
       if (Number.isFinite(asked) && asked >= 0) failure.retryAfter = asked;   // whole seconds only; a date is ignored
       throw failure;
     }
-    try {
-      return await response.text();
-    } catch (error) {
-      throw fail(error);
-    } finally {
-      clearTimeout(timer);
-    }
+    try { return await response.text(); } catch (error) { throw fail(error); }
+  } finally {
+    clearTimeout(timer);
+    if (outer) outer.removeEventListener("abort", onAbort);
+  }
+}
+
+export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", guard = {}) {
+  return async (endpoint, params) => {
+    // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
+    const key = getKey();
+    const all = key ? { ...params, api_key: key } : params;
+    return guardedFetch(fetchImpl, eutils.BASE + endpoint, {
+      method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    }, guard);
   };
 }
 
@@ -170,21 +176,8 @@ export function makeClient(transport = fetchTransport(), options = {}) {
  * A fetch-based GET transport for makeRegistry: returns the body text. No User-Agent, no e-mail address
  * and no custom header are sent (ClinicalTrials.gov's API v2 answers browser requests).
  */
-export function fetchGet(fetchImpl = globalThis.fetch) {
-  return async (url) => {
-    let response;
-    try {
-      response = await fetchImpl(url);
-    } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
-    }
-    if (!response.ok) throw new eutils.HttpError(response.status, response.statusText);
-    try {
-      return await response.text();
-    } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
-    }
-  };
+export function fetchGet(fetchImpl = globalThis.fetch, guard = {}) {
+  return async (url) => guardedFetch(fetchImpl, url, {}, guard);
 }
 
 /** A ClinicalTrials.gov client: transport(url) -> body text. options: delay, retries, sleep. */

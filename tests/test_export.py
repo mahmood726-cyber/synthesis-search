@@ -126,10 +126,10 @@ def test_the_page_pass_mark_is_the_agreed_one():
     assert scoreboard_view.PASS == heldout.PASS_MARK
 
 
-def test_the_scoreboard_page_shows_both_failed_tests_and_the_reference():
+def test_the_scoreboard_page_shows_all_three_held_back_tests_and_the_reference():
     html = scoreboard_view.render(ROOT / "reports" / "scoreboard.json")
-    assert html.index("Tests on unseen strategies") < html.index("corrected on")
-    assert html.count("<b>Fell short</b>") == 2 and "<b>Passed</b>" not in html
+    assert html.index("Tests on held-back strategies") < html.index("corrected on")
+    assert html.count("<b>Fell short</b>") == 2 and html.count("<b>Passed</b>") == 1
     assert "10 of 18" in html and "24 of 32" in html
     assert "had been seen before the run" in html and "gave no refusal" in html
     assert "found all, by construction" in html
@@ -143,4 +143,4 @@ def test_a_share_short_of_everything_never_reads_as_all(share, shown):
 
 def test_a_missing_test_result_is_said_not_hidden(tmp_path):
     html = scoreboard_view.render(tmp_path / "scoreboard.json")
-    assert html.count("Result could not be read") == 2
+    assert html.count("Result could not be read") == 3

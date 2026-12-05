@@ -59,8 +59,8 @@ aim is one tool that does all of it, openly, with its own error rates published.
 1. **Audit.** Run the X-ray on a random sample of published strategies, protocol fixed
    in advance: how often are there broken lines, unrecognised terms, or included studies
    the strategy cannot retrieve?
-2. **Translator accuracy.** Score on unseen strategies, once. Done twice; fell short both
-   times.
+2. **Translator accuracy.** Score on unseen strategies, once. Done three times: two fell
+   short and the third passed; all three sets have since been looked at, so none is unseen now.
 3. **Randomised comparison.** Reviewers improve a strategy with or without the tool.
    Outcomes: recall on studies hidden from both groups, records to screen, time.
 
