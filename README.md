@@ -171,6 +171,13 @@ are used the same way. It can test whether our query translation reproduces thos
 searches. It cannot show what registries or regional databases add; that needs a
 purpose-built set.
 
+## Licence
+
+The code in this repository is under the [MIT licence](LICENSE). That covers the software and the text written for it.
+It does not change the terms of third-party material: the benchmark data and the sources of the saved search filters
+(Cochrane Handbook, SIGN) keep their own terms, listed below and in each filter's provenance record in `data/filters/`.
+The copyright holder named in `LICENSE` is the account name used for the commits; change it to your legal name if you prefer.
+
 ## Attribution
 
 Benchmark data derive from [CLEF TAR](https://github.com/CLEF-TAR/tar), MIT licence.
