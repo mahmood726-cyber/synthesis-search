@@ -150,8 +150,9 @@ python scripts/benchmark.py
 
 ## Limit of the benchmark
 
-All 286 included-study PMIDs (and all 448 screened-in PMIDs) lie inside the original
-MEDLINE search results. It can test whether our query translation reproduces those
+In the 20 development intervention topics, all 286 included-study PMIDs (and all 448
+screened-in PMIDs) lie inside the original MEDLINE search results; the other benchmark sets
+are used the same way. It can test whether our query translation reproduces those
 searches. It cannot show what registries or regional databases add; that needs a
 purpose-built set.
 
