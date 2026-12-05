@@ -142,7 +142,7 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   ".tools{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}.tools summary{cursor:pointer;font-weight:600}" +
   ".mhit{padding:8px 0;border-top:1px solid var(--line)}.mhit:first-child{border-top:0}.mgrid{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}" +
   ".mgrid th,.mgrid td{text-align:left;padding:5px 8px;border-top:1px solid var(--line)}.mgrid button{margin:0;padding:3px 10px;font-size:.8rem}" +
-  "@media (max-width:560px){.lrow{grid-template-columns:auto 2.2rem 1fr}.lrow>button[data-act=remove]{grid-column:3;justify-self:start}}";
+  ".rmwrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}@media (max-width:560px){.lrow{grid-template-columns:auto 2.2rem 1fr}.lrow>.rmwrap{grid-column:3}}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
@@ -357,8 +357,8 @@ function showLines(message) {
       `<span class='mut'>The first ${pv.items.length} of ${pv.count.toLocaleString("en-GB")}, in PubMed's own order.</span></div>`;
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
-      `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${can.includes(r.number) ? "" : "<span class='mut' style='font-size:.78rem'>used by a later line</span>"}${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
+      `<div class='rmwrap'><button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${can.includes(r.number) ? "" : "<span class='mut' style='font-size:.78rem'>used by a later line</span>"}</div>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
