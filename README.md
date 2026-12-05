@@ -1,20 +1,32 @@
 # AllSearch (working name)
 
-A free search of PubMed and trial registries, with results grouped by study. No Embase and no paid sources. Today it covers
-PubMed, ClinicalTrials.gov and Europe PMC, and reads WHO ICTRP files that you export
-([how](docs/who-import.md)).
+AllSearch checks a database search strategy before you rely on it. Paste an **Ovid MEDLINE** strategy, and the PubMed
+IDs of studies you already know are relevant. It translates the strategy to PubMed, runs it, and reports which known
+studies were missed and why, which lines have faults, and which terms it could not read. It can also search
+ClinicalTrials.gov and group the results by trial. It is free: no account, no fee, only open sources. It has no Embase
+and does not replace Ovid or a trained searcher.
 
-**Status: early Phase 1. A search X-ray works on PubMed, from the command line or from
-a test page on your own computer, which can also search ClinicalTrials.gov and group the
-two by trial. It is not yet reliable for every strategy.**
+**Quickest way to use it:** download `app/allsearch.html` and open it in Chrome (tested there; other browsers have not
+been tried). There is nothing to install. It sends your strategy and PubMed IDs only to NCBI (PubMed), and
+to ClinicalTrials.gov if you type registry words. The Python version (`python start.py`, or `start.bat` on Windows)
+adds Europe PMC, WHO ICTRP files and other registers, and a fuller record of each run.
+
+**Can you trust it?** Partly, and this project says where it falls short. On 35 Cochrane review topics its
+translations found 762 of the 787 included studies (0.968), but it was tuned on those topics, so that is a development
+figure and not an unseen test. Two held-back tests fell short; a third passed its own pass mark but not the stricter
+scoring contract ([contract-check](docs/contract-check.md)). It has not been tried by real searchers or with a screen
+reader. Read the [known faults](docs/known-faults.md) and the [scoreboard](docs/scoreboard.md), and see how it
+differs from PubMed Advanced, Polyglot and the Cochrane Library in [features-compared](docs/features-compared.md).
+Status: early version; it is not yet reliable for every strategy.
 
 - Direction: [docs/vision.md](docs/vision.md)
 - Plan: [docs/plan.md](docs/plan.md)
 - First results: [docs/xray-first-results.md](docs/xray-first-results.md)
 - Scoreboard, including where it loses: [docs/scoreboard.md](docs/scoreboard.md)
-- Faults and limits: [docs/known-faults.md](docs/known-faults.md), and the latest
-  [review](docs/review-2026-11-29.md); the second review and the plan are in
-  [review-2026-11-30](docs/review-2026-11-30.md)
+- Faults and limits: [docs/known-faults.md](docs/known-faults.md); the latest reviews (simulated personas, 4-5 December,
+  with what was fixed and what was not): [docs/review-2026-12-04.md](docs/review-2026-12-04.md); earlier:
+  [review-2026-11-29](docs/review-2026-11-29.md), [review-2026-11-30](docs/review-2026-11-30.md)
+- Scored against the scoring contract: [docs/contract-check.md](docs/contract-check.md); a usability test with real searchers has a protocol ready: [docs/usability-protocol.md](docs/usability-protocol.md)
 - Ovid's word rules applied on this computer (**development**): [docs/word-rules.md](docs/word-rules.md)
 - Third review, 1 December (42 findings, fixed 2 December), and a fourth, six-persona review the same day: [docs/review-2026-12-01.md](docs/review-2026-12-01.md), [docs/review-2026-12-02.md](docs/review-2026-12-02.md)
 - What each source holds: [docs/coverage.md](docs/coverage.md), with [checks](docs/coverage-checks.md), [protocol](docs/coverage-protocol.md) and [what is missing](docs/coverage-gaps.md)
@@ -35,7 +47,7 @@ python start.py
 
 It opens your browser at http://127.0.0.1:8000/ (or the next free port). The longer form is
 `python -m allsearch serve`. Paste a strategy (or load an example), check how each
-line is translated, and run it on PubMed. The page is only reachable from your computer.
+line is translated, and run it on PubMed. This local page is only reachable from your computer.
 
 **One file, no install: `app/allsearch.html`.** Open it in a browser (or put it on any web
 host, GitHub Pages included). It is a JavaScript port of the translator, the PubMed client, the
@@ -72,7 +84,7 @@ are tested on invented records only.
 
 Europe PMC takes its own words too. The page compares the first 100 records it returns
 with your PubMed search: no PubMed ID, in PubMed but not retrieved, or in both.
-`/scoreboard` shows the saved measurements, beginning with the three held-back tests (two fell short, one passed; none counts as unseen any more).
+`/scoreboard` shows the saved measurements, beginning with the three held-back tests (two fell short; the third passed its own pass mark but not the stricter scoring contract, see [contract-check](docs/contract-check.md); none counts as unseen any more).
 
 A finished run can save every PubMed record in PubMed's own `.nbib` format, which
 screening tools commonly accept (import into particular tools has not been tested), or as

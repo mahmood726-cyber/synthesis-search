@@ -17,8 +17,8 @@ UNSEEN = (
      "is the same without them."),
     ("fidelity-dta.json", "29 November 2026, diagnostic-accuracy reviews", ""),
     ("fidelity-dta-sealed.json", "4 December 2026, diagnostic-accuracy reviews (sealed set)",
-     "Passed, but before the publication-type fault was found on 5 December; re-measured since with no change "
-     "in any share (docs/dta-sealed-results.md). All three sets have now been looked at and cannot count as unseen again."))
+     "Passed its own pass mark, not the stricter scoring contract (22 of 33 topics pass all three); run before the "
+     "publication-type fault was found on 5 December. Details: docs/dta-sealed-results.md and docs/contract-check.md. All three sets have now been looked at and cannot count as unseen again."))
 
 
 def percent(share):

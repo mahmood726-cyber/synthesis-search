@@ -1,10 +1,19 @@
 # Third test of the translator (sealed diagnostic-accuracy topics): result
 
 Run once on 2026-12-04, off-peak, translator commit `cb94b2c`, under the
-[protocol](dta-sealed-protocol.md) frozen before the run. No interruption, no departures.
+[protocol](dta-sealed-protocol.md) frozen before the run. No interruption. **One departure found later (added
+2026-12-05):** the run did not follow the scoring contract's gate and pass mark; see the note below the verdict.
 422 PubMed requests. Numbers: `reports/fidelity-dta-sealed.json`.
 
-## Verdict: passed
+## Verdict: passed the protocol's pass mark (not the scoring contract's)
+
+The protocol's pass mark was the second test's: median at least 0.99, 9 in 10 topics at 0.90 or more, 4 in 5 translated.
+Against the stricter conditions of [scoring-contract.md](scoring-contract.md) (translated, at least 99% retrieved, at
+most twice the records), 22 of 33 topics pass all three (0.67, exact 95% interval 0.48 to 0.82), and 22 of 39 if the six
+PubMed-syntax topics count as failures; the contract's floor of 0.70 needs 34 of 39. The seven topics over twice the
+records are listed in [contract-check.md](contract-check.md). The sealed set was also split by the same rule as the second
+test, whose faults were then fixed, so this is one tune-then-test sequence on strategies of the same kind, not an
+independent replication.
 
 | Pass mark condition | Required | Result | Met |
 |---|---|---|---|

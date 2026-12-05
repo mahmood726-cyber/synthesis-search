@@ -8,7 +8,7 @@ Kept so that nothing found is forgotten. Entries run from 2026-11-30 to 2026-12-
 |---|---|---|
 | Unseen test of the translator (scored once) | Fell short: 10 of 18 topics translated; 8 of 10 at 0.90 or above | [heldout-results.md](heldout-results.md) |
 | Second unseen test, diagnostic-accuracy strategies (scored once) | Fell short: 24 of 32 topics translated; 23 of 24 at 0.90 or above | [dta-results.md](dta-results.md) |
-| Third test, sealed diagnostic-accuracy set (scored once, 4 Dec) | Passed: 29 of 33 translated; 869 of 869 included studies found. Re-measured 5 Dec after the publication-type fix: no share changed (see below) | [dta-sealed-results.md](dta-sealed-results.md) |
+| Third test, sealed diagnostic-accuracy set (scored once, 4 Dec) | Passed the protocol's pass mark: 29 of 33 translated; 869 of 869 included studies found. Not the scoring contract's: 22 of 33 pass all three conditions ([contract-check.md](contract-check.md)). Re-measured 5 Dec after the publication-type fix: no share changed (see below) | [dta-sealed-results.md](dta-sealed-results.md) |
 | Included studies found, 35 development topics | 762 of 787; the original searches found all | [scoreboard.md](scoreboard.md) |
 
 ## Silent faults found and fixed

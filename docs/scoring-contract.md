@@ -5,6 +5,12 @@ the gate of 63 of 70. No sealed topic has been opened to write it. **Not yet fro
 scoring script exists, no translator commit is fixed and nothing is registered outside
 this repository.
 
+**Status added 2026-12-05.** The sealed test was then run on 2026-12-04 under
+[dta-sealed-protocol.md](dta-sealed-protocol.md), whose pass mark is the second test's, not this contract's, and
+without the gate below being met (40 of 70 seen strategies passed when measured on 2026-11-30). The repository holds no
+record of a decision to waive the gate. Scored against this contract's own conditions afterwards,
+the sealed test does not pass: see [contract-check.md](contract-check.md).
+
 ## What it tests
 
 Whether AllSearch turns an Ovid MEDLINE strategy it was not built on into a PubMed search

@@ -50,4 +50,11 @@ studies retrieved, widening, and the result with repeated strategies counted onc
 
 ## Departures
 
-None.
+None were recorded at the time.
+
+**Added 2026-12-05, after the run:** this protocol used the second test's pass mark (median at least 0.99, 9 in 10
+topics at 0.90, 4 in 5 translated). It did not apply [scoring-contract.md](scoring-contract.md), agreed 2026-11-30,
+which opens the sealed set only after 63 of 70 seen strategies pass (40 of 70 did) and uses a floor of 0.70 with
+per-topic conditions of at least 99% retrieved and at most twice the records. The repository holds no record of a
+decision to waive that gate. Scored afterwards against the contract's conditions, 22 of 33 sealed topics pass all
+three (see [contract-check.md](contract-check.md)).
