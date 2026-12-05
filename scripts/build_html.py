@@ -302,9 +302,14 @@ function render(html) {
   const style = doc.head.querySelector("style");
   let tag = document.getElementById("page-style");
   if (!tag) { tag = document.createElement("style"); tag.id = "page-style"; document.head.appendChild(tag); }
-  if (style) tag.textContent = style.textContent;
+  if (style) tag.textContent = style.textContent + THEME_CSS;
   document.title = doc.title || "AllSearch";
   document.body.innerHTML = doc.body.innerHTML;
+  // A results report has its own header: give it the same light/dark button as the form page.
+  const nav = document.querySelector("header.top nav");
+  if (nav && !document.getElementById("theme")) {
+    nav.insertAdjacentHTML("beforeend", "<button type='button' class='theme' id='theme' aria-label='Switch between light and dark colours'>Theme</button>");
+  }
   started = true;
 }
 
