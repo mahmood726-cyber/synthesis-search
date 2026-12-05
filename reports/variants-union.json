@@ -1,0 +1,86 @@
+{
+ "variant": "union",
+ "protocol": "docs/variants-protocol.md",
+ "code_commit": "89f5b65",
+ "topics": [
+  {
+   "id": "CD010558",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 2815,
+    "records": 12054,
+    "share": 1.0,
+    "included_found": 10,
+    "included": 10,
+    "widening": 4.244760213143872
+   },
+   "variant": {
+    "retrieved": 2782,
+    "records": 11955,
+    "share": 0.9882770870337477,
+    "included_found": 10,
+    "included": 10,
+    "widening": 4.209591474245116
+   }
+  },
+  {
+   "id": "CD010173",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 5495,
+    "records": 136063,
+    "share": 1.0,
+    "included_found": 10,
+    "included": 10,
+    "widening": 11.391810737033667
+   },
+   "variant": {
+    "retrieved": 5494,
+    "records": 83035,
+    "share": 0.999818016378526,
+    "included_found": 10,
+    "included": 10,
+    "widening": 6.870973612374886
+   }
+  },
+  {
+   "id": "CD011126",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 5999,
+    "records": 12847,
+    "share": 0.9998333333333334,
+    "included_found": 9,
+    "included": 9,
+    "widening": 2.1221666666666668
+   },
+   "variant": {
+    "retrieved": 5999,
+    "records": 12531,
+    "share": 0.9998333333333334,
+    "included_found": 9,
+    "included": 9,
+    "widening": 2.0711666666666666
+   }
+  }
+ ],
+ "verdict": {
+  "adopt": false,
+  "topics_worse": [
+   "CD010558",
+   "CD010173"
+  ],
+  "original_found": [
+   14309,
+   14275
+  ],
+  "included_found": [
+   29,
+   29
+  ],
+  "median_record_ratio": 0.9754028177784697
+ },
+ "requests": 116,
+ "date": "2026-12-05 13:13 UTC",
+ "note": "Development topics only; both arms measured in the same run. Not an unseen test."
+}

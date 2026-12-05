@@ -33,3 +33,23 @@ does not cover. A later variant could search `[tiab]` OR `[ot]` and be measured 
 ## Limits
 Few topics (18 and 3), all development material; the three `fields` topics are too few to say how often the loss
 occurs. Nothing here changes what AllSearch searches.
+
+## Variant `union`: `.tw,ot.` and similar as `[tiab]` OR `[ot]` (same 3 topics; code 89f5b65, 116 requests)
+| | current | variant |
+|---|---|---|
+| Original records retrieved (sum) | 14,309 | 14,275 (-34) |
+| Included studies found (sum) | 29 | 29 |
+| Topics that lose original records | | CD010558 (-33), CD010173 (-1) |
+| Largest single-topic records ratio | | 0.61 (CD010173: 136,063 to 83,035) |
+
+**Rule result: not adopted**, with the same two topics losing the same records as `fields`. Adding `[ot]` recovered
+one record in the whole run (CD010173's records went from 83,034 to 83,035) and no original record. So the loss does
+not come from the original-title field. It must come from what `[all]` reaches and these two fields do not: heading
+words and substance names (`hw`, `nm`, which this variant drops), and for `tw` the other term fields. That is a
+reading of the numbers, not a measured cause; the cause was not isolated.
+
+## Care with these three results
+Three variants were tried on the same three topics (`fields`, `union`) and on eighteen (`tw`). Trying several ideas on
+few topics invites picking whatever happens to pass. No variant is adopted, so nothing was picked; a fourth variant
+tuned on these same topics would need fresh topics to mean anything. The current translator (`[all]` for these
+combinations) stays, because it loses nothing and is wider than Ovid, which the notes now say.
