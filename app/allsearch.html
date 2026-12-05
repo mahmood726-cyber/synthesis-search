@@ -4679,7 +4679,8 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'><span class='logo' " +
   "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a>" +
   "<button type='button' class='theme' id='theme' aria-label='Switch between light and dark colours'>Theme</button></nav></div></header>";
-const THEME_CSS = ".top .theme{margin:0 0 0 6px;padding:5px 12px;background:transparent;color:var(--mut);" +
+const THEME_CSS = ".runbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}.runbar button{margin:0}" +
+  ".top .theme{margin:0 0 0 6px;padding:5px 12px;background:transparent;color:var(--mut);" +
   "border:1px solid var(--line);font-weight:500;font-size:.88rem}.top .theme:hover{background:var(--soft);opacity:1}";
 const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 8px}" +
   ".lrow{display:grid;grid-template-columns:auto 2.2rem 1fr auto;gap:4px 10px;align-items:start;padding:8px 0;" +
@@ -4808,11 +4809,11 @@ function form(strategy, known, counts, terms) {
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
     "per line; slower)</label><label class='check'><input type='checkbox' id='keepdraft'>Keep my strategy and PubMed IDs in this browser (saved only if you tick this)</label>" +
-    "<button formaction='/run'>Run the search (sends to NCBI)</button>" +
-    "<button class='second' formaction='/translate#translation'>Check the translation (this page only)</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
     "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored unless you tick Keep. It takes about " +
-    "half a minute.</p></div></form>";
+    "half a minute.</p></div>" +
+    "<div class='runbar'><button formaction='/run'>Run the search (sends to NCBI)</button>" +
+    "<button class='second' formaction='/translate#translation'>Check the translation (this page only)</button></div></form>";
 }
 
 function shell(body, { strategy = "", known = "", counts = false, terms = {}, heading = "" } = {}) {
