@@ -8602,7 +8602,7 @@ false
 },
 {
 "lines": [
-"0 errors, 0 warnings"
+"0 errors"
 ],
 "parsed": [
 {
@@ -8611,7 +8611,7 @@ false
 "notes": [],
 "node": {
 "t": "Term",
-"text": "0 errors, 0 warnings",
+"text": "0 errors",
 "fields": []
 }
 }
@@ -8619,7 +8619,7 @@ false
 "rows": [
 {
 "number": 1,
-"query": "(0[all] AND errors,[all] AND warnings[all])",
+"query": "(0[all] AND errors[all])",
 "refused": "",
 "notes": [
 [
@@ -8631,7 +8631,7 @@ false
 [
 1,
 "may add records",
-"phrase searched as separate words joined by AND: 0 errors, 0 warnings",
+"phrase searched as separate words joined by AND: 0 errors",
 false
 ]
 ]
@@ -25728,6 +25728,44 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: Non-invasive ventilation",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"None found"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "None found",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(None[all] AND found[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: None found",
 false
 ]
 ]

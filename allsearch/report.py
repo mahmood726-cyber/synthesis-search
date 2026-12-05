@@ -61,11 +61,11 @@ def _test_section(r):
             out.append("<p class='mut'>Which ones were missed is not shown. Every look at this "
                        "number followed by a change to the search weakens the test.</p>")
     else:
-        out.append("<p class='warn'>No studies were held back. If any known study helped write "
-                   "this search, finding it shows little.</p>")
-    out.append(f"<p class='mut'>For the lower end of the interval to reach 95%, at least "
-               f"{stats.needed_without_a_miss()} independent known studies must all be found. "
-               "Intervals assume independent studies and are optimistic.</p></div>")
+        out.append("<p class='mut'>No studies were held back, so this is a weak test: if any known study "
+                   "helped write this search, finding it proves little.</p>")
+    out.append(f"<p class='mut'>A short list of known studies leaves a wide range. For the lower end of the "
+               f"range to reach 95%, at least {stats.needed_without_a_miss()} independent known studies must all "
+               "be found. The range assumes the studies are independent, so it is a little optimistic.</p></div>")
     return "".join(out)
 
 

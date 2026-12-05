@@ -41,12 +41,12 @@ function testSection(r) {
         "number followed by a change to the search weakens the test.</p>");
     }
   } else {
-    out.push("<p class='warn'>No studies were held back. If any known study helped write " +
-      "this search, finding it shows little.</p>");
+    out.push("<p class='mut'>No studies were held back, so this is a weak test: if any known study " +
+      "helped write this search, finding it proves little.</p>");
   }
-  out.push("<p class='mut'>For the lower end of the interval to reach 95%, at least " +
-    `${stats.neededWithoutAMiss()} independent known studies must all be found. ` +
-    "Intervals assume independent studies and are optimistic.</p></div>");
+  out.push("<p class='mut'>A short list of known studies leaves a wide range. For the lower end of the " +
+    `range to reach 95%, at least ${stats.neededWithoutAMiss()} independent known studies must all ` +
+    "be found. The range assumes the studies are independent, so it is a little optimistic.</p></div>");
   return out.join("");
 }
 

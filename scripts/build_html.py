@@ -337,9 +337,13 @@ function showLines(message) {
   if (lines.length) {
     try { rows = T.translation(lines); can = B.removable(lines); } catch (e) { problem = e.message; }
   }
+  let lastNote = "";
   const items = rows.map((r) => {
+    const firstNote = r.notes.length ? String(r.notes[0].text || "").slice(0, 200) : "";
+    const sameNote = firstNote && firstNote === lastNote;
+    if (firstNote) lastNote = firstNote;
     const status = r.refused ? `<span class='no'>Not searched: ${esc(r.refused)}${/does not join/.test(r.refused) ? " Tick this line and another, then press AND or OR to combine them." : ""}</span>` :
-      r.notes.length ? `<span class='diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid. ${esc(String(r.notes[0].text || "").slice(0, 200))}${r.notes.length > 1 ? " (more under Check the translation)" : ""}</span>` :
+      r.notes.length ? `<span class='diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid. ${sameNote ? "Same first difference as the line above." : esc(firstNote)}${r.notes.length > 1 ? " (all under Check the translation)" : ""}</span>` :
       "<span class='ok'>Translated</span>";
     const n = counted.get(r.query);
     const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
