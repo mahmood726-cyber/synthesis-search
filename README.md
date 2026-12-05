@@ -39,18 +39,20 @@ line is translated, and run it on PubMed. The page is only reachable from your c
 
 **One file, no install: `app/allsearch.html`.** Open it in a browser (or put it on any web
 host, GitHub Pages included). It is a JavaScript port of the translator, the PubMed client, the
-X-ray and the record download, bundled into one 211 KB page with nothing to download or
+X-ray and the record download, bundled into one 310 KB page with nothing to download or
 install: it starts at once, works from a double-click, and makes no request except to PubMed
 (NCBI) when you run a search. **Searches PubMed and ClinicalTrials.gov; no other registers, Europe PMC, WHO files or the full receipt yet** (those stay in the local Python version above).
 
 How it is checked: the port must reproduce the Python exactly on recorded cases
-(`node js/test_golden.mjs`: 2,558 strategies, 3,548 lines, 65 texts; `node js/test_golden2.mjs`:
-958 translation pages, 277 replayed PubMed runs with the same requests in the same order and the
-same HTML; `node js/test_bundle.mjs`: the same cases through the shipped bundle). The tests run
+(`node js/test_golden.mjs`: 2,598 strategies and 66 texts; `node js/test_golden2.mjs`:
+translation pages and 277 replayed PubMed runs with the same requests in the same order and the
+same HTML; `node js/test_bundle.mjs`: 3,635 cases through the shipped bundle; counts as of 5 December 2026). The tests run
 with the suite when Node is installed. Seen working in Chrome on 3 December 2026, served over http:
 the example CD010355 gives 58 records, 6 of 6 known studies found and a 58-record download of the
-same size as the Python's. **Opening it by double-click from disk was not tested** (my browser tool
-cannot open `file://` pages). Rebuild with `python scripts/build_html.py`.
+same size as the Python's. Since 5 December it is also driven from disk (`file://`) in Chrome through
+Playwright, with NCBI answered by fake replies, for the line editor, Cancel, Keep, focus and announcements, and the
+list of hosts it contacts (`python scripts/network_check.py`). **A person double-clicking it, a real screen
+reader and a real NCBI session on the final build have not been tested here.** Rebuild with `python scripts/build_html.py`.
 
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
