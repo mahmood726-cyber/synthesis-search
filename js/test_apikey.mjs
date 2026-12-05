@@ -35,5 +35,19 @@ const failing = async () => ({ ok: false, status: 400, statusText: "Bad Request"
 try { await A.fetchTransport(failing, () => KEY)("esearch.fcgi", {}); ok(false, "should throw"); }
 catch (e) { ok(!String(e.message).includes(KEY), "error text does not hold the key"); }
 
+// ---- a request that never answers stops at the timeout, and Cancel stops it at once
+const hangs = (url, init) => new Promise((_, reject) => {
+  const stopNow = () => reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+  if (init.signal.aborted) stopNow(); else init.signal.addEventListener("abort", stopNow);
+});
+try { await A.fetchTransport(hangs, () => "", { timeoutMs: 40 })("esearch.fcgi", {}); ok(false, "should time out"); }
+catch (e) { ok(e.name === "NetworkError" && /no reply from PubMed within/.test(e.message), "timeout is a plain network error naming the wait"); }
+const stop = new AbortController();
+const pending = A.fetchTransport(hangs, () => "", { timeoutMs: 5000, getSignal: () => stop.signal })("esearch.fcgi", {});
+setTimeout(() => stop.abort(), 20);
+try { await pending; ok(false, "should be cancelled"); } catch (e) { ok(/cancelled/.test(e.message), "Cancel aborts the request at once"); }
+const done = stop.signal; // already aborted: a later request from the same cancelled client stops immediately
+try { await A.fetchTransport(hangs, () => "", { getSignal: () => done })("esearch.fcgi", {}); ok(false, "x"); } catch (e) { ok(/cancelled/.test(e.message), "an aborted signal stops later requests too"); }
+
 console.log(`apikey: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);

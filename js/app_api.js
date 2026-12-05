@@ -115,8 +115,17 @@ export async function exportRecords(text, format, client) {
  * A fetch-based transport for makeClient: POSTs the parameters (form-encoded, as the Python
  * client does) and returns the body text. No User-Agent and no e-mail address are sent.
  */
-export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "") {
+export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", { timeoutMs = 30000, getSignal = () => undefined } = {}) {
   return async (endpoint, params) => {
+    // One controller per request: it is aborted when the page's Cancel signal fires or when NCBI does not answer in time.
+    const control = new AbortController();
+    const outer = getSignal();
+    let timedOut = false;
+    if (outer) { if (outer.aborted) control.abort(); else outer.addEventListener("abort", () => control.abort(), { once: true }); }
+    const timer = setTimeout(() => { timedOut = true; control.abort(); }, timeoutMs);
+    const fail = (error) => new eutils.NetworkError(error?.name ?? "Error",
+      error?.name === "AbortError" ? (timedOut ? `no reply from PubMed within ${Math.round(timeoutMs / 1000)} seconds` : "cancelled") :
+        (error?.message ?? String(error)));
     let response;
     try {
       // An NCBI API key, if the user gave one, goes in the POST body (never the address) and only to NCBI.
@@ -124,16 +133,19 @@ export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "") 
       const all = key ? { ...params, api_key: key } : params;
       response = await fetchImpl(eutils.BASE + endpoint, {
         method: "POST", body: new URLSearchParams(Object.entries(all).map(([k, v]) => [k, String(v)])),
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: control.signal,
       });
     } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+      clearTimeout(timer);
+      throw fail(error);
     }
-    if (!response.ok) throw new eutils.HttpError(response.status, response.statusText);
+    if (!response.ok) { clearTimeout(timer); throw new eutils.HttpError(response.status, response.statusText); }
     try {
       return await response.text();
     } catch (error) {
-      throw new eutils.NetworkError(error?.name ?? "Error", error?.message ?? String(error));
+      throw fail(error);
+    } finally {
+      clearTimeout(timer);
     }
   };
 }

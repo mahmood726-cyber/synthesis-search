@@ -565,7 +565,8 @@ function save(reply) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-const client = () => A.makeClient(A.fetchTransport(undefined, getKey), { polite: true, delay: pause() });
+let runAbort = new AbortController();   // Cancel aborts the requests of the run it was pressed on
+const client = () => { const sig = runAbort.signal; return A.makeClient(A.fetchTransport(undefined, getKey, { getSignal: () => sig }), { polite: true, delay: pause() }); };
 const registryClient = () => A.makeRegistry(A.fetchGet());
 const later = () => new Promise((r) => setTimeout(r, 60));   // let the busy notice paint first
 const fieldsOf = (formEl, submitter) => {
@@ -636,6 +637,8 @@ async function postRun(path, f) {
 document.addEventListener("click", (e) => {
   if (e.target.closest && e.target.closest("#cancelrun")) {
     runId++;
+    runAbort.abort();
+    runAbort = new AbortController();
     const b = document.getElementById("busy");
     if (b) b.classList.remove("on");
     unlock();
