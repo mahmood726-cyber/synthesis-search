@@ -13,7 +13,7 @@ const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'>
 const FOOT = "<p class='foot'>AllSearch runs on this computer. Nothing you type is stored. Early test version: it does not replace a trained searcher.</p>";
 const SCRIPT = "(function(){var b=document.getElementById('busy');if(!b)return;function all(f){var x=document.querySelectorAll('button');for(var i=0;i<x.length;i++)x[i].disabled=f}document.addEventListener('submit',function(e){var s=e.submitter,a=(s&&s.getAttribute('formaction'))||e.target.getAttribute('action');if(a==='/run'){b.classList.add('on');setTimeout(function(){all(true);var m=document.querySelector('main'),h=document.querySelector('header');if(m)m.inert=true;if(h)h.inert=true;b.focus()},0)}});window.addEventListener('pageshow',function(){b.classList.remove('on');all(false);var m=document.querySelector('main'),h=document.querySelector('header');if(m)m.inert=false;if(h)h.inert=false})})();";
 const SCRIPT_HASH = "yzm6YpAhM7Db/JZ4KNBoqng9iJfykilFTvp5EtkdxOo=";
-const ROUTINE = ["title/abstract fields searched", "Ovid keyword fields", "PubMed [sh] also includes", "also searched as a pharmacological action", "Ovid original title", "searched as author and corporate author", "searched as registry number", "exploded subheading", "wildcard before the word", "is a publication type in PubMed", "is the check tag"];
+const ROUTINE = ["title/abstract fields searched", "Ovid keyword fields", "PubMed [sh] also includes", "searched as author and corporate author", "searched as registry number", "exploded subheading", "wildcard before the word", "is a publication type in PubMed", "is the check tag"];
 const NO_FIELD = "No Ovid field label: searched everywhere in PubMed ([all]). Ovid lines end in a field such as .ti,ab. or /; is this an Ovid line?";
 const LISTED = 12;
 const SHOWN = 20;
@@ -1067,19 +1067,25 @@ class Compiler {
       return null;
     }
     if (meets(fields, "mp", "af")) {
-      this.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]");
+      this.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields");
       return "all";
     }
     if (meets(fields, "ot", "hw", "nm")) {
       this.note(line, "may differ", "Ovid original title, heading word and substance " +
-        "name fields searched in PubMed [all]");
+        "name fields searched in PubMed [all], which is much wider: every field is searched, " +
+        "including author, affiliation and journal");
       return "all";
     }
     if (subset(fields, new Set(["kw", "kf"]))) {
       this.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]");
       return "ot";
     }
-    this.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)");
+    if (fields.has("tw")) {
+      this.note(line, "may differ", "Ovid .tw. also searches heading words and substance names, " +
+        "which PubMed [tiab] does not: this line may lose records");
+    } else {
+      this.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)");
+    }
     return "tiab";
   }
 
@@ -2983,7 +2989,7 @@ function render(r) {
   if (r.status !== "complete") {
     out.push(`<p class='card bad'><b>Incomplete report.</b> ${escape(r.incomplete_reason)}</p>`);
   }
-  const tone = recall === null ? "mut" : recall === 1 ? "" : "bad";
+  const tone = recall === null ? "mut" : recall === 1 ? "" : "warn";
   const shown = recall === null ? "no known studies" : `${known.found.length} of ${known.in_pubmed}`;
   const errors = r.lint.filter((f) => f.level === "error").length;
   out.push(
@@ -2991,15 +2997,14 @@ function render(r) {
     `<div class='tile'><span class='mut'>Records to screen</span><b>${commas(r.records)}</b></div>` +
     `<div class='tile${recall === null ? " gap" : ""}'><span class='mut'>Known studies ` +
     `found</span><b class='${tone}'>${shown}</b>` +
-    `<span class='mut'>${recall !== null ? range(known.interval ?? null) : "You gave no PubMed IDs in step 2, so this search has not been tested."}</span></div>` +
+    `<span class='mut'>${recall !== null ? range(known.interval ?? null) + (known.not_in_pubmed.length ? ` ${known.not_in_pubmed.length} of the IDs you gave are not in PubMed and are left out of this count.` : "") : "You gave no PubMed IDs in step 2, so this search has not been tested."}</span></div>` +
     `<div class='tile${recall === null ? " gap" : ""}'><span class='mut'>Known studies ` +
     "missed</span><b>" +
     `${recall === null ? "not tested" : known.in_pubmed - known.found.length}</b></div>` +
     "<div class='tile'><span class='mut'>Strategy faults</span><b>" +
     `${many(errors, "error")}, ${many(r.lint.length - errors, "warning")}` +
     "</b></div></div>");
-  out.push("<p class='mut'>Finding every known study does not show the search is complete: " +
-    "studies nobody knows about, and studies outside PubMed, are not counted.</p>");
+  out.push("<p class='mut'>Searched: PubMed only (not Embase, CENTRAL or Web of Science); lines written for another database were not run. \"Records to screen\" counts PubMed records matching this translation, which Ovid would not count the same way. A missed known study is a finding, not an error: it shows where the search or its translation differs from what the authors meant. Finding every known study does not show the search is complete: studies nobody knows about, and studies outside PubMed, are not counted.</p>");
   const leftOut = lint.unused(r.lint);
   if (leftOut.length) {
     out.push("<div class='card bad'><b>Part of this strategy was not searched.</b><p>The " +
@@ -4204,6 +4209,101 @@ function highlight(text, joins = false) {
 
 return { removable, renumberText, removeLine, combineText, addCombined, addLine, highlight };
 })();
+__m.chase = (() => {
+// Citation chasing for the studies you already know (as Citationchaser, Google Scholar's "cited by" and Ovid's
+// linked records do): which records cite them or are cited by them, and which of those does the strategy NOT
+// retrieve? Those are leads to read, not misses: most will not be eligible. Links come from PubMed's own
+// citation data, which covers references that publishers and PubMed Central deposited, so it is thin for
+// older papers and for references to non-PubMed items.
+const {PubMedError} = __m.eutils;
+
+const LINKS = { citedin: "pubmed_pubmed_citedin", refs: "pubmed_pubmed_refs" };
+const MAX_KNOWN = 100;     // known studies per look
+const MAX_CHECKED = 600;   // linked records tested against the strategy
+const SHOW = 15;           // records listed
+
+/** PMIDs linked to the known studies by one kind of link, known studies themselves left out. */
+async function linked(client, known, kind) {
+  const name = LINKS[kind];
+  if (!name) throw new PubMedError("unknown kind of link");
+  const body = await client._call("elink.fcgi", { dbfrom: "pubmed", linkname: name, cmd: "neighbor", id: known.join(","), retmode: "json" });
+  let data;
+  try { data = JSON.parse(body); } catch { throw new PubMedError("PubMed link reply was not readable"); }
+  if (!data || !Array.isArray(data.linksets)) throw new PubMedError("PubMed link reply was not readable");
+  const skip = new Set(known.map(String));
+  const out = new Set();
+  for (const set of data.linksets) {
+    for (const db of (set && set.linksetdbs) || []) {
+      if (db.linkname !== name) continue;
+      for (const id of db.links || []) { const s = String(id); if (/^\d{1,9}$/.test(s) && !skip.has(s)) out.add(s); }
+    }
+  }
+  return [...out];
+}
+
+/**
+ * known: PMIDs; query: the strategy's final PubMed query (null when it cannot be searched).
+ * Returns {known, citing, cited, linked, checked, capped, retrieved, outside: [{pmid, title, year}], outsideCount}.
+ */
+async function chase(client, known, query, { max = MAX_CHECKED, show = SHOW } = {}) {
+  if (!known.length) throw new PubMedError("give the PubMed IDs of studies you know first");
+  if (known.length > MAX_KNOWN) throw new PubMedError(`up to ${MAX_KNOWN} known studies at a time (this has ${known.length})`);
+  if (!query) throw new PubMedError("the strategy cannot be searched yet, so there is nothing to compare the linked records with");
+  const citing = await linked(client, known, "citedin");
+  const cited = await linked(client, known, "refs");
+  const all = [...new Set([...citing, ...cited])];
+  const capped = all.length > max;
+  const checked = all.slice(0, max);
+  const got = checked.length ? await client.matching(query, checked) : new Set();
+  const outsideIds = checked.filter((id) => !got.has(id));
+  const list = outsideIds.slice(0, show);
+  const info = list.length ? await client.describe(list) : {};
+  return {
+    known: known.length, citing: citing.length, cited: cited.length, linked: all.length, checked: checked.length, capped,
+    retrieved: got.size, outsideCount: outsideIds.length,
+    outside: list.map((id) => ({ pmid: id, title: (info[id] && info[id].title) || "", year: (info[id] && info[id].year) || "" })),
+  };
+}
+
+return { LINKS, MAX_KNOWN, MAX_CHECKED, SHOW, linked, chase };
+})();
+__m.draft = (() => {
+// "Keep my work": the strategy and the known PMIDs, saved in this browser only if the user asks. Ovid keeps a
+// search history until you sign out and PubMed for eight hours; this keeps one draft until the user clears it.
+// Every storage call can fail (private windows, blocked storage), so nothing here may throw.
+
+const KEY = "allsearch-draft";
+const MAX_CHARS = 200_000;
+
+/** Save {strategy, known}. Returns true when it was stored. */
+function saveDraft(storage, strategy, known) {
+  try {
+    const s = String(strategy ?? ""), k = String(known ?? "");
+    if (s.length + k.length > MAX_CHARS) return false;
+    if (!s.trim() && !k.trim()) { storage.removeItem(KEY); return true; }
+    storage.setItem(KEY, JSON.stringify({ v: 1, strategy: s, known: k, saved: new Date().toISOString() }));
+    return true;
+  } catch { return false; }
+}
+
+/** The saved {strategy, known, saved}, or null (nothing saved, damaged, or storage unavailable). */
+function loadDraft(storage) {
+  try {
+    const raw = storage.getItem(KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || d.v !== 1 || typeof d.strategy !== "string" || typeof d.known !== "string") return null;
+    return { strategy: d.strategy, known: d.known, saved: typeof d.saved === "string" ? d.saved : "" };
+  } catch { return null; }
+}
+
+/** Forget the saved draft. */
+function clearDraft(storage) {
+  try { storage.removeItem(KEY); return true; } catch { return false; }
+}
+
+return { KEY, MAX_CHARS, saveDraft, loadDraft, clearDraft };
+})();
 __m.filters = (() => {
 // Published search filters and simple limits, added to a strategy as ordinary Ovid lines.
 // Nothing here makes a PubMed query: the lines go through the same parser and translator as a paste,
@@ -4306,6 +4406,138 @@ function withLimit(lines, kind, from, to) {
 }
 
 return { FILTERS, withFilter, withLimit };
+})();
+__m.knownmesh = (() => {
+// Which MeSH headings do the studies you already know carry, and does your strategy use them?
+// As the Yale MeSH Analyzer does for a handful of PMIDs. It reads the records' own indexing and the
+// strategy's heading lines; it makes no query and claims no more than that.
+const ovid = __m.ovid;
+
+/** The heading names the strategy searches as subject headings, lower case (exploded or not). */
+function strategyHeadings(lines) {
+  const names = new Set();
+  for (const line of ovid.parse(lines)) {
+    if (line.error || !line.node) continue;
+    for (const n of ovid.walk(line.node)) if (n instanceof ovid.Heading) names.add(String(n.name).trim().toLowerCase());
+  }
+  return names;
+}
+
+/**
+ * records: {pmid: {title, year, mesh: [heading, ...]}} as the PubMed client's describe() returns.
+ * Returns {total, indexed, unindexed: [pmid], rows: [{heading, count, share, inStrategy}]}; share is of the
+ * records that have MeSH (recent records may not be indexed yet). Rows: most shared first.
+ */
+function meshGrid(records, lines) {
+  const pmids = Object.keys(records);
+  const have = strategyHeadings(lines);
+  const counts = new Map();
+  const unindexed = [];
+  for (const id of pmids) {
+    const mesh = [...new Set((records[id].mesh || []).map(String))];
+    if (!mesh.length) { unindexed.push(id); continue; }
+    for (const h of mesh) counts.set(h, (counts.get(h) || 0) + 1);
+  }
+  const indexed = pmids.length - unindexed.length;
+  const rows = [...counts].map(([heading, count]) => ({ heading, count, share: indexed ? count / indexed : 0, inStrategy: have.has(heading.toLowerCase()) }))
+    .sort((a, b) => b.count - a.count || (a.heading < b.heading ? -1 : a.heading > b.heading ? 1 : 0));
+  return { total: pmids.length, indexed, unindexed, rows };
+}
+
+return { strategyHeadings, meshGrid };
+})();
+__m.meshfind = (() => {
+// Find MeSH headings for a word or phrase, as Ovid's "map term to subject heading" and PubMed's MeSH
+// database do, and write Ovid lines for them. The page never makes a PubMed query from this: it only adds
+// Ovid text to the strategy box, which is then read and translated like any pasted line.
+const {PubMedError} = __m.eutils;
+
+const MAX_SHOW = 8;       // headings listed
+const MAX_WORDS = 12;     // words in a text-word line
+
+/** The words to look up: control characters, quotes and brackets (which PubMed would read as syntax) removed. */
+function cleanQuery(text) {
+  return String(text ?? "").replace(/[\u0000-\u001f"\[\]()]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+const parse = (body) => {
+  try { return JSON.parse(body); } catch { throw new PubMedError("PubMed MeSH reply was not readable"); }
+};
+
+/** [{heading, entry: [other names], scope, year, ui}], the best matches first. */
+async function findHeadings(client, text) {
+  const q = cleanQuery(text);
+  if (q.length < 2) throw new PubMedError("type at least two letters");
+  if (q.length > 80) throw new PubMedError("type a shorter word or phrase");
+  const found = parse(await client._call("esearch.fcgi", { db: "mesh", term: q, retmax: 20, retmode: "json" }));
+  const ids = found && found.esearchresult && Array.isArray(found.esearchresult.idlist) ? found.esearchresult.idlist : null;
+  if (!ids) throw new PubMedError("PubMed MeSH reply was not readable");
+  if (!ids.length) return [];
+  const sum = parse(await client._call("esummary.fcgi", { db: "mesh", id: ids.join(","), retmode: "json" }));
+  const result = sum && sum.result, uids = result && Array.isArray(result.uids) ? result.uids : null;
+  if (!uids) throw new PubMedError("PubMed MeSH reply was not readable");
+  const want = q.toLowerCase();
+  const out = [];
+  for (const uid of uids) {
+    const r = result[uid];
+    if (!r || r.ds_recordtype !== "descriptor" || !Array.isArray(r.ds_meshterms) || !r.ds_meshterms.length) continue;
+    const [heading, ...entry] = r.ds_meshterms.map(String);
+    const names = [heading, ...entry].map((n) => n.toLowerCase());
+    const rank = heading.toLowerCase() === want ? 0 : names.includes(want) ? 1 : heading.toLowerCase().startsWith(want) ? 2 : 3;
+    out.push({ rank, heading, entry, scope: String(r.ds_scopenote || ""), year: String(r.ds_yearintroduced || ""), ui: String(r.ds_meshui || "") });
+  }
+  out.sort((a, b) => a.rank - b.rank);   // stable: PubMed's own order breaks ties
+  return out.slice(0, MAX_SHOW).map(({ rank, ...rest }) => rest);
+}
+
+/** The Ovid line that searches the heading and everything under it. */
+const BOOLISH = /\b(and|or|not|adj\d*)\b/i;
+const quoteIf = (t) => (BOOLISH.test(t) ? `"${t}"` : t);
+const NEEDS_QUOTES = /[()/]/;
+const headingLine = (heading) => {
+  const h = String(heading).replace(/"/g, " ").replace(/\s+/g, " ").trim();
+  return NEEDS_QUOTES.test(h) || BOOLISH.test(h) ? `exp "${h}"/` : `exp ${h}/`;
+};
+
+const PLAIN = /^[a-z0-9][a-z0-9 '\-]*$/i;
+
+/**
+ * An Ovid text-word line for the heading's own name and its entry terms (the other names MeSH lists).
+ * Names with a comma or a bracket are inverted forms or qualifiers and are left out. Null if none remain.
+ */
+function wordsLine(heading, entry) {
+  const words = [];
+  for (const w of [heading, ...entry]) {
+    const t = String(w).trim().toLowerCase();
+    if (t.length > 60 || !PLAIN.test(t) || words.includes(quoteIf(t))) continue;
+    words.push(quoteIf(t));
+    if (words.length === MAX_WORDS) break;
+  }
+  if (!words.length) return null;
+  return words.length === 1 ? `${words[0]}.ti,ab.` : `(${words.join(" or ")}).ti,ab.`;
+}
+
+return { MAX_SHOW, MAX_WORDS, cleanQuery, findHeadings, headingLine, wordsLine };
+})();
+__m.preview = (() => {
+// A look at the first records a search line finds, as Ovid's "display" and PubMed's result list give:
+// the quickest way to see that a line searches what you meant. Two requests (a search, then the records).
+
+const PREVIEW_SIZE = 10;
+
+/** {count, items: [{pmid, title, year}]}; the items are the first PREVIEW_SIZE PubMed returns. */
+async function previewRecords(client, query, size = PREVIEW_SIZE) {
+  if (!query) return { count: 0, items: [] };
+  const [count, ids] = await client.search(query, size);
+  if (!ids.length) return { count, items: [] };
+  const info = await client.describe(ids);
+  return { count, items: ids.map((id) => ({ pmid: String(id), title: (info[id] && info[id].title) || "", year: (info[id] && info[id].year) || "" })) };
+}
+
+/** A PubMed address for a PMID, or null when it is not a plain number. */
+const pubmedLink = (pmid) => (/^\d{1,9}$/.test(String(pmid)) ? `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` : null);
+
+return { PREVIEW_SIZE, previewRecords, pubmedLink };
 })();
 __m.terms = (() => {
 // Port of allsearch/terms.py: the "What to look for" words, written the way people write them
@@ -4430,7 +4662,12 @@ const LINES_CSS = ".lines{margin:14px 0 0}.lines h3{font-size:.95rem;margin:0 0 
   ".lbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}" +
   ".lbar button,.lrow button{margin:0;padding:5px 12px;font-size:.85rem;background:transparent;color:var(--accent);" +
   "border:1px solid var(--accent)}.lrow button:disabled{opacity:.4;cursor:not-allowed;color:var(--mut);border-color:var(--line)}" +
-  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lbar input.yr{flex:none;width:6.5ch;padding:6px 8px}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}";
+  ".lbar input[type=text]{flex:1;min-width:12ch;width:auto}.lbar input.yr{flex:none;width:6.5ch;padding:6px 8px}.lmsg{min-height:1.4em;font-size:.88rem;margin:6px 0 0}" +
+  ".lprev{grid-column:3;font-size:.85rem;margin:2px 0 0}.lprev ol{margin:4px 0 4px 1.2em;padding:0}.lprev li{margin:2px 0}" +
+  ".tools{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}.tools summary{cursor:pointer;font-weight:600}" +
+  ".mhit{padding:8px 0;border-top:1px solid var(--line)}.mhit:first-child{border-top:0}.mgrid{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}" +
+  ".mgrid th,.mgrid td{text-align:left;padding:5px 8px;border-top:1px solid var(--line)}.mgrid button{margin:0;padding:3px 10px;font-size:.8rem}" +
+  "@media (max-width:560px){.lrow{grid-template-columns:auto 2.2rem 1fr}.lrow>button[data-act=remove]{grid-column:3;justify-self:start}}";
 const THEME_KEY = "allsearch-theme";
 function setTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
@@ -4460,10 +4697,19 @@ function keyPanel() {
     "<div class='lbar'><button type='button' data-key='save'>Use this key</button>" +
     "<button type='button' data-key='clear'>Remove key</button></div><p class='lmsg' id='keymsg' role='status'></p></details>";
 }
-const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Nothing you type is stored (except an API key, only if you tick Remember) or sent anywhere " +
-  "except to PubMed (NCBI), and to ClinicalTrials.gov if you type words for it, when you run a search. Early " +
+const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Your strategy and known PubMed IDs are stored only if you tick Keep, and an API key only if you tick Remember; the light or dark choice is also remembered. Text or PubMed IDs are sent to PubMed (NCBI) when you run a search, count lines, preview records, find a MeSH heading, read your known studies or chase citations, and to ClinicalTrials.gov if you type words for it, and nowhere else. Early " +
   "test version: it does not replace a trained searcher.</p>";
 const foot = () => keyPanel() + FOOT_TEXT;
+const TOOLS = "<details class='tools' id='tools'><summary>Find MeSH headings &middot; MeSH of your known studies</summary>" +
+  "<div class='lbar'><label for='meshq' class='mut' style='margin:0;font-weight:500'>Find a MeSH heading</label>" +
+  "<input type='text' id='meshq' maxlength='80' placeholder='e.g. heart failure' autocomplete='off'><button type='button' data-tool='mesh'>Find</button></div>" +
+  "<div id='meshres' class='mut' role='status'></div>" +
+  "<div class='lbar'><button type='button' data-tool='grid'>MeSH headings of my known studies</button>" +
+  "<span class='mut'>Reads the studies in step 2 from PubMed (one request) and shows which headings they share and whether your strategy uses them.</span></div>" +
+  "<div id='gridres' role='status'></div>" +
+  "<div class='lbar'><button type='button' data-tool='chase'>Records citing or cited by my known studies</button>" +
+  "<span class='mut'>Citation chasing in PubMed's own links: which linked records your search does not retrieve (about 6 requests).</span></div>" +
+  "<div id='chaseres' role='status'></div></details>";
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-key]");
   if (!b) return;
@@ -4485,7 +4731,7 @@ document.addEventListener("click", (e) => {
 });
 const BUSY = "<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div " +
   "class='spin'></div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registry are asked politely, one request " +
-  "at a time, so this takes about half a minute. Keep this tab open.</p><p><a href='/'>Cancel</a></p></div>";
+  "at a time, so this takes about half a minute. Keep this tab open.</p><p><button type='button' id='cancelrun'>Cancel (your strategy stays)</button></p></div>";
 
 function chooser() {
   const links = EXAMPLES.map((e) => `<li><a href='/?example=${esc(e.id)}'>${esc(e.title)}</a></li>`).join("");
@@ -4522,17 +4768,18 @@ function form(strategy, known, counts, terms) {
     "<b>Load an example strategy</b> above.</p>" +
     "<label for='s'>Search strategy, one line per row</label>" +
     "<textarea id='s' name='strategy' rows='12' spellcheck='false' placeholder='exp Asthma/\nasthma*.ti,ab.\n1 or 2'>\n" +
-    esc(strategy) + "</textarea><div class='lines' id='lines'></div></fieldset>" +
+    esc(strategy) + "</textarea><div class='lines' id='lines'></div>" + TOOLS + "</fieldset>" +
     "<fieldset><legend><span class='num'>2</span>Studies you know are relevant <span class='opt'>optional</span></legend>" +
     "<label for='k'>PubMed IDs (PMID: the number on a paper's PubMed page), one per row. They show which " +
     "known papers your search misses.</label><textarea id='k' name='known' rows='4'>\n" + esc(known) +
     "</textarea></fieldset>" + trialsFieldset(terms) +
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
-    "per line; slower)</label><button formaction='/run'>Run the search</button>" +
+    "per line; slower)</label><label class='check'><input type='checkbox' id='keepdraft'>Keep my strategy and PubMed IDs in this browser (saved only if you tick this)</label>" +
+    "<button formaction='/run'>Run the search</button>" +
     "<button class='second' formaction='/translate#translation'>Check the translation</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
-    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored. It takes about " +
+    "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored unless you tick Keep. It takes about " +
     "half a minute.</p></div></form>";
 }
 
@@ -4564,14 +4811,16 @@ function render(html) {
   started = true;
 }
 
-function showShell(body, state) { render(shell(body, state)); showLines(""); }
+function showShell(body, state) { render(shell(body, state)); showLines(restoreDraft()); }
 
 // ---- The line-by-line view of the strategy box. The box stays the only truth: every button here
 // rewrites its text, and the lines are read again by the same parser and translator as a paste.
 const B = __m.builder, T = __m.translation, IN = __m.inputs, FL = __m.filters;
+const PV = __m.preview, MF = __m.meshfind, KM = __m.knownmesh, DR = __m.draft, CH = __m.chase;
 function readLines() {
   const box = document.getElementById("s");
   if (!box || !box.value.trim()) return { lines: [] };
+  if (tooLong(box.value)) return { lines: [], error: tooLong(box.value) };
   try { return { lines: IN.strategyLines(box.value) }; } catch (e) { return { lines: [], error: e.message }; }
 }
 const counted = new Map();       // PubMed query -> records, kept while the page is open
@@ -4583,6 +4832,7 @@ const past = [], future = [];     // earlier and later box texts, for the button
 function showLines(message) {
   const host = document.getElementById("lines");
   if (!host) return;
+  keepDraft();
   const kept = new Set([...host.querySelectorAll("input[data-line]:checked")].map((c) => c.dataset.line));
   const { lines, error } = readLines();
   let rows = [], can = [], problem = error || "";
@@ -4590,16 +4840,23 @@ function showLines(message) {
     try { rows = T.translation(lines); can = B.removable(lines); } catch (e) { problem = e.message; }
   }
   const items = rows.map((r) => {
-    const status = r.refused ? `<span class='no'>Not searched: ${esc(r.refused)}</span>` :
-      r.notes.length ? `<span class='diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid</span>` :
+    const status = r.refused ? `<span class='no'>Not searched: ${esc(r.refused)}${/does not join/.test(r.refused) ? " Tick this line and another, then press AND or OR to combine them." : ""}</span>` :
+      r.notes.length ? `<span class='diff'>Translated, ${r.notes.length} difference${r.notes.length > 1 ? "s" : ""} from Ovid. ${esc(String(r.notes[0].text || "").slice(0, 200))}${r.notes.length > 1 ? " (more under Check the translation)" : ""}</span>` :
       "<span class='ok'>Translated</span>";
     const n = counted.get(r.query);
     const cnt = n === undefined ? "" : ` <span class='lcount${n === 0 ? " diff" : ""}'>${n.toLocaleString("en-GB")} records in PubMed</span>`;
     const q = r.query ? `<div class='lpub'>${esc(r.query.length > 160 ? r.query.slice(0, 160) + " …" : r.query)}</div>` : "";
+    const pv = r.query ? previews.get(r.query) : undefined;
+    const pbtn = r.query ? ` <button type='button' data-act='preview' data-line='${r.number}' aria-expanded='${pv ? "true" : "false"}' aria-label='${pv ? "Hide" : "Preview"} records for line ${r.number}'>${pv ? "Hide records" : "Preview records"}</button>` : "";
+    const prev = !pv ? "" : "<div class='lprev'>" + (pv.items.length ? "<ol>" + pv.items.map((i) => {
+      const href = PV.pubmedLink(i.pmid);
+      return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
+    }).join("") + "</ol>" : "<div class='mut'>PubMed found no records for this line.</div>") +
+      `<span class='mut'>The first ${pv.items.length} of ${pv.count.toLocaleString("en-GB")}, in PubMed's own order.</span></div>`;
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}</div></div>`;
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
@@ -4634,6 +4891,7 @@ function setLines(lines) {
 let lineTimer = null;
 document.addEventListener("input", (e) => {
   if (e.target && e.target.id === "s") { clearTimeout(lineTimer); lineTimer = setTimeout(() => showLines(""), 250); }
+  if (e.target && (e.target.id === "s" || e.target.id === "k")) keepDraft();
 });
 function stepHistory(from, to) {
   const box = document.getElementById("s");
@@ -4643,6 +4901,7 @@ function stepHistory(from, to) {
 document.addEventListener("keydown", (e) => {
   const t = e.target, field = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA");
   const mod = e.ctrlKey || e.metaKey;
+  if (e.key === "Enter" && t && t.id === "meshq") { e.preventDefault(); findMesh(); return; }
   if (e.key === "Enter" && t && t.id === "newline") { e.preventDefault(); document.querySelector("[data-act=add]").click(); return; }
   if (e.key === "Enter" && t && (t.id === "y1" || t.id === "y2")) { e.preventDefault(); document.querySelector("[data-act=years]").click(); return; }
   if (e.key === "Enter" && mod && t && t.id === "s") {
@@ -4654,6 +4913,136 @@ document.addEventListener("keydown", (e) => {
   if (mod && !field && (e.key === "z" || e.key === "Z") && !e.shiftKey) { e.preventDefault(); stepHistory(past, future); }
   else if (mod && !field && (e.key === "y" || ((e.key === "z" || e.key === "Z") && e.shiftKey))) { e.preventDefault(); stepHistory(future, past); }
 });
+// ---- Look at the first records of a line (Ovid "display", PubMed's result list).
+const previews = new Map();      // PubMed query -> {count, items}, kept while the page is open
+let previewing = false;
+async function previewLine(n, lines) {
+  if (previewing) return;
+  let row;
+  try { row = T.translation(lines)[n - 1]; } catch (e) { return; }
+  if (!row || !row.query) return showLines("That line is not searched, so there is nothing to preview.");
+  if (previews.has(row.query)) { previews.delete(row.query); return showLines(""); }
+  previewing = true; showLines("Fetching the first records…");
+  try { previews.set(row.query, await PV.previewRecords(client(), row.query)); showLines(""); }
+  catch (err) { showLines("Preview stopped: " + (err && err.message || err)); }
+  previewing = false;
+}
+
+// ---- Find MeSH headings (Ovid "map term to subject heading", MeSH on Demand).
+let meshHits = [], gridRows = [];
+let meshSeq = 0;
+async function findMesh() {
+  const box = document.getElementById("meshq"), out = document.getElementById("meshres");
+  if (!box || !out) return;
+  const mine = ++meshSeq;
+  out.textContent = "Looking…";
+  try {
+    const found = await MF.findHeadings(client(), box.value);
+    if (mine !== meshSeq) return;
+    meshHits = found;
+    out.innerHTML = meshHits.length ? meshHits.map((h, i) => {
+      const scope = h.scope.length > 300 ? h.scope.slice(0, 300) + " …" : h.scope;
+      const words = MF.wordsLine(h.heading, h.entry);
+      return `<div class='mhit'><b>${esc(h.heading)}</b> <span class='mut'>MeSH ${esc(h.ui)}${h.year ? ", since " + esc(h.year) : ""}</span>` +
+        (scope ? `<div class='mut'>${esc(scope)}</div>` : "") +
+        `<div class='lbar'><button type='button' data-mesh='heading' data-i='${i}'>Add exp ${esc(h.heading)}/</button>` +
+        (words ? `<button type='button' data-mesh='words' data-i='${i}' title='${esc(words)}'>Add its names as words</button>` : "") + "</div></div>";
+    }).join("") : "No MeSH heading found. Try another word.";
+  } catch (err) { if (mine === meshSeq) out.textContent = "Could not look up MeSH: " + (err && err.message || err); }
+}
+// ---- Citation chasing for the known studies (Citationchaser, "cited by").
+let chasing = false;
+async function chaseKnown() {
+  const out = document.getElementById("chaseres"), k = document.getElementById("k");
+  if (!out || !k || chasing) return;
+  let ids, query = null, lastNo = 0;
+  try { ids = IN.pmids(normKnown(k.value), "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  try { const rows = T.translation(readLines().lines); query = rows.length && !rows[rows.length - 1].refused ? rows[rows.length - 1].query : null; lastNo = rows.length ? rows[rows.length - 1].number : 0; } catch (e) { query = null; }
+  chasing = true; out.textContent = "Following the links…";
+  try {
+    const r = await CH.chase(client(), ids, query);
+    const list = r.outside.length ? "<ol>" + r.outside.map((i) => {
+      const href = PV.pubmedLink(i.pmid);
+      return `<li>${href ? `<a href='${href}' target='_blank' rel='noopener noreferrer'>${esc(i.title || "(no title)")}</a>` : esc(i.title || "(no title)")} <span class='mut'>${esc(i.year)}</span></li>`;
+    }).join("") + "</ol>" : "";
+    out.innerHTML = `<p>${r.citing.toLocaleString("en-GB")} records cite your known studies and ${r.cited.toLocaleString("en-GB")} are cited by them ` +
+      `(${r.linked.toLocaleString("en-GB")} different records${r.capped ? "; only " + r.checked + " were checked, citing records first, so cited references may be left out" : ""}). ` +
+      `Compared with your last line (line ${lastNo}; if that is a filter such as humans or years, records it removes count as outside). Your search retrieves ${r.retrieved.toLocaleString("en-GB")} of the ${r.checked.toLocaleString("en-GB")} checked; <b>${r.outsideCount.toLocaleString("en-GB")} lie outside it</b>.</p>` +
+      (list ? `<p class='mut'>The first ${r.outside.length}, as leads to read (most will not be eligible):</p>${list}` : "") +
+      "<p class='mut'>These are PubMed's own citation links: thin for older papers and for references that are not in PubMed. A record outside your search is a lead, not a proven miss.</p>";
+  } catch (err) { out.textContent = "Could not follow the links: " + (err && err.message || err); }
+  chasing = false;
+}
+// ---- The MeSH headings the known studies carry (Yale MeSH Analyzer).
+let gridSeq = 0;
+async function knownGrid() {
+  const out = document.getElementById("gridres"), k = document.getElementById("k");
+  if (!out || !k) return;
+  const mine = ++gridSeq;
+  let ids;
+  try { ids = IN.pmids(normKnown(k.value), "the known studies"); } catch (e) { out.textContent = e.message; return; }
+  if (!ids.length) { out.textContent = "Give the PubMed IDs of studies you know in step 2 first."; return; }
+  if (ids.length > 100) { out.textContent = "Up to 100 known studies at a time (this has " + ids.length + ")."; return; }
+  out.textContent = "Reading the records…";
+  try {
+    const info = await client().describe(ids);
+    if (mine !== gridSeq) return;
+    const g = KM.meshGrid(info, readLines().lines);
+    gridRows = g.rows.slice(0, 30);
+    const head = `<p class='mut'>${g.rows.length > 30 ? "The 30 most shared of " + g.rows.length + " headings. " : ""}${g.indexed} of ${g.total} known studies have MeSH headings` +
+      (g.unindexed.length ? ` (no headings yet: PMID ${esc(g.unindexed.join(", "))}).` : ".") +
+      (ids.length > g.total ? ` PubMed returned ${g.total} of the ${ids.length} IDs you gave.` : "") +
+      " A heading counts as used only when your strategy names it exactly; a broader exploded heading may already cover it.</p>";
+    out.innerHTML = !gridRows.length ? head : head + "<table class='mgrid'><tr><th scope='col'>Heading</th><th scope='col'>Known studies</th><th scope='col'>In your strategy</th></tr>" +
+      gridRows.map((r, i) => `<tr><td>${esc(r.heading)}</td><td>${r.count} of ${g.indexed}</td><td>` +
+        (r.inStrategy ? "Yes" : `<button type='button' data-mesh='gridadd' data-i='${i}'>Add exp ${esc(r.heading)}/</button>`) + "</td></tr>").join("") + "</table>";
+  } catch (err) { if (mine === gridSeq) out.textContent = "Could not read the records: " + (err && err.message || err); }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-tool],[data-mesh]");
+  if (!b) return;
+  if (b.dataset.tool === "mesh") { findMesh(); return; }
+  if (b.dataset.tool === "grid") { knownGrid(); return; }
+  if (b.dataset.tool === "chase") { chaseKnown(); return; }
+  const i = Number(b.dataset.i);
+  let text = null;
+  if (b.dataset.mesh === "heading" && meshHits[i]) text = MF.headingLine(meshHits[i].heading);
+  else if (b.dataset.mesh === "words" && meshHits[i]) text = MF.wordsLine(meshHits[i].heading, meshHits[i].entry);
+  else if (b.dataset.mesh === "gridadd" && gridRows[i]) text = MF.headingLine(gridRows[i].heading);
+  if (!text) return;
+  const r = B.addLine(readLines().lines, text);
+  if (r.error) return showLines(r.error);
+  setLines(r.lines);
+});
+
+// ---- Keep my work: a draft saved in this browser only when the box is ticked.
+function draftStore() { try { return window.localStorage; } catch (e) { return null; } }
+function keepDraft() {
+  const tick = document.getElementById("keepdraft"), st = draftStore();
+  const s = document.getElementById("s"), k = document.getElementById("k");
+  if (tick && tick.checked && st && s && k && !DR.saveDraft(st, s.value, k.value)) {
+    tick.checked = false;
+    const m = document.getElementById("lmsg");
+    if (m) m.textContent = "Could not keep your work in this browser (too long, or storage is blocked).";
+  }
+}
+function restoreDraft() {
+  const st = draftStore(), s = document.getElementById("s"), k = document.getElementById("k"), tick = document.getElementById("keepdraft");
+  if (!st || !s || !k || !tick) return "";
+  const d = DR.loadDraft(st);
+  if (d) tick.checked = true;   // a draft exists, so the tick shows it
+  if (!d || s.value.trim() || k.value.trim()) return "";   // never replace what is already in the boxes
+  tick.checked = true;
+  s.value = d.strategy; k.value = d.known;
+  return "Restored the strategy you kept in this browser" + (d.saved ? " (" + d.saved.slice(0, 10) + ")" : "") + ". Untick Keep to forget it.";
+}
+document.addEventListener("change", (e) => {
+  if (!e.target || e.target.id !== "keepdraft") return;
+  const st = draftStore();
+  if (!st) return;
+  if (e.target.checked) keepDraft(); else DR.clearDraft(st);
+});
+
 async function countLines(lines) {
   const todo = T.translation(lines).filter((r) => r.query && !counted.has(r.query));
   if (!todo.length) return showLines("Every line is already counted.");
@@ -4671,6 +5060,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const { lines } = readLines();
   if (b.dataset.act === "count") { if (!counting) countLines(lines); return; }
+  if (b.dataset.act === "preview") { previewLine(Number(b.dataset.line), lines); return; }
   if (b.dataset.act === "undo") return stepHistory(past, future);
   if (b.dataset.act === "redo") return stepHistory(future, past);
   const ticked = [...document.querySelectorAll("#lines input[data-line]:checked")].map((c) => Number(c.dataset.line));
@@ -4711,7 +5101,29 @@ function front(exampleId) {
   showShell("", topic ? { strategy: topic.lines.join("\n"), known: topic.included.join("\n") } : {});
 }
 
+// Known-study boxes: full-width and other digits become ASCII, and leading zeros go (PubMed returns 12345 for 0012345).
+const MAX_LINES = 400;
+function normKnown(text) {
+  return String(text || "").normalize("NFKC").split(/\r?\n/).map((l) => l.replace(/^(\s*(?:PMID\s*:?\s*)?)0+(?=[0-9])/i, "$1")).join("\n");
+}
+function tooLong(text) {
+  const n = String(text || "").split(/\r?\n/).filter((l) => l.trim()).length;
+  return n > MAX_LINES ? `This strategy has ${n} lines; the page handles up to ${MAX_LINES} at a time.` : "";
+}
+let runId = 0, wasOff = new Set(), running = Promise.resolve();
+const buttonsOutside = () => [...document.querySelectorAll("button")].filter((b) => !b.closest("#busy"));
+function lock() { wasOff = new Set(buttonsOutside().filter((b) => b.disabled)); buttonsOutside().forEach((b) => (b.disabled = true)); }
+function unlock() { buttonsOutside().forEach((b) => (b.disabled = wasOff.has(b))); }
 async function post(path, f) {
+  const prev = running;
+  let done;
+  running = new Promise((r) => (done = r));
+  try { await prev; return await postRun(path, f); } finally { done(); }
+}
+async function postRun(path, f) {
+  f = { ...f, known: normKnown(f.known) };
+  const long = tooLong(f.strategy);
+  if (long) return showShell("<div class='card bad'><p class='big'>Too long</p><p>" + esc(long) + "</p></div>", { strategy: f.strategy || "", known: f.known });
   const terms = {};
   for (const n of TERM_NAMES) terms[n] = f[n] || "";
   const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };
@@ -4720,25 +5132,37 @@ async function post(path, f) {
     return showShell(r.html, state);
   }
   const busy = document.getElementById("busy");
-  if (busy) { busy.classList.add("on"); document.querySelectorAll("button").forEach((b) => (b.disabled = true)); }
+  const myRun = ++runId;
+  if (busy) { busy.classList.add("on"); lock(); busy.focus(); }
   await later();
   try {
     if (path === "/run") {
       const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
+      if (myRun !== runId) return;
       return r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
     }
     if (path === "/export") {
       const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client());
-      if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); document.querySelectorAll("button").forEach((b) => (b.disabled = false)); return; }
+      if (myRun !== runId) return;
+      if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); unlock(); return; }
       return showShell(r.html, state);
     }
     front();
   } catch (e) {
-    showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p></div>", state);
+    if (myRun !== runId) return;
+    showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p>" +
+      "<p>Your strategy is still in the box. If PubMed did not answer, wait a minute and press Run again.</p></div>", state);
   }
 }
 
 document.addEventListener("click", (e) => {
+  if (e.target.closest && e.target.closest("#cancelrun")) {
+    runId++;
+    const b = document.getElementById("busy");
+    if (b) b.classList.remove("on");
+    unlock();
+    return;
+  }
   if (e.target.closest && e.target.closest("#theme")) { setTheme(currentTheme() === "dark" ? "light" : "dark"); return; }
   const a = e.target.closest && e.target.closest("a[href]");
   const href = a && a.getAttribute("href");

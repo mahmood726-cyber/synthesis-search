@@ -397,16 +397,21 @@ class Compiler:
                       "out", dropped=True)
             return None
         if fields & {"mp", "af"}:
-            self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all]")
+            self.note(line, "may differ", "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields")
             return "all"
         if fields & {"ot", "hw", "nm"}:
             self.note(line, "may differ", "Ovid original title, heading word and substance "
-                      "name fields searched in PubMed [all]")
+                      "name fields searched in PubMed [all], which is much wider: every field is searched, "
+                      "including author, affiliation and journal")
             return "all"
         if fields <= {"kw", "kf"}:
             self.note(line, "may differ", "Ovid keyword fields searched in PubMed [ot]")
             return "ot"
-        self.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)")
+        if "tw" in fields:
+            self.note(line, "may differ", "Ovid .tw. also searches heading words and substance names, "
+                      "which PubMed [tiab] does not: this line may lose records")
+        else:
+            self.note(line, "may add records", "title/abstract fields searched in PubMed [tiab] (which does not search keywords)")
         return "tiab"
 
     def author(self, text, wanted, line):
