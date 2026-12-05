@@ -612,6 +612,27 @@ false
 },
 {
 "lines": [
+"\" asthma\".ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "quotation marks around spaces or an operator: '\" asthma\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: quotation marks around spaces or an operator: '\" asthma\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\" publicIdentifierDateAssigned=\"2023-12-04T10:44:00.8Z\" lastUpdated=\"2026-08-03T15:08:36Z\"><isrctn>"
 ],
 "parsed": [
@@ -638,28 +659,38 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "",
+"error": "quotation marks around spaces or an operator: '\" totalCount=\"'. A stray quotation mark can turn 'or' into part of a phrase",
 "notes": [],
-"node": {
-"t": "Term",
-"text": "totalCount=",
-"fields": []
-}
+"node": null
 }
 ],
 "rows": [
 {
 "number": 1,
 "query": "",
-"refused": "line 1: 'totalCount=': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
+"refused": "line 1: quotation marks around spaces or an operator: '\" totalCount=\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+}
 ]
-]
+},
+{
+"lines": [
+"\"\".ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "quotation marks around spaces or an operator: '\"\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: quotation marks around spaces or an operator: '\"\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
 }
 ]
 },
@@ -1547,6 +1578,27 @@ false
 },
 {
 "lines": [
+"\"asthma \".ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "quotation marks around spaces or an operator: '\"asthma \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: quotation marks around spaces or an operator: '\"asthma \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\"asthma\"[pa]"
 ],
 "parsed": [
@@ -2111,6 +2163,47 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: heart failure",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"\"heart failure\".ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "heart failure",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"heart failure\"[tiab:~0]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: heart failure",
 false
 ]
 ]
@@ -3652,6 +3745,67 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[mh]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"(\"heart failure\" or \"cardiac failure\").ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "heart failure",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "cardiac failure",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"heart failure\"[tiab:~0] OR \"cardiac failure\"[tiab:~0])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: heart failure",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: cardiac failure",
+false
+]
+]
 }
 ]
 },
@@ -17193,6 +17347,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"A stray quotation mark must not turn 'or' into part of a phrase (adversarial review 2026-12-04)."
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected '('",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected '('",
+"notes": []
 }
 ]
 },
@@ -32866,6 +33041,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"a\" or \"b.ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "quotation marks around spaces or an operator: '\" or \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: quotation marks around spaces or an operator: '\" or \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
 }
 ]
 },
@@ -85282,6 +85478,66 @@ true
 "number": 2,
 "query": "(asthma[ti] OR \"Lung\"[mh:noexp])",
 "refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"a\" or \"b.ti,ab.",
+"\" asthma\".ti,ab.",
+"\"\".ti,ab.",
+"\"asthma \".ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "quotation marks around spaces or an operator: '\" or \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "quotation marks around spaces or an operator: '\" asthma\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+},
+{
+"number": 3,
+"error": "quotation marks around spaces or an operator: '\"\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+},
+{
+"number": 4,
+"error": "quotation marks around spaces or an operator: '\"asthma \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: quotation marks around spaces or an operator: '\" or \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: quotation marks around spaces or an operator: '\" asthma\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: quotation marks around spaces or an operator: '\"\"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: quotation marks around spaces or an operator: '\"asthma \"'. A stray quotation mark can turn 'or' into part of a phrase",
 "notes": []
 }
 ]

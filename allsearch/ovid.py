@@ -266,6 +266,10 @@ class _Parser:
                                        or GLUED.search(token[1])
                                        or MISTYPED.search(token[1])):
                 raise StrategyError(f"field label not understood: {token[1]!r}")
+            if token[0] == "quoted" and (token[1][1:-1] != token[1][1:-1].strip() or not token[1][1:-1].strip()):
+                raise StrategyError(
+                    f"quotation marks around spaces or an operator: {token[1]!r}. A stray quotation mark "
+                    "can turn 'or' into part of a phrase")
             words.append(token[1].strip('"').strip() if token[0] == "quoted" else token[1])
             self.take()
         if not words:

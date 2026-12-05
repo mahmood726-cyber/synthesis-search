@@ -215,6 +215,13 @@ class Parser {
       if (token[0] === "word" && (UNREAD_LABEL.test(token[1]) || GLUED.test(token[1]) || MISTYPED.test(token[1]))) {
         throw new StrategyError(`field label not understood: ${pyRepr(token[1])}`);
       }
+      if (token[0] === "quoted") {
+        const inner = cpSlice(token[1], 1, cpLen(token[1]) - 1);
+        if (inner !== pyStrip(inner) || !pyStrip(inner)) {
+          throw new StrategyError(`quotation marks around spaces or an operator: ${pyRepr(token[1])}. A stray quotation mark ` +
+            "can turn 'or' into part of a phrase");
+        }
+      }
       words.push(token[0] === "quoted" ? pyStrip(stripChars(token[1], '"')) : token[1]);
       this.take();
     }

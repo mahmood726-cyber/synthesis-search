@@ -399,12 +399,15 @@ async function previewLine(n, lines) {
   if (previews.has(row.query)) { previews.delete(row.query); return showLines(""); }
   previewing = true; showLines("Fetching the first records…");
   try { previews.set(row.query, await PV.previewRecords(client(), row.query)); showLines(""); }
-  catch (err) { showLines("Preview stopped: " + (err && err.message || err)); }
+  catch (err) { showLines("Preview stopped: " + failText(err)); }
   previewing = false;
 }
 
 // ---- Find MeSH headings (Ovid "map term to subject heading", MeSH on Demand).
 let meshHits = [], gridRows = [];
+// Only messages the page itself wrote are shown as they are; anything else (an odd reply from NCBI) gets a plain line.
+const failText = (e) => (e && (e.name === "PubMedError" || e.name === "StrategyError") ? e.message :
+  "PubMed sent a reply this page could not read. Try again in a minute.");
 let meshSeq = 0;
 async function findMesh() {
   const box = document.getElementById("meshq"), out = document.getElementById("meshres");
@@ -423,7 +426,7 @@ async function findMesh() {
         `<div class='lbar'><button type='button' data-mesh='heading' data-i='${i}'>Add exp ${esc(h.heading)}/</button>` +
         (words ? `<button type='button' data-mesh='words' data-i='${i}' title='${esc(words)}'>Add its names as words</button>` : "") + "</div></div>";
     }).join("") : "No MeSH heading found. Try another word.";
-  } catch (err) { if (mine === meshSeq) out.textContent = "Could not look up MeSH: " + (err && err.message || err); }
+  } catch (err) { if (mine === meshSeq) out.textContent = "Could not look up MeSH: " + failText(err); }
 }
 // ---- Citation chasing for the known studies (Citationchaser, "cited by").
 let chasing = false;
@@ -445,7 +448,7 @@ async function chaseKnown() {
       `Compared with your last line (line ${lastNo}; if that is a filter such as humans or years, records it removes count as outside). Your search retrieves ${r.retrieved.toLocaleString("en-GB")} of the ${r.checked.toLocaleString("en-GB")} checked; <b>${r.outsideCount.toLocaleString("en-GB")} lie outside it</b>.</p>` +
       (list ? `<p class='mut'>The first ${r.outside.length}, as leads to read (most will not be eligible):</p>${list}` : "") +
       "<p class='mut'>These are PubMed's own citation links: thin for older papers and for references that are not in PubMed. A record outside your search is a lead, not a proven miss.</p>";
-  } catch (err) { out.textContent = "Could not follow the links: " + (err && err.message || err); }
+  } catch (err) { out.textContent = "Could not follow the links: " + failText(err); }
   chasing = false;
 }
 // ---- The MeSH headings the known studies carry (Yale MeSH Analyzer).
@@ -471,7 +474,7 @@ async function knownGrid() {
     out.innerHTML = !gridRows.length ? head : head + "<table class='mgrid'><tr><th scope='col'>Heading</th><th scope='col'>Known studies</th><th scope='col'>In your strategy</th></tr>" +
       gridRows.map((r, i) => `<tr><td>${esc(r.heading)}</td><td>${r.count} of ${g.indexed}</td><td>` +
         (r.inStrategy ? "Yes" : `<button type='button' data-mesh='gridadd' data-i='${i}'>Add exp ${esc(r.heading)}/</button>`) + "</td></tr>").join("") + "</table>";
-  } catch (err) { if (mine === gridSeq) out.textContent = "Could not read the records: " + (err && err.message || err); }
+  } catch (err) { if (mine === gridSeq) out.textContent = "Could not read the records: " + failText(err); }
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-tool],[data-mesh]");
@@ -527,7 +530,7 @@ async function countLines(lines) {
   let message = "";
   try {
     for (const r of todo) { counted.set(r.query, (await c.search(r.query))[0]); showLines(""); }
-  } catch (err) { message = "Counting stopped: " + (err && err.message || err); }
+  } catch (err) { message = "Counting stopped: " + failText(err); }
   counting = false; showLines(message);
 }
 document.addEventListener("click", (e) => {
