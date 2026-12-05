@@ -1,0 +1,383 @@
+{
+ "variant": "tw",
+ "protocol": "docs/variants-protocol.md",
+ "code_commit": "70a9aa4",
+ "topics": [
+  {
+   "id": "CD005139",
+   "set": "clef2019-intervention-dev.json",
+   "base": {
+    "retrieved": 5392,
+    "records": 6070,
+    "share": 1.0,
+    "included_found": 68,
+    "included": 68,
+    "widening": 1.1172106824925816
+   },
+   "variant": {
+    "retrieved": 5392,
+    "records": 6171,
+    "share": 1.0,
+    "included_found": 68,
+    "included": 68,
+    "widening": 1.1357566765578635
+   }
+  },
+  {
+   "id": "CD008170",
+   "set": "clef2019-intervention-dev.json",
+   "base": {
+    "retrieved": 12302,
+    "records": 15829,
+    "share": 0.9986200178585924,
+    "included_found": 81,
+    "included": 81,
+    "widening": 1.2832210406688855
+   },
+   "variant": {
+    "retrieved": 12317,
+    "records": 17108,
+    "share": 0.9998376491598344,
+    "included_found": 81,
+    "included": 81,
+    "widening": 1.3870444029547853
+   }
+  },
+  {
+   "id": "CD008201",
+   "set": "clef2019-intervention-dev.json",
+   "base": {
+    "retrieved": 3560,
+    "records": 7564,
+    "share": 0.996082820369334,
+    "included_found": 8,
+    "included": 8,
+    "widening": 2.0808617795187465
+   },
+   "variant": {
+    "retrieved": 3560,
+    "records": 12288,
+    "share": 0.996082820369334,
+    "included_found": 8,
+    "included": 8,
+    "widening": 3.3838836038052604
+   }
+  },
+  {
+   "id": "CD012164",
+   "set": "clef2019-intervention-dev.json",
+   "base": {
+    "retrieved": 55,
+    "records": 89,
+    "share": 1.0,
+    "included_found": 3,
+    "included": 3,
+    "widening": 1.5454545454545454
+   },
+   "variant": {
+    "retrieved": 55,
+    "records": 92,
+    "share": 1.0,
+    "included_found": 3,
+    "included": 3,
+    "widening": 1.5818181818181818
+   }
+  },
+  {
+   "id": "CD012223",
+   "set": "clef2019-intervention-dev.json",
+   "base": {
+    "retrieved": 2456,
+    "records": 2664,
+    "share": 1.0,
+    "included_found": 5,
+    "included": 5,
+    "widening": 1.0749185667752443
+   },
+   "variant": {
+    "retrieved": 2456,
+    "records": 2876,
+    "share": 1.0,
+    "included_found": 5,
+    "included": 5,
+    "widening": 1.1608306188925082
+   }
+  },
+  {
+   "id": "CD006468",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 3795,
+    "records": 4058,
+    "share": 0.9796076406814662,
+    "included_found": 12,
+    "included": 12,
+    "widening": 1.042591636551368
+   },
+   "variant": {
+    "retrieved": 3795,
+    "records": 4943,
+    "share": 0.9796076406814662,
+    "included_found": 12,
+    "included": 12,
+    "widening": 1.2702632937532266
+   }
+  },
+  {
+   "id": "CD010753",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 2538,
+    "records": 4862,
+    "share": 0.9996061441512406,
+    "included_found": 20,
+    "included": 20,
+    "widening": 1.9003544702638835
+   },
+   "variant": {
+    "retrieved": 2538,
+    "records": 5632,
+    "share": 0.9996061441512406,
+    "included_found": 20,
+    "included": 20,
+    "widening": 2.200078771169752
+   }
+  },
+  {
+   "id": "CD011140",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 288,
+    "records": 342,
+    "share": 0.9965397923875432,
+    "included_found": 0,
+    "included": 0,
+    "widening": 1.1695501730103806
+   },
+   "variant": {
+    "retrieved": 288,
+    "records": 352,
+    "share": 0.9965397923875432,
+    "included_found": 0,
+    "included": 0,
+    "widening": 1.2006920415224913
+   }
+  },
+  {
+   "id": "CD011768",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 9158,
+    "records": 24192,
+    "share": 0.9997816593886463,
+    "included_found": 25,
+    "included": 25,
+    "widening": 2.6274017467248907
+   },
+   "variant": {
+    "retrieved": 9158,
+    "records": 39232,
+    "share": 0.9997816593886463,
+    "included_found": 25,
+    "included": 25,
+    "widening": 4.262772925764192
+   }
+  },
+  {
+   "id": "CD011977",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 192,
+    "records": 420,
+    "share": 0.9846153846153847,
+    "included_found": 37,
+    "included": 37,
+    "widening": 2.1076923076923078
+   },
+   "variant": {
+    "retrieved": 192,
+    "records": 447,
+    "share": 0.9846153846153847,
+    "included_found": 37,
+    "included": 37,
+    "widening": 2.235897435897436
+   }
+  },
+  {
+   "id": "CD012069",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 3478,
+    "records": 4182,
+    "share": 0.9997125610807703,
+    "included_found": 245,
+    "included": 245,
+    "widening": 1.2020695602184537
+   },
+   "variant": {
+    "retrieved": 3478,
+    "records": 4183,
+    "share": 0.9997125610807703,
+    "included_found": 245,
+    "included": 245,
+    "widening": 1.2023569991376832
+   }
+  },
+  {
+   "id": "CD012342",
+   "set": "clef2019-intervention-heldout.json",
+   "base": {
+    "retrieved": 2353,
+    "records": 10973,
+    "share": 1.0,
+    "included_found": 0,
+    "included": 0,
+    "widening": 4.642158946026349
+   },
+   "variant": {
+    "retrieved": 2353,
+    "records": 17537,
+    "share": 1.0,
+    "included_found": 0,
+    "included": 0,
+    "widening": 7.4262643433914155
+   }
+  },
+  {
+   "id": "CD008803",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 5217,
+    "records": 20254,
+    "share": 0.9994252873563219,
+    "included_found": 99,
+    "included": 99,
+    "widening": 1.2063218390804598
+   },
+   "variant": {
+    "retrieved": 5217,
+    "records": 20333,
+    "share": 0.9994252873563219,
+    "included_found": 99,
+    "included": 99,
+    "widening": 1.2151340996168583
+   }
+  },
+  {
+   "id": "CD009591",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 7988,
+    "records": 19296,
+    "share": 0.9997496871088861,
+    "included_found": 41,
+    "included": 41,
+    "widening": 1.078723404255319
+   },
+   "variant": {
+    "retrieved": 7988,
+    "records": 22813,
+    "share": 0.9997496871088861,
+    "included_found": 41,
+    "included": 41,
+    "widening": 1.3684605757196495
+   }
+  },
+  {
+   "id": "CD009647",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 2784,
+    "records": 19467,
+    "share": 1.0,
+    "included_found": 17,
+    "included": 17,
+    "widening": 2.8369252873563218
+   },
+   "variant": {
+    "retrieved": 2784,
+    "records": 26095,
+    "share": 1.0,
+    "included_found": 17,
+    "included": 17,
+    "widening": 4.273347701149425
+   }
+  },
+  {
+   "id": "CD011126",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 5999,
+    "records": 12847,
+    "share": 0.9998333333333334,
+    "included_found": 9,
+    "included": 9,
+    "widening": 2.1221666666666668
+   },
+   "variant": {
+    "retrieved": 5999,
+    "records": 14959,
+    "share": 0.9998333333333334,
+    "included_found": 9,
+    "included": 9,
+    "widening": 2.4703333333333335
+   }
+  },
+  {
+   "id": "CD012019",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 10315,
+    "records": 20937,
+    "share": 0.9998061451972473,
+    "included_found": 1,
+    "included": 1,
+    "widening": 1.0788989047203645
+   },
+   "variant": {
+    "retrieved": 10315,
+    "records": 22224,
+    "share": 0.9998061451972473,
+    "included_found": 1,
+    "included": 1,
+    "widening": 1.1592517204613744
+   }
+  },
+  {
+   "id": "CD012233",
+   "set": "clef2019-dta-heldout.json",
+   "base": {
+    "retrieved": 472,
+    "records": 500,
+    "share": 1.0,
+    "included_found": 9,
+    "included": 9,
+    "widening": 1.0444915254237288
+   },
+   "variant": {
+    "retrieved": 472,
+    "records": 506,
+    "share": 1.0,
+    "included_found": 9,
+    "included": 9,
+    "widening": 1.0572033898305084
+   }
+  }
+ ],
+ "verdict": {
+  "adopt": true,
+  "topics_worse": [],
+  "original_found": [
+   78342,
+   78357
+  ],
+  "included_found": [
+   680,
+   680
+  ],
+  "median_record_ratio": 1.080190320461342
+ },
+ "requests": 581,
+ "date": "2026-12-05 13:01 UTC",
+ "note": "Development topics only; both arms measured in the same run. Not an unseen test."
+}
