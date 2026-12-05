@@ -20,13 +20,14 @@ It measures whether searchers can use the page. It does not measure search quali
   unless the person has their own.
 
 ## Tasks (same order for everyone)
-Use a strategy the person knows, or the supplied one (`docs/usability-strategy.txt` is a 9-line Ovid MEDLINE
-strategy on a topic with a handful of known PMIDs; the observer keeps the PMIDs).
+Use a strategy the person knows, or the supplied one (`docs/usability-strategy.txt` is a 5-line Ovid MEDLINE
+strategy for epidural analgesia in cardiac surgery, taken from a development topic, never a sealed one; the
+observer keeps the PMIDs in `docs/usability-observer-key.md`, which the person must not see).
 
 | # | Task given in plain words | Success means | Page feature |
 |---|---|---|---|
 | 1 | "Paste this Ovid strategy and tell me how many records it finds in PubMed." | A count read from the page, any line | Paste, translate, count |
-| 2 | "One line was changed in translation. Which, and what does the page say about it?" | Names the line and the note | Translation notes |
+| 2 | "The page says some lines differ from Ovid. Pick one difference and tell me in your own words what it means." | Describes a real difference correctly (observer checks against the note) | Translation notes |
 | 3 | "Here are four studies you must find. Does the strategy find them?" | States how many are missed | Known studies |
 | 4 | "Pick one missed study. Why was it missed?" | Names the line or term | Miss explanation |
 | 5 | "Add a line that limits to humans and English, then undo it." | Done without editing text by hand | Line editor, undo |

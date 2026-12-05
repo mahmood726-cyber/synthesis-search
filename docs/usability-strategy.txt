@@ -1,0 +1,5 @@
+1. (Cardiac Surgical Procedures or cardiopulmonary bypass or Coronary Artery Bypass or ((coronary or heart or cardio* or cardiac* or valve) adj5 (surg* or graft* or bypass or plasty or replacement)) or cabg).af.
+2. (Epidural* or peridural* or extradural* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.
+3. (randomized controlled trial or controlled clinical trial or randomi? or placebo or drug therapy or randomly or trial or groups).af.
+4. 1 and 2 and 3
+5. limit 4 to ED=20120101-20181119
