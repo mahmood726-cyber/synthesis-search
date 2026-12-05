@@ -107,7 +107,7 @@ def test_the_results_page_leads_back_to_the_same_search(server):  # noqa: F811
 def test_an_untested_search_says_so_and_counts_read_properly():
     untested = report.render(xray.xray(STRATEGY, [], client()))
     assert "has not been tested" in untested and "held back" not in untested
-    assert "0 errors, 0 warnings" in untested
+    assert "None found" in untested and "0 errors" not in untested
 
 
 def test_one_of_something_is_singular():

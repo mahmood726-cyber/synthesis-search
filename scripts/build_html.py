@@ -251,8 +251,8 @@ function form(strategy, known, counts, terms) {
     "<div class='actions'><label class='check'><input type='checkbox' name='counts' value='1'" +
     (counts ? " checked" : "") + ">Count the records for every line, to compare with Ovid (one more request " +
     "per line; slower)</label><label class='check'><input type='checkbox' id='keepdraft'>Keep my strategy and PubMed IDs in this browser (saved only if you tick this)</label>" +
-    "<button formaction='/run'>Run the search</button>" +
-    "<button class='second' formaction='/translate#translation'>Check the translation</button>" +
+    "<button formaction='/run'>Run the search (sends to NCBI)</button>" +
+    "<button class='second' formaction='/translate#translation'>Check the translation (this page only)</button>" +
     "<p class='mut'>Checking happens in this page. Running sends the strategy and the PubMed IDs to NCBI " +
     "(PubMed), and the words for the trial registers to ClinicalTrials.gov. Nothing is stored unless you tick Keep. It takes about " +
     "half a minute.</p></div></form>";
@@ -264,7 +264,7 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
     "MEDLINE strategy to see how each line translates, and run it on PubMed. Free, with no Embase and no paid " +
     "sources. This version searches PubMed and, if you give it words, ClinicalTrials.gov.</p><div class='chips'>" +
     "<span class='chip'>PubMed</span><span class='chip'>ClinicalTrials.gov</span></div><p class='mut'>Early test version: not yet reliable for every " +
-    "strategy.</p></section>" + G.GUIDE_OPEN + chooser() :
+    "strategy.</p></section>" + G.GUIDE_OPEN.replace("<details class='card' open>", "<details class='card'>") + chooser() :
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
@@ -354,13 +354,13 @@ function showLines(message) {
     return `<div class='lrow'><input type='checkbox' data-line='${r.number}'${kept.has(String(r.number)) ? " checked" : ""} aria-label='Select line ${r.number}'>` +
       `<span class='lnum'>${r.number}</span><div class='ltext'>${paint(r.text, r.combines)}</div>` +
       `<button type='button' data-act='remove' data-line='${r.number}'${can.includes(r.number) ? "" : " disabled"} ` +
-      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
+      `title='${can.includes(r.number) ? "Remove this line" : "A later line uses this line"}' aria-label='${can.includes(r.number) ? "Remove line " + r.number : "Line " + r.number + " cannot be removed: a later line uses it"}'>Remove</button>${can.includes(r.number) ? "" : "<span class='mut' style='font-size:.78rem'>used by a later line</span>"}${q}<div class='lstat'>${status}${cnt}${pbtn}</div>${prev}</div>`;
   }).join("");
   host.innerHTML = (rows.length ? "<h3>Your lines, as PubMed will read them</h3>" + items : "") +
     "<div class='lbar'><label for='newline' class='mut' style='margin:0;font-weight:500'>Add a line</label>" +
     "<input type='text' id='newline' maxlength='2000' placeholder='e.g. asthma*.ti,ab.' autocomplete='off'>" +
     "<button type='button' data-act='add'>Add</button></div>" +
-    (rows.length > 1 ? "<div class='lbar'><span class='mut'>Join the ticked lines:</span>" +
+    (rows.length > 1 ? "<div class='lbar'><span class='mut'>Tick two or more lines, then join them:</span>" +
       "<button type='button' data-act='and'>AND</button><button type='button' data-act='or'>OR</button>" +
       "<button type='button' data-act='not'>NOT</button></div>" : "") +
     (rows.length ? "<div class='lbar'><span class='mut'>Add:</span>" +

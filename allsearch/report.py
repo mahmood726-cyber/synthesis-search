@@ -105,7 +105,7 @@ def render(r):
     errors = sum(f["level"] == "error" for f in r["lint"])
     out.append(
         "<div class='tiles'>"
-        f"<div class='tile'><span class='mut'>Records to screen</span><b>{r['records']:,}</b></div>"
+        f"<div class='tile'><span class='mut'>Records to screen (PubMed, not Ovid)</span><b>{r['records']:,}</b></div>"
         f"<div class='tile{' gap' if recall is None else ''}'><span class='mut'>Known studies "
         f"found</span><b class='{tone}'>{shown}</b>"
         f"<span class='mut'>{(_range(known.get('interval')) + (f' {len(known["not_in_pubmed"])} of the IDs you gave are not in PubMed and are left out of this count.' if known['not_in_pubmed'] else '')) if recall is not None else 'You gave no PubMed IDs in step 2, so this search has not been tested.'}</span></div>"
@@ -113,7 +113,7 @@ def render(r):
         "missed</span><b>"
         f"{'not tested' if recall is None else known['in_pubmed'] - len(known['found'])}</b></div>"
         f"<div class='tile'><span class='mut'>Strategy faults</span><b>"
-        f"{_many(errors, 'error')}, {_many(len(r['lint']) - errors, 'warning')}"
+        f"{'None found' if not r['lint'] else _many(errors, 'error') + ', ' + _many(len(r['lint']) - errors, 'warning')}"
         "</b></div></div>")
     out.append("<p class='mut'>Searched: PubMed only (not Embase, CENTRAL or Web of Science); lines written for another database were not run. \"Records to screen\" counts PubMed records matching this translation, which Ovid would not count the same way. A missed known study is a finding, not an error: it shows where the search or its translation differs from what the authors meant. Finding every known study does not show the search is complete: studies nobody knows about, and studies outside PubMed, are not counted.</p>")
     left_out = lint.unused(r["lint"])
