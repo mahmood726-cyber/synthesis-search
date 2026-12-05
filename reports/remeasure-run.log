@@ -1,0 +1,46 @@
+== intervention-heldout
+CD000996 run 0.883 
+CD001261 run 1.000 
+CD004414 run 1.000 
+CD006468 run 0.980 
+CD007867 run 1.000 
+CD009069 run 0.996 
+CD009642 run 1.000 
+CD010038 run 0.998 
+CD010558 run 1.000 
+CD010753 run 1.000 
+CD011140 run 0.997 
+CD011977 run 0.985 
+CD012069 run 1.000 
+CD012342 run 1.000 
+CD012455 run 0.999 
+CD012551 run 1.000 
+{"topics": 18, "measured": 18, "not_translated": 0, "not_finished": 0, "median_share": 0.9997471102347083, "lowest_share": 0.8825622775800712, "median_share_untranslated_as_zero": 0.9997471102347083, "share_of_topics_at_floor": 0.9444444444444444, "pooled_share": 0.9965780468544354, "median_widening": 1.5512120152411686, "included_found": 501, "included": 501, "included_interval": [0.9926640078758429, 1.0], "requests": 177, "stopped": ""}
+intervention-heldout {"topics": 18, "measured": 18, "not_translated": 0, "not_finished": 0, "median_share": 0.9997471102347083, "lowest_share": 0.8825622775800712, "median_share_untranslated_as_zero": 0.9997471102347083, "share_of_topics_at_floor": 0.9444444444444444, "pooled_share": 0.9965780468544354, "median_widening": 1.5512120152411686, "included_found": 501, "included": 501, "included_interval": [0.9926640078758429, 1.0], "requests": 177, "stopped": ""}
+== dta-heldout
+CD008803 run 0.999 
+CD009135 run 1.000 
+CD009694 run 1.000 
+CD010173 run 1.000 
+CD010680 run 0.998 
+CD011053 run 0.999 
+CD011126 run 1.000 
+CD011975 run 1.000 
+CD011984 run 1.000 
+CD012567 run 1.000 
+CD012599 run 1.000 
+{"topics": 32, "measured": 28, "not_translated": 4, "not_finished": 0, "median_share": 0.9998434602244998, "lowest_share": 0.9958018471872376, "median_share_untranslated_as_zero": 0.9997779161530667, "share_of_topics_at_floor": 1.0, "pooled_share": 0.9994904678289226, "median_widening": 1.3329613643177538, "included_found": 672, "included": 672, "included_interval": [0.9945256352968697, 1.0], "requests": 199, "stopped": ""}
+dta-heldout {"topics": 32, "measured": 28, "not_translated": 4, "not_finished": 0, "median_share": 0.9998434602244998, "lowest_share": 0.9958018471872376, "median_share_untranslated_as_zero": 0.9997779161530667, "share_of_topics_at_floor": 1.0, "pooled_share": 0.9994904678289226, "median_widening": 1.3329613643177538, "included_found": 672, "included": 672, "included_interval": [0.9945256352968697, 1.0], "requests": 199, "stopped": ""}
+== dta-sealed
+CD009925 run 1.000 
+{"topics": 33, "measured": 29, "not_translated": 4, "not_finished": 0, "median_share": 1.0, "lowest_share": 0.9925584691708008, "median_share_untranslated_as_zero": 1.0, "share_of_topics_at_floor": 1.0, "pooled_share": 0.9994971774896418, "median_widening": 1.3671691792294807, "included_found": 869, "included": 869, "included_interval": [0.9957640265492029, 1.0], "requests": 24, "stopped": ""}
+dta-sealed {"topics": 33, "measured": 29, "not_translated": 4, "not_finished": 0, "median_share": 1.0, "lowest_share": 0.9925584691708008, "median_share_untranslated_as_zero": 1.0, "share_of_topics_at_floor": 1.0, "pooled_share": 0.9994971774896418, "median_widening": 1.3671691792294807, "included_found": 869, "included": 869, "included_interval": [0.9957640265492029, 1.0], "requests": 24, "stopped": ""}
+== scoreboard (35 development topics)
+CD008201 run {'translation': 8, 'pubmed_title': 0, 'europepmc_title': 1}
+CD012347 run {'translation': 9, 'pubmed_title': 7, 'europepmc_title': 8}
+CD006468 run {'translation': 12, 'pubmed_title': 12, 'europepmc_title': 0}
+CD010558 run {'translation': 10, 'pubmed_title': 2, 'europepmc_title': 4}
+CD012069 run {'translation': 245, 'pubmed_title': 4, 'europepmc_title': 2}
+CD012342 run {'translation': 0, 'pubmed_title': 0, 'europepmc_title': 0}
+{"translation": {"searched": 32, "found": 762, "share": 0.9682337992376112, "interval": [0.9534623912619982, 0.9793392350274888], "median_topic_share": 1.0, "topics_complete": 31, "median_records": 1867.5}, "pubmed_title": {"searched": 35, "found": 98, "share": 0.12452350698856417, "interval": [0.10226139387080635, 0.1496413670693243], "median_topic_share": 0.0163265306122449, "topics_complete": 1, "median_records": 19}, "europepmc_title": {"searched": 35, "found": 91, "share": 0.1156289707750953, "interval": [0.09412565728628983, 0.1400589108898212], "median_topic_share": 0.1111111111111111, "topics_complete": 0, "median_records": 1248}}
+exit 0

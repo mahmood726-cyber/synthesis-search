@@ -1,6 +1,6 @@
 # Scoreboard
 
-Run 2026-12-04 02:45 UTC. Made by `scripts/scoreboard.py`; numbers in `reports/scoreboard.json`. Code: b356c90. Topics whose translation had not changed are reused from earlier runs.
+Run 2026-12-05 02:14 UTC. Made by `scripts/scoreboard.py`; numbers in `reports/scoreboard.json`. Code: 1ede176. Topics whose translation had not changed are reused from earlier runs.
 
 These strategies were used to correct the translator. For the tests on unseen ones, both of which fell short, see [heldout-results.md](heldout-results.md) and [dta-results.md](dta-results.md).
 

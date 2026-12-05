@@ -100,3 +100,15 @@ found several. There are probably others.
   results ([scoreboard.md](scoreboard.md), [dta-sealed-results.md](dta-sealed-results.md)) were
   produced by the older translator and may change. The sealed set cannot count as unseen again.
   The SIGN filters added earlier the same day carried the fault until this fix.
+
+### Re-measurement of the publication-type fix, 2026-12-05
+`reports/remeasure-*.json` (translator 1ede176, clean). The comparison for the DTA sealed set is clean, because
+it was measured the day before the fix: one topic's query changed, no share changed. The intervention and
+DTA held-out reports are from 28-29 November, so the changes below mix this fix with every translator
+change since, and cannot be credited to it alone:
+- Intervention held-out: all 18 topics translate (10 before), 17 at 0.90 or more (one at 0.883, CD000996),
+  501 of 501 included studies found (145 of 146 before on the topics then translated). CD006468 went from share
+  0.137 to 0.980.
+- DTA held-out: 28 of 32 translate (24 before), all 28 at 0.90 or more, 672 of 672 included studies found
+  (528 of 529 before). CD009044 changed from a silent total loss (share 0.0 in the old report) to a refusal.
+These are re-measurements on topics already used for development or tests, so they are not unseen results.

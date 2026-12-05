@@ -1,9 +1,9 @@
 {
- "run_at": "2026-12-04 02:45 UTC",
+ "run_at": "2026-12-05 02:14 UTC",
  "complete": true,
  "not_finished": 0,
  "stopped": "",
- "code_commit": "b356c90",
+ "code_commit": "1ede176",
  "totals": {
   "topics": 35,
   "included": 787,
@@ -486,14 +486,14 @@
    "id": "CD008201",
    "title": "Interventions for implementation of thromboprophylaxis in hospitalized patients at risk for venous thromboembolism",
    "status": "run",
-   "key": "8f1925195fbd35f826f93dd6028998108bccaa18422e1f948f6161afcad64d80",
+   "key": "9740a70006a792c18847204634bfef81ad072f0addf1aaa6e3094fb23aae3b48",
    "words": "interventions AND implementation AND thromboprophylaxis AND hospitalized AND patients AND risk AND venous AND thromboembolism",
    "included": 8,
    "original_records": 3574,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 7526,
+     "records": 7564,
      "found": [
       "15758007",
       "16961674",
@@ -892,14 +892,14 @@
    "id": "CD012347",
    "title": "Psychological therapies for the treatment of depression in chronic obstructive pulmonary disease",
    "status": "run",
-   "key": "5697078c16668939701fb125a82bfe60e1ddc281a2a7cf37ca905669ef566807",
+   "key": "ec00731c101f06bf25a6216b2db472532152c491897ccffdf61a31b8980ab3b6",
    "words": "psychological AND therapies AND treatment AND depression AND chronic AND obstructive AND pulmonary AND disease",
    "included": 11,
    "original_records": 1098,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 117400,
+     "records": 117414,
      "found": [
       "12917854",
       "16790039",
@@ -927,7 +927,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 50074,
+     "records": 50097,
      "found": [
       "11352373",
       "12917854",
@@ -1169,7 +1169,7 @@
    "id": "CD006468",
    "title": "Anticoagulation for people with cancer and central venous catheters",
    "status": "run",
-   "key": "4b1610617b866f27a2ed4a567463571fd42632aa343ff71d5b7b78f908afd0d3",
+   "key": "58393f801c59f2d3d527f71f7557e872eabb91898d72c06031b7d515e53f4b93",
    "words": "anticoagulation AND people AND cancer AND central AND venous AND catheters",
    "included": 12,
    "original_records": 3874,
@@ -1212,7 +1212,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 5191,
+     "records": 5192,
      "found": [],
      "holds": 12
     }
@@ -1463,14 +1463,14 @@
    "id": "CD010558",
    "title": "Psychological therapies for treatment\u2010resistant depression in adults",
    "status": "run",
-   "key": "9261280032ed21591216892ef8406c2e8ff7c833323cf1958ffab01e0d7df7cc",
+   "key": "26fb874c2a625f06cc2193979e20394b07595f5639dc3a6f553f510e0b27d8bf",
    "words": "psychological AND therapies AND treatment AND resistant AND depression AND adults",
    "included": 10,
    "original_records": 2815,
    "arms": {
     "translation": {
      "status": "run",
-     "records": 12128,
+     "records": 12054,
      "found": [
       "18277222",
       "19232571",
@@ -1494,7 +1494,7 @@
     },
     "europepmc_title": {
      "status": "run",
-     "records": 53073,
+     "records": 53091,
      "found": [
       "18277222",
       "19232571",
@@ -1735,7 +1735,7 @@
    "id": "CD012069",
    "title": "Methylphenidate for attention deficit hyperactivity disorder (ADHD) in children and adolescents \u2013 assessment of adverse events in non\u2010randomised studies",
    "status": "run",
-   "key": "b846ece90e6adaa12dfdaf7a9dd4b5efe96ffa0899eb825e7c6e38884df270eb",
+   "key": "4ff6547bfb22c3edca2721166237aaf61319c711be7b099b2715aad1a1e12a51",
    "words": "methylphenidate AND attention AND deficit AND hyperactivity AND disorder AND adhd AND children AND adolescents AND assessment AND adverse AND events AND non AND randomised AND studies",
    "included": 245,
    "original_records": 3479,
@@ -2016,7 +2016,7 @@
    "id": "CD012342",
    "title": "Comparison of a therapeutic\u2010only versus prophylactic platelet transfusion policy for people with congenital or acquired bone marrow failure disorders",
    "status": "run",
-   "key": "939d1e0bd28de02fa4f90c4a1509d1d94ea9c94ed704088f2de00e09fdaa5bc8",
+   "key": "c6bdcac8c37b9f3217261da036959ea463844a5537717fd8165304a8560b0f3d",
    "words": "comparison AND therapeutic AND only AND prophylactic AND platelet AND transfusion AND policy AND people AND congenital AND acquired AND bone AND marrow AND failure AND disorders",
    "included": 0,
    "original_records": 2353,

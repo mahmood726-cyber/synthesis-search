@@ -1,0 +1,1117 @@
+{
+ "commit": "dbc13d02bb3e2f8ebc90e62ff47f5eb591e5ca20",
+ "split": "2019-TAR/Task2 DTA, scored half",
+ "stopped": "",
+ "run": {
+  "code_commit": "1ede176",
+  "at": "2026-12-05 02:10 UTC",
+  "requests": 24,
+  "reused": 29,
+  "warnings": [
+   "outputmessages: No items found.",
+   "outputmessages: Restrictions achieved. start and count adjusted to 0, 9999",
+   "quotedphrasesnotfound: \"Chorionic Gonadotropin, beta Subunit, Human\"[pa]",
+   "quotedphrasesnotfound: \"Down Syndrome\"[pa]",
+   "quotedphrasesnotfound: \"INHIBINS\"[pa]",
+   "quotedphrasesnotfound: \"Pregnancy-Associated Plasma Protein-A\"[pa]",
+   "quotedphrasesnotfound: \"Prenatal Diagnosis\"[pa]",
+   "quotedphrasesnotfound: \"alpha-Fetoproteins\"[pa]",
+   "quotedphrasesnotfound: \"false negative reactions\"[pa]",
+   "quotedphrasesnotfound: \"false positive reactions\"[pa]"
+  ]
+ },
+ "totals": {
+  "topics": 33,
+  "measured": 29,
+  "not_translated": 4,
+  "not_finished": 0,
+  "median_share": 1.0,
+  "lowest_share": 0.9925584691708008,
+  "median_share_untranslated_as_zero": 1.0,
+  "share_of_topics_at_floor": 1.0,
+  "pooled_share": 0.9994971774896418,
+  "median_widening": 1.3671691792294807,
+  "included_found": 869,
+  "included": 869,
+  "included_interval": [
+   0.9957640265492029,
+   1.0
+  ]
+ },
+ "topics": [
+  {
+   "id": "CD007427",
+   "title": "Physical tests for shoulder impingements and local lesions of bursa, tendon or labrum that may accompany impingement",
+   "status": "not translated",
+   "reason": "line 76: 'Crenshaw A$': wildcard in an .au. term"
+  },
+  {
+   "id": "CD008081",
+   "title": "Optical coherence tomography (OCT) for detection of macular oedema in patients with diabetic retinopathy",
+   "status": "run",
+   "query_sha256": "a065d5490579b24cd8167bd1f5cfe34ccdf50595069ee37712f377686bdf830e",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 4845,
+   "cutoff": "2013/06/25",
+   "records_to_cutoff": 1053,
+   "original": 970,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 970,
+   "share": 1.0,
+   "widening": 1.0855670103092783,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 10,
+   "included_found": 10,
+   "notes": 14
+  },
+  {
+   "id": "CD008122",
+   "title": "Rapid diagnostic tests for diagnosing uncomplicated P. falciparum malaria in endemic countries",
+   "status": "run",
+   "query_sha256": "f991b882ff24fd48cf7e85bd2ed2e862f590f8cd576e1e5b76b66f918813ba0f",
+   "mesh": {
+    "headings": {},
+    "classes": {
+     "reagent kits, diagnostic": [
+      "Reagent Strips"
+     ]
+    }
+   },
+   "records": 2137,
+   "cutoff": "2009/12/10",
+   "records_to_cutoff": 2113,
+   "original": 1911,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1911,
+   "share": 1.0,
+   "widening": 1.1057038199895344,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 57,
+   "included_found": 57,
+   "notes": 31
+  },
+  {
+   "id": "CD008691",
+   "title": "Cardiac testing for coronary artery disease in potential kidney transplant recipients",
+   "status": "run",
+   "query_sha256": "b4649506c7da1857cae449d87e005582a4bc0126775ed637d5a4316d31d9cc15",
+   "mesh": {
+    "headings": {
+     "kidney failure": "Renal Insufficiency"
+    },
+    "classes": {}
+   },
+   "records": 5073,
+   "cutoff": "2010/10/26",
+   "records_to_cutoff": 1582,
+   "original": 1310,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1310,
+   "share": 1.0,
+   "widening": 1.2076335877862596,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 19,
+   "included_found": 19,
+   "notes": 94
+  },
+  {
+   "id": "CD008760",
+   "title": "Capsule endoscopy for the diagnosis of oesophageal varices in people with chronic liver disease or portal vein thrombosis",
+   "status": "run",
+   "query_sha256": "b21a47283f0c9477942d9b493c3067e09d371385c69d810fe858e0bbbc3da07e",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 179,
+   "cutoff": "2013/04/18",
+   "records_to_cutoff": 96,
+   "original": 64,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 64,
+   "share": 1.0,
+   "widening": 1.5,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 35
+  },
+  {
+   "id": "CD009175",
+   "title": "Clinical symptoms and signs for the diagnosis of Mycoplasma pneumoniae in children and adolescents with community-acquired pneumonia",
+   "status": "run",
+   "query_sha256": "a8dad45d848d109132d9fd451bef90d64050b503efa864914c753d19129cb355",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 6245,
+   "cutoff": "2012/06/12",
+   "records_to_cutoff": 6233,
+   "original": 5644,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5602,
+   "share": 0.9925584691708008,
+   "widening": 1.1043586109142451,
+   "lost": [
+    "168766",
+    "788547",
+    "1359684",
+    "1640296",
+    "1642939",
+    "3975489",
+    "6316448",
+    "7089247",
+    "7412104",
+    "7518765",
+    "8211867",
+    "8212098",
+    "9322081",
+    "9644527",
+    "9698081",
+    "10066664",
+    "10664226",
+    "10898133",
+    "10958769",
+    "11421829",
+    "12490804",
+    "15116009",
+    "15155637",
+    "15454909",
+    "16305615",
+    "16375972",
+    "16779850",
+    "16891500",
+    "16923771",
+    "17908660",
+    "18056352",
+    "19034066",
+    "19236136",
+    "19318345",
+    "19462560",
+    "21321038",
+    "21376191",
+    "21400211",
+    "21645924",
+    "21764276",
+    "22059187",
+    "22111590"
+   ],
+   "sampled": [
+    "15116009",
+    "19318345",
+    "10898133",
+    "11421829",
+    "16891500",
+    "16305615",
+    "9698081",
+    "1640296",
+    "7089247",
+    "3975489",
+    "21400211",
+    "22111590",
+    "7518765",
+    "21376191",
+    "16923771",
+    "8212098",
+    "22059187",
+    "7412104",
+    "9322081",
+    "10958769"
+   ],
+   "blocked_by": [
+    {
+     "line": 49,
+     "text": "44 or 48",
+     "wanted": true,
+     "pmids": [
+      "1640296",
+      "3975489",
+      "7089247",
+      "7412104",
+      "7518765",
+      "8212098",
+      "9322081",
+      "9698081",
+      "10898133",
+      "10958769",
+      "11421829",
+      "15116009",
+      "16305615",
+      "16891500",
+      "16923771",
+      "19318345",
+      "21376191",
+      "21400211",
+      "22059187",
+      "22111590"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 7,
+   "included_found": 7,
+   "notes": 46
+  },
+  {
+   "id": "CD009185",
+   "title": "Procalcitonin, C-reactive protein, and erythrocyte sedimentation rate for the diagnosis of acute pyelonephritis in children",
+   "status": "run",
+   "query_sha256": "f2e82e5838d6664fdba7496d1e34410267631b1ea15df6ad3d519b89b185771d",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 4004,
+   "cutoff": "2013/02/07",
+   "records_to_cutoff": 2320,
+   "original": 1615,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1614,
+   "share": 0.9993808049535604,
+   "widening": 1.436532507739938,
+   "lost": [
+    "1797971"
+   ],
+   "sampled": [
+    "1797971"
+   ],
+   "blocked_by": [
+    {
+     "line": 23,
+     "text": "or/14,22",
+     "wanted": true,
+     "pmids": [
+      "1797971"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 23,
+   "included_found": 23,
+   "notes": 20
+  },
+  {
+   "id": "CD009372",
+   "title": "Computed tomography angiography or magnetic resonance angiography for detection of intracranial vascular malformations in patients with intracerebral haemorrhage",
+   "status": "run",
+   "query_sha256": "bae1d7486f8044d52e8fa7f896c23812a9c1449c70ec3e5b0c3f74c2cb7b96d0",
+   "mesh": {
+    "headings": {
+     "likelihood function": "Likelihood Functions"
+    },
+    "classes": {}
+   },
+   "records": 10680,
+   "cutoff": "2013/08/30",
+   "records_to_cutoff": 5899,
+   "original": 2248,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2247,
+   "share": 0.9995551601423488,
+   "widening": 2.6241103202846974,
+   "lost": [
+    "7283283"
+   ],
+   "sampled": [
+    "7283283"
+   ],
+   "blocked_by": [
+    {
+     "line": 38,
+     "text": "35 or 36 or 37",
+     "wanted": true,
+     "pmids": [
+      "7283283"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 10,
+   "included_found": 10,
+   "notes": 41
+  },
+  {
+   "id": "CD009519",
+   "title": "PET-CT for assessing mediastinal lymph node involvement in patients with suspected resectable non-small cell lung cancer",
+   "status": "run",
+   "query_sha256": "19ab5e96149b3abbeea11d71824c7bff19ae6bb06cb39b2beea8549ea689173d",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 20604,
+   "cutoff": "2013/04/30",
+   "records_to_cutoff": 7749,
+   "original": 5971,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5971,
+   "share": 1.0,
+   "widening": 1.2977725674091443,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 46,
+   "included_found": 46,
+   "notes": 8
+  },
+  {
+   "id": "CD009579",
+   "title": "Circulating antigen tests and urine reagent strips for diagnosis of active schistosomiasis in endemic areas",
+   "status": "run",
+   "query_sha256": "0c459f146e67b7de3c291e290dc8e2e32349c5baccc05b3ad84258908a382656",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 9731,
+   "cutoff": "2014/06/22",
+   "records_to_cutoff": 6629,
+   "original": 6455,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 6455,
+   "share": 1.0,
+   "widening": 1.0269558481797056,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 79,
+   "included_found": 79,
+   "notes": 36
+  },
+  {
+   "id": "CD009593",
+   "title": "Xpert\u00ae MTB/RIF assay for pulmonary tuberculosis and rifampicin resistance in adults",
+   "status": "not translated",
+   "reason": "line 10: not searched because line 8 cannot be read: unexpected '.'"
+  },
+  {
+   "id": "CD009786",
+   "title": "Laparoscopy for diagnosing resectability of disease in patients with advanced ovarian cancer",
+   "status": "run",
+   "query_sha256": "8b09b6a9458d75923afe6c7a0f03814a3b5e0a9ed99a9d4a08cfa8d1d4f60e92",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 6811,
+   "cutoff": "2013/02/27",
+   "records_to_cutoff": 3147,
+   "original": 2065,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2065,
+   "share": 1.0,
+   "widening": 1.5239709443099274,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 6,
+   "included_found": 6,
+   "notes": 11
+  },
+  {
+   "id": "CD009925",
+   "title": "Second trimester serum tests for Down's Syndrome screening",
+   "status": "run",
+   "query_sha256": "c48064b1d65afa4d487d06bb3636ff6347e30d688dafc233fc1df9e76f5fa9c9",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 21523,
+   "cutoff": "2007/05/17",
+   "records_to_cutoff": 8974,
+   "original": 6531,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 6528,
+   "share": 0.9995406522737712,
+   "widening": 1.3740621650589495,
+   "lost": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "sampled": [
+    "15937584",
+    "16100637",
+    "16650361"
+   ],
+   "blocked_by": [
+    {
+     "line": 50,
+     "text": "or/1-41",
+     "wanted": true,
+     "pmids": [
+      "16650361"
+     ]
+    },
+    {
+     "line": 51,
+     "text": "or/42-49",
+     "wanted": true,
+     "pmids": [
+      "15937584",
+      "16100637",
+      "16650361"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 55,
+   "included_found": 55,
+   "notes": 67
+  },
+  {
+   "id": "CD009944",
+   "title": "Diagnostic accuracy of endoscopic ultrasonography (EUS) for the preoperative locoregional staging of primary gastric cancer",
+   "status": "run",
+   "query_sha256": "246e76bbc314fcc95ac4562f6670d2b0233f0cded3c493da1edadcf37b0411a4",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 5656,
+   "cutoff": "2014/12/23",
+   "records_to_cutoff": 3296,
+   "original": 1162,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1162,
+   "share": 1.0,
+   "widening": 2.836488812392427,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 60,
+   "included_found": 60,
+   "notes": 12
+  },
+  {
+   "id": "CD010023",
+   "title": "Computed tomography versus magnetic resonance imaging versus bone scintigraphy for clinically suspected scaphoid fractures in patients with negative plain radiographs",
+   "status": "run",
+   "query_sha256": "39d897d3b9e20ff856e549d1235257a9edb90aacbf120fa36aacd659ac37d028",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 3909,
+   "cutoff": "2012/06/30",
+   "records_to_cutoff": 1664,
+   "original": 981,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 981,
+   "share": 1.0,
+   "widening": 1.6962283384301733,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 14,
+   "included_found": 14,
+   "notes": 24
+  },
+  {
+   "id": "CD010276",
+   "title": "Diagnostic tests for oral cancer and potentially malignant disorders in patients presenting with clinically evident lesions",
+   "status": "run",
+   "query_sha256": "37a21dc44cc1502c641174e3ddb44995507390432e9667f9a7a51a45df61b50a",
+   "mesh": {
+    "headings": {
+     "oral candidiasis": "Candidiasis, Oral",
+     "tumor markers, biological": "Biomarkers, Tumor"
+    },
+    "classes": {}
+   },
+   "records": 136037,
+   "cutoff": "2014/02/19",
+   "records_to_cutoff": 62598,
+   "original": 5495,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 5495,
+   "share": 1.0,
+   "widening": 11.391810737033667,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 24,
+   "included_found": 24,
+   "notes": 68
+  },
+  {
+   "id": "CD010296",
+   "title": "Ultrasonography for endoleak detection after endoluminal abdominal aortic aneurysm repair",
+   "status": "run",
+   "query_sha256": "63b85adfc64c88dbfe46e61a6c9d46ea7bc4c1c6edfca7029d08c3633377c799",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 15416,
+   "cutoff": "2016/04/22",
+   "records_to_cutoff": 15172,
+   "original": 4602,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 4599,
+   "share": 0.999348109517601,
+   "widening": 3.296827466318992,
+   "lost": [
+    "7893707",
+    "9485315",
+    "24914972"
+   ],
+   "sampled": [
+    "7893707",
+    "9485315",
+    "24914972"
+   ],
+   "blocked_by": [
+    {
+     "line": 24,
+     "text": "9 or 23",
+     "wanted": true,
+     "pmids": [
+      "7893707",
+      "9485315",
+      "24914972"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 38,
+   "included_found": 38,
+   "notes": 81
+  },
+  {
+   "id": "CD010386",
+   "title": "11C-PIB-PET for the early diagnosis of Alzheimer\u2019s disease dementia and other dementias in people with mild cognitive impairment (MCI)",
+   "status": "run",
+   "query_sha256": "6ff7fffb99f9381c4dc0173a608f4343c5544f285abe404d2c66ef2a14cc08e1",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 2394,
+   "cutoff": "2013/01/10",
+   "records_to_cutoff": 1473,
+   "original": 625,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 625,
+   "share": 1.0,
+   "widening": 2.3568,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 1,
+   "included_found": 1,
+   "notes": 46
+  },
+  {
+   "id": "CD010409",
+   "title": "Sentinel node assessment for diagnosis of groin lymph node involvement in vulval cancer",
+   "status": "run",
+   "query_sha256": "0dc59ad26bb8658802108c1252ffdcae9d5148f05ad771e7c19cc9dfad124904",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 72583,
+   "cutoff": "2016/03/31",
+   "records_to_cutoff": 51757,
+   "original": 43335,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 43334,
+   "share": 0.9999769239644629,
+   "widening": 1.1943463712934117,
+   "lost": [
+    "18451992"
+   ],
+   "sampled": [
+    "18451992"
+   ],
+   "blocked_by": [
+    {
+     "line": 13,
+     "text": "Lymph Nodes/",
+     "wanted": true,
+     "pmids": [
+      "18451992"
+     ]
+    },
+    {
+     "line": 46,
+     "text": "or/13-45",
+     "wanted": true,
+     "pmids": [
+      "18451992"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 27,
+   "included_found": 27,
+   "notes": 48
+  },
+  {
+   "id": "CD010502",
+   "title": "Rapid antigen detection test for group A streptococcus in children with pharyngitis",
+   "status": "run",
+   "query_sha256": "3b8a70035ebad38ce71c8c90270ce356fa3fd963805c7d973bd6e83273f49583",
+   "mesh": {
+    "headings": {
+     "immunochromatography": "Chromatography, Affinity"
+    },
+    "classes": {}
+   },
+   "records": 4091,
+   "cutoff": "2013/01/10",
+   "records_to_cutoff": 4081,
+   "original": 2985,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 2985,
+   "share": 1.0,
+   "widening": 1.3671691792294807,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 71,
+   "included_found": 71,
+   "notes": 56
+  },
+  {
+   "id": "CD010542",
+   "title": "Transient elastography for diagnosis of stages of hepatic fibrosis and cirrhosis in people with alcoholic liver disease",
+   "status": "run",
+   "query_sha256": "73561ad5053d561eac07f65903519caab49e35fe018daefdbd31c8e3d7a9e561",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 2666,
+   "cutoff": "2012/09/08",
+   "records_to_cutoff": 464,
+   "original": 348,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 348,
+   "share": 1.0,
+   "widening": 1.3333333333333333,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 8,
+   "included_found": 8,
+   "notes": 8
+  },
+  {
+   "id": "CD010632",
+   "title": "18F-FDG PET for the early diagnosis of Alzheimer\u2019s disease dementia and other dementias in people with mild cognitive impairment (MCI)",
+   "status": "run",
+   "query_sha256": "79ccfb40c3d95f502289827913bace307d99dfab4a0d559c01b94193a903462f",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 7576,
+   "cutoff": "2013/01/10",
+   "records_to_cutoff": 3401,
+   "original": 1499,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1499,
+   "share": 1.0,
+   "widening": 2.268845897264843,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 14,
+   "included_found": 14,
+   "notes": 39
+  },
+  {
+   "id": "CD010653",
+   "title": "First rank symptoms for schizophrenia",
+   "status": "run",
+   "query_sha256": "cdc23f04ed06bde7e2580ad029d8e20d1cd110241b45d679d66da32e2a786d09",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 17809,
+   "cutoff": "2014/01/22",
+   "records_to_cutoff": 11536,
+   "original": 8002,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 7999,
+   "share": 0.9996250937265684,
+   "widening": 1.4416395901024743,
+   "lost": [
+    "2048414",
+    "3579104",
+    "3767207"
+   ],
+   "sampled": [
+    "2048414",
+    "3579104",
+    "3767207"
+   ],
+   "blocked_by": [
+    {
+     "line": 21,
+     "text": "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+     "wanted": true,
+     "pmids": [
+      "2048414",
+      "3579104",
+      "3767207"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 0,
+   "included_found": 0,
+   "notes": 27
+  },
+  {
+   "id": "CD010657",
+   "title": "Dimercaptosuccinic acid scan or ultrasound in screening for vesicoureteral reflux among children with urinary tract infections",
+   "status": "run",
+   "query_sha256": "d39c11b067c1a72069983ca277dce0331356f35542cdfbd6dcabeda21768a820",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 2633,
+   "cutoff": "2016/02/23",
+   "records_to_cutoff": 2628,
+   "original": 1859,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 1859,
+   "share": 1.0,
+   "widening": 1.413663259817106,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 35,
+   "included_found": 35,
+   "notes": 27
+  },
+  {
+   "id": "CD011602",
+   "title": "Ultrasonography for diagnosis of alcoholic cirrhosis in people with alcoholic liver disease",
+   "status": "run",
+   "query_sha256": "7098040e3d04b3eb6f0f0a48001de026569b5845d256342184c3b94104d93b06",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 6993,
+   "cutoff": "2014/12/23",
+   "records_to_cutoff": 6934,
+   "original": 6157,
+   "no_longer_in_pubmed": 2,
+   "retrieved": 6155,
+   "share": 1.0,
+   "widening": 1.1265637692932575,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 1,
+   "included_found": 1,
+   "notes": 6
+  },
+  {
+   "id": "CD012009",
+   "title": "Amylase in drain fluid for the diagnosis of pancreatic leak in post-pancreatic resection",
+   "status": "run",
+   "query_sha256": "4eac7801984173b844b39a11055906d0fcfc919e755084e16c8d93185da44c4f",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 601,
+   "cutoff": "2016/05/19",
+   "records_to_cutoff": 570,
+   "original": 536,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 536,
+   "share": 1.0,
+   "widening": 1.0634328358208955,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 4,
+   "included_found": 4,
+   "notes": 25
+  },
+  {
+   "id": "CD012080",
+   "title": "Non\u2010invasive diagnostic tests for Helicobacter pylori infection",
+   "status": "run",
+   "query_sha256": "eafdb4ca40976735ff1e20c826ec31303d895390fc4be34fef59385d40ca5fd1",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 8420,
+   "cutoff": "2016/03/03",
+   "records_to_cutoff": 8418,
+   "original": 6643,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 6625,
+   "share": 0.9972903808520247,
+   "widening": 1.2671985548697877,
+   "lost": [
+    "8287692",
+    "9462868",
+    "12711675",
+    "15342492",
+    "15621527",
+    "16547356",
+    "18436254",
+    "19056850",
+    "19877879",
+    "20195509",
+    "20442295",
+    "20562864",
+    "21364188",
+    "21931799",
+    "22205726",
+    "23269287",
+    "24820035",
+    "24981246"
+   ],
+   "sampled": [
+    "19056850",
+    "16547356",
+    "24820035",
+    "24981246",
+    "8287692",
+    "15621527",
+    "22205726",
+    "23269287",
+    "20442295",
+    "21931799",
+    "9462868",
+    "20195509",
+    "18436254",
+    "15342492",
+    "20562864",
+    "19877879",
+    "12711675",
+    "21364188"
+   ],
+   "blocked_by": [
+    {
+     "line": 6,
+     "text": "1 or 2 or 3 or 4 or 5",
+     "wanted": true,
+     "pmids": [
+      "8287692",
+      "9462868",
+      "12711675",
+      "15342492",
+      "15621527",
+      "16547356",
+      "18436254",
+      "19056850",
+      "19877879",
+      "20195509",
+      "20442295",
+      "20562864",
+      "21364188",
+      "21931799",
+      "22205726",
+      "23269287",
+      "24820035",
+      "24981246"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 77,
+   "included_found": 77,
+   "notes": 22
+  },
+  {
+   "id": "CD012083",
+   "title": "Ultrasonography for confirmation of gastric tube placement",
+   "status": "not translated",
+   "reason": "line 10: not searched because line 8 cannot be read: unexpected 's'"
+  },
+  {
+   "id": "CD012165",
+   "title": "Endometrial biomarkers for the non-invasive diagnosis of endometriosis",
+   "status": "run",
+   "query_sha256": "e458e8ad7a1ac716a2af758fd9af0afcee5c69979135a58621a32ad46920afea",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 11469,
+   "cutoff": "2016/01/13",
+   "records_to_cutoff": 11402,
+   "original": 10222,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 10221,
+   "share": 0.9999021717863432,
+   "widening": 1.115437292115046,
+   "lost": [
+    "23847114"
+   ],
+   "sampled": [
+    "23847114"
+   ],
+   "blocked_by": [
+    {
+     "line": 104,
+     "text": "102 or 103",
+     "wanted": true,
+     "pmids": [
+      "23847114"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 47,
+   "included_found": 47,
+   "notes": 170
+  },
+  {
+   "id": "CD012179",
+   "title": "Blood biomarkers for the non-invasive diagnosis of endometriosis",
+   "status": "run",
+   "query_sha256": "a3c98be8c4ff55fef14fb0d2eaf1f9920d285c1f28c37a294ef9a254d62883d2",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 10921,
+   "cutoff": "2015/04/07",
+   "records_to_cutoff": 10875,
+   "original": 9832,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 9831,
+   "share": 0.9998982912937348,
+   "widening": 1.1060821806346623,
+   "lost": [
+    "23847114"
+   ],
+   "sampled": [
+    "23847114"
+   ],
+   "blocked_by": [
+    {
+     "line": 104,
+     "text": "102 or 103",
+     "wanted": true,
+     "pmids": [
+      "23847114"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 117,
+   "included_found": 117,
+   "notes": 170
+  },
+  {
+   "id": "CD012216",
+   "title": "18F PET with florbetapir for the early diagnosis of Alzheimer\u2019s disease dementia and other dementias in people with mild cognitive impairment (MCI)",
+   "status": "run",
+   "query_sha256": "c88b0cb2106d4deaba9b4411e06159dd973ff40afa56ce5b185972ac713de31e",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 867,
+   "cutoff": "2017/01/11",
+   "records_to_cutoff": 824,
+   "original": 217,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 217,
+   "share": 1.0,
+   "widening": 3.7972350230414746,
+   "lost": [],
+   "sampled": [],
+   "blocked_by": [],
+   "unexplained": [],
+   "included": 1,
+   "included_found": 1,
+   "notes": 19
+  },
+  {
+   "id": "CD012281",
+   "title": "Combination of the non-invasive tests for the diagnosis of endometriosis",
+   "status": "run",
+   "query_sha256": "e9c998b127147ea4bbb93d30468c3525ee5de48fe5784b603bb1cfdd01276777",
+   "mesh": {
+    "headings": {},
+    "classes": {}
+   },
+   "records": 10958,
+   "cutoff": "2015/05/05",
+   "records_to_cutoff": 10927,
+   "original": 9876,
+   "no_longer_in_pubmed": 0,
+   "retrieved": 9875,
+   "share": 0.9998987444309437,
+   "widening": 1.1064196030781692,
+   "lost": [
+    "23847114"
+   ],
+   "sampled": [
+    "23847114"
+   ],
+   "blocked_by": [
+    {
+     "line": 104,
+     "text": "102 or 103",
+     "wanted": true,
+     "pmids": [
+      "23847114"
+     ]
+    }
+   ],
+   "unexplained": [],
+   "included": 9,
+   "included_found": 9,
+   "notes": 170
+  },
+  {
+   "id": "CD012669",
+   "title": "Point\u2010of\u2010care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma",
+   "status": "not translated",
+   "reason": "line 51: more truncated words than PubMed can search"
+  }
+ ],
+ "remeasure": {
+  "note": "Measured after the translator was corrected (publication-type headings, 2026-12-04), on topics the translator had already been run on. This is a re-measurement, not an unseen test; the protocol report it started from is unchanged.",
+  "started_from": "reports/fidelity-dta-sealed.json",
+  "date": "2026-12-05 02:11 UTC"
+ }
+}

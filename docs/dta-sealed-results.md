@@ -45,3 +45,17 @@ shown or was unreadable.
 - Agreement with the original result is not accuracy against all relevant studies.
 - One group of related reviews (CD012165, CD012179, CD012281) lost the same record.
 - Strategies come from one organisation's reviews, 33 of 39 sealed topics were eligible.
+
+## Re-measurement after the publication-type fix (2026-12-05)
+
+Not an unseen test: these topics had been run already, and the sealed set cannot count as unseen again.
+`scripts/remeasure.py` re-ran the topics whose translated query changed, with the translator at commit
+1ede176 (no uncommitted changes), from `reports/fidelity-dta-sealed.json`, which is unchanged. The new
+report is `reports/remeasure-dta-sealed.json`.
+
+- Translated 29 of 33, as before; 869 of 869 included studies still found; lowest topic share 0.9926,
+  median 1.0, 29 of 29 translated topics at 0.90 or more. Nothing moved.
+- Of the 3 strategies that used publication-type headings, one translated topic's query changed (CD009925:
+  22,030 records before, 21,523 after; share 0.9995 both times). The same fix changed no other sealed result.
+- The 4 refused topics are still refused (an author wildcard, two unreadable lines, too many truncated words).
+- 24 requests; PubMed's own "phrase not found" warnings are in the report file.
