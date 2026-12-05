@@ -348,9 +348,14 @@ def _limit(match, number):
     year = re.fullmatch(r'yr\s*=\s*"?\s*(\d{4})\s*-\s*(\d{4}|current)\s*"?', spec, re.I)
     if entry:
         start, end = (f"{d[:4]}/{d[4:6]}/{d[6:]}" for d in entry.groups())
+        if not all(1000 <= int(d[:4]) <= 3000 and 1 <= int(d[5:7]) <= 12 and 1 <= int(d[8:]) <= 31
+                   for d in (start, end)) or start > end:
+            raise StrategyError(f"the date limit {spec!r} is not a possible date range")
         return Bool("and", (Ref(target), Dates("ed", start, end)))
     if year:
         end = "3000" if year.group(2).lower() == "current" else year.group(2)
+        if not 1000 <= int(year.group(1)) <= int(end) <= 3000:
+            raise StrategyError(f"the year limit {spec!r} is not a possible range")
         return Bool("and", (Ref(target), Dates("yr", f"{year.group(1)}/01/01", f"{end}/12/31")))
     named = [part.strip().lower() for part in re.split(r"\s+and\s+", spec.strip("(). "), flags=re.I)]
     if named and all(part in ("english language", "humans") for part in named):

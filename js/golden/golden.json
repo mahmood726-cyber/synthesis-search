@@ -20576,6 +20576,27 @@ false
 },
 {
 "lines": [
+"Date limits that cannot be real are refused, not translated into a search that returns nothing (review 2026-12-04)."
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected '('",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected '('",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Date_registration3"
 ],
 "parsed": [
@@ -51504,7 +51525,112 @@ false
 },
 {
 "lines": [
+"limit 1 to ed=\"20200101-20190101\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to ed=\"20200101-20201231\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to ed=\"20200132-20200201\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to ed=\"20201301-20201401\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "limit 1 to humans"
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to yr=\"0000-9999\""
 ],
 "parsed": [
 {
@@ -51567,7 +51693,70 @@ false
 },
 {
 "lines": [
+"limit 1 to yr=\"2010-2020\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to yr=\"2010-current\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "limit 1 to yr=\"2015 - 2020\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to yr=\"2020-2019\""
 ],
 "parsed": [
 {
@@ -58693,6 +58882,38 @@ false
 "may add records",
 "points to a supplement: the letter 'a' is left out, because PubMed does not search it on its own",
 true
+]
+]
+}
+]
+},
+{
+"lines": [
+"possible"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "possible",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "possible[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
 ]
 ]
 }
@@ -77327,6 +77548,141 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to yr=\"2020-2019\"",
+"limit 1 to yr=\"0000-9999\"",
+"limit 1 to ed=\"20201301-20201401\"",
+"limit 1 to ed=\"20200101-20190101\"",
+"limit 1 to ed=\"20200132-20200201\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "the year limit 'yr=\"0000-9999\"' is not a possible range",
+"notes": [],
+"node": null
+},
+{
+"number": 3,
+"error": "the date limit 'ed=\"20201301-20201401\"' is not a possible date range",
+"notes": [],
+"node": null
+},
+{
+"number": 4,
+"error": "the date limit 'ed=\"20200101-20190101\"' is not a possible date range",
+"notes": [],
+"node": null
+},
+{
+"number": 5,
+"error": "the date limit 'ed=\"20200132-20200201\"' is not a possible date range",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: the year limit 'yr=\"0000-9999\"' is not a possible range",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: the date limit 'ed=\"20201301-20201401\"' is not a possible date range",
+"notes": []
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: the date limit 'ed=\"20200101-20190101\"' is not a possible date range",
+"notes": []
+},
+{
+"number": 5,
+"query": "",
+"refused": "line 5: the date limit 'ed=\"20200132-20200201\"' is not a possible date range",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 1 to yr=\"2010-2020\"",
+"limit 1 to yr=\"2010-current\"",
+"limit 1 to ed=\"20200101-20201231\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Dates",
+"field": "yr",
+"start": "2010/01/01",
+"end": "3000/12/31"
+}
+]
+}
+},
+{
+"number": 3,
+"error": "not searched because line 1 cannot be read: limits line 1, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 1: limits line 1, which is not an earlier line",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: not searched because line 1 cannot be read: limits line 1, which is not an earlier line",
 "notes": []
 }
 ]

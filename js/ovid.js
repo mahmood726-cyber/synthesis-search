@@ -301,10 +301,18 @@ function limit(match, number) {
   const entry = ENTRY.exec(spec), year = YEAR.exec(spec);
   if (entry) {
     const [start, end] = [entry[1], entry[2]].map((d) => `${d.slice(0, 4)}/${d.slice(4, 6)}/${d.slice(6)}`);
+    const okDate = (d) => Number(d.slice(0, 4)) >= 1000 && Number(d.slice(0, 4)) <= 3000 && Number(d.slice(5, 7)) >= 1 &&
+      Number(d.slice(5, 7)) <= 12 && Number(d.slice(8)) >= 1 && Number(d.slice(8)) <= 31;
+    if (!okDate(start) || !okDate(end) || start > end) {
+      throw new StrategyError(`the date limit ${pyRepr(spec)} is not a possible date range`);
+    }
     return new Bool("and", [new Ref(t), new Dates("ed", start, end)]);
   }
   if (year) {
     const end = year[2].toLowerCase() === "current" ? "3000" : year[2];
+    if (!(Number(year[1]) >= 1000 && Number(year[1]) <= Number(end) && Number(end) <= 3000)) {
+      throw new StrategyError(`the year limit ${pyRepr(spec)} is not a possible range`);
+    }
     return new Bool("and", [new Ref(t), new Dates("yr", `${year[1]}/01/01`, `${end}/12/31`)]);
   }
   const named = stripChars(spec, "(). ").split(AND_SPLIT).map((part) => pyStrip(part).toLowerCase());
