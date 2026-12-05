@@ -51,8 +51,9 @@ with the suite when Node is installed. Seen working in Chrome on 3 December 2026
 the example CD010355 gives 58 records, 6 of 6 known studies found and a 58-record download of the
 same size as the Python's. Since 5 December it is also driven from disk (`file://`) in Chrome through
 Playwright, with NCBI answered by fake replies, for the line editor, Cancel, Keep, focus and announcements, and the
-list of hosts it contacts (`python scripts/network_check.py`). **A person double-clicking it, a real screen
-reader and a real NCBI session on the final build have not been tested here.** Rebuild with `python scripts/build_html.py`.
+list of hosts it contacts (`python scripts/network_check.py`). On 5 December the final build, opened from disk in Chrome, was also run once against real NCBI: example CD010355 gave
+58 records, 6 of 6 known studies found and no faults (8 requests, all to eutils.ncbi.nlm.nih.gov), the same as on 3 December.
+**A person double-clicking it and a real screen reader have not been tested here.** Rebuild with `python scripts/build_html.py`.
 
 To add trials, fill in the ClinicalTrials.gov boxes (the registry cannot read an Ovid
 strategy). Results are grouped by trial: a linked paper your PubMed search retrieved, a
