@@ -1844,6 +1844,10 @@ class PubMed {
         if (error instanceof HttpError) {
           if (error.status !== 429 && error.status < 500) throw new PubMedError(`PubMed returned HTTP ${error.status}`);
           problem = `HTTP ${error.status}`;
+          // A Retry-After the server sent (whole seconds, at most 30) is waited out before the usual back-off.
+          const asked = Number.isFinite(error.retryAfter) ? Math.min(Math.max(error.retryAfter, 0), 30) : 0;
+          await this.sleep(Math.max(2 ** attempt, asked));
+          continue;
         } else if (error instanceof NetworkError) {
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;
@@ -4041,7 +4045,13 @@ function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", { timeo
       clearTimeout(timer);
       throw fail(error);
     }
-    if (!response.ok) { clearTimeout(timer); throw new eutils.HttpError(response.status, response.statusText); }
+    if (!response.ok) {
+      clearTimeout(timer);
+      const failure = new eutils.HttpError(response.status, response.statusText);
+      const asked = Number(response.headers?.get?.("Retry-After"));
+      if (Number.isFinite(asked) && asked >= 0) failure.retryAfter = asked;   // whole seconds only; a date is ignored
+      throw failure;
+    }
     try {
       return await response.text();
     } catch (error) {
@@ -4825,6 +4835,26 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
 }
 
 let started = false;
+// A live region that survives page redraws, and focus helpers, so a screen-reader user hears that something happened.
+let liveNode = null;
+function announce(message) {
+  if (!message) return;
+  if (!liveNode) {
+    liveNode = document.createElement("div");
+    liveNode.id = "announce"; liveNode.setAttribute("role", "status"); liveNode.setAttribute("aria-live", "polite");
+    liveNode.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden";
+  }
+  if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);
+  liveNode.textContent = "";
+  setTimeout(() => {
+    if (!document.body.contains(liveNode)) document.body.appendChild(liveNode);   // the page may have been redrawn meanwhile
+    liveNode.textContent = message;
+  }, 60);
+}
+function focusHeading() {
+  const h = document.querySelector("h1");
+  if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+}
 function render(html) {
   // A results report is a whole document; the other answers are the body for the shell.
   const cleaned = html.replace("<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Self-test</a>", "");
@@ -4860,6 +4890,8 @@ function showLines(message) {
   const host = document.getElementById("lines");
   if (!host) return;
   keepDraft();
+  const had = document.activeElement && host.contains(document.activeElement) ? document.activeElement : null;
+  const hadAttrs = had ? ["data-act", "data-line", "data-id"].filter((a) => had.hasAttribute(a)).map((a) => [a, had.getAttribute(a)]) : [];
   const kept = new Set([...host.querySelectorAll("input[data-line]:checked")].map((c) => c.dataset.line));
   const { lines, error } = readLines();
   let rows = [], can = [], problem = error || "";
@@ -4908,6 +4940,13 @@ function showLines(message) {
     `<p class='lmsg ${problem ? "bad" : "mut"}' id='lmsg' role='status'>${esc(problem || message)}</p>` +
     "<p class='mut' style='font-size:.82rem;margin:4px 0 0'>Keys: Enter adds the line you typed &middot; Ctrl+Enter runs the search &middot; " +
     "Ctrl+Z undoes a change made with these buttons.</p>";
+  if (had) {
+    // The clicked control was replaced: put focus on its new copy, or on the list when it is gone.
+    const sel = hadAttrs.map(([a, v]) => `[${a}="${v.replace(/"/g, "")}"]`).join("");
+    const again = sel ? host.querySelector("button" + sel + ":not(:disabled), input" + sel) : null;
+    if (again) again.focus({ preventScroll: true }); else { host.setAttribute("tabindex", "-1"); host.focus({ preventScroll: true }); }
+  }
+  if (message) announce(message);
 }
 function setLines(lines) {
   const box = document.getElementById("s");
@@ -4970,6 +5009,7 @@ async function findMesh() {
     const found = await MF.findHeadings(client(), box.value);
     if (mine !== meshSeq) return;
     meshHits = found;
+    announce(found.length ? found.length + " MeSH heading" + (found.length > 1 ? "s" : "") + " found." : "No MeSH heading found.");
     out.innerHTML = meshHits.length ? meshHits.map((h, i) => {
       const scope = h.scope.length > 300 ? h.scope.slice(0, 300) + " …" : h.scope;
       const words = MF.wordsLine(h.heading, h.entry);
@@ -5160,17 +5200,20 @@ async function postRun(path, f) {
   const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };
   if (path === "/translate") {
     const r = A.translateView(f.strategy || "", { terms });
+    announce("Translation checked. It is shown below the strategy box.");
     return showShell(r.html, state);
   }
   const busy = document.getElementById("busy");
   const myRun = ++runId;
-  if (busy) { busy.classList.add("on"); lock(); busy.focus(); }
+  if (busy) { busy.classList.add("on"); lock(); busy.focus(); announce("Searching. This takes about half a minute."); }
   await later();
   try {
     if (path === "/run") {
       const r = await A.runView(f.strategy || "", f.known || "", client(), { counts: state.counts, terms, registry: registryClient() });
       if (myRun !== runId) return;
-      return r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
+      const shown = r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
+      focusHeading(); announce("The results are ready.");
+      return shown;
     }
     if (path === "/export") {
       const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client());
@@ -5181,6 +5224,7 @@ async function postRun(path, f) {
     front();
   } catch (e) {
     if (myRun !== runId) return;
+    announce("The request failed. Your strategy is still in the box.");
     showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p>" +
       "<p>Your strategy is still in the box. If PubMed did not answer, wait a minute and press Run again.</p></div>", state);
   }
@@ -5194,6 +5238,7 @@ document.addEventListener("click", (e) => {
     const b = document.getElementById("busy");
     if (b) b.classList.remove("on");
     unlock();
+    announce("Cancelled. Your strategy is still in the box.");
     return;
   }
   if (e.target.closest && e.target.closest("#theme")) { setTheme(currentTheme() === "dark" ? "light" : "dark"); return; }

@@ -126,6 +126,10 @@ export class PubMed {
         if (error instanceof HttpError) {
           if (error.status !== 429 && error.status < 500) throw new PubMedError(`PubMed returned HTTP ${error.status}`);
           problem = `HTTP ${error.status}`;
+          // A Retry-After the server sent (whole seconds, at most 30) is waited out before the usual back-off.
+          const asked = Number.isFinite(error.retryAfter) ? Math.min(Math.max(error.retryAfter, 0), 30) : 0;
+          await this.sleep(Math.max(2 ** attempt, asked));
+          continue;
         } else if (error instanceof NetworkError) {
           problem = `${error.errorName}: ${error.message}`;
         } else throw error;

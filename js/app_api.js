@@ -139,7 +139,13 @@ export function fetchTransport(fetchImpl = globalThis.fetch, getKey = () => "", 
       clearTimeout(timer);
       throw fail(error);
     }
-    if (!response.ok) { clearTimeout(timer); throw new eutils.HttpError(response.status, response.statusText); }
+    if (!response.ok) {
+      clearTimeout(timer);
+      const failure = new eutils.HttpError(response.status, response.statusText);
+      const asked = Number(response.headers?.get?.("Retry-After"));
+      if (Number.isFinite(asked) && asked >= 0) failure.retryAfter = asked;   // whole seconds only; a date is ignored
+      throw failure;
+    }
     try {
       return await response.text();
     } catch (error) {

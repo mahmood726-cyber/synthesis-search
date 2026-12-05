@@ -1,4 +1,5 @@
 import * as A from "./app_api.js";
+import * as eutils from "./eutils.js";
 let bad = 0, total = 0;
 const ok = (c, what) => { total++; if (!c) { bad++; console.log("FAIL", what); } };
 
@@ -48,6 +49,19 @@ setTimeout(() => stop.abort(), 20);
 try { await pending; ok(false, "should be cancelled"); } catch (e) { ok(/cancelled/.test(e.message), "Cancel aborts the request at once"); }
 const done = stop.signal; // already aborted: a later request from the same cancelled client stops immediately
 try { await A.fetchTransport(hangs, () => "", { getSignal: () => done })("esearch.fcgi", {}); ok(false, "x"); } catch (e) { ok(/cancelled/.test(e.message), "an aborted signal stops later requests too"); }
+
+// ---- Retry-After is read, bounded and waited out; no header behaves as before
+const limited = async () => ({ ok: false, status: 429, statusText: "Too Many Requests", headers: { get: (n) => (n === "Retry-After" ? "7" : null) } });
+try { await A.fetchTransport(limited)("esearch.fcgi", {}); } catch (e) { ok(e.status === 429 && e.retryAfter === 7, "Retry-After seconds are kept on the error"); }
+const dated = async () => ({ ok: false, status: 503, statusText: "x", headers: { get: () => "Wed, 21 Oct 2026 07:28:00 GMT" } });
+try { await A.fetchTransport(dated)("esearch.fcgi", {}); } catch (e) { ok(e.retryAfter === undefined, "a Retry-After date is ignored"); }
+for (const [header, want] of [[7, 7], [500, 30], [undefined, 1]]) {
+  const waits = [];
+  const client = A.makeClient(async () => { const e = new eutils.HttpError(429, "x"); if (header !== undefined) e.retryAfter = header; throw e; },
+    { retries: 2, delay: 0, sleep: async (n) => { waits.push(n); } });
+  try { await client.search("asthma"); } catch { /* expected */ }
+  ok(waits.includes(want), `429 with Retry-After ${header} waits ${want} s (waited ${JSON.stringify(waits)})`);
+}
 
 console.log(`apikey: ${total - bad}/${total} checks passed`); console.log(bad ? "FAILURES" : "ALL PASS");
 process.exit(bad ? 1 : 0);
