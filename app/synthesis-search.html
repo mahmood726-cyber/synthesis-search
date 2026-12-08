@@ -5040,6 +5040,14 @@ function focusHeading() {
   const h = document.querySelector("h1");
   if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
 }
+// Take a keyboard or screen-reader user to what changed. False if it is not on the page.
+function focusOn(selector) {
+  const el = document.querySelector(selector);
+  if (!el) return false;
+  if (!el.matches("button,input,textarea,select,a[href]")) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+  return true;
+}
 function render(html) {
   // A results report is a whole document; the other answers are the body for the shell.
   const cleaned = html.replace("<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Self-test</a>", "");
@@ -5396,8 +5404,10 @@ async function postRun(path, f) {
   const state = { strategy: f.strategy || "", known: f.known || "", counts: f.counts === "1", terms };
   if (path === "/translate") {
     const r = A.translateView(f.strategy || "", { terms });
-    announce("Translation checked. It is shown below the strategy box.");
-    return showShell(r.html, state);
+    const shown = showShell(r.html, state);
+    if (focusOn("#translation")) announce("Translation checked. It is shown below the strategy box.");
+    else { focusOn("main .card.bad"); announce("The strategy could not be read. The reason is shown below the box."); }
+    return shown;
   }
   const busy = document.getElementById("busy");
   const myRun = ++runId;
@@ -5410,7 +5420,9 @@ async function postRun(path, f) {
       const r = await A.runView(f.strategy || "", f.known || "", client(runSig), { counts: state.counts, terms, registry: registryClient(runSig) });
       if (myRun !== runId) return;
       const shown = r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
-      focusHeading(); announce("The results are ready.");
+      // A whole document is a report; anything else here is a reason the search did not run.
+      if (!r.html.startsWith("<!doctype") && focusOn("main .card.bad")) announce("The search could not be run. The reason is shown below the box.");
+      else { focusHeading(); announce("The results are ready."); }
       return shown;
     }
     if (path === "/export") {
@@ -5425,6 +5437,7 @@ async function postRun(path, f) {
     announce("The request failed. Your strategy is still in the box.");
     showShell("<div class='card bad'><p class='big'>Could not do that</p><p>" + esc(e && e.message || e) + "</p>" +
       "<p>Your strategy is still in the box. If PubMed did not answer, wait a minute and press Run again.</p></div>", state);
+    focusOn("main .card.bad");
   }
 }
 
@@ -5436,6 +5449,7 @@ document.addEventListener("click", (e) => {
     const b = document.getElementById("busy");
     if (b) b.classList.remove("on");
     unlock();
+    focusOn("button[formaction='/run']");
     announce("Cancelled. Your strategy is still in the box.");
     return;
   }
