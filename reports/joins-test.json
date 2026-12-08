@@ -1,0 +1,21 @@
+{
+ "protocol": "docs/joins-protocol.md",
+ "code_commit": "03a28fa",
+ "strategies": 46,
+ "unchanged": {
+  "and_of_alternatives": [],
+  "ends_in_or": [
+   "CD012069"
+  ]
+ },
+ "planted": {
+  "or_to_and": {
+   "planted": 42,
+   "warned": 23
+  },
+  "and_to_or": {
+   "planted": 43,
+   "warned": 14
+  }
+ }
+}

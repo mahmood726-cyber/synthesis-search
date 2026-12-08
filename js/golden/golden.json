@@ -16856,6 +16856,38 @@ false
 },
 {
 "lines": [
+"<table"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "<table",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: '<table': symbol not understood",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "<table-wrap><caption><title>Ovid MEDLINE search</title></caption><table><tr><th>#</th><th>Query</th><th>Results</th></tr>"
 ],
 "parsed": [
@@ -39776,6 +39808,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"check line(s) 4"
+],
+"parsed": [
+{
+"number": 1,
+"error": "unexpected '('",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unexpected '('",
+"notes": []
 }
 ]
 },

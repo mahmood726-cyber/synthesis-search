@@ -99,6 +99,11 @@ export function render(r) {
     out.push("<div class='card bad'><b>Part of this strategy was not searched.</b><p>The " +
       `last line never uses line(s) ${leftOut.join(", ")}.</p></div>`);
   }
+  const joined = lint.joins(r.lint);
+  if (joined.length) {
+    out.push("<div class='card'><b class='warn'>Check how the lines are joined.</b>" +
+      joined.map((f) => `<p>Line ${f.line} ${escape(f.message)}.</p>`).join("") + "</div>");
+  }
   const losses = r.notes.filter((n) => n.effect === "may lose records");
   if (losses.length) {
     out.push("<div class='card bad'><b>This translation may lose records.</b>" +

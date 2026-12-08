@@ -443,6 +443,9 @@ def translation_view(raw):
         head = ("<p class='big warn'>Searchable, but check line(s) "
                 f"{', '.join(map(str, bare))}</p>"
                 f"<p>{escape(NO_FIELD)}</p>")
+    elif final["query"] and lint.joins(faults):
+        head = ("<p class='big warn'>Searchable, but check line(s) "
+                f"{', '.join(str(f['line']) for f in lint.joins(faults))}</p>")
     elif final["query"]:
         head = "<p class='big good'>The strategy can be searched</p>"
     else:
@@ -451,6 +454,9 @@ def translation_view(raw):
                 "<p class='mut'>A line that is not understood stops the search. Ovid lines look "
                 "like <code>exp Heart Failure/</code> or <code>sacubitril.ti,ab.</code>; "
                 "load an example above to see a whole strategy.</p>")
+    if final["query"]:
+        head += "".join(f"<p class='warn'>Line {f['line']} {escape(f['message'])}.</p>"
+                        for f in lint.joins(faults))
     classes = {0: 0, 1: 0, 2: 0, 3: 0, "refused": 0}
     read_first = []
     for r in rows:

@@ -22,8 +22,8 @@ Service page.
 > I am [your name], [role and affiliation]. I am building a free tool, working name
 > Synthesis Search, that helps people doing systematic reviews search trial registers together with
 > PubMed. It has no charges and no advertising and will not be used for marketing,
-> promotional or commercial purposes. It runs on the user's own computer and is not yet
-> public.
+> promotional or commercial purposes. It runs on the user's own computer; an early test version
+> has its code at https://github.com/mahmood726-cyber/synthesis-search.
 >
 > We would like to search ICTRP through your Web Service at the moment a user asks, show
 > the result with the source named as WHO ICTRP and the date WHO processed each record, and

@@ -177,7 +177,8 @@ purpose-built set.
 
 The code in this repository is under the [MIT licence](LICENSE). That covers the software and the text written for it.
 It does not change the terms of third-party material: the benchmark data and the sources of the saved search filters
-(Cochrane Handbook, SIGN) keep their own terms, listed below and in each filter's provenance record in `data/filters/`.
+(Cochrane Handbook, SIGN) keep their own terms. Each filter's source, address and retrieval date are recorded in `js/filters.js`; its reuse
+terms have not been checked.
 
 ## Attribution
 

@@ -35,3 +35,12 @@ def test_ending_in_or_is_seen_through_a_limit():
 def test_one_block_of_alternatives_may_end_in_or():
     assert lint.ENDS_IN_OR not in messages(BLOCKS[:4])
     assert lint.ENDS_IN_OR not in messages(BLOCKS[:4] + ["wheezy.ti.", "4 or 5"])
+
+
+def test_the_warning_is_in_the_top_box_not_only_the_list():
+    from allsearch import web
+
+    page = web.translation_view(BLOCKS[:3] + ["and/1-3"])
+    top = page.split("<table")[0]
+    assert "check line(s) 4" in top and "most of them single terms" in top
+    assert "The strategy can be searched" not in page

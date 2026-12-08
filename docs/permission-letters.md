@@ -13,7 +13,8 @@ Order of value: 1 and 2 first (most coverage), then 3 and 4.
 > people doing systematic reviews. It would search trial registries and literature
 > databases together and show, for every source, the exact query used, how current the
 > data is and how many records were found. There are no charges and no advertising.
-> It is at the planning stage and nothing is public yet.
+> An early test version, which searches PubMed and trial registers, has its code at
+> https://github.com/mahmood726-cyber/synthesis-search.
 >
 > Records would always name your service as their source and link back to it. We will
 > not collect data from your site unless your terms or your written permission allow it.

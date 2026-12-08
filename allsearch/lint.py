@@ -64,6 +64,12 @@ def _combination(node):
         isinstance(node, ovid.Bool) and any(isinstance(p, ovid.Ref) for p in node.parts))
 
 
+def joins(findings):
+    """The warnings about how lines are joined: shown at the top, not only in the list."""
+    return [f for f in findings
+            if f["message"] == ENDS_IN_OR or "most of them single terms" in f["message"]]
+
+
 def lint(raw_lines):
     """Return findings as dicts: line, level ("error"|"warning"), message."""
     lines = ovid.parse(raw_lines)

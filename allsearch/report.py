@@ -120,6 +120,10 @@ def render(r):
     if left_out:
         out.append("<div class='card bad'><b>Part of this strategy was not searched.</b><p>The "
                    f"last line never uses line(s) {', '.join(map(str, left_out))}.</p></div>")
+    joined = lint.joins(r["lint"])
+    if joined:
+        out.append("<div class='card'><b class='warn'>Check how the lines are joined.</b>" + "".join(
+            f"<p>Line {f['line']} {escape(f['message'])}.</p>" for f in joined) + "</div>")
     losses = [n for n in r["notes"] if n["effect"] == "may lose records"]
     if losses:
         out.append("<div class='card bad'><b>This translation may lose records.</b>" + "".join(

@@ -57,6 +57,10 @@ function resultLine(table, number) {
 const combination = (node) => node instanceof ovid.Not ||
   (node instanceof ovid.Bool && node.parts.some((p) => p instanceof ovid.Ref));
 
+/** The warnings about how lines are joined: shown at the top, not only in the list. */
+export const joins = (findings) => findings.filter((f) =>
+  f.message === ENDS_IN_OR || f.message.includes("most of them single terms"));
+
 /** Findings as {line, level ("error"|"warning"), message}. */
 export function lint(rawLines) {
   const lines = ovid.parse(rawLines);

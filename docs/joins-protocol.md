@@ -21,5 +21,16 @@ On the other strategies: warnings from each rule on the unchanged strategy, and 
 **Pass mark for keeping a rule:** it warns on at most 3 of the unchanged strategies. Detection is reported as
 measured, with no mark. A rule over the mark is removed, not adjusted and re-run.
 
+## Result (2026-12-08, code 03a28fa, `reports/joins-test.json`)
+46 strategies not used for design.
+
+| Rule | Warnings on unchanged strategies | Planted mistakes warned |
+|---|---|---|
+| AND of alternatives | 0 | `or_to_and`: 23 of 42 |
+| Ends in OR | 1 | `and_to_or`: 14 of 43 |
+
+Both are within the mark and kept. The one warning (CD012069) is a false alarm: its authors join two whole searches,
+efficacy and adverse events, with OR. Planted mistakes are not a sample of real ones.
+
 ## Known blind spots
 An AND for OR between only two lines, or within a line, and an OR for AND anywhere but the last join.
