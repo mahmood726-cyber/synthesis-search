@@ -1,0 +1,4937 @@
+{
+ "protocol": "docs/seeded-protocol.md",
+ "code_commit": "ceca6fa",
+ "strategies": 63,
+ "rows": [
+  {
+   "id": "CD005139",
+   "kind": "spelling_word",
+   "line": 31,
+   "before": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or aflibercept$ or conbercept$).tw.",
+   "after": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or afliebrcept$ or conbercept$).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "spelling_heading",
+   "line": 13,
+   "before": "exp macular degeneration/",
+   "after": "exp macluar degeneration/",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "line_left_out",
+   "line": 33,
+   "before": "or/24-32",
+   "after": "or/24,25,26,27,29,30,31,32",
+   "static": "warned"
+  },
+  {
+   "id": "CD005139",
+   "kind": "line_wrong",
+   "line": 23,
+   "before": "or/13-22",
+   "after": "4 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22",
+   "static": "warned"
+  },
+  {
+   "id": "CD005139",
+   "kind": "or_to_and",
+   "line": 33,
+   "before": "or/24-32",
+   "after": "and/24-32",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "and_to_or",
+   "line": 35,
+   "before": "12 and 34",
+   "after": "12 or 34",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "explode_dropped",
+   "line": 13,
+   "before": "exp macular degeneration/",
+   "after": "macular degeneration/",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "truncation_dropped",
+   "line": 30,
+   "before": "(anti adj1 angiogen$).tw.",
+   "after": "(anti adj1 angiogen).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "title_only",
+   "line": 18,
+   "before": "maculopath$.tw.",
+   "after": "maculopath$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "term_left_out",
+   "line": 31,
+   "before": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or aflibercept$ or conbercept$).tw.",
+   "after": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or conbercept$).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005139",
+   "kind": "term_repeated",
+   "line": 31,
+   "before": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or aflibercept$ or conbercept$).tw.",
+   "after": "(macugen$ or pegaptanib$ or lucentis$ or rhufab$ or ranibizumab$ or bevacizumab$ or avastin or aflibercept$ or conbercept$ or conbercept$).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD005253",
+   "kind": "spelling_word",
+   "line": 29,
+   "before": "(baby or babies).ti,ab.",
+   "after": "(baby or bbaies).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "spelling_heading",
+   "line": 5,
+   "before": "Potassium Iodide/",
+   "after": "Potassium Idoide/",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "line_left_out",
+   "line": 30,
+   "before": "19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29",
+   "after": "or/20,21,22,23,24,25,26,27,28,29",
+   "static": "warned"
+  },
+  {
+   "id": "CD005253",
+   "kind": "line_wrong",
+   "line": 30,
+   "before": "19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29",
+   "after": "11 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29",
+   "static": "warned"
+  },
+  {
+   "id": "CD005253",
+   "kind": "or_to_and",
+   "line": 18,
+   "before": "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17",
+   "after": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "and_to_or",
+   "line": 31,
+   "before": "18 and 30",
+   "after": "18 or 30",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "explode_dropped",
+   "line": 8,
+   "before": "exp dextrothyroxine/ or exp diiodotyrosine/ or exp monoiodotyrosine/ or exp \"thyroid (usp)\"/ or exp thyronines/ or exp thyroxine/ or triiodothyronine/",
+   "after": "dextrothyroxine/ or exp diiodotyrosine/ or exp monoiodotyrosine/ or exp \"thyroid (usp)\"/ or exp thyronines/ or exp thyroxine/ or triiodothyronine/",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "truncation_dropped",
+   "line": 25,
+   "before": "(prematur$ adj3 (birth$ or born or deliver$)).ti,ab.",
+   "after": "(prematur$ adj3 (birth or born or deliver$)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "title_only",
+   "line": 21,
+   "before": "(neonat$ or neo nat$).ti,ab.",
+   "after": "(neonat$ or neo nat$).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "term_left_out",
+   "line": 22,
+   "before": "(newborn$ or new born$ or newly born$).ti,ab.",
+   "after": "(newborn$ or new born$).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD005253",
+   "kind": "term_repeated",
+   "line": 23,
+   "before": "(preterm or preterms or pre term or pre terms).ti,ab.",
+   "after": "(preterm or preterm or preterms or pre term or pre terms).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD006715",
+   "kind": "spelling_word",
+   "line": 3,
+   "before": "(randomized controlled trial or controlled clinical trial or randomi? or placebo or drug therapy or randomly or trial or groups).af.",
+   "after": "(randomized controlled trial or controlled clinical trial or ranodmi? or placebo or drug therapy or randomly or trial or groups).af.",
+   "static": "silent"
+  },
+  {
+   "id": "CD006715",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "and/2,3",
+   "static": "warned"
+  },
+  {
+   "id": "CD006715",
+   "kind": "and_to_or",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "1 or 2 or 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD006715",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "(Epidural* or peridural* or extradural* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.",
+   "after": "(Epidural* or peridural* or extradural* or subarachnoid or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.",
+   "static": "silent"
+  },
+  {
+   "id": "CD006715",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "(Epidural* or peridural* or extradural* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.",
+   "after": "(Epidural* or peridural* or extradural* or subarachnoid* or neuraxial*).af.",
+   "static": "silent"
+  },
+  {
+   "id": "CD006715",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "(Epidural* or peridural* or extradural* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.",
+   "after": "(Epidural* or peridural* or extradural* or subarachnoid* or subarachnoid* or neuraxial* or (Anesthesia, Epidural or Analgesia, Epidural)).af.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008018",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "(ovar* and (failure or function or damage)).mp.",
+   "after": "(ovar* and (failure or fnuction or damage)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "spelling_heading",
+   "line": 3,
+   "before": "exp Fertility/",
+   "after": "exp Fetrility/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "line_left_out",
+   "line": 16,
+   "before": "11 or 12 or 13 or 14 or 15",
+   "after": "or/11,13,14,15",
+   "static": "warned"
+  },
+  {
+   "id": "CD008018",
+   "kind": "line_wrong",
+   "line": 17,
+   "before": "5 and 10 and 16",
+   "after": "13 and 10 and 16",
+   "static": "warned"
+  },
+  {
+   "id": "CD008018",
+   "kind": "or_to_and",
+   "line": 26,
+   "before": "18 or 19 or 20 or 21 or 22 or 23 or 24 or 25",
+   "after": "18 and 19 and 20 and 21 and 22 and 23 and 24 and 25",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "and_to_or",
+   "line": 27,
+   "before": "17 and 26",
+   "after": "17 or 26",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "explode_dropped",
+   "line": 11,
+   "before": "exp Gonadotropin-Releasing Hormone/",
+   "after": "Gonadotropin-Releasing Hormone/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "truncation_dropped",
+   "line": 6,
+   "before": "chemotherap*.mp.",
+   "after": "chemotherap.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "term_left_out",
+   "line": 7,
+   "before": "(gonadal toxicity or gonadotoxic*).mp.",
+   "after": "(gonadotoxic*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008018",
+   "kind": "term_repeated",
+   "line": 7,
+   "before": "(gonadal toxicity or gonadotoxic*).mp.",
+   "after": "(gonadal toxicity or gonadal toxicity or gonadotoxic*).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008170",
+   "kind": "spelling_word",
+   "line": 18,
+   "before": "(amlodipine or aranidipine or barnidipine or bencyclane or benidipine or bepridil or cilnidipine or cinnarizine or clentiazem or darodipine or diltiazem or efonidipine or elgodipine or etafenone or fantofarone or felodipine or fendiline or flunarizine or gallopamil or isradipine or lacidipine or lercanidipine or lidoflazine or lomerizine or manidipine or mibefradil or nicardipine or nifedipine or niguldipine or nilvadipine or nimodipine or nisoldipine or nitrendipine or perhexiline or prenylamine or semotiadil or terodiline or tiapamil or verapamil or Cardizem CD or Dilacor XR or Tiazac or Cardizem Calan or Isoptin or Calan SR or Isoptin SR Coer or Covera HS or Verelan PM).tw,kf.",
+   "after": "(amlodipine or aranidipine or barnidipine or bencyclane or benidipine or bepridil or cilnidipine or cinnarizine or clentiazem or darodipine or diltiazem or efonidipine or elgodipine or etafenone or fantofarone or felodipine or fendiline or flunarizine or gallopamil or isradipine or lacidipine or lercanidipine or lidoflazine or lomerizine or manidipine or mibefradil or nicardipine or nifedipine or niguldipine or nilvadipine or nimodipnie or nisoldipine or nitrendipine or perhexiline or prenylamine or semotiadil or terodiline or tiapamil or verapamil or Cardizem CD or Dilacor XR or Tiazac or Cardizem Calan or Isoptin or Calan SR or Isoptin SR Coer or Covera HS or Verelan PM).tw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "spelling_heading",
+   "line": 27,
+   "before": "exp adrenergic beta-antagonists/",
+   "after": "exp adrenergic beta-atnagonists/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "line_left_out",
+   "line": 26,
+   "before": "or/21-25",
+   "after": "or/21,23,24,25",
+   "static": "warned"
+  },
+  {
+   "id": "CD008170",
+   "kind": "line_wrong",
+   "line": 41,
+   "before": "or/36-40",
+   "after": "36 or 10 or 38 or 39 or 40",
+   "static": "warned"
+  },
+  {
+   "id": "CD008170",
+   "kind": "or_to_and",
+   "line": 35,
+   "before": "or/31-34",
+   "after": "and/31-34",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "explode_dropped",
+   "line": 36,
+   "before": "exp thiazides/",
+   "after": "thiazides/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "truncation_dropped",
+   "line": 5,
+   "before": "(alacepril or altiopril or ancovenin or benazepril or captopril or ceranapril or ceronapril or cilazapril or deacetylalacepril or delapril or derapril or enalapril or enalaprilat or epicaptopril or fasidotril or fosinopril or foroxymithine or gemopatrilat or idapril or imidapril or indolapril or libenzapril or lisinopril or moexipril or moveltipril or omapatrilat or pentopril$ or perindopril$ or pivopril or quinapril$ or ramipril$ or rentiapril or saralasin or s nitrosocaptopril or spirapril$ or temocapril$ or teprotide or trandolapril$ or utibapril$ or zabicipril$ or zofenopril$ or Aceon or Accupril or Altace or Capoten or Lotensin or Mavik or Monopril or Prinivil or Univas or Vasotec or Zestril).tw,kf.",
+   "after": "(alacepril or altiopril or ancovenin or benazepril or captopril or ceranapril or ceronapril or cilazapril or deacetylalacepril or delapril or derapril or enalapril or enalaprilat or epicaptopril or fasidotril or fosinopril or foroxymithine or gemopatrilat or idapril or imidapril or indolapril or libenzapril or lisinopril or moexipril or moveltipril or omapatrilat or pentopril$ or perindopril$ or pivopril or quinapril$ or ramipril$ or rentiapril or saralasin or s nitrosocaptopril or spirapril$ or temocapril$ or teprotide or trandolapril$ or utibapril or zabicipril$ or zofenopril$ or Aceon or Accupril or Altace or Capoten or Lotensin or Mavik or Monopril or Prinivil or Univas or Vasotec or Zestril).tw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "term_left_out",
+   "line": 25,
+   "before": "(dihydralazine or hydralazin$ or hydrallazin$ or hydralizine or hydrazinophtalazine or hydrazinophthalazine or hydrazinophtalizine or dralzine or hydralacin or hydrolazine or hypophthalin or hypoftalin or hydrazinophthalazine or idralazina or 1-hydrazinophthalazine or apressin or nepresol or apressoline or apresoline or apresolin or alphapress or alazine or idralazina or lopress or plethorit or praeparat).tw,kf.",
+   "after": "(dihydralazine or hydrallazin$ or hydralizine or hydrazinophtalazine or hydrazinophthalazine or hydrazinophtalizine or dralzine or hydralacin or hydrolazine or hypophthalin or hypoftalin or hydrazinophthalazine or idralazina or 1-hydrazinophthalazine or apressin or nepresol or apressoline or apresoline or apresolin or alphapress or alazine or idralazina or lopress or plethorit or praeparat).tw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008170",
+   "kind": "term_repeated",
+   "line": 32,
+   "before": "(alfuzosin or bunazosin or doxazosin or metazosin or neldazosin or prazosin or silodosin or tamsulosin or terazosin or tiodazosin or trimazosin).tw,kf.",
+   "after": "(alfuzosin or bunazosin or doxazosin or metazosin or neldazosin or prazosin or silodosin or tamsulosin or terazosin or tiodazosin or tiodazosin or trimazosin).tw,kf.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008201",
+   "kind": "spelling_word",
+   "line": 10,
+   "before": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "after": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warafnt or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "spelling_heading",
+   "line": 18,
+   "before": "exp Medical Order Entry Systems/",
+   "after": "exp Medical Order Entry Sytsems/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "line_left_out",
+   "line": 40,
+   "before": "or/18-39",
+   "after": "or/18,19,20,21,22,23,24,26,27,28,29,30,31,32,33,34,35,36,37,38,39",
+   "static": "warned"
+  },
+  {
+   "id": "CD008201",
+   "kind": "line_wrong",
+   "line": 40,
+   "before": "or/18-39",
+   "after": "18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 15 or 36 or 37 or 38 or 39",
+   "static": "warned"
+  },
+  {
+   "id": "CD008201",
+   "kind": "or_to_and",
+   "line": 47,
+   "before": "or/41-46",
+   "after": "and/41-46",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "and_to_or",
+   "line": 49,
+   "before": "7 and 17 and 40 and 47",
+   "after": "7 or 17 or 40 or 47",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "explode_dropped",
+   "line": 41,
+   "before": "exp Inpatients/ or exp Hospitalization/ or exp Hospitals/",
+   "after": "Inpatients/ or exp Hospitalization/ or exp Hospitals/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "truncation_dropped",
+   "line": 10,
+   "before": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "after": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "title_only",
+   "line": 45,
+   "before": "(admitted adj3 (hospital or patient*)).tw.",
+   "after": "(admitted adj3 (hospital or patient*)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "term_left_out",
+   "line": 10,
+   "before": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "after": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008201",
+   "kind": "term_repeated",
+   "line": 10,
+   "before": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "after": "(hydroxycoumarins or acenocoumarol or acenocoumar* or minisintrom or nicoumalone or s?nc?umar or sintrom or s?nthrom* or ancrod or ancrod or arvin or venacil or agkistrodon or arwinor or (blood adj3 coagulat* adj3 inhibit*) or \"citric acid\" or uralyt or dalteparin or tedelparin or fr-860 or fr860 or dalteparin or kabi2165 or kabi-2165 or fragmin* or \"dermatan sulfate\" or chondroitin or dextran or dextrans or hemodex or promit or macrodex or saviosol or rheodextran or polyglucin or hyskon or rheomacrodex or infukoll or rheopolyglucin or rheoisodex or rondex or dic?umarol or dicoumarin or bishydroxycoumarin or edetic or tetracemate or calcitetracemate or edta or ethylenedinitrilotetraacetic or edetate or (calcium adj3 tetacine) or versenate or coprin or edathamil or versene or dinitrilotetraacetate or \"chelaton 3\" or enoxaparin* or pk10169 or \"pk 10169\" or emt-967 or emt96* or clexane or lovenox or emt-966 or (ethyl adj3 biscoumacetate) or ethyldicoumarol or pelentan or tromexan or carbethoxydicoumarol or foy or gabexate or heparin* or at?eroid* or liquaemin or nadroparin* or fraxiparin* or cy-216 or cy216 or \"pentosan sulfuric polyester\" or \"pentosan sulphuric polyester\" or ((polysulfate or polysulphate) adj sodium adj pentosan*) or ((sulfuric or sulphuric) adj polyester adj pentosan*) or fibrocid or ((hoe or bay or hoe-bay) adj \"946\") or ((pentosan* or polypentose or xylan) adj (sulphate or sulfate or sp54 or sp-54 or polysulfate* or polysulphate*)) or pz68 or pz-68 or elmiron or hemoclar or phenindione or pindione or phenyline or fenilin or phenylindanedione or dindevan or phenprocoumon or falithrom or phenprogramma or phenprocoumalol or marcumar or phenylpropylhydroxycumarinum or phenprocoumarol or liquamar or marcoumar or \"protein c\" or \"protein s\" or warfarin marevan or coumadin* or warfant or aldocumar or tedicumar or \"beta 2-glycoprotein i\" or apo-h or anticardiolipin or anticardiolipin or \"apoliprotein h\" or ec-vmfa or \"endothelial cell viability maintaining factor\" or \"beta(2)gpi\").tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010019",
+   "kind": "spelling_word",
+   "line": 17,
+   "before": "inpatient.ti,ab.",
+   "after": "inptaient.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "spelling_heading",
+   "line": 3,
+   "before": "Venous Thromboembolism/",
+   "after": "Venous Thromboemboilsm/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "line_left_out",
+   "line": 29,
+   "before": "or/11-28",
+   "after": "or/11,12,13,14,15,16,17,18,19,20,21,22,23,25,26,27,28",
+   "static": "warned"
+  },
+  {
+   "id": "CD010019",
+   "kind": "line_wrong",
+   "line": 38,
+   "before": "or/30-37",
+   "after": "30 or 31 or 32 or 33 or 34 or 35 or 36 or 12",
+   "static": "warned"
+  },
+  {
+   "id": "CD010019",
+   "kind": "or_to_and",
+   "line": 10,
+   "before": "or/1-9",
+   "after": "and/1-9",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "and_to_or",
+   "line": 40,
+   "before": "10 and 29 and 38 and 39",
+   "after": "10 or 29 or 38 or 39",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "explode_dropped",
+   "line": 15,
+   "before": "exp Outpatient Clinics, Hospital/",
+   "after": "Outpatient Clinics, Hospital/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "truncation_dropped",
+   "line": 8,
+   "before": "((vein* or ven*) adj thromb*).ti,ab.",
+   "after": "((vein or ven*) adj thromb*).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "title_only",
+   "line": 25,
+   "before": "out-patient.ti,ab.",
+   "after": "out-patient.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "term_left_out",
+   "line": 5,
+   "before": "(thrombus* or thrombotic* or thrombolic* or thromboemboli* or thrombos* or embol*).ti,ab.",
+   "after": "(thrombus* or thrombotic* or thrombolic* or thromboemboli* or thrombos*).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010019",
+   "kind": "term_repeated",
+   "line": 5,
+   "before": "(thrombus* or thrombotic* or thrombolic* or thromboemboli* or thrombos* or embol*).ti,ab.",
+   "after": "(thrombus* or thrombotic* or thrombolic* or thromboemboli* or thrombos* or embol* or embol*).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010355",
+   "kind": "spelling_word",
+   "line": 5,
+   "before": "non invasive ventilatory support.ti,ab,kf",
+   "after": "non invasive ventliatory support.ti,ab,kf",
+   "static": "silent"
+  },
+  {
+   "id": "CD010355",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "exp Positive-Pressure Respiration/",
+   "after": "exp Positive-Presusre Respiration/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010355",
+   "kind": "line_left_out",
+   "line": 9,
+   "before": "#1 OR #2 OR #3 OR #4 OR #5 OR #6 OR #7 OR #8",
+   "after": "or/1,2,4,5,6,7,8",
+   "static": "warned"
+  },
+  {
+   "id": "CD010355",
+   "kind": "line_wrong",
+   "line": 15,
+   "before": "#9 AND #14",
+   "after": "9 and 11",
+   "static": "warned"
+  },
+  {
+   "id": "CD010355",
+   "kind": "or_to_and",
+   "line": 14,
+   "before": "#10 OR #11 OR #12 OR #13",
+   "after": "#10 and #11 and #12 and #13",
+   "static": "silent"
+  },
+  {
+   "id": "CD010355",
+   "kind": "and_to_or",
+   "line": 17,
+   "before": "#15 AND #16",
+   "after": "#15 or #16",
+   "static": "silent"
+  },
+  {
+   "id": "CD010355",
+   "kind": "explode_dropped",
+   "line": 16,
+   "before": "(randomized controlled trial.pt OR controlled clinical trial.pt OR randomized.ti,ab,kf OR placebo.ti,ab,kf OR drug therapy.fs OR randomly.ti,ab,kf OR trial.ti,ab,kf OR groups.ti,ab,kf) NOT (exp animals/ NOT (humans/ AND exp animals/))",
+   "after": "(randomized controlled trial.pt OR controlled clinical trial.pt OR randomized.ti,ab,kf OR placebo.ti,ab,kf OR drug therapy.fs OR randomly.ti,ab,kf OR trial.ti,ab,kf OR groups.ti,ab,kf) NOT (exp animals/ NOT (humans/ AND animals/))",
+   "static": "silent"
+  },
+  {
+   "id": "CD010355",
+   "kind": "truncation_dropped",
+   "line": 12,
+   "before": "lobectom*.ti,ab,kf",
+   "after": "lobectom.ti,ab,kf",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "spelling_word",
+   "line": 4,
+   "before": "((liner$ or lining$ or base$) adj3 (\"zinc oxide-eugenol\" or \"zinc oxide eugenol\"\u00a0or \"zinc phosphate\" or polycarboxylate or \"glass ionomer\" or glassionomer or\u00a0\u00a0glass-ionomer or \"calcium hydroxide\")).ti,ab.",
+   "after": "((liner$ or lining$ or base$) adj3 (\"zinc oxide-eugenol\" or \"zinc oxide eugenol\"\u00a0or \"zinc phosphate\" or polycraboxylate or \"glass ionomer\" or glassionomer or\u00a0\u00a0glass-ionomer or \"calcium hydroxide\")).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "Dental cavity liners/",
+   "after": "Denatl cavity liners/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "line_left_out",
+   "line": 5,
+   "before": "or/1-4",
+   "after": "or/2,3,4",
+   "static": "warned"
+  },
+  {
+   "id": "CD010526",
+   "kind": "line_wrong",
+   "line": 17,
+   "before": "5 AND 16",
+   "after": "8 and 16",
+   "static": "warned"
+  },
+  {
+   "id": "CD010526",
+   "kind": "or_to_and",
+   "line": 5,
+   "before": "or/1-4",
+   "after": "and/1-4",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "and_to_or",
+   "line": 17,
+   "before": "5 AND 16",
+   "after": "5 or 16",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.",
+   "after": "(\"cavity lining varnish$\" or \"cavity varnish\").ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "title_only",
+   "line": 2,
+   "before": "((dental or cavit$) adj3 (liner$ or lining$)).ti,ab.",
+   "after": "((dental or cavit$) adj3 (liner$ or lining$)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "term_left_out",
+   "line": 3,
+   "before": "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.",
+   "after": "(\"cavity varnish$\").ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010526",
+   "kind": "term_repeated",
+   "line": 3,
+   "before": "(\"cavity lining varnish$\" or \"cavity varnish$\").ti,ab.",
+   "after": "(\"cavity lining varnish$\" or \"cavity varnish$\" or \"cavity varnish$\").ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010778",
+   "kind": "spelling_word",
+   "line": 9,
+   "before": "(phenol* or ethanol or bone cement).mp.",
+   "after": "(phenol* or ethaonl or bone cement).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "spelling_heading",
+   "line": 3,
+   "before": "exp Chondroma/",
+   "after": "exp Chondrmoa/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "line_left_out",
+   "line": 16,
+   "before": "13 or 14 or 15",
+   "after": "or/13,14",
+   "static": "warned"
+  },
+  {
+   "id": "CD010778",
+   "kind": "line_wrong",
+   "line": 16,
+   "before": "13 or 14 or 15",
+   "after": "13 or 14 or 8",
+   "static": "warned"
+  },
+  {
+   "id": "CD010778",
+   "kind": "or_to_and",
+   "line": 12,
+   "before": "6 or 7 or 8 or 9 or 10 or 11",
+   "after": "6 and 7 and 8 and 9 and 10 and 11",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "and_to_or",
+   "line": 17,
+   "before": "5 and 12 and 16",
+   "after": "5 or 12 or 16",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "explode_dropped",
+   "line": 7,
+   "before": "exp Curettage/",
+   "after": "Curettage/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "truncation_dropped",
+   "line": 6,
+   "before": "(intra-lesion* or intralesion*).mp.",
+   "after": "(intra-lesion* or intralesion).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "term_left_out",
+   "line": 9,
+   "before": "(phenol* or ethanol or bone cement).mp.",
+   "after": "(ethanol or bone cement).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010778",
+   "kind": "term_repeated",
+   "line": 6,
+   "before": "(intra-lesion* or intralesion*).mp.",
+   "after": "(intra-lesion* or intralesion* or intralesion*).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011380",
+   "kind": "spelling_word",
+   "line": 6,
+   "before": "pityriasis capitis.ti,ab.",
+   "after": "pityriasis caiptis.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "spelling_heading",
+   "line": 19,
+   "before": "exp Infant/",
+   "after": "exp Ifnant/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "line_left_out",
+   "line": 5,
+   "before": "or/1-4",
+   "after": "or/1,3,4",
+   "static": "warned"
+  },
+  {
+   "id": "CD011380",
+   "kind": "line_wrong",
+   "line": 21,
+   "before": "16 or 17 or 18 or 19 or 20",
+   "after": "16 or 17 or 18 or 3 or 20",
+   "static": "warned"
+  },
+  {
+   "id": "CD011380",
+   "kind": "or_to_and",
+   "line": 5,
+   "before": "or/1-4",
+   "after": "and/1-4",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "and_to_or",
+   "line": 22,
+   "before": "15 and 21",
+   "after": "15 or 21",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "explode_dropped",
+   "line": 19,
+   "before": "exp Infant/",
+   "after": "Infant/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "truncation_dropped",
+   "line": 16,
+   "before": "neonat$.mp.",
+   "after": "neonat.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011380",
+   "kind": "title_only",
+   "line": 4,
+   "before": "honeycomb disease.ti,ab.",
+   "after": "honeycomb disease.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "exp Nerve Block/ or exp Anesthesia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "after": "exp Nerve Block/ or exp Anesthseia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "line_left_out",
+   "line": 5,
+   "before": "1 and 2 and 3 and 4",
+   "after": "and/1,2,3",
+   "static": "warned"
+  },
+  {
+   "id": "CD011436",
+   "kind": "and_to_or",
+   "line": 5,
+   "before": "1 and 2 and 3 and 4",
+   "after": "1 or 2 or 3 or 4",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "explode_dropped",
+   "line": 3,
+   "before": "exp child/ or exp infant/ or (child* or neonat* or preschool* or adolescen* or infant* or p?ediatric*).af.",
+   "after": "child/ or exp infant/ or (child* or neonat* or preschool* or adolescen* or infant* or p?ediatric*).af.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "truncation_dropped",
+   "line": 1,
+   "before": "exp ULTRASONOGRAPHY/ or ((ultrasound* or ultrasonog*) adj10 (guid* or assess* or assist*)).mp.",
+   "after": "exp ULTRASONOGRAPHY/ or ((ultrasound* or ultrasonog*) adj10 (guid or assess* or assist*)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "exp Nerve Block/ or exp Anesthesia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "after": "exp Nerve Block/ or exp Anesthesia, Local/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011436",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "exp Nerve Block/ or exp Anesthesia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "after": "exp Nerve Block/ or exp Anesthesia, Local/ or exp Anesthesia, Spinal/ or (nerv* adj5 block*).mp. or (regional adj5 (an?est* or techniq*or block*)).mp. or (regional adj5 (an?est* or techniq*or block*)).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011571",
+   "kind": "spelling_word",
+   "line": 13,
+   "before": "randomized.ab.",
+   "after": "randmoized.ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "spelling_heading",
+   "line": 2,
+   "before": "Streptococcal Infections/",
+   "after": "Strpetococcal Infections/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "line_left_out",
+   "line": 10,
+   "before": "or/2-9",
+   "after": "or/2,3,4,5,6,7,9",
+   "static": "warned"
+  },
+  {
+   "id": "CD011571",
+   "kind": "line_wrong",
+   "line": 18,
+   "before": "11 or 12 or 13 or 14 or 15 or 16 or 17",
+   "after": "11 or 12 or 13 or 14 or 15 or 16 or 1",
+   "static": "warned"
+  },
+  {
+   "id": "CD011571",
+   "kind": "or_to_and",
+   "line": 10,
+   "before": "or/2-9",
+   "after": "and/2-9",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "and_to_or",
+   "line": 21,
+   "before": "1 and 10 and 20",
+   "after": "1 or 10 or 20",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "psoria$.ti,ab. or exp PSORIASIS/",
+   "after": "psoria$.ti,ab. or PSORIASIS/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "truncation_dropped",
+   "line": 1,
+   "before": "psoria$.ti,ab. or exp PSORIASIS/",
+   "after": "psoria.ti,ab. or exp PSORIASIS/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "title_only",
+   "line": 9,
+   "before": "antibiotic$.ti,ab.",
+   "after": "antibiotic$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "term_left_out",
+   "line": 1,
+   "before": "psoria$.ti,ab. or exp PSORIASIS/",
+   "after": "exp PSORIASIS/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011571",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "psoria$.ti,ab. or exp PSORIASIS/",
+   "after": "psoria$.ti,ab. or exp PSORIASIS/ or exp PSORIASIS/",
+   "static": "warned"
+  },
+  {
+   "id": "CD012120",
+   "kind": "spelling_word",
+   "line": 14,
+   "before": "(cycle ergometer or cycling or exercising or hydrotherapy or running or sports or swimming or treadmill).mp.",
+   "after": "(cycle ergometer or cycling or eexrcising or hydrotherapy or running or sports or swimming or treadmill).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "spelling_heading",
+   "line": 2,
+   "before": "muscular disorders, atrophic/",
+   "after": "muscular disorders, atrohpic/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "line_left_out",
+   "line": 21,
+   "before": "or/6-20",
+   "after": "or/6,7,8,9,10,11,12,13,14,16,17,18,19,20",
+   "static": "warned"
+  },
+  {
+   "id": "CD012120",
+   "kind": "line_wrong",
+   "line": 22,
+   "before": "5 and 21",
+   "after": "5 and 2",
+   "static": "warned"
+  },
+  {
+   "id": "CD012120",
+   "kind": "or_to_and",
+   "line": 21,
+   "before": "or/6-20",
+   "after": "and/6-20",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "and_to_or",
+   "line": 22,
+   "before": "5 and 21",
+   "after": "5 or 21",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "explode_dropped",
+   "line": 19,
+   "before": "exp exercise/",
+   "after": "exercise/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "spinal muscular atroph$.mp.",
+   "after": "spinal muscular atroph.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "term_left_out",
+   "line": 14,
+   "before": "(cycle ergometer or cycling or exercising or hydrotherapy or running or sports or swimming or treadmill).mp.",
+   "after": "(cycle ergometer or cycling or exercising or hydrotherapy or sports or swimming or treadmill).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012120",
+   "kind": "term_repeated",
+   "line": 14,
+   "before": "(cycle ergometer or cycling or exercising or hydrotherapy or running or sports or swimming or treadmill).mp.",
+   "after": "(cycle ergometer or cycling or exercising or hydrotherapy or running or sports or swimming or treadmill or treadmill).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012164",
+   "kind": "spelling_word",
+   "line": 11,
+   "before": "(endoscop* and (surger* or surgic* or ligation* or ligatur* or ablation*)).ti,ab.",
+   "after": "(endoscop* and (surger* or srugic* or ligation* or ligatur* or ablation*)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "spelling_heading",
+   "line": 8,
+   "before": "Vascular Surgical Procedures/",
+   "after": "Vascualr Surgical Procedures/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "line_left_out",
+   "line": 14,
+   "before": "4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13",
+   "after": "or/4,5,6,7,9,10,11,12,13",
+   "static": "warned"
+  },
+  {
+   "id": "CD012164",
+   "kind": "line_wrong",
+   "line": 26,
+   "before": "15 and 25",
+   "after": "4 and 25",
+   "static": "warned"
+  },
+  {
+   "id": "CD012164",
+   "kind": "or_to_and",
+   "line": 23,
+   "before": "or/16-22",
+   "after": "and/16-22",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "and_to_or",
+   "line": 15,
+   "before": "3 and 14",
+   "after": "3 or 14",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "explode_dropped",
+   "line": 7,
+   "before": "exp Angioscopy/",
+   "after": "Angioscopy/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "truncation_dropped",
+   "line": 12,
+   "before": "((endoscop* or subfascial) and perforat*).ti,ab.",
+   "after": "((endoscop* or subfascial) and perforat).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "title_only",
+   "line": 12,
+   "before": "((endoscop* or subfascial) and perforat*).ti,ab.",
+   "after": "((endoscop* or subfascial) and perforat*).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "((varicose adj ulcer*) or (venous adj ulcer*) or (leg adj ulcer*) or (foot adj ulcer*) or (stasis adj ulcer*) or (lower adj extremit* adj2 ulcer*) or (crural adj ulcer*) or \"ulcus cruris\" or \"ulcer cruris\").tw.",
+   "after": "((varicose adj ulcer*) or (venous adj ulcer*) or (leg adj ulcer*) or (stasis adj ulcer*) or (lower adj extremit* adj2 ulcer*) or (crural adj ulcer*) or \"ulcus cruris\" or \"ulcer cruris\").tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012164",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "((varicose adj ulcer*) or (venous adj ulcer*) or (leg adj ulcer*) or (foot adj ulcer*) or (stasis adj ulcer*) or (lower adj extremit* adj2 ulcer*) or (crural adj ulcer*) or \"ulcus cruris\" or \"ulcer cruris\").tw.",
+   "after": "((varicose adj ulcer*) or (venous adj ulcer*) or (leg adj ulcer*) or (foot adj ulcer*) or (stasis adj ulcer*) or (lower adj extremit* adj2 ulcer*) or (crural adj ulcer*) or \"ulcus cruris\" or \"ulcus cruris\" or \"ulcer cruris\").tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012223",
+   "kind": "spelling_word",
+   "line": 27,
+   "before": "(cyclophotocoagulat* or cyclodestruct* or cycloablat* or endocyclophotocoagulat* or cryotherap*).tw.",
+   "after": "(cyclophotocoagulat* or cyclodestruct* or cycloablat* or endocyclophotocoagulat* or croytherap*).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "spelling_heading",
+   "line": 16,
+   "before": "Ocular Hypertension/",
+   "after": "Ouclar Hypertension/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "line_left_out",
+   "line": 32,
+   "before": "or/19-21,23-31",
+   "after": "or/19,20,21,23,24,25,26,28,29,30,31",
+   "static": "warned"
+  },
+  {
+   "id": "CD012223",
+   "kind": "line_wrong",
+   "line": 32,
+   "before": "or/19-21,23-31",
+   "after": "19 or 20 or 21 or 23 or 24 or 25 or 26 or 27 or 28 or 5 or 30 or 31",
+   "static": "warned"
+  },
+  {
+   "id": "CD012223",
+   "kind": "or_to_and",
+   "line": 9,
+   "before": "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8",
+   "after": "1 and 2 and 3 and 4 and 5 and 6 and 7 and 8",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "and_to_or",
+   "line": 33,
+   "before": "18 and 32",
+   "after": "18 or 32",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "explode_dropped",
+   "line": 29,
+   "before": "exp diathermy/",
+   "after": "diathermy/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "truncation_dropped",
+   "line": 31,
+   "before": "(diatherm* or ultrasonic* or electrolys* or beta irradiat*).tw.",
+   "after": "(diatherm or ultrasonic* or electrolys* or beta irradiat*).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "title_only",
+   "line": 13,
+   "before": "glaucom*.tw.",
+   "after": "glaucom*.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "term_left_out",
+   "line": 26,
+   "before": "((ND* adj1 YAG) or (Neodymium* adj1 YAG) or ND*YAG or Neodymium*YAG or YAG*ND or YAG*Neodymium).tw.",
+   "after": "((Neodymium* adj1 YAG) or ND*YAG or Neodymium*YAG or YAG*ND or YAG*Neodymium).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012223",
+   "kind": "term_repeated",
+   "line": 27,
+   "before": "(cyclophotocoagulat* or cyclodestruct* or cycloablat* or endocyclophotocoagulat* or cryotherap*).tw.",
+   "after": "(cyclophotocoagulat* or cyclodestruct* or cycloablat* or cycloablat* or endocyclophotocoagulat* or cryotherap*).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012347",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "after": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neuorsis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012347",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "eating disorders/ or anorexia nervosa/ or binge-eating disorder/ or bulimia nervosa/ or female athlete triad syndrome/ or pica/ or hyperphagia/ or bulimia/ or self-injurious behavior/ or self mutilation/ or suicide/ or suicidal ideation/ or suicide, attempted/ or mood disorders/ or affective disorders, psychotic/ or bipolar disorder/ or cyclothymic disorder/ or depressive disorder/ or depression, postpartum/ or depressive disorder, major/ or depressive disorder, treatment-resistant/ or dysthymic disorder/ or seasonal affective disorder/ or neurotic disorders/ or depression/ or adjustment disorders/ or exp antidepressive agents/ or anxiety disorders/ or agoraphobia/ or neurocirculatory asthenia/ or obsessive-compulsive disorder/ or obsessive hoarding/ or panic disorder/ or phobic disorders/ or stress disorders, traumatic/ or combat disorders/ or stress disorders, post-traumatic/ or stress disorders, traumatic, acute/ or anxiety/ or anxiety, castration/ or koro/ or anxiety, separation/ or panic/ or exp anti-anxiety agents/ or somatoform disorders/ or body dysmorphic disorders/ or conversion disorder/ or hypochondriasis/ or neurasthenia/ or hysteria/ or munchausen syndrome by proxy/ or munchausen syndrome/ or fatigue syndrome, chronic/ or obsessive behavior/ or compulsive behavior/ or behavior, addictive/ or impulse control disorders/ or firesetting behavior/ or gambling/ or trichotillomania/ or stress, psychological/ or burnout, professional/ or sexual dysfunctions, psychological/ or vaginismus/ or Anhedonia/ or Affective Symptoms/ or *Mental Disorders/",
+   "after": "eating disorders/ or anorexia nervosa/ or binge-eating disorder/ or bulimia nervosa/ or female athlete triad syndrome/ or pica/ or hyperphagia/ or bulimia/ or self-injurious behavior/ or self mutilation/ or suicide/ or suicidal ideation/ or suicide, attempted/ or mood disorders/ or affective disorders, psychotic/ or bipolar disorder/ or cyclothymic disorder/ or depressive disorder/ or depression, postpartum/ or depressive disorder, major/ or depressive disorder, treatment-resistant/ or dysthymic disorder/ or seasonal affective disorder/ or neurotic disorders/ or depression/ or adjustment disorders/ or exp antidepressive agents/ or anxiety disorders/ or agoraphobia/ or neurocirculatory asthenia/ or obsessive-compulsive disorder/ or obsessive hoarding/ or panic disorder/ or phobic disorders/ or stress disorders, traumatic/ or combat disorders/ or stress disorders, post-traumatic/ or stress disorders, traumatic, acute/ or anxiety/ or anxiety, castration/ or koro/ or anxiety, separation/ or panic/ or anti-anxiety agents/ or somatoform disorders/ or body dysmorphic disorders/ or conversion disorder/ or hypochondriasis/ or neurasthenia/ or hysteria/ or munchausen syndrome by proxy/ or munchausen syndrome/ or fatigue syndrome, chronic/ or obsessive behavior/ or compulsive behavior/ or behavior, addictive/ or impulse control disorders/ or firesetting behavior/ or gambling/ or trichotillomania/ or stress, psychological/ or burnout, professional/ or sexual dysfunctions, psychological/ or vaginismus/ or Anhedonia/ or Affective Symptoms/ or *Mental Disorders/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012347",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "after": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012347",
+   "kind": "title_only",
+   "line": 3,
+   "before": "(controlled clinical trial.pt. or randomized controlled trial.pt. or (randomi#ed or randomi#ation).ab,ti. or randomly.ab. or (random* adj3 (administ* or allocat* or assign* or class* or control* or determine* or divide* or distribut* or expose* or fashion or number* or place* or recruit* or subsitut* or treat*)).ab. or placebo*.ab,ti. or drug therapy.fs. or trial.ab,ti. or groups.ab. or (control* adj3 (trial* or study or studies)).ab,ti. or ((singl* or doubl* or tripl* or trebl*) adj3 (blind* or mask* or dummy*)).mp. or clinical trial, phase ii/ or clinical trial, phase iii/ or clinical trial, phase iv/ or randomized controlled trial/ or pragmatic clinical trial/ or (quasi adj (experimental or random*)).ti,ab. or ((waitlist* or wait* list* or treatment as usual or TAU) adj3 (control or group)).ab.)",
+   "after": "(controlled clinical trial.pt. or randomized controlled trial.pt. or (randomi#ed or randomi#ation).ab,ti. or randomly.ab. or (random* adj3 (administ* or allocat* or assign* or class* or control* or determine* or divide* or distribut* or expose* or fashion or number* or place* or recruit* or subsitut* or treat*)).ab. or placebo*.ab,ti. or drug therapy.fs. or trial.ti. or groups.ab. or (control* adj3 (trial* or study or studies)).ab,ti. or ((singl* or doubl* or tripl* or trebl*) adj3 (blind* or mask* or dummy*)).mp. or clinical trial, phase ii/ or clinical trial, phase iii/ or clinical trial, phase iv/ or randomized controlled trial/ or pragmatic clinical trial/ or (quasi adj (experimental or random*)).ti,ab. or ((waitlist* or wait* list* or treatment as usual or TAU) adj3 (control or group)).ab.)",
+   "static": "silent"
+  },
+  {
+   "id": "CD012347",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or mania or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "after": "(eating disorder* or anorexia nervosa or bulimi* or binge eat* or (self adj (injur* or mutilat*)) or suicide* or suicidal or parasuicid* or mood disorder* or affective disorder* or bipolar i or bipolar ii or (bipolar and (affective or disorder*)) or manic or cyclothymic* or depression or depressive or dysthymi* or neurotic or neurosis or adjustment disorder* or antidepress* or anxiety disorder* or agoraphobia or obsess* or compulsi* or panic or phobi* or ptsd or posttrauma* or post trauma* or combat or somatoform or somati#ation or medical* unexplained or body dysmorphi* or conversion disorder or hypochondria* or neurastheni* or hysteria or munchausen or chronic fatigue* or gambling or trichotillomania or vaginismus or anhedoni* or affective symptoms or mental disorder* or mental health).ti,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012347",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "eating disorders/ or anorexia nervosa/ or binge-eating disorder/ or bulimia nervosa/ or female athlete triad syndrome/ or pica/ or hyperphagia/ or bulimia/ or self-injurious behavior/ or self mutilation/ or suicide/ or suicidal ideation/ or suicide, attempted/ or mood disorders/ or affective disorders, psychotic/ or bipolar disorder/ or cyclothymic disorder/ or depressive disorder/ or depression, postpartum/ or depressive disorder, major/ or depressive disorder, treatment-resistant/ or dysthymic disorder/ or seasonal affective disorder/ or neurotic disorders/ or depression/ or adjustment disorders/ or exp antidepressive agents/ or anxiety disorders/ or agoraphobia/ or neurocirculatory asthenia/ or obsessive-compulsive disorder/ or obsessive hoarding/ or panic disorder/ or phobic disorders/ or stress disorders, traumatic/ or combat disorders/ or stress disorders, post-traumatic/ or stress disorders, traumatic, acute/ or anxiety/ or anxiety, castration/ or koro/ or anxiety, separation/ or panic/ or exp anti-anxiety agents/ or somatoform disorders/ or body dysmorphic disorders/ or conversion disorder/ or hypochondriasis/ or neurasthenia/ or hysteria/ or munchausen syndrome by proxy/ or munchausen syndrome/ or fatigue syndrome, chronic/ or obsessive behavior/ or compulsive behavior/ or behavior, addictive/ or impulse control disorders/ or firesetting behavior/ or gambling/ or trichotillomania/ or stress, psychological/ or burnout, professional/ or sexual dysfunctions, psychological/ or vaginismus/ or Anhedonia/ or Affective Symptoms/ or *Mental Disorders/",
+   "after": "eating disorders/ or anorexia nervosa/ or binge-eating disorder/ or bulimia nervosa/ or female athlete triad syndrome/ or pica/ or hyperphagia/ or bulimia/ or self-injurious behavior/ or self-injurious behavior/ or self mutilation/ or suicide/ or suicidal ideation/ or suicide, attempted/ or mood disorders/ or affective disorders, psychotic/ or bipolar disorder/ or cyclothymic disorder/ or depressive disorder/ or depression, postpartum/ or depressive disorder, major/ or depressive disorder, treatment-resistant/ or dysthymic disorder/ or seasonal affective disorder/ or neurotic disorders/ or depression/ or adjustment disorders/ or exp antidepressive agents/ or anxiety disorders/ or agoraphobia/ or neurocirculatory asthenia/ or obsessive-compulsive disorder/ or obsessive hoarding/ or panic disorder/ or phobic disorders/ or stress disorders, traumatic/ or combat disorders/ or stress disorders, post-traumatic/ or stress disorders, traumatic, acute/ or anxiety/ or anxiety, castration/ or koro/ or anxiety, separation/ or panic/ or exp anti-anxiety agents/ or somatoform disorders/ or body dysmorphic disorders/ or conversion disorder/ or hypochondriasis/ or neurasthenia/ or hysteria/ or munchausen syndrome by proxy/ or munchausen syndrome/ or fatigue syndrome, chronic/ or obsessive behavior/ or compulsive behavior/ or behavior, addictive/ or impulse control disorders/ or firesetting behavior/ or gambling/ or trichotillomania/ or stress, psychological/ or burnout, professional/ or sexual dysfunctions, psychological/ or vaginismus/ or Anhedonia/ or Affective Symptoms/ or *Mental Disorders/",
+   "static": "warned"
+  },
+  {
+   "id": "CD000996",
+   "kind": "spelling_word",
+   "line": 12,
+   "before": "triamcinolone.ti,ab",
+   "after": "triamicnolone.ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD000996",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "exp Bronchiectasis/",
+   "after": "exp Bronchiectsais/",
+   "static": "silent"
+  },
+  {
+   "id": "CD000996",
+   "kind": "line_wrong",
+   "line": 16,
+   "before": "14 AND 15",
+   "after": "5 and 15",
+   "static": "warned"
+  },
+  {
+   "id": "CD000996",
+   "kind": "and_to_or",
+   "line": 16,
+   "before": "14 AND 15",
+   "after": "14 or 15",
+   "static": "silent"
+  },
+  {
+   "id": "CD000996",
+   "kind": "explode_dropped",
+   "line": 4,
+   "before": "exp Adrenal Cortex Hormones/",
+   "after": "Adrenal Cortex Hormones/",
+   "static": "silent"
+  },
+  {
+   "id": "CD000996",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "bronchiect*.ti,ab",
+   "after": "bronchiect.ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "\"typhoid fever\".ti,ab,kw",
+   "after": "\"tpyhoid fever\".ti,ab,kw",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "spelling_heading",
+   "line": 8,
+   "before": "exp \"Typhoid-Paratyphoid Vaccines\"/",
+   "after": "exp \"Tpyhoid-Paratyphoid Vaccines\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "line_left_out",
+   "line": 5,
+   "before": "1 or 2 or 3 or 4",
+   "after": "or/1,2,3",
+   "static": "warned"
+  },
+  {
+   "id": "CD001261",
+   "kind": "line_wrong",
+   "line": 7,
+   "before": "5 and 6",
+   "after": "2 and 6",
+   "static": "warned"
+  },
+  {
+   "id": "CD001261",
+   "kind": "or_to_and",
+   "line": 9,
+   "before": "7 or 8",
+   "after": "7 and 8",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "and_to_or",
+   "line": 11,
+   "before": "9 and 10",
+   "after": "9 or 10",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "explode_dropped",
+   "line": 8,
+   "before": "exp \"Typhoid-Paratyphoid Vaccines\"/",
+   "after": "\"Typhoid-Paratyphoid Vaccines\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD001261",
+   "kind": "truncation_dropped",
+   "line": 4,
+   "before": "salmonell*.ti,ab,kw",
+   "after": "salmonell.ti,ab,kw",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "spelling_word",
+   "line": 14,
+   "before": "controlled clinical trial.pt.",
+   "after": "controlled clincial trial.pt.",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "spelling_heading",
+   "line": 6,
+   "before": "Dermatitis, Irritant/",
+   "after": "Demratitis, Irritant/",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "line_left_out",
+   "line": 20,
+   "before": "13 or 14 or 15 or 16 or 17 or 18 or 19",
+   "after": "or/13,15,16,17,18,19",
+   "static": "warned"
+  },
+  {
+   "id": "CD004414",
+   "kind": "line_wrong",
+   "line": 12,
+   "before": "1 or 2 or 11",
+   "after": "8 or 2 or 11",
+   "static": "warned"
+  },
+  {
+   "id": "CD004414",
+   "kind": "or_to_and",
+   "line": 12,
+   "before": "1 or 2 or 11",
+   "after": "1 and 2 and 11",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "and_to_or",
+   "line": 11,
+   "before": "7 and 10",
+   "after": "7 or 10",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "explode_dropped",
+   "line": 9,
+   "before": "exp Hand/",
+   "after": "Hand/",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "truncation_dropped",
+   "line": 1,
+   "before": "((dermat$ or eczema) and (occupation$ or irritant$ or contact) and (hand$ or finger$ or palm$)).ti,ab.",
+   "after": "((dermat or eczema) and (occupation$ or irritant$ or contact) and (hand$ or finger$ or palm$)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "title_only",
+   "line": 1,
+   "before": "((dermat$ or eczema) and (occupation$ or irritant$ or contact) and (hand$ or finger$ or palm$)).ti,ab.",
+   "after": "((dermat$ or eczema) and (occupation$ or irritant$ or contact) and (hand$ or finger$ or palm$)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "term_left_out",
+   "line": 8,
+   "before": "(hand$ or finger$ or palm$).mp.",
+   "after": "(hand$ or palm$).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD004414",
+   "kind": "term_repeated",
+   "line": 8,
+   "before": "(hand$ or finger$ or palm$).mp.",
+   "after": "(hand$ or finger$ or finger$ or palm$).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD006468",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "Heparin.tw",
+   "after": "Heprain.tw",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "spelling_heading",
+   "line": 3,
+   "before": "Heparin, Low-Molecular-Weight/",
+   "after": "Heparin, Low-Molecular-Weihgt/",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "line_left_out",
+   "line": 20,
+   "before": "13 AND 16 AND 19",
+   "after": "and/13,19",
+   "static": "warned"
+  },
+  {
+   "id": "CD006468",
+   "kind": "line_wrong",
+   "line": 9,
+   "before": "6 OR 7 OR 8",
+   "after": "6 or 7 or 5",
+   "static": "warned"
+  },
+  {
+   "id": "CD006468",
+   "kind": "or_to_and",
+   "line": 9,
+   "before": "6 OR 7 OR 8",
+   "after": "6 and 7 and 8",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "and_to_or",
+   "line": 20,
+   "before": "13 AND 16 AND 19",
+   "after": "13 or 16 or 19",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "truncation_dropped",
+   "line": 15,
+   "before": "(malignan$ OR neoplasm$ OR cancer OR carcinoma$ OR adenocarcinoma OR tumor OR tumor).tw",
+   "after": "(malignan$ OR neoplasm$ OR cancer OR carcinoma OR adenocarcinoma OR tumor OR tumor).tw",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "title_only",
+   "line": 17,
+   "before": "clinical trial.pt. OR random:.tw. OR tu.xs.",
+   "after": "clinical trial.pt. OR random:.ti. OR tu.xs.",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "term_left_out",
+   "line": 12,
+   "before": "(Pradaxa or Dabigatran or rivaroxaban or Xarelto or apixaban).tw.",
+   "after": "(Pradaxa or rivaroxaban or Xarelto or apixaban).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD006468",
+   "kind": "term_repeated",
+   "line": 12,
+   "before": "(Pradaxa or Dabigatran or rivaroxaban or Xarelto or apixaban).tw.",
+   "after": "(Pradaxa or Dabigatran or Dabigatran or rivaroxaban or Xarelto or apixaban).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD007867",
+   "kind": "spelling_word",
+   "line": 13,
+   "before": "\"Randomized Controlled Trial\".pt.",
+   "after": "\"Randomized Controleld Trial\".pt.",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "exp Critical Illness/",
+   "after": "exp Critcial Illness/",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "line_left_out",
+   "line": 7,
+   "before": "1 or 2 or 3 or 4 or 5 or 6",
+   "after": "or/1,2,3,4,6",
+   "static": "warned"
+  },
+  {
+   "id": "CD007867",
+   "kind": "line_wrong",
+   "line": 21,
+   "before": "13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "after": "2 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "static": "warned"
+  },
+  {
+   "id": "CD007867",
+   "kind": "or_to_and",
+   "line": 21,
+   "before": "13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "after": "13 and 14 and 15 and 16 and 17 and 18 and 19 and 20",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "and_to_or",
+   "line": 12,
+   "before": "7 and 11",
+   "after": "7 or 11",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp Critical Illness/",
+   "after": "Critical Illness/",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "truncation_dropped",
+   "line": 16,
+   "before": "placebo*.ti,ab.",
+   "after": "placebo.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "title_only",
+   "line": 20,
+   "before": "groups.ti,ab.",
+   "after": "groups.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "term_left_out",
+   "line": 8,
+   "before": "(feeding or food or nutrition* or diet* or intake*).ti.",
+   "after": "(food or nutrition* or diet* or intake*).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD007867",
+   "kind": "term_repeated",
+   "line": 8,
+   "before": "(feeding or food or nutrition* or diet* or intake*).ti.",
+   "after": "(feeding or feeding or food or nutrition* or diet* or intake*).ti.",
+   "static": "warned"
+  },
+  {
+   "id": "CD009069",
+   "kind": "spelling_word",
+   "line": 21,
+   "before": "groups.ab.",
+   "after": "gruops.ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009069",
+   "kind": "spelling_heading",
+   "line": 7,
+   "before": "exp Papillomavirus Vaccines/",
+   "after": "exp Papillomavirus Vacicnes/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009069",
+   "kind": "line_left_out",
+   "line": 12,
+   "before": "or/7-11",
+   "after": "or/8,9,10,11",
+   "static": "warned"
+  },
+  {
+   "id": "CD009069",
+   "kind": "line_wrong",
+   "line": 22,
+   "before": "or/14-21",
+   "after": "14 or 15 or 16 or 10 or 18 or 19 or 20 or 21",
+   "static": "warned"
+  },
+  {
+   "id": "CD009069",
+   "kind": "or_to_and",
+   "line": 12,
+   "before": "or/7-11",
+   "after": "and/7-11",
+   "static": "silent"
+  },
+  {
+   "id": "CD009069",
+   "kind": "and_to_or",
+   "line": 23,
+   "before": "13 and 22",
+   "after": "13 or 22",
+   "static": "silent"
+  },
+  {
+   "id": "CD009069",
+   "kind": "explode_dropped",
+   "line": 7,
+   "before": "exp Papillomavirus Vaccines/",
+   "after": "Papillomavirus Vaccines/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009069",
+   "kind": "truncation_dropped",
+   "line": 11,
+   "before": "immuni*.mp.",
+   "after": "immuni.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "spelling_word",
+   "line": 1,
+   "before": "Lidocaine/ or (lidocain* or Lignocain* or Xylocain*).mp.",
+   "after": "Lidocaine/ or (ldiocain* or Lignocain* or Xylocain*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "and/1,3",
+   "static": "warned"
+  },
+  {
+   "id": "CD009642",
+   "kind": "and_to_or",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "1 or 2 or 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "explode_dropped",
+   "line": 2,
+   "before": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "after": "exp Pain, Postoperative/ or Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "after": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain or recovery)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "title_only",
+   "line": 2,
+   "before": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "after": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "after": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009642",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "after": "exp Pain, Postoperative/ or exp Postoperative Care/ or Postoperative Complications/ or Pain/ or Pain/ or ((post operative or postoperative) adj6 (pain* or recovery)).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010038",
+   "kind": "spelling_word",
+   "line": 29,
+   "before": "(counsel* or advis* or advice* or social support or psychosocial or ((social or pastoral or spiritual) adj care)).mp.",
+   "after": "(counsel* or advis* or advice* or social support or psychosocial or ((social or pasotral or spiritual) adj care)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "spelling_heading",
+   "line": 35,
+   "before": "choice behavior/",
+   "after": "cohice behavior/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "line_left_out",
+   "line": 40,
+   "before": "or/14-39",
+   "after": "or/14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39",
+   "static": "warned"
+  },
+  {
+   "id": "CD010038",
+   "kind": "line_wrong",
+   "line": 50,
+   "before": "or/42-49",
+   "after": "42 or 43 or 44 or 45 or 46 or 47 or 37 or 49",
+   "static": "warned"
+  },
+  {
+   "id": "CD010038",
+   "kind": "or_to_and",
+   "line": 12,
+   "before": "or/7-11",
+   "after": "and/7-11",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "and_to_or",
+   "line": 41,
+   "before": "13 and 40",
+   "after": "13 or 40",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "explode_dropped",
+   "line": 14,
+   "before": "exp communication/",
+   "after": "communication/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "truncation_dropped",
+   "line": 36,
+   "before": "(decision adj (making or support or aid*)).mp.",
+   "after": "(decision adj (making or support or aid)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "term_left_out",
+   "line": 17,
+   "before": "(trust* or truth* or deceiv* or deception or misinform*).mp.",
+   "after": "(trust* or truth* or deceiv* or misinform*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010038",
+   "kind": "term_repeated",
+   "line": 29,
+   "before": "(counsel* or advis* or advice* or social support or psychosocial or ((social or pastoral or spiritual) adj care)).mp.",
+   "after": "(counsel* or counsel* or advis* or advice* or social support or psychosocial or ((social or pastoral or spiritual) adj care)).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010239",
+   "kind": "spelling_word",
+   "line": 4,
+   "before": "exp infant, premature/ or preterm.mp",
+   "after": "exp infant, premature/ or pretrem.mp",
+   "static": "silent"
+  },
+  {
+   "id": "CD010239",
+   "kind": "line_wrong",
+   "line": 7,
+   "before": "3 and 6",
+   "after": "5 and 6",
+   "static": "warned"
+  },
+  {
+   "id": "CD010239",
+   "kind": "or_to_and",
+   "line": 6,
+   "before": "4 or 5",
+   "after": "4 and 5",
+   "static": "silent"
+  },
+  {
+   "id": "CD010239",
+   "kind": "and_to_or",
+   "line": 3,
+   "before": "1 and 2",
+   "after": "1 or 2",
+   "static": "silent"
+  },
+  {
+   "id": "CD010239",
+   "kind": "explode_dropped",
+   "line": 4,
+   "before": "exp infant, premature/ or preterm.mp",
+   "after": "infant, premature/ or preterm.mp",
+   "static": "silent"
+  },
+  {
+   "id": "CD010239",
+   "kind": "term_left_out",
+   "line": 1,
+   "before": "oxygen.mp or exp oxygen/",
+   "after": "exp oxygen/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010239",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "exp resuscitation/ or resuscitation.mp",
+   "after": "exp resuscitation/ or exp resuscitation/ or resuscitation.mp",
+   "static": "warned"
+  },
+  {
+   "id": "CD010558",
+   "kind": "spelling_word",
+   "line": 3,
+   "before": "(depress* and ((antidepress* or SSRI* or SNRI* or (serotonin adj3 (uptake or reuptake or re-uptake)) or psychotropic medication* or treatment*) adj2 (\"no respon*\" or \"not respon*\" or nonrespon* or non-respon* or unrespon*))).ti,ab,kf.",
+   "after": "(depress* and ((antidepress* or SSRI* or SNRI* or (serotonin adj3 (uptake or reuptake or re-uptake)) or psychotropic medication* or treatment*) adj2 (\"no respon*\" or \"not resopn*\" or nonrespon* or non-respon* or unrespon*))).ti,ab,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "Depressive Disorder, Treatment-Resistant/",
+   "after": "Deprsesive Disorder, Treatment-Resistant/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "line_left_out",
+   "line": 7,
+   "before": "or/1-6",
+   "after": "or/2,3,4,5,6",
+   "static": "warned"
+  },
+  {
+   "id": "CD010558",
+   "kind": "line_wrong",
+   "line": 16,
+   "before": "7 and 15",
+   "after": "5 and 15",
+   "static": "warned"
+  },
+  {
+   "id": "CD010558",
+   "kind": "or_to_and",
+   "line": 15,
+   "before": "or/8-14",
+   "after": "and/8-14",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "and_to_or",
+   "line": 16,
+   "before": "7 and 15",
+   "after": "7 or 15",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "explode_dropped",
+   "line": 8,
+   "before": "randomized controlled trial.pt. or exp randomized controlled trial/ or exp Randomized Controlled Trials as Topic/",
+   "after": "randomized controlled trial.pt. or randomized controlled trial/ or exp Randomized Controlled Trials as Topic/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "(depress* and ((antidepress* or SSRI* or SNRI* or (serotonin adj3 (uptake or reuptake or re-uptake)) or psychotropic medication* or treatment*) adj2 (\"no respon*\" or \"not respon*\" or nonrespon* or non-respon* or unrespon*))).ti,ab,kf.",
+   "after": "(depress* and ((antidepress* or SSRI* or SNRI* or (serotonin adj3 (uptake or reuptake or re-uptake)) or psychotropic medication* or treatment*) adj2 (\"no respon*\" or \"not respon*\" or nonrespon* or non-respon* or unrespon))).ti,ab,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "term_left_out",
+   "line": 10,
+   "before": "(RCT or randomi#ed or at random or (random* adj3 (assign* or allocat* or divide* or division or number*))).ti,ab,kf.",
+   "after": "(RCT or randomi#ed or (random* adj3 (assign* or allocat* or divide* or division or number*))).ti,ab,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010558",
+   "kind": "term_repeated",
+   "line": 10,
+   "before": "(RCT or randomi#ed or at random or (random* adj3 (assign* or allocat* or divide* or division or number*))).ti,ab,kf.",
+   "after": "(RCT or RCT or randomi#ed or at random or (random* adj3 (assign* or allocat* or divide* or division or number*))).ti,ab,kf.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010753",
+   "kind": "spelling_word",
+   "line": 14,
+   "before": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomipramine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Mirtazapin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "after": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomiprmaine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Mirtazapin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "spelling_heading",
+   "line": 11,
+   "before": "exp MONOAMINE OXIDASE INHIBITORS/",
+   "after": "exp MONOAMINE OXIADSE INHIBITORS/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "line_left_out",
+   "line": 9,
+   "before": "or/1-8",
+   "after": "or/1,2,3,4,6,7,8",
+   "static": "warned"
+  },
+  {
+   "id": "CD010753",
+   "kind": "line_wrong",
+   "line": 27,
+   "before": "or/16-25",
+   "after": "11 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25",
+   "static": "warned"
+  },
+  {
+   "id": "CD010753",
+   "kind": "or_to_and",
+   "line": 27,
+   "before": "or/16-25",
+   "after": "and/16-25",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp \"SLEEP INITIATION AND MAINTENANCE DISORDERS\"/",
+   "after": "\"SLEEP INITIATION AND MAINTENANCE DISORDERS\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "truncation_dropped",
+   "line": 13,
+   "before": "(antidepress* or anti depress* or MAOI* or RIMA* or monoamine oxidase inhibit* or ((serotonin or norepinephrine or noradrenaline or neurotransmitter* or dopamin*) and (uptake or reuptake or re uptake)) or noradrenerg* or antiadrenergic or anti adrenergic or SSRI* or SNRI* or NARI* or SARI* or NDRI* or TCA* or tricyclic* or tetracyclic* or heterocyclic or pharmacotherap* or psychotropic).mp.",
+   "after": "(antidepress* or anti depress* or MAOI* or RIMA* or monoamine oxidase inhibit* or ((serotonin or norepinephrine or noradrenaline or neurotransmitter* or dopamin*) and (uptake or reuptake or re uptake)) or noradrenerg* or antiadrenergic or anti adrenergic or SSRI* or SNRI* or NARI* or SARI* or NDRI* or TCA* or tricyclic or tetracyclic* or heterocyclic or pharmacotherap* or psychotropic).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "title_only",
+   "line": 8,
+   "before": "(nocturnal adj (wake* or awake*)).tw.",
+   "after": "(nocturnal adj (wake* or awake*)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "term_left_out",
+   "line": 14,
+   "before": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomipramine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Mirtazapin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "after": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomipramine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010753",
+   "kind": "term_repeated",
+   "line": 14,
+   "before": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomipramine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Mirtazapin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "after": "(Agomelatine or Amoxapine or Amineptine or Amitriptylin* or Amitriptylinoxide or Atomoxetine or Befloxatone or Benactyzine or Brofaromin* or (Bupropion or Amfebutamone) or Butriptylin* or Caroxazone or Cianopramin* or Cilobamin* or Cimoxatone or Citalopram or (Chlorimipramin* or Clomipramin* or Chlomipramin* or Clomipramine) or Clorgyline or Clovoxamin* or (CX157 or Tyrima or Tririma) or Demexiptilin* or Deprenyl or (Desipramin* or Pertofrane) or Desvenlafaxine or Dibenzepin or Diclofensin* or Dimetacrin* or Dosulepin or Dothiepin or Doxepin or Duloxetine or Desvenlafaxine or DVS-233 or Escitalopram or Etoperidone or Femoxetin* or Fluotracen or Fluoxetine or Fluvoxamin* or (Hyperforin or Hypericum or St John*) or Imipramin* or Iprindole or Iproniazid* or Ipsapirone or Isocarboxazid* or Levomilnacipran or Lofepramin* or (Lu AA21004 or Vortioxetine) or (Lu AA24530 or Tedatioxetine) or (LY2216684 or Edivoxetine) or Maprotilin* or Medifoxamin* or Melitracen or Metapramin* or Mianserin or Milnacipran or Minaprin* or Mirtazapin* or Moclobemide or Nefazodone or Nialamide or Nitroxazepine or Nomifensin* or Norfenfluramin* or Nortriptylin* or Noxiptilin* or Opipramol or Paroxetine or Phenelzine or Pheniprazine or Pipofezine or Pipofezine or Pirlindole or Pivagabine or Pizotyline or Propizepine or Protriptylin* or Quinupramine or Reboxetine or Rolipram or Scopolamine or Selegiline or Sertraline or Setiptiline or Teciptiline or Thozalinone or Tianeptin* or Toloxatone or Tranylcypromin* or Trazodone or Trimipramin* or Tryptophan* or Venlafaxine or Viloxazine or Vilazodone or Viqualine or Zalospirone).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011140",
+   "kind": "spelling_word",
+   "line": 5,
+   "before": "drug therapy.fs.",
+   "after": "drug tehrapy.fs.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "spelling_heading",
+   "line": 16,
+   "before": "exp Macula Lutea/",
+   "after": "exp Mcaula Lutea/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "line_left_out",
+   "line": 26,
+   "before": "or/13-24",
+   "after": "or/13,14,15,17,18,19,20,21,22,23,24",
+   "static": "warned"
+  },
+  {
+   "id": "CD011140",
+   "kind": "line_wrong",
+   "line": 35,
+   "before": "or/27-34",
+   "after": "27 or 16 or 29 or 30 or 31 or 32 or 33 or 34",
+   "static": "warned"
+  },
+  {
+   "id": "CD011140",
+   "kind": "or_to_and",
+   "line": 35,
+   "before": "or/27-34",
+   "after": "and/27-34",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "and_to_or",
+   "line": 36,
+   "before": "11 and 26 and 35",
+   "after": "11 or 26 or 35",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "explode_dropped",
+   "line": 13,
+   "before": "exp Retinal Degeneration/",
+   "after": "Retinal Degeneration/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "truncation_dropped",
+   "line": 32,
+   "before": "Prosthe*.tw.",
+   "after": "Prosthe.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "title_only",
+   "line": 31,
+   "before": "IMT*.tw.",
+   "after": "IMT*.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "term_left_out",
+   "line": 3,
+   "before": "(randomized or randomised).ab,ti.",
+   "after": "(randomized).ab,ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011140",
+   "kind": "term_repeated",
+   "line": 3,
+   "before": "(randomized or randomised).ab,ti.",
+   "after": "(randomized or randomised or randomised).ab,ti.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011768",
+   "kind": "spelling_word",
+   "line": 4,
+   "before": "(breast$ adj1 (duration or exclusiv$ or optimal$)).tw.",
+   "after": "(breast$ adj1 (druation or exclusiv$ or optimal$)).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "line_left_out",
+   "line": 11,
+   "before": "or/1-10",
+   "after": "or/1,2,3,5,6,7,8,9,10",
+   "static": "warned"
+  },
+  {
+   "id": "CD011768",
+   "kind": "line_wrong",
+   "line": 14,
+   "before": "11 and 12 and 13",
+   "after": "11 and 8 and 13",
+   "static": "warned"
+  },
+  {
+   "id": "CD011768",
+   "kind": "or_to_and",
+   "line": 11,
+   "before": "or/1-10",
+   "after": "and/1-10",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "and_to_or",
+   "line": 14,
+   "before": "11 and 12 and 13",
+   "after": "11 or 12 or 13",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "truncation_dropped",
+   "line": 12,
+   "before": "(class$ or counsel$ or demonstrat$ or educat$ or instruct$ or intervention$ or program$ or teach$ or train$).tw.",
+   "after": "(class$ or counsel$ or demonstrat$ or educat$ or instruct$ or intervention$ or program$ or teach$ or train).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "title_only",
+   "line": 9,
+   "before": "((solid$ or semi-solid$ or soft) adj3 (food$ or feed$ or diet$)).tw.",
+   "after": "((solid$ or semi-solid$ or soft) adj3 (food$ or feed$ or diet$)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "term_left_out",
+   "line": 7,
+   "before": "(bottle fe?d$ or formula milk or infant formula).tw.",
+   "after": "(bottle fe?d$ or formula milk).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011768",
+   "kind": "term_repeated",
+   "line": 12,
+   "before": "(class$ or counsel$ or demonstrat$ or educat$ or instruct$ or intervention$ or program$ or teach$ or train$).tw.",
+   "after": "(class$ or counsel$ or demonstrat$ or educat$ or instruct$ or intervention$ or program$ or teach$ or teach$ or train$).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011977",
+   "kind": "spelling_word",
+   "line": 37,
+   "before": "((macul$ or retina$ or choroid$) adj3 degener$).tw.",
+   "after": "((macul$ or retina$ or choorid$) adj3 degener$).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "spelling_heading",
+   "line": 33,
+   "before": "retinal neovascularization/",
+   "after": "retinal neovascularizaiton/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "line_left_out",
+   "line": 8,
+   "before": "or/1-7",
+   "after": "or/2,3,4,5,6,7",
+   "static": "warned"
+  },
+  {
+   "id": "CD011977",
+   "kind": "line_wrong",
+   "line": 40,
+   "before": "or/28-39",
+   "after": "28 or 29 or 30 or 15 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39",
+   "static": "warned"
+  },
+  {
+   "id": "CD011977",
+   "kind": "or_to_and",
+   "line": 41,
+   "before": "27 or 40",
+   "after": "27 and 40",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "and_to_or",
+   "line": 50,
+   "before": "41 and 49",
+   "after": "41 or 49",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "explode_dropped",
+   "line": 16,
+   "before": "exp lens crystalline/",
+   "after": "lens crystalline/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "truncation_dropped",
+   "line": 43,
+   "before": "(blue adj2 light$).tw.",
+   "after": "(blue adj2 light).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "title_only",
+   "line": 19,
+   "before": "(intraocular lens$ or intra ocular lens$ or IOL$).tw.",
+   "after": "(intraocular lens$ or intra ocular lens$ or IOL$).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "term_left_out",
+   "line": 24,
+   "before": "(MISICS or SICS).tw.",
+   "after": "(MISICS).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011977",
+   "kind": "term_repeated",
+   "line": 19,
+   "before": "(intraocular lens$ or intra ocular lens$ or IOL$).tw.",
+   "after": "(intraocular lens$ or intra ocular lens$ or IOL$ or IOL$).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012069",
+   "kind": "spelling_word",
+   "line": 79,
+   "before": "Motiron.mp.",
+   "after": "Mtoiron.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "exp \"Attention Deficit and Disruptive Behavior Disorders\"/",
+   "after": "exp \"Attention Deficit and Disruptvie Behavior Disorders\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "line_left_out",
+   "line": 37,
+   "before": "16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34",
+   "after": "or/16,17,18,19,20,21,22,23,24,25,26,27,28,29,31,32,33,34",
+   "static": "warned"
+  },
+  {
+   "id": "CD012069",
+   "kind": "line_wrong",
+   "line": 146,
+   "before": "105 or 106 or 107 or 108 or 109 or 110 or 111 or 112 or 113 or 114 or 115 or 116 or 117 or 118 or 119 or 120 or 121 or 122 or 123 or 124 or 125 or 126 or 127 or 128 or 129 or 130 or 131 or 132 or 133 or 134 or 135 or 136 or 137 or 138 or 139 or 140 or 141 or 142 or 143 or 144 or 145",
+   "after": "105 or 106 or 107 or 108 or 109 or 110 or 111 or 112 or 113 or 114 or 115 or 116 or 117 or 118 or 119 or 120 or 121 or 122 or 123 or 124 or 125 or 126 or 127 or 128 or 129 or 130 or 53 or 132 or 133 or 134 or 135 or 136 or 137 or 138 or 139 or 140 or 141 or 142 or 143 or 144 or 145",
+   "static": "warned"
+  },
+  {
+   "id": "CD012069",
+   "kind": "or_to_and",
+   "line": 102,
+   "before": "98 or 99 or 100 or 101",
+   "after": "98 and 99 and 100 and 101",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "and_to_or",
+   "line": 178,
+   "before": "155 and 177",
+   "after": "155 or 177",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "explode_dropped",
+   "line": 38,
+   "before": "exp Clinical Trials as Topic/",
+   "after": "Clinical Trials as Topic/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "truncation_dropped",
+   "line": 7,
+   "before": "((disrupt$ adj3 disorder$) or (disrupt$ adj3 behav$) or (defian$ adj3 disorder$) or (defian$ adj3 behav$)).ti,ab.",
+   "after": "((disrupt$ adj3 disorder$) or (disrupt$ adj3 behav$) or (defian$ adj3 disorder) or (defian$ adj3 behav$)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "title_only",
+   "line": 6,
+   "before": "((attention$ or behav$) adj3 (defic$ or dysfunc$ or disorder$)).ti,ab.",
+   "after": "((attention$ or behav$) adj3 (defic$ or dysfunc$ or disorder$)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "term_left_out",
+   "line": 101,
+   "before": "(child* or boy* or girl* or adolescen* or teen* or preschool or pre school or infant* or baby or babies or toddler* or school child* or youth*).mp.",
+   "after": "(child* or girl* or adolescen* or teen* or preschool or pre school or infant* or baby or babies or toddler* or school child* or youth*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012069",
+   "kind": "term_repeated",
+   "line": 55,
+   "before": "Methylphenidate.mp. or Methylphenidate/",
+   "after": "Methylphenidate.mp. or Methylphenidate.mp. or Methylphenidate/",
+   "static": "warned"
+  },
+  {
+   "id": "CD012342",
+   "kind": "spelling_word",
+   "line": 17,
+   "before": "((haematolog* or hematolog* or haemato-oncolog* or hemato-oncolog*) adj2 patients).tw,kf.",
+   "after": "((hameatolog* or hematolog* or haemato-oncolog* or hemato-oncolog*) adj2 patients).tw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "spelling_heading",
+   "line": 7,
+   "before": "exp Thrombocytopenia/",
+   "after": "exp Thrombocytopneia/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "line_left_out",
+   "line": 24,
+   "before": "19 or 20 or 21 or 22 or 23",
+   "after": "or/19,20,22,23",
+   "static": "warned"
+  },
+  {
+   "id": "CD012342",
+   "kind": "line_wrong",
+   "line": 24,
+   "before": "19 or 20 or 21 or 22 or 23",
+   "after": "19 or 20 or 21 or 22 or 5",
+   "static": "warned"
+  },
+  {
+   "id": "CD012342",
+   "kind": "or_to_and",
+   "line": 67,
+   "before": "57 or 66",
+   "after": "57 and 66",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "and_to_or",
+   "line": 48,
+   "before": "46 and 47",
+   "after": "46 or 47",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "explode_dropped",
+   "line": 59,
+   "before": "exp CLINICAL TRIALS AS TOPIC/",
+   "after": "CLINICAL TRIALS AS TOPIC/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "truncation_dropped",
+   "line": 50,
+   "before": "(systematic* adj2 (review* or overview*)).tw,kf.",
+   "after": "(systematic adj2 (review* or overview*)).tw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "term_left_out",
+   "line": 51,
+   "before": "(cochrane or medline or pubmed or embase or cinahl or cinhal or lilacs or \"web of science\" or science citationindex or search terms or published articles or search strateg* or reference list* or bibliograph* or handsearch* or hand search* or manual* search*).ab.",
+   "after": "(cochrane or medline or pubmed or embase or cinahl or cinhal or lilacs or \"web of science\" or science citationindex or search terms or search strateg* or reference list* or bibliograph* or handsearch* or hand search* or manual* search*).ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012342",
+   "kind": "term_repeated",
+   "line": 33,
+   "before": "(cohort* or controlled trial or controlled study or comparative trial or comparative study or comparison group or comparator group).tw,kf.",
+   "after": "(cohort* or controlled trial or controlled study or controlled study or comparative trial or comparative study or comparison group or comparator group).tw,kf.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012455",
+   "kind": "spelling_word",
+   "line": 1,
+   "before": "Critical Illness/ or Critical Care/ or exp Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 ventilat*).mp. or (artificial* adj3 respiration*).mp.",
+   "after": "Critical Illness/ or Critical Care/ or exp Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 vnetilat*).mp. or (artificial* adj3 respiration*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012455",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "and/1,2",
+   "static": "warned"
+  },
+  {
+   "id": "CD012455",
+   "kind": "and_to_or",
+   "line": 4,
+   "before": "1 and 2 and 3",
+   "after": "1 or 2 or 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD012455",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "Critical Illness/ or Critical Care/ or exp Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 ventilat*).mp. or (artificial* adj3 respiration*).mp.",
+   "after": "Critical Illness/ or Critical Care/ or Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 ventilat*).mp. or (artificial* adj3 respiration*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012455",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "((randomized controlled trial or controlled clinical trial).pt. or randomi*.ab. or placebo.ab. or clinical trials as topic.sh. or randomly.ab. or trial.ti.) not (animals not (humans and animals)).sh.",
+   "after": "((randomized controlled trial or controlled clinical trial).pt. or randomi.ab. or placebo.ab. or clinical trials as topic.sh. or randomly.ab. or trial.ti.) not (animals not (humans and animals)).sh.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012455",
+   "kind": "term_left_out",
+   "line": 1,
+   "before": "Critical Illness/ or Critical Care/ or exp Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 ventilat*).mp. or (artificial* adj3 respiration*).mp.",
+   "after": "Critical Illness/ or Critical Care/ or exp Intensive Care Units/ or (ICU or ((intensive or critical) adj3 (care or unit*)) or (critical* adj3 ill*)).mp. or Respiration, Artificial/ or (mechanical* adj3 ventilat*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012455",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "exp \"Hypnotics and Sedatives\"/ or Melatonin/ or sleep/ or (sleep* or hypnotic* or sedat* or melatonin).mp.",
+   "after": "exp \"Hypnotics and Sedatives\"/ or Melatonin/ or Melatonin/ or sleep/ or (sleep* or hypnotic* or sedat* or melatonin).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012551",
+   "kind": "spelling_word",
+   "line": 27,
+   "before": "placebo.ti,ab,kf",
+   "after": "placbeo.ti,ab,kf",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "spelling_heading",
+   "line": 10,
+   "before": "exp \"Asymptomatic Diseases\"/",
+   "after": "exp \"Asymptomatic Disaeses\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "line_left_out",
+   "line": 32,
+   "before": "24 OR 25 OR 26 OR 27 OR 28 OR 29 OR 30 OR 31",
+   "after": "or/24,26,27,28,29,30,31",
+   "static": "warned"
+  },
+  {
+   "id": "CD012551",
+   "kind": "line_wrong",
+   "line": 20,
+   "before": "10 OR 11 OR 12 OR 13 OR 14 OR 15 OR 16 OR 17 OR 18 OR 19",
+   "after": "6 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19",
+   "static": "warned"
+  },
+  {
+   "id": "CD012551",
+   "kind": "or_to_and",
+   "line": 4,
+   "before": "1 OR 2 OR 3",
+   "after": "1 and 2 and 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "and_to_or",
+   "line": 9,
+   "before": "4 AND 8",
+   "after": "4 or 8",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "explode_dropped",
+   "line": 10,
+   "before": "exp \"Asymptomatic Diseases\"/",
+   "after": "\"Asymptomatic Diseases\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "truncation_dropped",
+   "line": 15,
+   "before": "nonbacterial*.ti,ab,kf",
+   "after": "nonbacterial.ti,ab,kf",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "term_left_out",
+   "line": 22,
+   "before": "\"chronic prostatitis chronic pelvic pain syndrome\".ti,ab,kf OR CP CPP*.ti,ab,kf",
+   "after": "\"chronic prostatitis chronic pelvic pain syndrome\".ti,ab,kf",
+   "static": "silent"
+  },
+  {
+   "id": "CD012551",
+   "kind": "term_repeated",
+   "line": 22,
+   "before": "\"chronic prostatitis chronic pelvic pain syndrome\".ti,ab,kf OR CP CPP*.ti,ab,kf",
+   "after": "\"chronic prostatitis chronic pelvic pain syndrome\".ti,ab,kf or \"chronic prostatitis chronic pelvic pain syndrome\".ti,ab,kf or CP CPP*.ti,ab,kf",
+   "static": "warned"
+  },
+  {
+   "id": "CD008759",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "(((platelet* or thrombocyt*) adj (count or distribution or volume)) or PLT or PDW or MPV).mp.",
+   "after": "(((platelet* or trhombocyt*) adj (count or distribution or volume)) or PLT or PDW or MPV).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "spelling_heading",
+   "line": 4,
+   "before": "exp Splenomegaly/",
+   "after": "exp Spleonmegaly/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "line_wrong",
+   "line": 9,
+   "before": "7 or 8",
+   "after": "6 or 8",
+   "static": "warned"
+  },
+  {
+   "id": "CD008759",
+   "kind": "or_to_and",
+   "line": 3,
+   "before": "1 or 2",
+   "after": "1 and 2",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "explode_dropped",
+   "line": 4,
+   "before": "exp Splenomegaly/",
+   "after": "Splenomegaly/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "truncation_dropped",
+   "line": 8,
+   "before": "((esophag* or oesophag*) adj3 (varic* or varix*)).mp.",
+   "after": "((esophag* or oesophag) adj3 (varic* or varix*)).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "term_left_out",
+   "line": 5,
+   "before": "(((splenic* or spleen*) adj3 (enlarg* or hypertroph or length or palpable or size or diamet* or index or examin*)) or splenomegal*).mp.",
+   "after": "(((splenic* or spleen*) adj3 (enlarg* or hypertroph or length or palpable or size or diamet* or index or examin*))).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008759",
+   "kind": "term_repeated",
+   "line": 2,
+   "before": "(((platelet* or thrombocyt*) adj (count or distribution or volume)) or PLT or PDW or MPV).mp.",
+   "after": "(((platelet* or thrombocyt*) adj (count or distribution or volume)) or PLT or PLT or PDW or MPV).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008803",
+   "kind": "spelling_word",
+   "line": 27,
+   "before": "enhanced corneal compensat$.tw.",
+   "after": "enhanced cornael compensat$.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "spelling_heading",
+   "line": 12,
+   "before": "retinal ganglion cells/",
+   "after": "retinal gagnlion cells/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "line_left_out",
+   "line": 34,
+   "before": "or/18-33",
+   "after": "or/18,19,20,21,23,24,25,26,27,28,29,30,31,32,33",
+   "static": "warned"
+  },
+  {
+   "id": "CD008803",
+   "kind": "line_wrong",
+   "line": 34,
+   "before": "or/18-33",
+   "after": "18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28 or 14 or 30 or 31 or 32 or 33",
+   "static": "warned"
+  },
+  {
+   "id": "CD008803",
+   "kind": "or_to_and",
+   "line": 34,
+   "before": "or/18-33",
+   "after": "and/18-33",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "and_to_or",
+   "line": 35,
+   "before": "17 and 34",
+   "after": "17 or 34",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "explode_dropped",
+   "line": 3,
+   "before": "exp ocular hypertension/",
+   "after": "ocular hypertension/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "truncation_dropped",
+   "line": 6,
+   "before": "(((increas$ or elevat$ or high$ or raise$) adj3 (ocular or intraocular or intra-ocular)) and pressure).tw.",
+   "after": "(((increas$ or elevat$ or high$ or raise) adj3 (ocular or intraocular or intra-ocular)) and pressure).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "title_only",
+   "line": 11,
+   "before": "optic dis$.tw.",
+   "after": "optic dis$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "term_left_out",
+   "line": 4,
+   "before": "(OHT or IOP).tw.",
+   "after": "(IOP).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008803",
+   "kind": "term_repeated",
+   "line": 4,
+   "before": "(OHT or IOP).tw.",
+   "after": "(OHT or OHT or IOP).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008874",
+   "kind": "spelling_word",
+   "line": 1,
+   "before": "((airway* adj3 (test* or physical status or assess* or examinat*)) or ((distance or gap* or test* or length) adj5 (interdental or sternomental or thyromental or interincisor* or incisor*)) or Wilson risk score or upper lip bite test or physical examin* test* or (length adj3 upper incisor*) or (relat* and (maxillary or mandibular) and incisor*) or (visibility adj3 uvula) or (shape adj3 palate) or ((submandibular or mandibular) adj3 space) or (neck adj3 (length or thickness or diameter)) or (range and (motion or movement or flexion or extension) and (head or neck))).mp. or mouth opening.af.",
+   "after": "((airway* adj3 (test* or physical status or assess* or examinat*)) or ((distance or gap* or test* or length) adj5 (intredental or sternomental or thyromental or interincisor* or incisor*)) or Wilson risk score or upper lip bite test or physical examin* test* or (length adj3 upper incisor*) or (relat* and (maxillary or mandibular) and incisor*) or (visibility adj3 uvula) or (shape adj3 palate) or ((submandibular or mandibular) adj3 space) or (neck adj3 (length or thickness or diameter)) or (range and (motion or movement or flexion or extension) and (head or neck))).mp. or mouth opening.af.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "line_wrong",
+   "line": 5,
+   "before": "3 or 4",
+   "after": "3 or 1",
+   "static": "warned"
+  },
+  {
+   "id": "CD008874",
+   "kind": "or_to_and",
+   "line": 5,
+   "before": "3 or 4",
+   "after": "3 and 4",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "and_to_or",
+   "line": 3,
+   "before": "1 and 2",
+   "after": "1 or 2",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "explode_dropped",
+   "line": 2,
+   "before": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "after": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "after": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "title_only",
+   "line": 2,
+   "before": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "after": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti. or airway management.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "exp Laryngoscopy/ or exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "after": "exp Intubation, Intratracheal/ or exp Bronchoscopy/ or exp Laryngeal Masks/ or Anesthesia/ or Laryngoscopes/ or (difficult* adj5 (airway or face mask or ventilation or laryngoscopy or intubation or tracheal)).mp. or (intubat* adj5 (fiberoptic or stylet* or retrograde or failed)).mp. or (laryngeal mask* or airway access).ti,ab. or ((styletted or unstyletted) adj3 tube*).ti,ab. or ((laryngoscope* or Macintosh) adj3 blade*).ti,ab. or airway management.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008874",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "((airway* adj3 (test* or physical status or assess* or examinat*)) or ((distance or gap* or test* or length) adj5 (interdental or sternomental or thyromental or interincisor* or incisor*)) or Wilson risk score or upper lip bite test or physical examin* test* or (length adj3 upper incisor*) or (relat* and (maxillary or mandibular) and incisor*) or (visibility adj3 uvula) or (shape adj3 palate) or ((submandibular or mandibular) adj3 space) or (neck adj3 (length or thickness or diameter)) or (range and (motion or movement or flexion or extension) and (head or neck))).mp. or mouth opening.af.",
+   "after": "((airway* adj3 (test* or physical status or assess* or examinat*)) or ((distance or gap* or test* or length) adj5 (interdental or sternomental or thyromental or interincisor* or incisor*)) or Wilson risk score or upper lip bite test or physical examin* test* or (length adj3 upper incisor*) or (relat* and (maxillary or mandibular) and incisor*) or (visibility adj3 uvula) or (shape adj3 palate) or ((submandibular or mandibular) adj3 space) or (neck adj3 (length or thickness or diameter)) or (range and (motion or movement or flexion or extension) and (head or neck))).mp. or ((airway* adj3 (test* or physical status or assess* or examinat*)) or ((distance or gap* or test* or length) adj5 (interdental or sternomental or thyromental or interincisor* or incisor*)) or Wilson risk score or upper lip bite test or physical examin* test* or (length adj3 upper incisor*) or (relat* and (maxillary or mandibular) and incisor*) or (visibility adj3 uvula) or (shape adj3 palate) or ((submandibular or mandibular) adj3 space) or (neck adj3 (length or thickness or diameter)) or (range and (motion or movement or flexion or extension) and (head or neck))).mp. or mouth opening.af.",
+   "static": "warned"
+  },
+  {
+   "id": "CD008892",
+   "kind": "spelling_word",
+   "line": 5,
+   "before": "\"paratyphoid fever\".mp.",
+   "after": "\"paratyphiod fever\".mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "spelling_heading",
+   "line": 3,
+   "before": "exp paratyphoid fever/",
+   "after": "exp praatyphoid fever/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "line_left_out",
+   "line": 22,
+   "before": "9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21",
+   "after": "or/9,10,11,12,13,14,16,17,18,19,20,21",
+   "static": "warned"
+  },
+  {
+   "id": "CD008892",
+   "kind": "line_wrong",
+   "line": 22,
+   "before": "9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21",
+   "after": "9 or 1 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21",
+   "static": "warned"
+  },
+  {
+   "id": "CD008892",
+   "kind": "or_to_and",
+   "line": 22,
+   "before": "9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21",
+   "after": "9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20 and 21",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "and_to_or",
+   "line": 23,
+   "before": "8 and 22",
+   "after": "8 or 22",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "explode_dropped",
+   "line": 2,
+   "before": "exp Salmonella enterica/",
+   "after": "Salmonella enterica/",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "truncation_dropped",
+   "line": 10,
+   "before": "RDT*.ab. or RDT*.ti.",
+   "after": "RDT*.ab. or RDT.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "term_left_out",
+   "line": 16,
+   "before": "\"immunochromatographic lateral flow assay*\".ab. or \"immunochromatographic lateral flow assay*\".ti.",
+   "after": "\"immunochromatographic lateral flow assay*\".ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD008892",
+   "kind": "term_repeated",
+   "line": 11,
+   "before": "\"serodiagnostic test*\".ab. or \"serodiagnostic test*\".ti.",
+   "after": "\"serodiagnostic test*\".ab. or \"serodiagnostic test*\".ab. or \"serodiagnostic test*\".ti.",
+   "static": "warned"
+  },
+  {
+   "id": "CD009135",
+   "kind": "spelling_word",
+   "line": 20,
+   "before": "\"K26 antigen, Leishmania\".rn",
+   "after": "\"K26 anitgen, Leishmania\".rn",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "Exp Leishmaniasis, visceral/",
+   "after": "Exp Leishmaniasis, visecral/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "line_left_out",
+   "line": 26,
+   "before": "OR/8-25",
+   "after": "or/8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25",
+   "static": "warned"
+  },
+  {
+   "id": "CD009135",
+   "kind": "line_wrong",
+   "line": 26,
+   "before": "OR/8-25",
+   "after": "8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 5 or 25",
+   "static": "warned"
+  },
+  {
+   "id": "CD009135",
+   "kind": "or_to_and",
+   "line": 26,
+   "before": "OR/8-25",
+   "after": "and/8-25",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "and_to_or",
+   "line": 27,
+   "before": "7 AND 26",
+   "after": "7 or 26",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "explode_dropped",
+   "line": 3,
+   "before": "Exp Leishmania infantum/",
+   "after": "Leishmania infantum/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "truncation_dropped",
+   "line": 10,
+   "before": "Antigen* detect*.ti,ab",
+   "after": "Antigen detect*.ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "term_left_out",
+   "line": 21,
+   "before": "K39 Or rK39.ti,ab",
+   "after": "K39",
+   "static": "silent"
+  },
+  {
+   "id": "CD009135",
+   "kind": "term_repeated",
+   "line": 21,
+   "before": "K39 Or rK39.ti,ab",
+   "after": "K39 or K39 or rK39.ti,ab",
+   "static": "warned"
+  },
+  {
+   "id": "CD009551",
+   "kind": "spelling_word",
+   "line": 4,
+   "before": "(aspergillosis or aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "after": "(aseprgillosis or aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "spelling_heading",
+   "line": 2,
+   "before": "exp Pulmonary Aspergillosis/",
+   "after": "exp Plumonary Aspergillosis/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "line_left_out",
+   "line": 5,
+   "before": "or/1-4",
+   "after": "or/2,3,4",
+   "static": "warned"
+  },
+  {
+   "id": "CD009551",
+   "kind": "line_wrong",
+   "line": 10,
+   "before": "5 and 9",
+   "after": "5 and 2",
+   "static": "warned"
+  },
+  {
+   "id": "CD009551",
+   "kind": "or_to_and",
+   "line": 9,
+   "before": "or/6-8",
+   "after": "and/6-8",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "and_to_or",
+   "line": 10,
+   "before": "5 and 9",
+   "after": "5 or 9",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "explode_dropped",
+   "line": 6,
+   "before": "exp Nucleic Acid Amplification Techniques/",
+   "after": "Nucleic Acid Amplification Techniques/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "truncation_dropped",
+   "line": 8,
+   "before": "\"polymerase chain reaction*\".ti,ab.",
+   "after": "\"polymerase chain reaction\".ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "title_only",
+   "line": 7,
+   "before": "pcr.ti,ab.",
+   "after": "pcr.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "term_left_out",
+   "line": 4,
+   "before": "(aspergillosis or aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "after": "(aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009551",
+   "kind": "term_repeated",
+   "line": 4,
+   "before": "(aspergillosis or aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "after": "(aspergillosis or aspergillus or aspergilloma or \"A.fumigatus\" or \"A. flavus\" or \"A. clavatus\" or \"A. terreus\" or \"A. terreus\" or \"A. niger\").ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD009591",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "ultraso$.tw. or magnetic resonance imaging.tw. or MRI.tw. or imag$.tw.",
+   "after": "ultraso$.tw. or magnetic resonance iamging.tw. or MRI.tw. or imag$.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "spelling_heading",
+   "line": 5,
+   "before": "exp Endometriosis/",
+   "after": "exp Endometrisois/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "or/1-3",
+   "after": "or/1,2",
+   "static": "warned"
+  },
+  {
+   "id": "CD009591",
+   "kind": "line_wrong",
+   "line": 7,
+   "before": "or/5-6",
+   "after": "5 or 4",
+   "static": "warned"
+  },
+  {
+   "id": "CD009591",
+   "kind": "or_to_and",
+   "line": 4,
+   "before": "or/1-3",
+   "after": "and/1-3",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "and_to_or",
+   "line": 8,
+   "before": "4 and 7",
+   "after": "4 or 7",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp magnetic resonance imaging/ or exp ultrasonography/ or exp Imaging, Three-Dimensional/ or exp radiography/",
+   "after": "exp magnetic resonance imaging/ or exp ultrasonography/ or Imaging, Three-Dimensional/ or exp radiography/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "diagnos$.tw.",
+   "after": "diagnos.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "title_only",
+   "line": 2,
+   "before": "ultraso$.tw. or magnetic resonance imaging.tw. or MRI.tw. or imag$.tw.",
+   "after": "ultraso$.tw. or magnetic resonance imaging.ti. or MRI.tw. or imag$.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "term_left_out",
+   "line": 2,
+   "before": "ultraso$.tw. or magnetic resonance imaging.tw. or MRI.tw. or imag$.tw.",
+   "after": "magnetic resonance imaging.tw. or MRI.tw. or imag$.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009591",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "exp magnetic resonance imaging/ or exp ultrasonography/ or exp Imaging, Three-Dimensional/ or exp radiography/",
+   "after": "exp magnetic resonance imaging/ or exp ultrasonography/ or exp Imaging, Three-Dimensional/ or exp Imaging, Three-Dimensional/ or exp radiography/",
+   "static": "warned"
+  },
+  {
+   "id": "CD009647",
+   "kind": "spelling_word",
+   "line": 44,
+   "before": "(tongue* or axilla* or armpit* or skin).tw.",
+   "after": "(tonuge* or axilla* or armpit* or skin).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "spelling_heading",
+   "line": 19,
+   "before": "Water-electrolyte Imbalance/",
+   "after": "Water-electrolyte Imbaalnce/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "line_left_out",
+   "line": 88,
+   "before": "or/47,52-54,64,67-87",
+   "after": "or/47,52,53,54,64,67,68,69,70,71,72,73,74,75,76,78,79,80,81,82,83,84,85,86,87",
+   "static": "warned"
+  },
+  {
+   "id": "CD009647",
+   "kind": "line_wrong",
+   "line": 88,
+   "before": "or/47,52-54,64,67-87",
+   "after": "47 or 52 or 53 or 54 or 64 or 67 or 68 or 69 or 70 or 71 or 72 or 73 or 74 or 75 or 76 or 77 or 78 or 79 or 80 or 81 or 82 or 83 or 84 or 85 or 86 or 3",
+   "static": "warned"
+  },
+  {
+   "id": "CD009647",
+   "kind": "or_to_and",
+   "line": 50,
+   "before": "or/48-49",
+   "after": "and/48-49",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "and_to_or",
+   "line": 52,
+   "before": "and/50-51",
+   "after": "or/50-51",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp Aged/",
+   "after": "Aged/",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "truncation_dropped",
+   "line": 80,
+   "before": "((epiderm* or skin* or transepiderm* or transderm*) adj3 (water* or fluid* or temperature)).tw.",
+   "after": "((epiderm* or skin or transepiderm* or transderm*) adj3 (water* or fluid* or temperature)).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "title_only",
+   "line": 6,
+   "before": "\"sixty five and over\".tw.",
+   "after": "\"sixty five and over\".ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "term_left_out",
+   "line": 9,
+   "before": "(senile or senility).tw.",
+   "after": "(senility).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD009647",
+   "kind": "term_repeated",
+   "line": 8,
+   "before": "(geriatric or geriatrics).tw.",
+   "after": "(geriatric or geriatric or geriatrics).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD009694",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "(\"CT\" OR \"CTA\" OR \"CTCA\" OR \"comput* tomograph*\" OR \"comput* aided tomograph*\" OR \"comput* tomograph* angio*\" OR \"comput* aided tomograph* angio*\").mp",
+   "after": "(\"CT\" OR \"CTA\" OR \"CTCA\" OR \"cmoput* tomograph*\" OR \"comput* aided tomograph*\" OR \"comput* tomograph* angio*\" OR \"comput* aided tomograph* angio*\").mp",
+   "static": "silent"
+  },
+  {
+   "id": "CD009694",
+   "kind": "and_to_or",
+   "line": 3,
+   "before": "1 AND 2",
+   "after": "1 or 2",
+   "static": "silent"
+  },
+  {
+   "id": "CD009694",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "(\"CT\" OR \"CTA\" OR \"CTCA\" OR \"comput* tomograph*\" OR \"comput* aided tomograph*\" OR \"comput* tomograph* angio*\" OR \"comput* aided tomograph* angio*\").mp",
+   "after": "(\"CT\" OR \"CTA\" OR \"CTCA\" OR \"comput* tomograph\" OR \"comput* aided tomograph*\" OR \"comput* tomograph* angio*\" OR \"comput* aided tomograph* angio*\").mp",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "spelling_word",
+   "line": 34,
+   "before": "(visual$ adj5 (\"light emitting diode\" or \"blue spectrum\" or LED or luminous$)).tw,ot.",
+   "after": "(visual$ adj5 (\"light emititng diode\" or \"blue spectrum\" or LED or luminous$)).tw,ot.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "spelling_heading",
+   "line": 18,
+   "before": "Cytological techniques/",
+   "after": "Cytological techniuqes/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "line_left_out",
+   "line": 53,
+   "before": "or/17-52",
+   "after": "or/17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52",
+   "static": "warned"
+  },
+  {
+   "id": "CD010173",
+   "kind": "line_wrong",
+   "line": 53,
+   "before": "or/17-52",
+   "after": "17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 12 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48 or 49 or 50 or 51 or 52",
+   "static": "warned"
+  },
+  {
+   "id": "CD010173",
+   "kind": "or_to_and",
+   "line": 16,
+   "before": "9 or 15",
+   "after": "9 and 15",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "and_to_or",
+   "line": 9,
+   "before": "3 and 8",
+   "after": "3 or 8",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp Mouth/",
+   "after": "Mouth/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "truncation_dropped",
+   "line": 14,
+   "before": "((oral$ or mouth$ or bucca$ or \"oral cavit$\" or (oral adj mucosa$) or (mouth adj mucosa$) or lip or lips or tongue$ or gingiv$ or palat$ or cheek$ or \"intra oral$\" or intraoral$ or gum or gums or labial$) adj3 (tumor$ or tumour$ or cancer$ or carcinoma$ or carcinogen$ or neoplas$ or malignan$ or metasta$ or dysplas$ or lesion$ or ulcer$ or pre-cancer$ or precancer$ or premalignan$ or precursor$ or \"lichen planus\" or leukoplakia or \"submucous fibrosis\" or (actinic adj2 keratosis) or candidiasis or erythroplakia or erythroplas$ or erythroleukoplakia or hyperplas$ or hyperkerato$)).tw,ot.",
+   "after": "((oral$ or mouth$ or bucca$ or \"oral cavit$\" or (oral adj mucosa$) or (mouth adj mucosa$) or lip or lips or tongue$ or gingiv$ or palat$ or cheek$ or \"intra oral$\" or intraoral$ or gum or gums or labial$) adj3 (tumor$ or tumour$ or cancer$ or carcinoma$ or carcinogen or neoplas$ or malignan$ or metasta$ or dysplas$ or lesion$ or ulcer$ or pre-cancer$ or precancer$ or premalignan$ or precursor$ or \"lichen planus\" or leukoplakia or \"submucous fibrosis\" or (actinic adj2 keratosis) or candidiasis or erythroplakia or erythroplas$ or erythroleukoplakia or hyperplas$ or hyperkerato$)).tw,ot.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "term_left_out",
+   "line": 26,
+   "before": "(\"tolonium chloride\" or \"tolu?dine blue\" or \"tolu?dine b\" or tblue or t-blue).tw,ot.",
+   "after": "(\"tolonium chloride\" or \"tolu?dine blue\" or tblue or t-blue).tw,ot.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010173",
+   "kind": "term_repeated",
+   "line": 21,
+   "before": "(\"oral cdx\" or oralcdx).tw,ot.",
+   "after": "(\"oral cdx\" or oralcdx or oralcdx).tw,ot.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010213",
+   "kind": "spelling_word",
+   "line": 10,
+   "before": "exp Tomography, X-Ray Computed/ or Positron-Emission Tomography/ or exp Magnetic Resonance Imaging/",
+   "after": "exp Tomography, X-Ray Computed/ or Positron-Emissoin Tomography/ or exp Magnetic Resonance Imaging/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "spelling_heading",
+   "line": 18,
+   "before": "exp Endoscopy, Gastrointestinal/",
+   "after": "exp Endoscopy, Gastrointesitnal/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "line_left_out",
+   "line": 6,
+   "before": "1 or 2 or 3 or 4 or 5",
+   "after": "or/1,2,3,5",
+   "static": "warned"
+  },
+  {
+   "id": "CD010213",
+   "kind": "line_wrong",
+   "line": 27,
+   "before": "8 and 26",
+   "after": "7 and 26",
+   "static": "warned"
+  },
+  {
+   "id": "CD010213",
+   "kind": "or_to_and",
+   "line": 11,
+   "before": "9 or 10",
+   "after": "9 and 10",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "and_to_or",
+   "line": 8,
+   "before": "6 and 7",
+   "after": "6 or 7",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "explode_dropped",
+   "line": 18,
+   "before": "exp Endoscopy, Gastrointestinal/",
+   "after": "Endoscopy, Gastrointestinal/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "truncation_dropped",
+   "line": 16,
+   "before": "(echogra* or ultrason* or ultrasound).ti,ab.",
+   "after": "(echogra* or ultrason or ultrasound).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "title_only",
+   "line": 5,
+   "before": "(pancreas or pancreatic).ti,ab.",
+   "after": "(pancreas or pancreatic).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "term_left_out",
+   "line": 10,
+   "before": "exp Tomography, X-Ray Computed/ or Positron-Emission Tomography/ or exp Magnetic Resonance Imaging/",
+   "after": "exp Tomography, X-Ray Computed/ or Positron-Emission Tomography/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010213",
+   "kind": "term_repeated",
+   "line": 24,
+   "before": "(elastogr* or sonoelastogr* or acoustogra*).ti,ab.",
+   "after": "(elastogr* or sonoelastogr* or acoustogra* or acoustogra*).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010438",
+   "kind": "spelling_word",
+   "line": 3,
+   "before": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "after": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem internatioanl\").mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010438",
+   "kind": "spelling_heading",
+   "line": 2,
+   "before": "Thrombelastography/",
+   "after": "Thrombelasotgraphy/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010438",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "1 or 2 or 3",
+   "after": "or/2,3",
+   "static": "warned"
+  },
+  {
+   "id": "CD010438",
+   "kind": "or_to_and",
+   "line": 4,
+   "before": "1 or 2 or 3",
+   "after": "1 and 2 and 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD010438",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "after": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010438",
+   "kind": "term_left_out",
+   "line": 3,
+   "before": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "after": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or ROTEM or \"tem international\").mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010438",
+   "kind": "term_repeated",
+   "line": 3,
+   "before": "(thromboelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "after": "(thromboelasto$ or thrombelasto$ or thrombelasto$ or (thromb$ adj2 elastom$) or (rotational adj2 thrombelast) or ROTEM or \"tem international\").mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010633",
+   "kind": "spelling_word",
+   "line": 28,
+   "before": "\"single photon emission computed tomography\".ti,ab.",
+   "after": "\"single photon emisison computed tomography\".ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "spelling_heading",
+   "line": 8,
+   "before": "Dopamine Plasma Membrane Transport Proteins/",
+   "after": "Dopamine Plasma Mmebrane Transport Proteins/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "line_left_out",
+   "line": 6,
+   "before": "or/1-5",
+   "after": "or/2,3,4,5",
+   "static": "warned"
+  },
+  {
+   "id": "CD010633",
+   "kind": "line_wrong",
+   "line": 30,
+   "before": "6 and 29",
+   "after": "6 and 2",
+   "static": "warned"
+  },
+  {
+   "id": "CD010633",
+   "kind": "or_to_and",
+   "line": 29,
+   "before": "or/7-28",
+   "after": "and/7-28",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "and_to_or",
+   "line": 30,
+   "before": "6 and 29",
+   "after": "6 or 29",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "truncation_dropped",
+   "line": 4,
+   "before": "(lewy* adj2 bod*).ti,ab.",
+   "after": "(lewy adj2 bod*).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "title_only",
+   "line": 16,
+   "before": "\"[99mTc]TRODAT-1\".ti,ab.",
+   "after": "\"[99mTc]TRODAT-1\".ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "term_left_out",
+   "line": 22,
+   "before": "(\"[11C]/[18F]beta-CFT\" or \"[11C]/[18F]\u03b2-CFT\").ti,ab.",
+   "after": "(\"[11C]/[18F]beta-CFT\").ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010633",
+   "kind": "term_repeated",
+   "line": 13,
+   "before": "(\"123I-\u03b2-CIT\" or \"[123I]\u03b2-CIT\" or \"[123I]beta-CIT\").ti,ab.",
+   "after": "(\"123I-\u03b2-CIT\" or \"[123I]\u03b2-CIT\" or \"[123I]\u03b2-CIT\" or \"[123I]beta-CIT\").ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010680",
+   "kind": "spelling_word",
+   "line": 43,
+   "before": "(limb adj4 (obstruct* or occlus* or steno* or block* or obliter*)).ti,ab.",
+   "after": "(limb adj4 (obstruct* or occlus* or steno* or block* or obilter*)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "spelling_heading",
+   "line": 30,
+   "before": "Intermittent Claudication/di [Diagnosis]",
+   "after": "Intermittent Claudicaiton/di [Diagnosis]",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "line_left_out",
+   "line": 17,
+   "before": "or/1-16",
+   "after": "or/1,2,3,4,5,6,7,9,10,11,12,13,14,15,16",
+   "static": "warned"
+  },
+  {
+   "id": "CD010680",
+   "kind": "line_wrong",
+   "line": 45,
+   "before": "or/25-44",
+   "after": "25 or 26 or 27 or 28 or 29 or 30 or 31 or 8 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41 or 42 or 43 or 44",
+   "static": "warned"
+  },
+  {
+   "id": "CD010680",
+   "kind": "or_to_and",
+   "line": 24,
+   "before": "17 or 23",
+   "after": "17 and 23",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "and_to_or",
+   "line": 46,
+   "before": "24 and 45",
+   "after": "24 or 45",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "explode_dropped",
+   "line": 28,
+   "before": "exp Atherosclerosis/di [Diagnosis]",
+   "after": "Atherosclerosis/di [Diagnosis]",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "truncation_dropped",
+   "line": 34,
+   "before": "(vein* adj4 (occlus* or steno* or obstruct* or lesio* or block* or obliter*)).ti,ab.",
+   "after": "(vein adj4 (occlus* or steno* or obstruct* or lesio* or block* or obliter*)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "title_only",
+   "line": 41,
+   "before": "dysvascular*.ti,ab.",
+   "after": "dysvascular*.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "term_left_out",
+   "line": 18,
+   "before": "(anterior tibial or dorsalis pedis or posterior tibial).ti,ab.",
+   "after": "(anterior tibial or dorsalis pedis).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010680",
+   "kind": "term_repeated",
+   "line": 31,
+   "before": "(atherosclero* or arteriosclero* or PVD or PAOD or PAD).ti,ab.",
+   "after": "(atherosclero* or atherosclero* or arteriosclero* or PVD or PAOD or PAD).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD010705",
+   "kind": "spelling_word",
+   "line": 2,
+   "before": "Genotype MTBDR*.ti,ab",
+   "after": "Geontype MTBDR*.ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "spelling_heading",
+   "line": 5,
+   "before": "exp Tuberculosis, Multidrug-Resistant/",
+   "after": "exp Tuberculosis, Multidrug-Reisstant/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "line_left_out",
+   "line": 11,
+   "before": "or/4-10",
+   "after": "or/4,6,7,8,9,10",
+   "static": "warned"
+  },
+  {
+   "id": "CD010705",
+   "kind": "line_wrong",
+   "line": 12,
+   "before": "3 and 11",
+   "after": "3 and 10",
+   "static": "warned"
+  },
+  {
+   "id": "CD010705",
+   "kind": "or_to_and",
+   "line": 3,
+   "before": "or/1-2",
+   "after": "and/1-2",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "and_to_or",
+   "line": 12,
+   "before": "3 and 11",
+   "after": "3 or 11",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "explode_dropped",
+   "line": 4,
+   "before": "exp Tuberculosis, Pulmonary/",
+   "after": "Tuberculosis, Pulmonary/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "truncation_dropped",
+   "line": 2,
+   "before": "Genotype MTBDR*.ti,ab",
+   "after": "Genotype MTBDR.ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD010705",
+   "kind": "title_only",
+   "line": 1,
+   "before": "MTBDR*.ti,ab.",
+   "after": "MTBDR*.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "spelling_word",
+   "line": 31,
+   "before": "Asserachrom.ti,ab.",
+   "after": "Asserahcrom.ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "spelling_heading",
+   "line": 11,
+   "before": "\"Nephelometry and Turbidimetry\"/",
+   "after": "\"Nephelometry and Turbdiimetry\"/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "line_left_out",
+   "line": 45,
+   "before": "or/8-44",
+   "after": "or/8,9,10,11,12,13,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44",
+   "static": "warned"
+  },
+  {
+   "id": "CD010864",
+   "kind": "line_wrong",
+   "line": 46,
+   "before": "7 and 45",
+   "after": "42 and 45",
+   "static": "warned"
+  },
+  {
+   "id": "CD010864",
+   "kind": "or_to_and",
+   "line": 7,
+   "before": "or/1-6",
+   "after": "and/1-6",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "and_to_or",
+   "line": 46,
+   "before": "7 and 45",
+   "after": "7 or 45",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp Pulmonary Embolism/",
+   "after": "Pulmonary Embolism/",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "truncation_dropped",
+   "line": 3,
+   "before": "(pulmonary adj thrombo$).ti,ab.",
+   "after": "(pulmonary adj thrombo).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "title_only",
+   "line": 43,
+   "before": "Dimertest.ti,ab.",
+   "after": "Dimertest.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "term_left_out",
+   "line": 35,
+   "before": "(Tinaquant or Tina-quant).ti,ab.",
+   "after": "(Tinaquant).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD010864",
+   "kind": "term_repeated",
+   "line": 35,
+   "before": "(Tinaquant or Tina-quant).ti,ab.",
+   "after": "(Tinaquant or Tina-quant or Tina-quant).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011053",
+   "kind": "spelling_word",
+   "line": 33,
+   "before": "((magnetic resonance or MR or MRI or NMR) adj5 (angiogra$ or arteriogra$)).ti,ab.",
+   "after": "((magneitc resonance or MR or MRI or NMR) adj5 (angiogra$ or arteriogra$)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "spelling_heading",
+   "line": 21,
+   "before": "exp Pregnancy Trimesters/",
+   "after": "exp Pregnancy Trmiesters/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "line_left_out",
+   "line": 72,
+   "before": "or/24-71",
+   "after": "or/24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71",
+   "static": "warned"
+  },
+  {
+   "id": "CD011053",
+   "kind": "line_wrong",
+   "line": 72,
+   "before": "or/24-71",
+   "after": "24 or 25 or 26 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 5 or 40 or 41 or 42 or 43 or 44 or 45 or 46 or 47 or 48 or 49 or 50 or 51 or 52 or 53 or 54 or 55 or 56 or 57 or 58 or 59 or 60 or 61 or 62 or 63 or 64 or 65 or 66 or 67 or 68 or 69 or 70 or 71",
+   "static": "warned"
+  },
+  {
+   "id": "CD011053",
+   "kind": "or_to_and",
+   "line": 23,
+   "before": "or/15-22",
+   "after": "and/15-22",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "and_to_or",
+   "line": 73,
+   "before": "14 and 23 and 72",
+   "after": "14 or 23 or 72",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "explode_dropped",
+   "line": 37,
+   "before": "exp tomography, x-ray/",
+   "after": "tomography, x-ray/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "truncation_dropped",
+   "line": 10,
+   "before": "(pulmonary adj thrombo$).ti,ab.",
+   "after": "(pulmonary adj thrombo).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "title_only",
+   "line": 41,
+   "before": "tomodensitometry.ti,ab.",
+   "after": "tomodensitometry.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "term_left_out",
+   "line": 61,
+   "before": "(doppler or duplex).ti,ab.",
+   "after": "(duplex).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011053",
+   "kind": "term_repeated",
+   "line": 66,
+   "before": "radionuclide imaging/ or perfusion imaging/",
+   "after": "radionuclide imaging/ or perfusion imaging/ or perfusion imaging/",
+   "static": "warned"
+  },
+  {
+   "id": "CD011126",
+   "kind": "spelling_word",
+   "line": 21,
+   "before": "(endometri$ adj2 adhesion$).tw.",
+   "after": "(enodmetri$ adj2 adhesion$).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "spelling_heading",
+   "line": 15,
+   "before": "exp uterine hemorrhage/",
+   "after": "exp uterine hemorrahge/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "line_left_out",
+   "line": 83,
+   "before": "or/1-82",
+   "after": "or/1,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82",
+   "static": "warned"
+  },
+  {
+   "id": "CD011126",
+   "kind": "line_wrong",
+   "line": 119,
+   "before": "or/107-118",
+   "after": "107 or 108 or 109 or 110 or 111 or 112 or 113 or 114 or 115 or 116 or 117 or 82",
+   "static": "warned"
+  },
+  {
+   "id": "CD011126",
+   "kind": "or_to_and",
+   "line": 103,
+   "before": "or/84-102",
+   "after": "and/84-102",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "and_to_or",
+   "line": 120,
+   "before": "83 and 106",
+   "after": "83 or 106",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "explode_dropped",
+   "line": 66,
+   "before": "exp endometriosis/ or exp uterine diseases/",
+   "after": "exp endometriosis/ or uterine diseases/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "truncation_dropped",
+   "line": 79,
+   "before": "intracav$ abnormal$.tw.",
+   "after": "intracav$ abnormal.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "title_only",
+   "line": 33,
+   "before": "subfertil$.tw.",
+   "after": "subfertil$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "term_left_out",
+   "line": 31,
+   "before": "exp leiomyoma/ or exp myoma/",
+   "after": "exp myoma/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011126",
+   "kind": "term_repeated",
+   "line": 49,
+   "before": "((endometri$ adj2 malignan$) or (endometri$ adj2 cancer$)).tw.",
+   "after": "((endometri$ adj2 malignan$) or (endometri$ adj2 cancer$) or (endometri$ adj2 cancer$)).tw.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011134",
+   "kind": "spelling_word",
+   "line": 21,
+   "before": "Follow-Up Studies/ and Postoperative Care/",
+   "after": "Follow-Up Stuides/ and Postoperative Care/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "spelling_heading",
+   "line": 8,
+   "before": "Carcinoembryonic Antigen/",
+   "after": "Carcinoembryonic Atnigen/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "line_left_out",
+   "line": 7,
+   "before": "1 or 2 or 3 or 4 or 5 or 6",
+   "after": "or/2,3,4,5,6",
+   "static": "warned"
+  },
+  {
+   "id": "CD011134",
+   "kind": "line_wrong",
+   "line": 29,
+   "before": "15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 27 or 28",
+   "after": "15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 26 or 6 or 28",
+   "static": "warned"
+  },
+  {
+   "id": "CD011134",
+   "kind": "or_to_and",
+   "line": 7,
+   "before": "1 or 2 or 3 or 4 or 5 or 6",
+   "after": "1 and 2 and 3 and 4 and 5 and 6",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "and_to_or",
+   "line": 30,
+   "before": "7 and 14 and 29",
+   "after": "7 or 14 or 29",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "colorectal neoplasms/ or exp adenomatous polyposis coli/ or exp colonic neoplasms/ or colorectal neoplasms, hereditary nonpolyposis/ or exp rectal neoplasms/",
+   "after": "colorectal neoplasms/ or exp adenomatous polyposis coli/ or colonic neoplasms/ or colorectal neoplasms, hereditary nonpolyposis/ or exp rectal neoplasms/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "truncation_dropped",
+   "line": 5,
+   "before": "(rectal adj3 (neoplas* or cancer? or tumour? or tumor? or carcinoma?)).ti,ab.",
+   "after": "(rectal adj3 (neoplas or cancer? or tumour? or tumor? or carcinoma?)).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "title_only",
+   "line": 25,
+   "before": "((therap* or treatment or surg*) adj3 (respond* or response*)).ti,ab.",
+   "after": "((therap* or treatment or surg*) adj3 (respond* or response*)).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "term_left_out",
+   "line": 1,
+   "before": "colorectal neoplasms/ or exp adenomatous polyposis coli/ or exp colonic neoplasms/ or colorectal neoplasms, hereditary nonpolyposis/ or exp rectal neoplasms/",
+   "after": "colorectal neoplasms/ or exp adenomatous polyposis coli/ or exp colonic neoplasms/ or exp rectal neoplasms/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011134",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "colorectal neoplasms/ or exp adenomatous polyposis coli/ or exp colonic neoplasms/ or colorectal neoplasms, hereditary nonpolyposis/ or exp rectal neoplasms/",
+   "after": "colorectal neoplasms/ or colorectal neoplasms/ or exp adenomatous polyposis coli/ or exp colonic neoplasms/ or colorectal neoplasms, hereditary nonpolyposis/ or exp rectal neoplasms/",
+   "static": "warned"
+  },
+  {
+   "id": "CD011431",
+   "kind": "spelling_word",
+   "line": 23,
+   "before": "Rapid AND (detection* or diagnos*).ti,ab",
+   "after": "Rapid AND (detcetion* or diagnos*).ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD011431",
+   "kind": "spelling_heading",
+   "line": 2,
+   "before": "Exp Plasmodium/",
+   "after": "Exp Plamsodium/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011431",
+   "kind": "line_left_out",
+   "line": 4,
+   "before": "1 or 2 or 3",
+   "after": "or/1,2",
+   "static": "warned"
+  },
+  {
+   "id": "CD011431",
+   "kind": "line_wrong",
+   "line": 25,
+   "before": "4 and 23",
+   "after": "19 and 23",
+   "static": "warned"
+  },
+  {
+   "id": "CD011431",
+   "kind": "or_to_and",
+   "line": 4,
+   "before": "1 or 2 or 3",
+   "after": "1 and 2 and 3",
+   "static": "silent"
+  },
+  {
+   "id": "CD011431",
+   "kind": "and_to_or",
+   "line": 25,
+   "before": "4 and 23",
+   "after": "4 or 23",
+   "static": "silent"
+  },
+  {
+   "id": "CD011431",
+   "kind": "explode_dropped",
+   "line": 2,
+   "before": "Exp Plasmodium/",
+   "after": "Plasmodium/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011431",
+   "kind": "truncation_dropped",
+   "line": 23,
+   "before": "Rapid AND (detection* or diagnos*).ti,ab",
+   "after": "Rapid AND (detection* or diagnos).ti,ab",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "spelling_word",
+   "line": 10,
+   "before": "(surger* or surgical* or operat* or resection* or preoperative).ti,ab.",
+   "after": "(surger* or surgical* or operat* or resection* or preoeprative).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "spelling_heading",
+   "line": 18,
+   "before": "Positron-Emission Tomography/",
+   "after": "Psoitron-Emission Tomography/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "line_left_out",
+   "line": 30,
+   "before": "20 or 21 or 22 or 29",
+   "after": "or/21,22,29",
+   "static": "warned"
+  },
+  {
+   "id": "CD011515",
+   "kind": "line_wrong",
+   "line": 30,
+   "before": "20 or 21 or 22 or 29",
+   "after": "20 or 21 or 5 or 29",
+   "static": "warned"
+  },
+  {
+   "id": "CD011515",
+   "kind": "or_to_and",
+   "line": 20,
+   "before": "17 or 18 or 19",
+   "after": "17 and 18 and 19",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "and_to_or",
+   "line": 33,
+   "before": "31 and 32",
+   "after": "31 or 32",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "explode_dropped",
+   "line": 11,
+   "before": "exp Surgical Procedures, Operative/ or General Surgery/",
+   "after": "Surgical Procedures, Operative/ or General Surgery/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "truncation_dropped",
+   "line": 17,
+   "before": "(PET or MRI or NMRI or zeugmatogra* or ((emission or positron or magneti* or MR or NMR or proton or acoustic or ARFI) and (tomogra* or scan or scans or imaging))).ti,ab.",
+   "after": "(PET or MRI or NMRI or zeugmatogra or ((emission or positron or magneti* or MR or NMR or proton or acoustic or ARFI) and (tomogra* or scan or scans or imaging))).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "title_only",
+   "line": 23,
+   "before": "(echogra* or ultrason* or ultrasound).ti,ab.",
+   "after": "(echogra* or ultrason* or ultrasound).ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "term_left_out",
+   "line": 4,
+   "before": "(carcin* or cancer* or neoplas* or tumour* or tumor* or cyst* or growth* or adenocarcin* or malign*).ti,ab.",
+   "after": "(carcin* or cancer* or neoplas* or tumour* or tumor* or growth* or adenocarcin* or malign*).ti,ab.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011515",
+   "kind": "term_repeated",
+   "line": 1,
+   "before": "(ampulla vateri or ampullovateric or papilla vateri or vater papilla or vater ampulla or periampull* or peri-ampull* or choledoch* or alcholedoch* or bile duct* or biliary or cholangio* or gall duct or duoden* or small bowel or small intestin* or enter* or pancrea*).ti,ab.",
+   "after": "(ampulla vateri or ampullovateric or papilla vateri or papilla vateri or vater papilla or vater ampulla or periampull* or peri-ampull* or choledoch* or alcholedoch* or bile duct* or biliary or cholangio* or gall duct or duoden* or small bowel or small intestin* or enter* or pancrea*).ti,ab.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011975",
+   "kind": "spelling_word",
+   "line": 13,
+   "before": "(unconjugated estriol or unconjugated oestriol).mp.",
+   "after": "(unconjugated esrtiol or unconjugated oestriol).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "exp Prenatal Diagnosis/",
+   "after": "exp Prenaatl Diagnosis/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "line_left_out",
+   "line": 50,
+   "before": "or/1-41",
+   "after": "or/1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41",
+   "static": "warned"
+  },
+  {
+   "id": "CD011975",
+   "kind": "line_wrong",
+   "line": 50,
+   "before": "or/1-41",
+   "after": "1 or 2 or 3 or 4 or 5 or 6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20 or 21 or 22 or 23 or 24 or 25 or 42 or 27 or 28 or 29 or 30 or 31 or 32 or 33 or 34 or 35 or 36 or 37 or 38 or 39 or 40 or 41",
+   "static": "warned"
+  },
+  {
+   "id": "CD011975",
+   "kind": "or_to_and",
+   "line": 51,
+   "before": "or/42-49",
+   "after": "and/42-49",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "and_to_or",
+   "line": 54,
+   "before": "52 and 53",
+   "after": "52 or 53",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "explode_dropped",
+   "line": 33,
+   "before": "exp false negative reactions/ or exp false positive reactions/",
+   "after": "false negative reactions/ or exp false positive reactions/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "truncation_dropped",
+   "line": 27,
+   "before": "accura$.mp.",
+   "after": "accura.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "title_only",
+   "line": 38,
+   "before": "diagnos$.ti,ab.",
+   "after": "diagnos$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "term_left_out",
+   "line": 53,
+   "before": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "after": "(antenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011975",
+   "kind": "term_repeated",
+   "line": 53,
+   "before": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "after": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or foetus or fetal or foetal).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD011984",
+   "kind": "spelling_word",
+   "line": 10,
+   "before": "alphafetoprotein$.mp.",
+   "after": "alphafetorpotein$.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "spelling_heading",
+   "line": 48,
+   "before": "Mosaicism/",
+   "after": "Mosaicsim/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "line_left_out",
+   "line": 51,
+   "before": "or/42-49",
+   "after": "or/42,43,44,45,46,47,48",
+   "static": "warned"
+  },
+  {
+   "id": "CD011984",
+   "kind": "line_wrong",
+   "line": 54,
+   "before": "52 and 53",
+   "after": "40 and 53",
+   "static": "warned"
+  },
+  {
+   "id": "CD011984",
+   "kind": "or_to_and",
+   "line": 51,
+   "before": "or/42-49",
+   "after": "and/42-49",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "and_to_or",
+   "line": 54,
+   "before": "52 and 53",
+   "after": "52 or 53",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "explode_dropped",
+   "line": 33,
+   "before": "exp false negative reactions/ or exp false positive reactions/",
+   "after": "false negative reactions/ or exp false positive reactions/",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "truncation_dropped",
+   "line": 53,
+   "before": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "after": "(antenatal$ or prenatal$ or trimester$ or pregnan or fetus or foetus or fetal or foetal).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "title_only",
+   "line": 38,
+   "before": "diagnos$.ti,ab.",
+   "after": "diagnos$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "term_left_out",
+   "line": 53,
+   "before": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "after": "(antenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD011984",
+   "kind": "term_repeated",
+   "line": 53,
+   "before": "(antenatal$ or prenatal$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "after": "(antenatal$ or prenatal$ or trimester$ or trimester$ or pregnan$ or fetus or foetus or fetal or foetal).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012010",
+   "kind": "spelling_word",
+   "line": 13,
+   "before": "procalcitonin.mp.",
+   "after": "procaclitonin.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "spelling_heading",
+   "line": 1,
+   "before": "Pancreatitis, Acute Necrotizing/",
+   "after": "Pnacreatitis, Acute Necrotizing/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "line_left_out",
+   "line": 8,
+   "before": "1 or 2 or 3 or 4 or 5 or 6 or 7",
+   "after": "or/1,2,3,4,5,6",
+   "static": "warned"
+  },
+  {
+   "id": "CD012010",
+   "kind": "line_wrong",
+   "line": 16,
+   "before": "9 or 10 or 11 or 12 or 13 or 14 or 15",
+   "after": "9 or 10 or 11 or 12 or 5 or 14 or 15",
+   "static": "warned"
+  },
+  {
+   "id": "CD012010",
+   "kind": "or_to_and",
+   "line": 8,
+   "before": "1 or 2 or 3 or 4 or 5 or 6 or 7",
+   "after": "1 and 2 and 3 and 4 and 5 and 6 and 7",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "and_to_or",
+   "line": 17,
+   "before": "8 and 16",
+   "after": "8 or 16",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "explode_dropped",
+   "line": 9,
+   "before": "exp Amylases/ or exp Lipase/ or exp Trypsinogen/",
+   "after": "Amylases/ or exp Lipase/ or exp Trypsinogen/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "truncation_dropped",
+   "line": 6,
+   "before": "(inflam* adj3 pancrea*).mp.",
+   "after": "(inflam adj3 pancrea*).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "term_left_out",
+   "line": 9,
+   "before": "exp Amylases/ or exp Lipase/ or exp Trypsinogen/",
+   "after": "exp Lipase/ or exp Trypsinogen/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012010",
+   "kind": "term_repeated",
+   "line": 12,
+   "before": "(\"c-reactive protein\" or \"c reactive protein\" or CRP).mp.",
+   "after": "(\"c-reactive protein\" or \"c-reactive protein\" or \"c reactive protein\" or CRP).mp.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012019",
+   "kind": "spelling_word",
+   "line": 57,
+   "before": "(TNF-a or tumour necrosis factor$ alfa).tw.",
+   "after": "(TNF-a or tmuour necrosis factor$ alfa).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "spelling_heading",
+   "line": 17,
+   "before": "exp Progesterone/bl [Blood]",
+   "after": "exp Progesetrone/bl [Blood]",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "line_left_out",
+   "line": 102,
+   "before": "or/1-101",
+   "after": "or/1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,101",
+   "static": "warned"
+  },
+  {
+   "id": "CD012019",
+   "kind": "line_wrong",
+   "line": 107,
+   "before": "105 or 106",
+   "after": "105 or 15",
+   "static": "warned"
+  },
+  {
+   "id": "CD012019",
+   "kind": "or_to_and",
+   "line": 104,
+   "before": "102 or 103",
+   "after": "102 and 103",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "and_to_or",
+   "line": 108,
+   "before": "104 and 107",
+   "after": "104 or 107",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "explode_dropped",
+   "line": 91,
+   "before": "exp Fibroblast Growth Factors/",
+   "after": "Fibroblast Growth Factors/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "truncation_dropped",
+   "line": 72,
+   "before": "cysteine-rich heparin-binding protein$.tw.",
+   "after": "cysteine-rich heparin-binding protein.tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "title_only",
+   "line": 59,
+   "before": "Endometrial marker$.tw.",
+   "after": "Endometrial marker$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "term_left_out",
+   "line": 14,
+   "before": "(VEGF or vascular endothelial growth factor$).tw.",
+   "after": "(VEGF).tw.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012019",
+   "kind": "term_repeated",
+   "line": 89,
+   "before": "exp interleukins/ or exp interleukin-1/ or exp interleukin-6/ or exp interleukin-8/ or exp interleukin-12/ or exp interleukin-13/",
+   "after": "exp interleukins/ or exp interleukin-1/ or exp interleukin-6/ or exp interleukin-8/ or exp interleukin-12/ or exp interleukin-13/ or exp interleukin-13/",
+   "static": "warned"
+  },
+  {
+   "id": "CD012233",
+   "kind": "spelling_word",
+   "line": 1,
+   "before": "exp Gallbladder/ OR exp Gallbladder Neoplasm/ OR exp Gallbladder Diseases/",
+   "after": "exp Gallbladder/ OR exp Gallbladder Neoplasm/ OR exp Gallbladder Disaeses/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "line_left_out",
+   "line": 20,
+   "before": "6 AND 12 AND 19",
+   "after": "and/6,19",
+   "static": "warned"
+  },
+  {
+   "id": "CD012233",
+   "kind": "line_wrong",
+   "line": 19,
+   "before": "13 OR 14 OR 15 OR 16 OR 17 OR 18",
+   "after": "13 or 3 or 15 or 16 or 17 or 18",
+   "static": "warned"
+  },
+  {
+   "id": "CD012233",
+   "kind": "or_to_and",
+   "line": 12,
+   "before": "7 OR 8 OR 9 OR 10 OR 11",
+   "after": "7 and 8 and 9 and 10 and 11",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "and_to_or",
+   "line": 20,
+   "before": "6 AND 12 AND 19",
+   "after": "6 or 12 or 19",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "explode_dropped",
+   "line": 1,
+   "before": "exp Gallbladder/ OR exp Gallbladder Neoplasm/ OR exp Gallbladder Diseases/",
+   "after": "Gallbladder/ OR exp Gallbladder Neoplasm/ OR exp Gallbladder Diseases/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "truncation_dropped",
+   "line": 17,
+   "before": "Echo*.tw OR Doppler*.tw OR Sonogra*.tw",
+   "after": "Echo*.tw OR Doppler*.tw OR Sonogra.tw",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "term_left_out",
+   "line": 17,
+   "before": "Echo*.tw OR Doppler*.tw OR Sonogra*.tw",
+   "after": "Echo*.tw or Doppler*.tw",
+   "static": "silent"
+  },
+  {
+   "id": "CD012233",
+   "kind": "term_repeated",
+   "line": 17,
+   "before": "Echo*.tw OR Doppler*.tw OR Sonogra*.tw",
+   "after": "Echo*.tw or Doppler*.tw or Sonogra*.tw or Sonogra*.tw",
+   "static": "warned"
+  },
+  {
+   "id": "CD012567",
+   "kind": "spelling_word",
+   "line": 4,
+   "before": "((ovar* or fallopian* or peritone*) adj5 (cancer* or neoplasm* or carcin* or cystadenocarcinoma* or malign* or tumo?r*)).ti,ab,kw,kf.",
+   "after": "((ovar* or fallopian* or peritone*) adj5 (cancer* or nepolasm* or carcin* or cystadenocarcinoma* or malign* or tumo?r*)).ti,ab,kw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "spelling_heading",
+   "line": 10,
+   "before": "exp POSITRON-EMISSION TOMOGRAPHY/",
+   "after": "exp POSITRON-EMISISON TOMOGRAPHY/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "line_left_out",
+   "line": 21,
+   "before": "6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "after": "or/6,7,8,10,11,12,13,14,15,16,17,18,19,20",
+   "static": "warned"
+  },
+  {
+   "id": "CD012567",
+   "kind": "line_wrong",
+   "line": 21,
+   "before": "6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "after": "6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 3 or 19 or 20",
+   "static": "warned"
+  },
+  {
+   "id": "CD012567",
+   "kind": "or_to_and",
+   "line": 21,
+   "before": "6 or 7 or 8 or 9 or 10 or 11 or 12 or 13 or 14 or 15 or 16 or 17 or 18 or 19 or 20",
+   "after": "6 and 7 and 8 and 9 and 10 and 11 and 12 and 13 and 14 and 15 and 16 and 17 and 18 and 19 and 20",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "and_to_or",
+   "line": 22,
+   "before": "5 and 21",
+   "after": "5 or 21",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "explode_dropped",
+   "line": 6,
+   "before": "exp MAGNETIC RESONANCE IMAGING/",
+   "after": "MAGNETIC RESONANCE IMAGING/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "truncation_dropped",
+   "line": 4,
+   "before": "((ovar* or fallopian* or peritone*) adj5 (cancer* or neoplasm* or carcin* or cystadenocarcinoma* or malign* or tumo?r*)).ti,ab,kw,kf.",
+   "after": "((ovar* or fallopian* or peritone*) adj5 (cancer* or neoplasm* or carcin or cystadenocarcinoma* or malign* or tumo?r*)).ti,ab,kw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "term_left_out",
+   "line": 7,
+   "before": "(MRI or MRi or NMRI or NMRi).ti,ab,kw,kf.",
+   "after": "(MRI or NMRI or NMRi).ti,ab,kw,kf.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012567",
+   "kind": "term_repeated",
+   "line": 15,
+   "before": "(ct or mdct).ti.",
+   "after": "(ct or mdct or mdct).ti.",
+   "static": "warned"
+  },
+  {
+   "id": "CD012599",
+   "kind": "spelling_word",
+   "line": 44,
+   "before": "down syndrome.mp.",
+   "after": "down synrdome.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "spelling_heading",
+   "line": 42,
+   "before": "exp Down Syndrome/",
+   "after": "exp Down Synrdome/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "line_left_out",
+   "line": 50,
+   "before": "or/1-41",
+   "after": "or/1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41",
+   "static": "warned"
+  },
+  {
+   "id": "CD012599",
+   "kind": "line_wrong",
+   "line": 51,
+   "before": "or/42-49",
+   "after": "42 or 43 or 44 or 45 or 46 or 47 or 37 or 49",
+   "static": "warned"
+  },
+  {
+   "id": "CD012599",
+   "kind": "or_to_and",
+   "line": 50,
+   "before": "or/1-41",
+   "after": "and/1-41",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "and_to_or",
+   "line": 54,
+   "before": "52 and 53",
+   "after": "52 or 53",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "explode_dropped",
+   "line": 33,
+   "before": "exp false negative reactions/ or exp false positive reactions/",
+   "after": "exp false negative reactions/ or false positive reactions/",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "truncation_dropped",
+   "line": 11,
+   "before": "alpha-fetoprotein$.mp.",
+   "after": "alpha-fetoprotein.mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "title_only",
+   "line": 38,
+   "before": "diagnos$.ti,ab.",
+   "after": "diagnos$.ti.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "term_left_out",
+   "line": 34,
+   "before": "(false positive$ or false negative$).mp.",
+   "after": "(false positive$).mp.",
+   "static": "silent"
+  },
+  {
+   "id": "CD012599",
+   "kind": "term_repeated",
+   "line": 7,
+   "before": "(b-hcg or bhcg).mp.",
+   "after": "(b-hcg or b-hcg or bhcg).mp.",
+   "static": "warned"
+  }
+ ],
+ "warnings_on_unchanged": {
+  "'...' appears N times in the same OR": 4,
+  "line is never used by the final line": 4,
+  "line N appears N times in the same OR": 2,
+  "limit not understood: (humans and clinical trial/all)": 1,
+  "bracketed note ignored": 1,
+  "limit not understood: \"reviews (maximizes specificity)\"": 1,
+  "limit not understood: Human": 1
+ },
+ "summary": {
+  "spelling_word": {
+   "planted": 63,
+   "refused": 0,
+   "warned": 0
+  },
+  "spelling_heading": {
+   "planted": 53,
+   "refused": 0,
+   "warned": 0
+  },
+  "line_left_out": {
+   "planted": 57,
+   "refused": 0,
+   "warned": 57
+  },
+  "line_wrong": {
+   "planted": 56,
+   "refused": 0,
+   "warned": 56
+  },
+  "or_to_and": {
+   "planted": 56,
+   "refused": 0,
+   "warned": 0
+  },
+  "and_to_or": {
+   "planted": 58,
+   "refused": 0,
+   "warned": 0
+  },
+  "explode_dropped": {
+   "planted": 56,
+   "refused": 0,
+   "warned": 0
+  },
+  "truncation_dropped": {
+   "planted": 62,
+   "refused": 0,
+   "warned": 0
+  },
+  "title_only": {
+   "planted": 37,
+   "refused": 0,
+   "warned": 0
+  },
+  "term_left_out": {
+   "planted": 55,
+   "refused": 0,
+   "warned": 0
+  },
+  "term_repeated": {
+   "planted": 55,
+   "refused": 0,
+   "warned": 55
+  }
+ }
+}
