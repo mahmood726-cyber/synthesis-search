@@ -6,7 +6,7 @@ const rx = (src, flags = "u") => new RegExp(src, flags);
 const full = (src, flags = "u") => new RegExp(`^(?:${src})$`, flags);
 
 // A bullet copied from a document in front of a line.
-const BULLET = rx(String.raw`^[•▪◦‣·●-]${SP}+`);
+const BULLET = rx(String.raw`^(?:[•▪◦‣·●-]|>+)${SP}+`); // or an email quote
 // A result count at the end of a line: "(1,234)", or digits after a space or tab.
 const COUNT = rx(String.raw`${SP}\(?(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)\)?$`);
 // The form journals print. On every line it can only be a count, so it is removed.
@@ -14,6 +14,13 @@ const PRINTED_COUNT = rx(String.raw`${SP}+\(${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|
 // Ovid's results table copied whole: number, tab, line, tab, count.
 const TABBED_ROW = full(String.raw`#?${DIG}+[.)]?\t.+\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)`);
 const TABBED_COUNT = rx(String.raw`\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)$`);
+
+// Ovid's results table may carry a "Type" column after the count.
+const TYPE_COLUMN = full(String.raw`(?<row>#?${DIG}+[.)]?\t.+\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+))\t${SP}*(?:Advanced|Basic)`, "iu");
+// What Ovid prints above a saved or copied search history.
+const STRATEGY_TITLE = full(String.raw`search${SP}+strategy${SP}*:?`, "iu");
+const RULE = full(String.raw`-{5,}`);
+const HEADER = full(String.raw`database${SP}*:.*|search${SP}+strategy${SP}*:?|-{5,}|ovid${SP}+medline\b.*|medline\b.*<.*>|#${SP}+searches${SP}+results(?:${SP}+(?:type|actions|annotations))*`, "iu");
 
 // A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 const NUMBER = full(String.raw`(?<hash>#)?(?<n>${DIG}{1,4})(?<mark>[.):]${SP}+|${SP}+)(?<rest>${NSP}.*)`);
@@ -38,9 +45,36 @@ function numbered(line, position) {
 }
 
 // Mirrors _typed: normalised, trimmed, bullet-free, non-empty lines.
-function typed(text) {
+function allLines(text) {
   const lines = splitlines(text).map((l) => pyStrip(pyStrip(normalise(l)).replace(BULLET, "")));
   return lines.filter((l) => l);
+}
+
+// Mirrors _without_header: only when what follows is numbered 1, 2, 3.
+function withoutHeader(lines) {
+  let start = 0;
+  for (let i = 1; i < lines.length; i++) {
+    if (RULE.test(lines[i]) && STRATEGY_TITLE.test(lines[i - 1])) start = i + 1;
+  }
+  while (start < lines.length && HEADER.test(lines[start])) start += 1;
+  const rest = lines.slice(start).filter((l) => !NOTE_LINE.test(l));
+  const fits = rest.length > 0 && rest.every((l, k) => {
+    const f = numbered(l, k + 1);
+    return f !== null && f[0] === k + 1;
+  });
+  return start && fits ? lines.slice(start) : lines;
+}
+
+function typed(text) {
+  const lines = withoutHeader(allLines(text));
+  const rows = lines.map((l) => TYPE_COLUMN.exec(l));
+  if (lines.length > 1 && rows.every(Boolean)) return rows.map((m) => m.groups.row);
+  return lines;
+}
+
+/** How many header lines strategyLines takes off the top. */
+export function headersRemoved(text) {
+  return allLines(text).length - typed(text).length;
 }
 
 /** The pattern of the counts on every line, or null if these are not all counts. */

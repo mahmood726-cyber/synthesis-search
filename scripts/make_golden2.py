@@ -134,7 +134,8 @@ def app_read(strategy):
 
 
 def app_checked(strategy, raw):
-    return (web.counts_note(inputs.counts_removed(strategy), inputs.notes_removed(strategy))
+    return (web.counts_note(inputs.counts_removed(strategy), inputs.notes_removed(strategy),
+                            inputs.headers_removed(strategy))
             + web.translation_view(raw))
 
 
@@ -502,7 +503,8 @@ def build_views(golden, dev, multi, single, erroring):
     for t in golden["texts"]:
         texts.append({"text": t["text"],
                       "counts_note": web.counts_note(inputs.counts_removed(t["text"]),
-                                                     inputs.notes_removed(t["text"])),
+                                                     inputs.notes_removed(t["text"]),
+                                                     inputs.headers_removed(t["text"])),
                       "translate": app_translate(t["text"])})
     notes = [{"count": c, "notes": n, "html": web.counts_note(c, n)}
              for c in (0, 1, 2, 7, 120) for n in (0, 1, 3)]

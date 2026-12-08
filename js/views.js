@@ -47,8 +47,9 @@ export function leftOutCard(rows) {
 }
 
 /** What was taken out of the pasted text before it was read. */
-export function countsNote(count, notes = 0) {
+export function countsNote(count, notes = 0, headers = 0) {
   const said = [];
+  if (headers) said.push(`${headers} header line(s) above line 1 were left out.`);
   if (count) said.push(`A result count was removed from the end of all ${count} lines.`);
   if (notes) said.push(`${notes} line(s) holding only a note in square brackets were left out.`);
   return said.map((s) => `<div class='card'><p class='warn'>${s}</p></div>`).join("");
@@ -314,7 +315,7 @@ export async function runView(raw, known, client, { terms = null, registry = nul
   const receiptHtml = receipt.card(receipt.build({ search: result, ctgov: registryClient ? registryClient.firstFound() : null,
     words, asked: Boolean(asked) }));
   let back = note + editForm(typed, known, terms, words, lineCounts, whoValue, portal, false, false, false);
-  back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed));
+  back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed), inputs.headersRemoved(typed));
   back += leftOutCard(translation(raw));
   const withDownload = downloadCard(typed, result.records) + listed;
   // The caveats come straight after the numbers; the long lists follow them; the receipt,

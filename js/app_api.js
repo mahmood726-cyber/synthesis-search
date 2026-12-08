@@ -56,7 +56,7 @@ function readTerms(terms) {
 }
 
 function checked(text, raw, terms) {
-  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw) +
+  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text), inputs.headersRemoved(text)) + views.translationView(raw) +
     views.registerPreview(terms);
 }
 

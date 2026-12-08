@@ -77,6 +77,38 @@ false
 },
 {
 "lines": [
+"\tAdvanced"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Advanced",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Advanced[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "\tx"
 ],
 "parsed": [
@@ -173,6 +205,27 @@ false
 {
 "lines": [
 "   "
+],
+"parsed": [
+{
+"number": 1,
+"error": "line ends where a term was expected",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: line ends where a term was expected",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"     "
 ],
 "parsed": [
 {
@@ -2549,6 +2602,106 @@ false
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
+]
+]
+}
+]
+},
+{
+"lines": [
+"#\tSearches\tResults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "# Searches Results",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Searches[all] AND Results[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: # Searches Results",
+false
+],
+[
+1,
+"may add records",
+"# left out: wildcard cannot be expressed",
+true
+],
+[
+1,
+"may add records",
+"a part of this AND could not be expressed and was left out",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
+"#\tSearches\tResults\tType"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "# Searches Results Type",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Searches[all] AND Results[all] AND Type[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: # Searches Results Type",
+false
+],
+[
+1,
+"may add records",
+"# left out: wildcard cannot be expressed",
+true
+],
+[
+1,
+"may add records",
+"a part of this AND could not be expressed and was left out",
+true
 ]
 ]
 }
@@ -7258,6 +7411,38 @@ false
 },
 {
 "lines": [
+"-"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "-",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "-[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "- "
 ],
 "parsed": [
@@ -7475,6 +7660,38 @@ false
 "number": 1,
 "query": "--format[all]",
 "refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"--input-type=module"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "--input-type=module",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: '--input-type=module': symbol not understood",
 "notes": [
 [
 1,
@@ -7859,6 +8076,38 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: '-cmd|x': symbol not understood",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"-e"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "-e",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "-e[all]",
+"refused": "",
 "notes": [
 [
 1,
@@ -9274,6 +9523,27 @@ false
 },
 {
 "lines": [
+"1 2 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 2, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "1 AND# 2"
 ],
 "parsed": [
@@ -9394,6 +9664,27 @@ false
 },
 {
 "lines": [
+"1 and \"covid 19\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "1 and ("
 ],
 "parsed": [
@@ -9437,6 +9728,27 @@ false
 {
 "lines": [
 "1 and 2 (1)"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and 2 3"
 ],
 "parsed": [
 {
@@ -9544,6 +9856,69 @@ false
 {
 "lines": [
 "1 and Wounds and Injuries/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and asthma"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and type 2 diabetes"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and type 2 diabetes.mp."
 ],
 "parsed": [
 {
@@ -9861,6 +10236,27 @@ false
 "notes": [
 "bracketed note ignored"
 ],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 or 2 humans"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
 "node": null
 }
 ],
@@ -10747,6 +11143,40 @@ true
 "query": "",
 "refused": "line 1: refers to line 2, which is not an earlier line.",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"2 asthma.ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "2 asthma",
+"fields": [
+"ti"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"2 asthma\"[ti:~0]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: 2 asthma",
+false
+]
+]
 }
 ]
 },
@@ -13061,6 +13491,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"3 1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 2, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
 "notes": []
 }
 ]
@@ -17187,28 +17638,59 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "",
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
 "notes": [],
-"node": {
-"t": "Term",
-"text": ">",
-"fields": []
-}
+"node": null
 }
 ],
 "rows": [
 {
 "number": 1,
 "query": "",
-"refused": "line 1: '>': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
+}
 ]
+},
+{
+"lines": [
+"> "
+],
+"parsed": [
+{
+"number": 1,
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
+}
 ]
+},
+{
+"lines": [
+"> 1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
 }
 ]
 },
@@ -18657,6 +19139,46 @@ false
 },
 {
 "lines": [
+"Asthma/ or Cough/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Heading",
+"name": "Asthma",
+"explode": false,
+"major": false,
+"subheadings": []
+},
+{
+"t": "Heading",
+"name": "Cough",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Asthma\"[mh:noexp] OR \"Cough\"[mh:noexp])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Asthma/DT, TH"
 ],
 "parsed": [
@@ -18874,6 +19396,33 @@ false
 },
 {
 "lines": [
+"Beclomethasone/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Beclomethasone",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Beclomethasone\"[mh:noexp]",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Blood clots"
 ],
 "parsed": [
@@ -19015,6 +19564,73 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"Budesonide/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Budesonide",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Budesonide\"[mh:noexp]",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Budesonide/ or Beclomethasone/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Heading",
+"name": "Budesonide",
+"explode": false,
+"major": false,
+"subheadings": []
+},
+{
+"t": "Heading",
+"name": "Beclomethasone",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Budesonide\"[mh:noexp] OR \"Beclomethasone\"[mh:noexp])",
+"refused": "",
+"notes": []
 }
 ]
 },
@@ -20940,6 +21556,38 @@ false
 },
 {
 "lines": [
+"Cough"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Cough",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Cough[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Could not do that"
 ],
 "parsed": [
@@ -21289,6 +21937,48 @@ false
 },
 {
 "lines": [
+"Database: Ovid MEDLINE(R) ALL <1946 to December 07, 2026>"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Database: Ovid MEDLINE(R) and Epub Ahead of Print, In-Process <1946 to"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Date limits that cannot be real are refused, not translated into a search that returns nothing (review 2026-12-04)."
 ],
 "parsed": [
@@ -21335,6 +22025,56 @@ false
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
+]
+]
+}
+]
+},
+{
+"lines": [
+"December 07, 2026>"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "December 07, 2026>",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(December[all] AND 07,[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: December 07, 2026>",
+false
+],
+[
+1,
+"may add records",
+"2026> left out: symbol not understood",
+true
+],
+[
+1,
+"may add records",
+"a part of this AND could not be expressed and was left out",
+true
 ]
 ]
 }
@@ -22876,6 +23616,44 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: Extension of NCT00000001",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Fake PubMed: study 2 is found only through Budesonide."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Fake PubMed: study 2 is found only through Budesonide.",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Fake[all] AND PubMed*[all] AND study[all] AND 2[all] AND found[all] AND only[all] AND through[all] AND Budesonide.[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Fake PubMed* study 2 is found only through Budesonide.",
 false
 ]
 ]
@@ -29474,6 +30252,27 @@ false
 },
 {
 "lines": [
+"Search Strategy:"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a heading, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Search strategy"
 ],
 "parsed": [
@@ -29747,6 +30546,67 @@ true
 1,
 "may add records",
 "a part of this AND could not be expressed and was left out",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
+"Shapes copied from Ovid, and lines where a line number would be searched as a word."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "Shapes copied from Ovid,",
+"fields": []
+},
+{
+"t": "Term",
+"text": "lines where a line number would be searched as a word.",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((Shapes[all] AND copied[all] AND Ovid,[all]) AND (lines[all] AND where[all] AND line[all] AND number[all] AND would[all] AND be[all] AND searched[all] AND word.[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Shapes copied from Ovid,",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: lines where a line number would be searched as a word.",
+false
+],
+[
+1,
+"may add records",
+"lines where a line number would be searched as a word.: the letter 'a' is left out, because PubMed does not search it on its own",
 true
 ]
 ]
@@ -33847,6 +34707,50 @@ false
 },
 {
 "lines": [
+"a line missing under a header"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "a line missing under a header",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(line[all] AND missing[all] AND under[all] AND header[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: a line missing under a header",
+false
+],
+[
+1,
+"may add records",
+"a line missing under a header: the letter 'a' is left out, because PubMed does not search it on its own",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
 "a\" or \"b.ti,ab."
 ],
 "parsed": [
@@ -36421,6 +37325,41 @@ false
 "query": "",
 "refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"asthma*.ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma*[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
 }
 ]
 },
@@ -43125,6 +44064,44 @@ false
 },
 {
 "lines": [
+"database name wrapped"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "database name wrapped",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(database[all] AND name[all] AND wrapped[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: database name wrapped",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "date"
 ],
 "parsed": [
@@ -48081,6 +49058,38 @@ false
 },
 {
 "lines": [
+"given_back"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "given_back",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "given_back[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "gold"
 ],
 "parsed": [
@@ -51717,6 +52726,38 @@ false
 },
 {
 "lines": [
+"js"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "js",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "js[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "js/test_apikey.mjs"
 ],
 "parsed": [
@@ -52435,6 +53476,38 @@ false
 "query": "laser[ti]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"last"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "last",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "last[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -54551,6 +55624,38 @@ false
 {
 "number": 1,
 "query": "many[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"mark"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "mark",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "mark[all]",
 "refused": "",
 "notes": [
 [
@@ -57015,6 +58120,64 @@ false
 },
 {
 "lines": [
+"node is not installed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Not",
+"keep": {
+"t": "Term",
+"text": "node is",
+"fields": []
+},
+"drop": {
+"t": "Term",
+"text": "installed",
+"fields": []
+}
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "node[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: node is",
+false
+],
+[
+1,
+"exclusion narrowed",
+"excluded term in a wider PubMed field left out",
+true
+],
+[
+1,
+"may add records",
+"nothing is excluded on this line: the exclusion could not be expressed in PubMed",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
 "non-breaking spaces"
 ],
 "parsed": [
@@ -57553,6 +58716,38 @@ false
 "query": "",
 "refused": "line 1: expected a term, found 'not'",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"not_exploded"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "not_exploded",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "not_exploded[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -60095,6 +61290,38 @@ false
 },
 {
 "lines": [
+"place"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "place",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "place[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "placebo.ab,."
 ],
 "parsed": [
@@ -61468,6 +62695,44 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: quotation marks",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"quoted email"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "quoted email",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(quoted[all] AND email[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: quoted email",
 false
 ]
 ]
@@ -63043,6 +64308,38 @@ false
 },
 {
 "lines": [
+"removed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "removed",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "removed[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "removed from the end of all 3 lines"
 ],
 "parsed": [
@@ -63533,6 +64830,82 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"results table"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "results table",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(results[all] AND table[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: results table",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"results table with type"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "results table with type",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(results[all] AND table[all] AND type[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: results table with type",
 false
 ]
 ]
@@ -64979,6 +66352,44 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: saved 20",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"saved search history"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "saved search history",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(saved[all] AND search[all] AND history[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: saved search history",
 false
 ]
 ]
@@ -69037,6 +70448,44 @@ false
 },
 {
 "lines": [
+"title only"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "title only",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(title[all] AND only[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: title only",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "title,year,expected"
 ],
 "parsed": [
@@ -70675,6 +72124,50 @@ false
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
+]
+]
+}
+]
+},
+{
+"lines": [
+"unnumbered under a header"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "unnumbered under a header",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(unnumbered[all] AND under[all] AND header[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: unnumbered under a header",
+false
+],
+[
+1,
+"may add records",
+"unnumbered under a header: the letter 'a' is left out, because PubMed does not search it on its own",
+true
 ]
 ]
 }
@@ -73199,6 +74692,49 @@ false
 },
 {
 "lines": [
+"wounds and injuries"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "wounds",
+"fields": []
+},
+{
+"t": "Term",
+"text": "injuries",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(wounds[all] AND injuries[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "write: "
 ],
 "parsed": [
@@ -74110,28 +75646,38 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "",
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
 "notes": [],
-"node": {
-"t": "Term",
-"text": "|",
-"fields": []
-}
+"node": null
 }
 ],
 "rows": [
 {
 "number": 1,
 "query": "",
-"refused": "line 1: '|': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
+}
 ]
-]
+},
+{
+"lines": [
+"| 1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
 }
 ]
 },
@@ -74839,7 +76385,9 @@ false
 {
 "number": 5,
 "error": "not searched because line 3 cannot be read: refers to line 3, which is not an earlier line.",
-"notes": [],
+"notes": [
+"searches '5 3' as words, so a number in it is not read as a line number: check for a missing 'and' or 'or'"
+],
 "node": null
 }
 ],
@@ -80503,7 +82051,9 @@ false
 {
 "number": 2,
 "error": "",
-"notes": [],
+"notes": [
+"searches '2. 1' as words, so a number in it is not read as a line number: check for a missing 'and' or 'or'"
+],
 "node": {
 "t": "Bool",
 "op": "or",
@@ -80652,6 +82202,309 @@ false
 "number": 3,
 "query": "",
 "refused": "line 3: unexpected '('",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Asthma/",
+"asthma*.ti,ab.",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Asthma\"[mh] OR \"Asthma\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Asthma/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "asthma*[tiab]",
+"refused": "",
+"notes": [
+[
+2,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "((\"Asthma\"[mh] OR \"Asthma\"[pa]) OR asthma*[tiab])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"> 1 or 2",
+"| 1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: starts with a mark left over from copying (a table or a quoted email): remove it",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 2 or 2",
+"1 and 2 3",
+"1 or 2 humans",
+"1 and type 2 diabetes"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 2, which is not an earlier line.",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "",
+"notes": [
+"searches '2 3' as words, so a number in it is not read as a line number: check for a missing 'and' or 'or'"
+],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Term",
+"text": "2 3",
+"fields": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [
+"searches '2 humans' as words, so a number in it is not read as a line number: check for a missing 'and' or 'or'"
+],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Term",
+"text": "2 humans",
+"fields": []
+}
+]
+}
+},
+{
+"number": 4,
+"error": "not searched because line 1 cannot be read: refers to line 2, which is not an earlier line.",
+"notes": [
+"searches 'type 2 diabetes' as words, so a number in it is not read as a line number: check for a missing 'and' or 'or'"
+],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: not searched because line 1 cannot be read: refers to line 2, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and type 2 diabetes.mp.",
+"1 and \"covid 19\"",
+"1 and asthma",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Term",
+"text": "covid 19",
+"fields": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Term",
+"text": "asthma",
+"fields": []
+}
+]
+}
+},
+{
+"number": 4,
+"error": "not searched because line 1 cannot be read: refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: not searched because line 1 cannot be read: refers to line 1, which is not an earlier line.",
 "notes": []
 }
 ]
@@ -88339,6 +90192,268 @@ false
 "number": 4,
 "query": "",
 "refused": "line 4: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Asthma/",
+"Budesonide/ or Beclomethasone/",
+"1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Heading",
+"name": "Budesonide",
+"explode": false,
+"major": false,
+"subheadings": []
+},
+{
+"t": "Heading",
+"name": "Beclomethasone",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Asthma\"[mh] OR \"Asthma\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Asthma/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(\"Budesonide\"[mh:noexp] OR \"Beclomethasone\"[mh:noexp])",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "((\"Asthma\"[mh] OR \"Asthma\"[pa]) AND (\"Budesonide\"[mh:noexp] OR \"Beclomethasone\"[mh:noexp]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Asthma/",
+"Asthma/ or Cough/",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Heading",
+"name": "Asthma",
+"explode": false,
+"major": false,
+"subheadings": []
+},
+{
+"t": "Heading",
+"name": "Cough",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Asthma\"[mh:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 2,
+"query": "(\"Asthma\"[mh:noexp] OR \"Cough\"[mh:noexp])",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "(\"Asthma\"[mh:noexp] OR (\"Asthma\"[mh:noexp] OR \"Cough\"[mh:noexp]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Budesonide/ or Beclomethasone/",
+"asthma.ti.",
+"1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Heading",
+"name": "Budesonide",
+"explode": false,
+"major": false,
+"subheadings": []
+},
+{
+"t": "Heading",
+"name": "Beclomethasone",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"ti"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Budesonide\"[mh:noexp] OR \"Beclomethasone\"[mh:noexp])",
+"refused": "",
+"notes": []
+},
+{
+"number": 2,
+"query": "asthma[ti]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "((\"Budesonide\"[mh:noexp] OR \"Beclomethasone\"[mh:noexp]) AND asthma[ti])",
+"refused": "",
 "notes": []
 }
 ]
@@ -117627,6 +119742,23 @@ false
 "notes_removed": 0
 },
 {
+"text": "\nimport { strategyLines, headersRemoved } from \"./inputs.js\";\nimport { parse } from \"./ovid.js\";\nlet text = \"\";\nfor await (const chunk of process.stdin) text += chunk;\nconsole.log(JSON.stringify(JSON.parse(text).map((t) => {\n  try {\n    const lines = strategyLines(t);\n    return [lines, parse(lines).map((l) => [l.error, l.notes]), headersRemoved(t)];\n  } catch (e) { return [\"refused\", e.message]; }\n})));\n",
+"lines": [
+"import { strategyLines, headersRemoved } from \"./inputs.js\";",
+"import { parse } from \"./ovid.js\";",
+"let text = \"\";",
+"for await (const chunk of process.stdin) text += chunk;",
+"console.log(JSON.stringify(JSON.parse(text).map((t) => {",
+"try {",
+"const lines = strategyLines(t);",
+"return [lines, parse(lines).map((l) => [l.error, l.notes]), headersRemoved(t)];",
+"} catch (e) { return [\"refused\", e.message]; }",
+"})));"
+],
+"counts_removed": 0,
+"notes_removed": 0
+},
+{
 "text": "\r\n",
 "error": "the strategy is empty",
 "counts_removed": 0,
@@ -117908,18 +120040,6 @@ false
 "Faults found by the reviews of 2026-11-30: each searched something other than what was",
 "written, without saying so clearly, or said something misleading."
 ],
-"counts_removed": 0,
-"notes_removed": 0
-},
-{
-"text": "Ovid MEDLINE ALL\n1 exp Asthma/\n2 wheez*.tw.\n3 1 or 2",
-"error": "line numbers do not fit: text line 1 ('Ovid MEDLINE ALL') has no line number although other lines do. Number every line 1, 2, 3 with nothing missing, or remove all the numbers. A heading, or a line wrapped onto two, causes this.",
-"counts_removed": 0,
-"notes_removed": 0
-},
-{
-"text": "Ovid MEDLINE ALL\n1. exp Asthma/\n2. wheez*.tw.\n3. 1 or 2",
-"error": "line numbers do not fit: text line 1 ('Ovid MEDLINE ALL') has no line number although other lines do. Number every line 1, 2, 3 with nothing missing, or remove all the numbers. A heading, or a line wrapped onto two, causes this.",
 "counts_removed": 0,
 "notes_removed": 0
 },

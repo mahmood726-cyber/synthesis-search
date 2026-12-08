@@ -123,7 +123,7 @@ golden.views.strategies.forEach((entry, idx) => {
 golden.views.texts.forEach((entry, idx) => {
   const label = `text #${idx} ${short(entry.text, 120)}`;
   check("views: counts_note (typed texts)", label, entry.counts_note,
-    views.countsNote(inputs.countsRemoved(entry.text), inputs.notesRemoved(entry.text)));
+    views.countsNote(inputs.countsRemoved(entry.text), inputs.notesRemoved(entry.text), inputs.headersRemoved(entry.text)));
   check("views: translate flow (typed texts)", label, entry.translate, app.translateView(entry.text));
 });
 golden.views.counts_note.forEach((e) => check("views: counts_note (counts)", `count=${e.count} notes=${e.notes}`, e.html, views.countsNote(e.count, e.notes)));

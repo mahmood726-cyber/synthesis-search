@@ -319,7 +319,8 @@ def clean(terms_):
 
 
 def app_checked3(strategy, raw, terms_):
-    return (web.counts_note(inputs.counts_removed(strategy), inputs.notes_removed(strategy))
+    return (web.counts_note(inputs.counts_removed(strategy), inputs.notes_removed(strategy),
+                            inputs.headers_removed(strategy))
             + web.translation_view(raw) + web.register_preview(terms_))
 
 

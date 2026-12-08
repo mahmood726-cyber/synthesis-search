@@ -59,7 +59,8 @@ const combination = (node) => node instanceof ovid.Not ||
 
 /** The warnings about how lines are joined: shown at the top, not only in the list. */
 export const joins = (findings) => findings.filter((f) =>
-  f.message === ENDS_IN_OR || f.message.includes("most of them single terms"));
+  f.message === ENDS_IN_OR || f.message.includes("most of them single terms") ||
+  f.message.endsWith(ovid.NOT_A_LINE_NUMBER));
 
 /** Findings as {line, level ("error"|"warning"), message}. */
 export function lint(rawLines) {

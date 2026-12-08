@@ -66,6 +66,9 @@ const SPLIT_HEADING = full(
 const SLASH_IN_TEXT = ("a '/' here is read as the end of a subject heading, inside text: if it is " +
   "part of a word, put that word in quotation marks");
 
+export const NOT_A_LINE_NUMBER = "so a number in it is not read as a line number: check for a missing " +
+  "'and' or 'or'";
+
 export class StrategyError extends Error {
   constructor(message) { super(message); this.name = "StrategyError"; }
 }
@@ -137,7 +140,10 @@ function operator(token) {
 const REF_RE = full(String.raw`#?${DIG}+`);
 
 class Parser {
-  constructor(toks, number) { this.tokens = toks; this.i = 0; this.number = number; }
+  constructor(toks, number) {
+    this.tokens = toks; this.i = 0; this.number = number;
+    this.numbered = new Set(); // unquoted phrases holding a bare number
+  }
   peek() { return this.i < this.tokens.length ? this.tokens[this.i] : null; }
   take() { const t = this.peek(); this.i += 1; return t; }
 
@@ -251,6 +257,7 @@ class Parser {
     }
     const text = words.filter((w) => w).join(" ");
     if (!text) throw new StrategyError("empty term");
+    if (!quoted && words.length > 1 && words.some((w) => REF_RE.test(w))) this.numbered.add(text);
     return this.suffixed(new Term(text));
   }
 
@@ -418,6 +425,9 @@ export function parseLine(text, number) {
       throw new StrategyError(
         "this looks like a page number, not a search line: remove it, because " +
         "it would change which lines the numbers refer to");
+    } else if (stripped.startsWith("|") || stripped.startsWith(">")) {
+      throw new StrategyError(
+        "starts with a mark left over from copying (a table or a quoted email): remove it");
     } else if (unpaired(stripped)) {
       throw new StrategyError("a bracket has no partner: the line may be cut short or wrapped onto two");
     } else if (stripped.endsWith("?") && splitWS(stripped).length >= 4) {
@@ -451,6 +461,13 @@ export function parseLine(text, number) {
         throw new StrategyError(
           "mixes subject headings with unlabelled words: a heading containing " +
           "'and' or 'or' may have been split");
+      }
+      const joins = nodes.some((n) => n instanceof Ref);
+      for (const term of bare) {
+        const numbers = splitWS(term.text).every((w) => REF_RE.test(w));
+        if (parser.numbered.has(term.text) && (joins || numbers)) {
+          line.notes.push(`searches ${pyRepr(term.text)} as words, ${NOT_A_LINE_NUMBER}`);
+        }
       }
       line.node = node;
     }

@@ -25,6 +25,8 @@ def read_text(path):
 def read_strategy(path):
     text = read_text(path)
     lines = inputs.strategy_lines(text)
+    if inputs.headers_removed(text):
+        print("note: header lines above line 1 were left out", file=sys.stderr)
     if inputs.notes_removed(text):
         print("note: lines holding only a note in square brackets were left out",
               file=sys.stderr)

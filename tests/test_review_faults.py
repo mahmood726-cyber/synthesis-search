@@ -38,10 +38,16 @@ def test_blank_lines_do_not_count():
     assert read("1 exp Asthma/\n\n2 wheez*.tw.\n\n3 1 or 2\n") == STRATEGY
 
 
+# Refused until 8 December 2026. A title is now left out, and said to be, when the lines
+# under it are numbered 1, 2, 3, so no line reference can shift.
+@pytest.mark.parametrize("mark", [".", ""])
+def test_a_title_above_confirmed_numbers_is_left_out(mark):
+    lines = [f"{n}{mark} {line}" for n, line in enumerate(STRATEGY, 1)]
+    assert read("\n".join(["Ovid MEDLINE ALL", *lines])) == STRATEGY
+
+
 @pytest.mark.parametrize("text", [
     "1. a1.ti.\n2. copd.ti.\n4. child.ti.\n5. adult.ti.\n6. 2 and 4",   # a gap
-    "Ovid MEDLINE ALL\n1. exp Asthma/\n2. wheez*.tw.\n3. 1 or 2",        # a heading
-    "Ovid MEDLINE ALL\n1 exp Asthma/\n2 wheez*.tw.\n3 1 or 2",
     "1. child.ti.\n2. asthma.ti. or severe\nwheeze.ti.\n3. 1 and 2",     # a wrapped line
     "1 child.ti.\n2 asthma.ti. or severe\nwheeze.ti.\n3 1 and 2",
     "2. asthma.ti.\n3. wheeze.ti.",                                      # starts at 2

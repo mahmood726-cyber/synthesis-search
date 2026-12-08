@@ -235,6 +235,9 @@ const SPLIT_HEADING = full(
 const SLASH_IN_TEXT = ("a '/' here is read as the end of a subject heading, inside text: if it is " +
   "part of a word, put that word in quotation marks");
 
+const NOT_A_LINE_NUMBER = "so a number in it is not read as a line number: check for a missing " +
+  "'and' or 'or'";
+
 class StrategyError extends Error {
   constructor(message) { super(message); this.name = "StrategyError"; }
 }
@@ -306,7 +309,10 @@ function operator(token) {
 const REF_RE = full(String.raw`#?${DIG}+`);
 
 class Parser {
-  constructor(toks, number) { this.tokens = toks; this.i = 0; this.number = number; }
+  constructor(toks, number) {
+    this.tokens = toks; this.i = 0; this.number = number;
+    this.numbered = new Set(); // unquoted phrases holding a bare number
+  }
   peek() { return this.i < this.tokens.length ? this.tokens[this.i] : null; }
   take() { const t = this.peek(); this.i += 1; return t; }
 
@@ -420,6 +426,7 @@ class Parser {
     }
     const text = words.filter((w) => w).join(" ");
     if (!text) throw new StrategyError("empty term");
+    if (!quoted && words.length > 1 && words.some((w) => REF_RE.test(w))) this.numbered.add(text);
     return this.suffixed(new Term(text));
   }
 
@@ -587,6 +594,9 @@ function parseLine(text, number) {
       throw new StrategyError(
         "this looks like a page number, not a search line: remove it, because " +
         "it would change which lines the numbers refer to");
+    } else if (stripped.startsWith("|") || stripped.startsWith(">")) {
+      throw new StrategyError(
+        "starts with a mark left over from copying (a table or a quoted email): remove it");
     } else if (unpaired(stripped)) {
       throw new StrategyError("a bracket has no partner: the line may be cut short or wrapped onto two");
     } else if (stripped.endsWith("?") && splitWS(stripped).length >= 4) {
@@ -621,6 +631,13 @@ function parseLine(text, number) {
           "mixes subject headings with unlabelled words: a heading containing " +
           "'and' or 'or' may have been split");
       }
+      const joins = nodes.some((n) => n instanceof Ref);
+      for (const term of bare) {
+        const numbers = splitWS(term.text).every((w) => REF_RE.test(w));
+        if (parser.numbered.has(term.text) && (joins || numbers)) {
+          line.notes.push(`searches ${pyRepr(term.text)} as words, ${NOT_A_LINE_NUMBER}`);
+        }
+      }
       line.node = node;
     }
   } catch (error) {
@@ -649,7 +666,7 @@ function parse(lines) {
   return parsed;
 }
 
-return { StrategyError, normalise, Term, Heading, Ref, Bool, Not, Adj, Dates, UnsupportedLimit, Line, fieldsOf, walk, _walk, MAX_LINE, MAX_DEPTH, parseLine, parse };
+return { NOT_A_LINE_NUMBER, StrategyError, normalise, Term, Heading, Ref, Bool, Not, Adj, Dates, UnsupportedLimit, Line, fieldsOf, walk, _walk, MAX_LINE, MAX_DEPTH, parseLine, parse };
 })();
 __m.pubmed = (() => {
 // Port of allsearch/pubmed.py: compile a parsed strategy into a PubMed query.
@@ -2214,7 +2231,7 @@ const rx = (src, flags = "u") => new RegExp(src, flags);
 const full = (src, flags = "u") => new RegExp(`^(?:${src})$`, flags);
 
 // A bullet copied from a document in front of a line.
-const BULLET = rx(String.raw`^[•▪◦‣·●-]${SP}+`);
+const BULLET = rx(String.raw`^(?:[•▪◦‣·●-]|>+)${SP}+`); // or an email quote
 // A result count at the end of a line: "(1,234)", or digits after a space or tab.
 const COUNT = rx(String.raw`${SP}\(?(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)\)?$`);
 // The form journals print. On every line it can only be a count, so it is removed.
@@ -2222,6 +2239,13 @@ const PRINTED_COUNT = rx(String.raw`${SP}+\(${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|
 // Ovid's results table copied whole: number, tab, line, tab, count.
 const TABBED_ROW = full(String.raw`#?${DIG}+[.)]?\t.+\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)`);
 const TABBED_COUNT = rx(String.raw`\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+)$`);
+
+// Ovid's results table may carry a "Type" column after the count.
+const TYPE_COLUMN = full(String.raw`(?<row>#?${DIG}+[.)]?\t.+\t${SP}*(?:${DIG}{1,3}(?:,${DIG}{3})+|${DIG}+))\t${SP}*(?:Advanced|Basic)`, "iu");
+// What Ovid prints above a saved or copied search history.
+const STRATEGY_TITLE = full(String.raw`search${SP}+strategy${SP}*:?`, "iu");
+const RULE = full(String.raw`-{5,}`);
+const HEADER = full(String.raw`database${SP}*:.*|search${SP}+strategy${SP}*:?|-{5,}|ovid${SP}+medline\b.*|medline\b.*<.*>|#${SP}+searches${SP}+results(?:${SP}+(?:type|actions|annotations))*`, "iu");
 
 // A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 const NUMBER = full(String.raw`(?<hash>#)?(?<n>${DIG}{1,4})(?<mark>[.):]${SP}+|${SP}+)(?<rest>${NSP}.*)`);
@@ -2246,9 +2270,36 @@ function numbered(line, position) {
 }
 
 // Mirrors _typed: normalised, trimmed, bullet-free, non-empty lines.
-function typed(text) {
+function allLines(text) {
   const lines = splitlines(text).map((l) => pyStrip(pyStrip(normalise(l)).replace(BULLET, "")));
   return lines.filter((l) => l);
+}
+
+// Mirrors _without_header: only when what follows is numbered 1, 2, 3.
+function withoutHeader(lines) {
+  let start = 0;
+  for (let i = 1; i < lines.length; i++) {
+    if (RULE.test(lines[i]) && STRATEGY_TITLE.test(lines[i - 1])) start = i + 1;
+  }
+  while (start < lines.length && HEADER.test(lines[start])) start += 1;
+  const rest = lines.slice(start).filter((l) => !NOTE_LINE.test(l));
+  const fits = rest.length > 0 && rest.every((l, k) => {
+    const f = numbered(l, k + 1);
+    return f !== null && f[0] === k + 1;
+  });
+  return start && fits ? lines.slice(start) : lines;
+}
+
+function typed(text) {
+  const lines = withoutHeader(allLines(text));
+  const rows = lines.map((l) => TYPE_COLUMN.exec(l));
+  if (lines.length > 1 && rows.every(Boolean)) return rows.map((m) => m.groups.row);
+  return lines;
+}
+
+/** How many header lines strategyLines takes off the top. */
+function headersRemoved(text) {
+  return allLines(text).length - typed(text).length;
 }
 
 /** The pattern of the counts on every line, or null if these are not all counts. */
@@ -2322,7 +2373,7 @@ function pmids(text, where = "the PMID list") {
   return out;
 }
 
-return { countsRemoved, notesRemoved, strategyLines, pmids };
+return { headersRemoved, countsRemoved, notesRemoved, strategyLines, pmids };
 })();
 __m.pynum = (() => {
 // Python's int() for the values json.loads gives, and for strings. No Node-only APIs.
@@ -2722,7 +2773,8 @@ const combination = (node) => node instanceof ovid.Not ||
 
 /** The warnings about how lines are joined: shown at the top, not only in the list. */
 const joins = (findings) => findings.filter((f) =>
-  f.message === ENDS_IN_OR || f.message.includes("most of them single terms"));
+  f.message === ENDS_IN_OR || f.message.includes("most of them single terms") ||
+  f.message.endsWith(ovid.NOT_A_LINE_NUMBER));
 
 /** Findings as {line, level ("error"|"warning"), message}. */
 function lint(rawLines) {
@@ -3753,8 +3805,9 @@ function leftOutCard(rows) {
 }
 
 /** What was taken out of the pasted text before it was read. */
-function countsNote(count, notes = 0) {
+function countsNote(count, notes = 0, headers = 0) {
   const said = [];
+  if (headers) said.push(`${headers} header line(s) above line 1 were left out.`);
   if (count) said.push(`A result count was removed from the end of all ${count} lines.`);
   if (notes) said.push(`${notes} line(s) holding only a note in square brackets were left out.`);
   return said.map((s) => `<div class='card'><p class='warn'>${s}</p></div>`).join("");
@@ -4020,7 +4073,7 @@ async function runView(raw, known, client, { terms = null, registry = null, word
   const receiptHtml = receipt.card(receipt.build({ search: result, ctgov: registryClient ? registryClient.firstFound() : null,
     words, asked: Boolean(asked) }));
   let back = note + editForm(typed, known, terms, words, lineCounts, whoValue, portal, false, false, false);
-  back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed));
+  back += countsNote(inputs.countsRemoved(typed), inputs.notesRemoved(typed), inputs.headersRemoved(typed));
   back += leftOutCard(translation(raw));
   const withDownload = downloadCard(typed, result.records) + listed;
   // The caveats come straight after the numbers; the long lists follow them; the receipt,
@@ -4099,7 +4152,7 @@ function readTerms(terms) {
 }
 
 function checked(text, raw, terms) {
-  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text)) + views.translationView(raw) +
+  return views.countsNote(inputs.countsRemoved(text), inputs.notesRemoved(text), inputs.headersRemoved(text)) + views.translationView(raw) +
     views.registerPreview(terms);
 }
 

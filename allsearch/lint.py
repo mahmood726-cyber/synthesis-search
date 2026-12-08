@@ -67,7 +67,8 @@ def _combination(node):
 def joins(findings):
     """The warnings about how lines are joined: shown at the top, not only in the list."""
     return [f for f in findings
-            if f["message"] == ENDS_IN_OR or "most of them single terms" in f["message"]]
+            if f["message"] == ENDS_IN_OR or "most of them single terms" in f["message"]
+            or f["message"].endswith(ovid.NOT_A_LINE_NUMBER)]
 
 
 def lint(raw_lines):

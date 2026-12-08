@@ -4,7 +4,7 @@ import re
 from . import ovid
 
 # A bullet copied from a document in front of a line.
-BULLET = re.compile(r"^[\u2022\u25aa\u25e6\u2023\u00b7\u25cf-]\s+")
+BULLET = re.compile(r"^(?:[\u2022\u25aa\u25e6\u2023\u00b7\u25cf-]|>+)\s+")  # or an email quote
 # A result count at the end of a line: "(1,234)", or digits after a space or tab.
 COUNT = re.compile(r"\s\(?(?:\d{1,3}(?:,\d{3})+|\d+)\)?$")
 # The form journals print. On every line it can only be a count, so it is removed.
@@ -12,6 +12,16 @@ PRINTED_COUNT = re.compile(r"\s+\(\s*(?:\d{1,3}(?:,\d{3})+|\d+)\s*\)$")
 # Ovid's results table copied whole: number, tab, line, tab, count.
 TABBED_ROW = re.compile(r"#?\d+[.)]?\t.+\t\s*(?:\d{1,3}(?:,\d{3})+|\d+)")
 TABBED_COUNT = re.compile(r"\t\s*(?:\d{1,3}(?:,\d{3})+|\d+)$")
+
+# Ovid's results table may carry a "Type" column after the count.
+TYPE_COLUMN = re.compile(r"(?P<row>#?\d+[.)]?\t.+\t\s*(?:\d{1,3}(?:,\d{3})+|\d+))"
+                         r"\t\s*(?:Advanced|Basic)", re.I)
+# What Ovid prints above a saved or copied search history.
+STRATEGY_TITLE = re.compile(r"search\s+strategy\s*:?", re.I)
+RULE = re.compile(r"-{5,}")
+HEADER = re.compile(
+    r"database\s*:.*|search\s+strategy\s*:?|-{5,}|ovid\s+medline\b.*|medline\b.*<.*>"
+    r"|#\s+searches\s+results(?:\s+(?:type|actions|annotations))*", re.I)
 
 # A typed line number: "1 text", "1. text", "1) text", "1: text", "#1 text".
 NUMBER = re.compile(r"(?P<hash>#)?(?P<n>\d{1,4})(?P<mark>[.):]\s+|\s+)(?P<rest>\S.*)")
@@ -37,9 +47,39 @@ def _numbered(line, position):
     return None
 
 
-def _typed(text):
+def _all_lines(text):
     lines = [BULLET.sub("", ovid.normalise(line).strip()).strip() for line in text.splitlines()]
     return [line for line in lines if line]
+
+
+def _without_header(lines):
+    """Drop Ovid's header, only when what follows is numbered 1, 2, 3.
+
+    The numbers show that no search line went with the header.
+    """
+    start = 0
+    for i in range(1, len(lines)):
+        if RULE.fullmatch(lines[i]) and STRATEGY_TITLE.fullmatch(lines[i - 1]):
+            start = i + 1  # a wrapped database name sits above this
+    while start < len(lines) and HEADER.fullmatch(lines[start]):
+        start += 1
+    rest = [line for line in lines[start:] if not NOTE_LINE.fullmatch(line)]
+    found = [_numbered(line, n) for n, line in enumerate(rest, 1)]
+    fits = rest and all(f is not None and f[0] == n for n, f in enumerate(found, 1))
+    return lines[start:] if start and fits else lines
+
+
+def _typed(text):
+    lines = _without_header(_all_lines(text))
+    typed_rows = [TYPE_COLUMN.fullmatch(line) for line in lines]
+    if len(lines) > 1 and all(typed_rows):
+        return [match["row"] for match in typed_rows]
+    return lines
+
+
+def headers_removed(text):
+    """How many header lines strategy_lines takes off the top."""
+    return len(_all_lines(text)) - len(_typed(text))
 
 
 def _count_form(lines):

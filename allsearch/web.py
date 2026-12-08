@@ -390,9 +390,11 @@ def left_out_card(rows):
             f"{_left_out_list(items)}</div>")
 
 
-def counts_note(count, notes=0):
+def counts_note(count, notes=0, headers=0):
     """What was taken out of the pasted text before it was read."""
     said = []
+    if headers:
+        said.append(f"{headers} header line(s) above line 1 were left out.")
     if count:
         said.append(f"A result count was removed from the end of all {count} lines.")
     if notes:
@@ -764,7 +766,8 @@ def run_view(raw, known, client, terms=None, registry_client=None, words="", oth
         euctr_error=keep.get("euctr_error", ""), euctr_asked=bool(euctr_client and asked)))
     back = note + edit_form(typed, known, terms, words, line_counts, who_value, portal,
                             bool(isrctn_client), bool(ctis_client), bool(euctr_client))
-    back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed))
+    back += counts_note(inputs.counts_removed(typed), inputs.notes_removed(typed),
+                        inputs.headers_removed(typed))
     back += left_out_card(translation(raw))
     listed = download_card(typed, result["records"]) + listed
     # The caveats come straight after the numbers; the long lists follow them; the receipt,
@@ -1032,7 +1035,8 @@ class Pages:
 
         def checked(lines):
             return (counts_note(inputs.counts_removed(strategy),
-                                inputs.notes_removed(strategy)) + translation_view(lines)
+                                inputs.notes_removed(strategy),
+                                inputs.headers_removed(strategy)) + translation_view(lines)
                     + register_preview(terms, want_isrctn, want_ctis, want_euctr))
 
         try:

@@ -26,12 +26,18 @@ Each raised no error and changed results.
 | Other misreadings: wildcards sent as text, damaged field labels, adjacency dropping fields, exclusions grown by PubMed | [review](review-2026-11-29.md) |
 | Exclusions and whole concepts left out with no warning on the page; mistyped field labels, other databases' syntax and unpunctuated questions searched as words; slashes read as headings | [second review](review-2026-11-30.md) |
 | Copying damage: invisible characters, bullets, long dashes, page numbers, wrapped lines, footers | [testing](testing.md) |
+| A line number among other words (`1 2 or 3`, `1 or 2 humans`) searched as words; table bars and email quote marks in front of lines. Numbers are now warned about at the top, marks refused or removed (8 December 2026) | made-up pastes |
 
 Each round of looking has found more: the second unseen test found one, and a review
 found several. There are probably others.
 
 ## Open
 
+- A line number searched as a word is warned about, not refused. A first version that refused it also
+  refused one held-out strategy (CD011431), which was not read, so whether that was a real slip or a
+  false alarm is not known.
+- Ovid's saved-history header and results table are now read. The test pastes were written to follow
+  Ovid's layout; none was copied from a real Ovid session.
 - **Heading suggestions for missed studies (added 8 December 2026) are not measured.** They list subject headings
   on the missed records that the strategy does not name, and cannot tell which idea a heading belongs to. In the
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
