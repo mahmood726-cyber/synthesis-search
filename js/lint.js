@@ -25,6 +25,38 @@ export function reachable(lines, final) {
 /** The line numbers the final line never reaches. */
 export const unused = (findings) => findings.filter((f) => f.message === UNUSED).map((f) => f.line);
 
+export const ENDS_IN_OR = "the search ends by joining blocks with OR, so any one block is enough on its own: " +
+  "if they are different ideas, use AND";
+
+/** A warning if an AND joins what look like alternative words for one idea. */
+function andOfAlternatives(node, table) {
+  if (!(node instanceof ovid.Bool && node.op === "and" && node.parts.length >= 3 &&
+        node.parts.every((p) => p instanceof ovid.Ref))) return "";
+  const single = node.parts.filter((p) => {
+    const target = table.get(p.line).node;
+    return target instanceof ovid.Term || target instanceof ovid.Heading || target instanceof ovid.Adj;
+  }).length;
+  if (single * 3 < node.parts.length * 2) return "";
+  return `joins ${node.parts.length} lines with AND, most of them single terms: ` +
+    "if they are alternatives for one idea, use OR";
+}
+
+/** The line that makes the final result, looking through limits and copies. */
+function resultLine(table, number) {
+  for (;;) {
+    const node = table.get(number).node;
+    if (node instanceof ovid.Ref) number = node.line;
+    else if (node instanceof ovid.UnsupportedLimit) number = node.child.line;
+    else if (node instanceof ovid.Bool && node.op === "and" &&
+             node.parts.filter((p) => p instanceof ovid.Ref).length === 1) {
+      number = node.parts.find((p) => p instanceof ovid.Ref).line;
+    } else return [number, node];
+  }
+}
+
+const combination = (node) => node instanceof ovid.Not ||
+  (node instanceof ovid.Bool && node.parts.some((p) => p instanceof ovid.Ref));
+
 /** Findings as {line, level ("error"|"warning"), message}. */
 export function lint(rawLines) {
   const lines = ovid.parse(rawLines);
@@ -62,6 +94,16 @@ export function lint(rawLines) {
   if (!lines.some((l) => l.error)) {
     const used = reachable(lines, lines.length);
     for (const line of lines) if (!used.has(line.number)) add(line.number, "warning", UNUSED);
+    const table = new Map(lines.map((l) => [l.number, l]));
+    for (const line of lines) {
+      const message = andOfAlternatives(line.node, table);
+      if (message) add(line.number, "warning", message);
+    }
+    const [number, node] = resultLine(table, lines.length);
+    if (node instanceof ovid.Bool && node.op === "or" &&
+        node.parts.filter((p) => p instanceof ovid.Ref && combination(table.get(p.line).node)).length >= 2) {
+      add(number, "warning", ENDS_IN_OR);
+    }
   }
   return findings
     .map((f, i) => [f, i])

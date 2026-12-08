@@ -53,7 +53,7 @@ def test_left_out_and_repeated_are_noticed_without_searching():
     for kind in ("line_left_out", "term_repeated"):
         lines, _ = seeded.plant("T1", raw, kind)
         assert seeded.static(raw, lines) == "warned", kind
-    lines, _ = seeded.plant("T1", raw, "or_to_and")
+    lines, _ = seeded.plant("T1", raw, "truncation_dropped")
     assert seeded.static(raw, lines) == "silent"
 
 

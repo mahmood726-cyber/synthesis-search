@@ -27,6 +27,43 @@ def unused(findings):
     return [f["line"] for f in findings if f["message"] == UNUSED]
 
 
+ENDS_IN_OR = ("the search ends by joining blocks with OR, so any one block is enough on its own: "
+              "if they are different ideas, use AND")
+
+
+def _and_of_alternatives(node, table):
+    """A warning if an AND joins what look like alternative words for one idea."""
+    if not (isinstance(node, ovid.Bool) and node.op == "and" and len(node.parts) >= 3
+            and all(isinstance(p, ovid.Ref) for p in node.parts)):
+        return ""
+    single = sum(isinstance(table[p.line].node, (ovid.Term, ovid.Heading, ovid.Adj))
+                 for p in node.parts)
+    if single * 3 < len(node.parts) * 2:
+        return ""
+    return (f"joins {len(node.parts)} lines with AND, most of them single terms: "
+            "if they are alternatives for one idea, use OR")
+
+
+def _result_line(table, number):
+    """The line that makes the final result, looking through limits and copies."""
+    while True:
+        node = table[number].node
+        if isinstance(node, ovid.Ref):
+            number = node.line
+        elif isinstance(node, ovid.UnsupportedLimit):
+            number = node.child.line
+        elif isinstance(node, ovid.Bool) and node.op == "and" \
+                and sum(isinstance(p, ovid.Ref) for p in node.parts) == 1:
+            number = next(p.line for p in node.parts if isinstance(p, ovid.Ref))
+        else:
+            return number, node
+
+
+def _combination(node):
+    return isinstance(node, ovid.Not) or (
+        isinstance(node, ovid.Bool) and any(isinstance(p, ovid.Ref) for p in node.parts))
+
+
 def lint(raw_lines):
     """Return findings as dicts: line, level ("error"|"warning"), message."""
     lines = ovid.parse(raw_lines)
@@ -63,4 +100,13 @@ def lint(raw_lines):
         for line in lines:
             if line.number not in used:
                 add(line.number, "warning", UNUSED)
+        table = {line.number: line for line in lines}
+        for line in lines:
+            if message := _and_of_alternatives(line.node, table):
+                add(line.number, "warning", message)
+        number, node = _result_line(table, len(lines))
+        if isinstance(node, ovid.Bool) and node.op == "or" and sum(
+                isinstance(p, ovid.Ref) and _combination(table[p.line].node)
+                for p in node.parts) >= 2:
+            add(number, "warning", ENDS_IN_OR)
     return sorted(findings, key=lambda f: (f["line"], f["level"]))
