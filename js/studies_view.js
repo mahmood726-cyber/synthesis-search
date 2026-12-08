@@ -89,7 +89,7 @@ export function render(found, linked) {
     "<div class='card'><p><b>Registry receipt.</b> Sent: <code>" + escape(sent) + "</code></p>" +
     `<p class='mut'>Registry data processed ${escape(found.data_timestamp)}; retrieved ` +
     `${when}. Source: ClinicalTrials.gov, U.S. National Library of Medicine. Only selected ` +
-    "fields are shown, and AllSearch added the links and grouping. Links come only from " +
+    "fields are shown, and Synthesis Search added the links and grouping. Links come only from " +
     "identifiers the two sources record; their accuracy has not been measured here. " +
     "<b>Not searched:</b> WHO ICTRP and other registries (load a WHO export on the " +
     "<a href='/who'>WHO trial registers</a> page), regional databases and other " +

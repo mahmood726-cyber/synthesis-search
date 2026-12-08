@@ -145,7 +145,7 @@ def app_flow(fn):
         return {"status": 200, "html": web.problem(str(error))}
     except Exception as error:
         return {"status": 500,
-                "html": web.problem(f"AllSearch failed ({type(error).__name__}: {error})")}
+                "html": web.problem(f"Synthesis Search failed ({type(error).__name__}: {error})")}
 
 
 def app_translate(strategy):
@@ -175,7 +175,7 @@ def app_export(strategy, form, client):
             return {"status": 200, "html": app_checked(strategy, raw)}
         text, count = export.export(client, raw, form)
         return {"status": 200, "kind": "file", "text": text,
-                "name": f"allsearch-pubmed-{FIXED_TODAY}-{count}-records.{export.FORMATS[form]}"}
+                "name": f"synthesis-search-pubmed-{FIXED_TODAY}-{count}-records.{export.FORMATS[form]}"}
     return app_flow(go)
 
 

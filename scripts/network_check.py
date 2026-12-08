@@ -1,4 +1,4 @@
-"""Check the page's privacy promise: which hosts does app/allsearch.html contact in a full session?
+"""Check the page's privacy promise: which hosts does app/synthesis-search.html contact in a full session?
 
 Runs Chrome through Playwright with NCBI and ClinicalTrials.gov answered by fake replies (nothing real is sent),
 logs every request, and fails if any host other than eutils.ncbi.nlm.nih.gov (and clinicaltrials.gov when registry
@@ -30,7 +30,7 @@ def main():
         page.on("request", log)
         page.route("**/eutils.ncbi.nlm.nih.gov/**", lambda r: r.fulfill(status=200, content_type="application/json", body=FAKE))
         page.route("**/clinicaltrials.gov/**", lambda r: r.fulfill(status=200, content_type="application/json", body='{"studies":[]}'))
-        page.goto((ROOT / "app" / "allsearch.html").as_uri())
+        page.goto((ROOT / "app" / "synthesis-search.html").as_uri())
         page.fill("textarea[name=strategy]", "1. asthma.ti,ab.\n2. exp Asthma/\n3. 1 or 2")
         page.fill("textarea[name=known]", "12345678")
         page.click("#theme")

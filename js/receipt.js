@@ -45,7 +45,7 @@ export function card(receipt) {
   const day = receipt.created_utc.slice(0, 10);
   const link = "data:application/json;base64," + base64(data);
   return "<div class='card'><p><b>Receipt: not a signature, not proof.</b> It records what " +
-    `this run read, sent and found, and when. <a download='allsearch-receipt-${day}` +
+    `this run read, sent and found, and when. <a download='synthesis-search-receipt-${day}` +
     `.json' href='${link}'>Download the receipt (${commas(data.length)} bytes)</a></p>` +
     `<p class='mut'>Fingerprint (SHA-256; it shows only that the file is unchanged) <code>${digest}</code>. ` +
     `${escape(NOTE)}</p></div>`;

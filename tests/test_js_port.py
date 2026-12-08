@@ -37,7 +37,7 @@ def test_the_bundled_page_code_matches_too(tmp_path):
     assert build.returncode == 0, build.stdout + build.stderr
     code, out = run("js/test_bundle.mjs")
     assert code == 0 and "ALL MATCH" in out, out[-1500:]
-    html = (ROOT / "app" / "allsearch.html").read_text(encoding="utf-8")
+    html = (ROOT / "app" / "synthesis-search.html").read_text(encoding="utf-8")
     assert "<script src=" not in html and "https://cdn" not in html   # nothing loaded from outside
 
 

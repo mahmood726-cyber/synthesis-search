@@ -1,5 +1,5 @@
 @echo off
-rem Starts AllSearch and opens it in your browser. Needs Python (python.org); nothing else.
+rem Starts Synthesis Search and opens it in your browser. Needs Python (python.org); nothing else.
 cd /d "%~dp0"
 where python >nul 2>nul
 if %errorlevel%==0 (

@@ -1,4 +1,4 @@
-# AllSearch (working name): project plan
+# Synthesis Search: project plan
 
 Draft 2, 2026-11-27. The direction is set out in [vision.md](vision.md): a search that can
 be tested. First results: [xray-first-results.md](xray-first-results.md).
@@ -182,7 +182,7 @@ This order replaces the sequence of the table further down.
 | 6 | Citation searching, then registry linkage | Unique eligible studies per route | Not started |
 | 7 | More databases, study cards, living reruns; semantic search last | Gain on held-out reviews | Not started |
 
-AllSearch will not build a screening classifier for now; it will export clean records to
+Synthesis Search will not build a screening classifier for now; it will export clean records to
 existing screening tools.
 
 The original phase table, kept for scope and estimates:
@@ -253,4 +253,4 @@ Working assumption until changed: systematic reviewers first; clinicians and the
 Open:
 
 1. Hosting budget? Phase 1 can run on one PC or a small server.
-2. Name. "AllSearch" is a placeholder and has not been checked for conflicts.
+2. Name. "Synthesis Search" is a placeholder and has not been checked for conflicts.

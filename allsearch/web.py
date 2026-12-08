@@ -183,10 +183,10 @@ GUIDE = (
 
 
 HEADER = ("<header class='top'><div class='wrap'><a class='brand' href='/'>"
-          "<span class='logo' aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a>"
+          "<span class='logo' aria-hidden='true'>S</span>Synthesis Search</a><nav><a href='/'>Search</a>"
           "<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Self-test</a>"
           "</nav></div></header>")
-FOOT = ("<p class='foot'>AllSearch runs on this computer. Nothing you type is stored. "
+FOOT = ("<p class='foot'>Synthesis Search runs on this computer. Nothing you type is stored. "
         "Early test version: it does not replace a trained searcher.</p>")
 SCRIPT = ("(function(){var b=document.getElementById('busy');if(!b)return;"
           "function all(f){var x=document.querySelectorAll('button');"
@@ -312,7 +312,7 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             "</span></div><p class='mut'>Early test version: not yet reliable for every "
             f"strategy.</p></section>{GUIDE_OPEN}{chooser}") if (form and not body) else (
         f"<h1 class='pagehead'>{escape(heading or 'Translation and checks')}</h1>{chooser}"
-        if form else f"<h1 class='pagehead'>{escape(heading or 'AllSearch')}</h1>")
+        if form else f"<h1 class='pagehead'>{escape(heading or 'Synthesis Search')}</h1>")
     busy = ("<div class='busy' id='busy' role='alertdialog' aria-label='Searching' tabindex='-1'><div class='spin'>"
             "</div><p><b>Searching&hellip;</b></p><p class='mut'>PubMed and the registers are "
             "asked politely, one request at a time, so this takes about half a minute. Keep "
@@ -324,7 +324,7 @@ def page(body, strategy="", known="", terms=None, words="", form=True, counts=Fa
             "<meta http-equiv='Content-Security-Policy' content=\"default-src 'none'; "
             f"style-src 'unsafe-inline'; script-src 'sha256-{SCRIPT_HASH}'; "
             "form-action 'self'\">"
-            f"<title>AllSearch</title><style>{CSS}</style></head><body>"
+            f"<title>Synthesis Search</title><style>{CSS}</style></head><body>"
             f"{HEADER}<main>{hero}{search}{body}{FOOT}</main>"
             f"{busy}<script>{SCRIPT}</script></body></html>")
 
@@ -523,7 +523,7 @@ def translation_view(raw):
                 if len(query) <= LINK_LIMIT else "")
         record = translation_record(raw, rows)
         keep = downloads.link("Download the translation record (text)", record.encode("utf-8"),
-                              f"allsearch-translation-{dt.date.today().isoformat()}.txt",
+                              f"synthesis-search-translation-{dt.date.today().isoformat()}.txt",
                               "text/plain;charset=utf-8")
         out.append("<details class='card'><summary>The whole PubMed query</summary>"
                    f"<p><code>{escape(query)}</code></p></details>{link}"
@@ -544,7 +544,7 @@ def translation_record(raw, rows):
     It says only what is known here: nothing was run, so no record count is claimed."""
     final = rows[-1]
     today = dt.date.today().isoformat()
-    out = ["AllSearch translation record", f"Date: {today}", "", "Ovid MEDLINE lines as pasted:"]
+    out = ["Synthesis Search translation record", f"Date: {today}", "", "Ovid MEDLINE lines as pasted:"]
     out += [f"{r['number']}. {r['text']}" for r in rows]
     out += ["", "PubMed query (last line):", final["query"], "", "Differences from Ovid:"]
     notes = [(r["number"], n) for r in rows for n in r["notes"]]
@@ -553,7 +553,7 @@ def translation_record(raw, rows):
     omitted = [number for number, n in notes if n.dropped]
     paragraph = (
         f"An Ovid MEDLINE strategy of {len(rows)} lines was translated to PubMed syntax by "
-        f"AllSearch on {today}; each line was translated on its own and the translation is not "
+        f"Synthesis Search on {today}; each line was translated on its own and the translation is not "
         "identical to the Ovid search, because PubMed has no equivalent of some Ovid "
         "features (for example, Ovid's multi-purpose field and its subject-heading "
         "explosion). "
@@ -808,7 +808,7 @@ class Pages:
         finally:
             self.state.busy.release()
         today = dt.date.today().isoformat()
-        return self._send_file(text, f"allsearch-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
+        return self._send_file(text, f"synthesis-search-pubmed-{today}-{count}-records.{export.FORMATS[form]}")
 
     def _exports(self):
         """[(value, label)]: exports in Downloads, newest first, then files dropped here."""
@@ -1076,11 +1076,11 @@ class Pages:
         except (ValueError, eutils.PubMedError, OSError) as error:
             return shown(problem(str(error)))
         except Exception as error:  # a fault of ours: say so, and keep serving
-            return shown(problem(f"AllSearch failed ({type(error).__name__}: {error})"), 500)
+            return shown(problem(f"Synthesis Search failed ({type(error).__name__}: {error})"), 500)
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "AllSearch"
+    server_version = "Synthesis Search"
     timeout = 30
 
     def log_message(self, *args):  # searches are not written to the console
@@ -1205,7 +1205,7 @@ class Server(State, ThreadingHTTPServer):
 
 def serve(port=8000):
     with Server(port) as server:
-        print(f"AllSearch is at http://127.0.0.1:{server.server_address[1]}/  (Ctrl+C stops it)",
+        print(f"Synthesis Search is at http://127.0.0.1:{server.server_address[1]}/  (Ctrl+C stops it)",
               flush=True)
         try:
             server.serve_forever()

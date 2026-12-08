@@ -5,13 +5,13 @@ and `allsearch/merge.py`; page `/who` on the local search page.
 
 WHO ICTRP gathers trial registers, among them ChiCTR, ISRCTN, ANZCTR, IRCT, CTRI, jRCT,
 the EU registers and ClinicalTrials.gov. No free automatic route to it was found, so a
-person exports a file and AllSearch reads it. AllSearch never contacts WHO's portal. It
+person exports a file and Synthesis Search reads it. Synthesis Search never contacts WHO's portal. It
 does search four other registers live (below), at the moment you ask, storing nothing.
 
 ## Guided capture (one Start button; the clicks on WHO's site are yours)
 
 Open **WHO trial registers** and press **one-button capture** (`/who/capture`). Type the
-words you will search for on the portal (optional). AllSearch shows the three steps, opens
+words you will search for on the portal (optional). Synthesis Search shows the three steps, opens
 the portal in a new tab when you click its link, and then **waits**: this page checks your
 Downloads folder every few seconds, and as soon as a new `ICTRP-Results*.xml` is saved
 after you pressed Start, it reads it, joins it with files from earlier searches, looks for
@@ -23,7 +23,7 @@ saved while the page waited.
 ## Why a file, and not a live search of WHO
 
 WHO's portal has `robots.txt` "User-agent: * / Disallow: /": every automated agent is told
-to stay out, with no exception for a tool acting for a user. So AllSearch does not
+to stay out, with no exception for a tool acting for a user. So Synthesis Search does not
 automate the portal. WHO's sanctioned programmatic route is the **ICTRP Web Service**
 (JSON, real time), "available to the public for research purposes only", with conditions
 and cost on request. A request for it is drafted in
@@ -55,12 +55,12 @@ spreadsheet would run are defused) and a text file of the **PubMed IDs of linked
 as links in the page. A file over 1.5 MB is not linked and the page says so.
 
 Two optional boxes take **what you searched for on the WHO portal and the date**. They go
-in the receipt as you typed them, marked as not checked: AllSearch cannot see what the
+in the receipt as you typed them, marked as not checked: Synthesis Search cannot see what the
 portal was asked.
 
 ## Free routes to four of the same registers (no export needed)
 
-WHO's own web service costs money and its portal bars automation, so AllSearch also reaches
+WHO's own web service costs money and its portal bars automation, so Synthesis Search also reaches
 the primary registers directly, with the same boxes as the ClinicalTrials.gov search, each
 one live and storing nothing:
 
@@ -72,7 +72,7 @@ one live and storing nothing:
 | EU Clinical Trials Register (older EudraCT trials) | the public search **page** its website serves; no API exists | layout checked on every reply; up to 100 trials; its terms ask for the name and the access date, both shown |
 
 Not reachable this way: ChiCTR, CTRI, jRCT and most others have no public interface that
-AllSearch can use (a verification code was reported on ChiCTR's own search by an earlier check that is not
+Synthesis Search can use (a verification code was reported on ChiCTR's own search by an earlier check that is not
 saved here, so treat this as unverified; the project does not answer such codes), so they come through the WHO export. In a real test export
 (*sacubitril AND valsartan*, 335 trials from 15 registers) ClinicalTrials.gov held 138,
 ChiCTR 66, JPRN 44, CTRI 24, the EU register 22, IRCT 12, CTIS 9 and ISRCTN 1. The four

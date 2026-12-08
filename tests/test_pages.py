@@ -62,7 +62,7 @@ def test_export_gives_a_named_file_reply():
     reply = pages(client=lambda: pubmed()).post(
         "/export", body({"strategy": STRATEGY, "format": "nbib"}))
     assert reply.kind == "file" and reply.status == 200
-    assert reply.name.startswith("allsearch-pubmed-") and reply.name.endswith("-3-records.nbib")
+    assert reply.name.startswith("synthesis-search-pubmed-") and reply.name.endswith("-3-records.nbib")
     assert reply.body.startswith("PMID- 1")
 
 

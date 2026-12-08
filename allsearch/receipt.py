@@ -90,7 +90,7 @@ def build(now=None, search=None, ctgov=None, who=None, trials=None, words="",
                 "words": portal[0], "date": portal[1],
                 "note": "the words are as typed by the user before searching WHO's portal "
                         "and the date is the day the file was captured or typed; not checked: "
-                        "WHO's portal cannot be observed by AllSearch"}
+                        "WHO's portal cannot be observed by Synthesis Search"}
     if trials is not None:
         out["trials"] = _listing(trials)
     return out
@@ -119,7 +119,7 @@ def card(receipt):
                 "is left out of it.</p>" if "trials" in receipt and b'"trials_left_out"' in data
                 else "")
     return ("<div class='card'><p><b>Receipt: not a signature, not proof.</b> It records what "
-            f"this run read, sent and found, and when. <a download='allsearch-receipt-{day}"
+            f"this run read, sent and found, and when. <a download='synthesis-search-receipt-{day}"
             f".json' href='{link}'>Download the receipt ({len(data):,} bytes)</a></p>"
             f"{file_line}{left_out}<p class='mut'>Fingerprint (SHA-256; it shows only that the file is unchanged) <code>{digest}</code>. "
             f"{escape(NOTE)}</p></div>")

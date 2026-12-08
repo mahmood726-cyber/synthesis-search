@@ -1,6 +1,6 @@
 # Usability test with information specialists
 
-Written 2026-12-04, before any session. Nobody who is not the developer has used AllSearch yet. This protocol fixes
+Written 2026-12-04, before any session. Nobody who is not the developer has used Synthesis Search yet. This protocol fixes
 what is observed and what counts as a problem **before** the first session, so the result cannot be bent afterwards.
 It measures whether searchers can use the page. It does not measure search quality (that is the benchmark's job).
 
@@ -13,7 +13,7 @@ It measures whether searchers can use the page. It does not measure search quali
 - The page sends nothing about the session anywhere. Observers write notes by hand or in `usability-notes.csv`.
 
 ## Set-up
-- One file, `app/allsearch.html`, opened in Chrome or Edge. No account. Screen shared or observed in person.
+- One file, `app/synthesis-search.html`, opened in Chrome or Edge. No account. Screen shared or observed in person.
 - Observer says only the script below. **No hints** unless the person has been stuck two minutes; then give the
   smallest hint and mark the task "needed help".
 - NCBI limits apply: sessions are run one at a time; each person uses the page's own pause. Do not use the API key

@@ -13,7 +13,7 @@ from test_registry import A, TEXT, reg, study, transport, xray_fake
 
 from allsearch import eutils, forms, ictrp, receipt, web
 
-BOUNDARY = "----AllSearchTest"
+BOUNDARY = "----Synthesis SearchTest"
 
 
 def multipart(fields=None, upload=None):

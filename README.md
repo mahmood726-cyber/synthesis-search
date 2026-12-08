@@ -1,12 +1,14 @@
-# AllSearch (working name)
+# Synthesis Search
 
-AllSearch checks a database search strategy before you rely on it. Paste an **Ovid MEDLINE** strategy, and the PubMed
+Called AllSearch until 8 December 2026. The code folder, Python package and dated test records keep that name.
+
+Synthesis Search checks a database search strategy before you rely on it. Paste an **Ovid MEDLINE** strategy, and the PubMed
 IDs of studies you already know are relevant. It translates the strategy to PubMed, runs it, and reports which known
 studies were missed and why, which lines have faults, and which terms it could not read. It can also search
 ClinicalTrials.gov and group the results by trial. It is free: no account, no fee, only open sources. It has no Embase
 and does not replace Ovid or a trained searcher.
 
-**Quickest way to use it:** download `app/allsearch.html` and open it in Chrome (tested there; other browsers have not
+**Quickest way to use it:** download `app/synthesis-search.html` and open it in Chrome (tested there; other browsers have not
 been tried). There is nothing to install. It sends your strategy and PubMed IDs only to NCBI (PubMed), and
 to ClinicalTrials.gov if you type registry words. The Python version (`python start.py`, or `start.bat` on Windows)
 adds Europe PMC, WHO ICTRP files and other registers, and a fuller record of each run.
@@ -49,7 +51,7 @@ It opens your browser at http://127.0.0.1:8000/ (or the next free port). The lon
 `python -m allsearch serve`. Paste a strategy (or load an example), check how each
 line is translated, and run it on PubMed. This local page is only reachable from your computer.
 
-**One file, no install: `app/allsearch.html`.** Open it in a browser (or put it on any web
+**One file, no install: `app/synthesis-search.html`.** Open it in a browser (or put it on any web
 host, GitHub Pages included). It is a JavaScript port of the translator, the PubMed client, the
 X-ray and the record download, bundled into one 310 KB page with nothing to download or
 install: it starts at once, works from a double-click, and makes no request except to PubMed

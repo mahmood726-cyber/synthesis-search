@@ -3,10 +3,10 @@
 Written 2026-12-04 from library guides and papers about these tools (linked at the end), not from using
 every tool. A feature is listed as **added** only if it is in the page now and has tests; "declined" says why.
 
-AllSearch does one job: translate an Ovid MEDLINE strategy to PubMed, run it, and report what it measured.
+Synthesis Search does one job: translate an Ovid MEDLINE strategy to PubMed, run it, and report what it measured.
 Features were kept only if they help check or improve a strategy.
 
-| Tool | Feature | What it gives a searcher | Status in AllSearch |
+| Tool | Feature | What it gives a searcher | Status in Synthesis Search |
 |---|---|---|---|
 | Ovid | Search history with numbered lines, tick to combine with AND/OR/NOT | Build a strategy line by line | Already added (line editor, join buttons) |
 | Ovid | Remove selected lines | Tidy a strategy | Already added (a used line cannot be removed; later numbers are rewritten and checked) |
@@ -18,11 +18,11 @@ Features were kept only if they help check or improve a strategy.
 | PubMed | Result list, "cited by", similar articles | Chase related records | **Added** in part: "Records citing or cited by my known studies" compared with the strategy. Similar articles declined (relevance is not measured) |
 | MeSH on Demand | MeSH terms found in text | Start a strategy from an abstract | Declined: needs a text-mining service; the MeSH finder covers word-to-heading |
 | Yale MeSH Analyzer | Grid of the MeSH headings carried by known articles | Find headings the strategy lacks | **Added**: "MeSH headings of my known studies" (up to 100 studies; flags headings the strategy does not name) |
-| Polyglot Search Translator | Translate a strategy between databases | Reuse a search elsewhere | Not added: AllSearch translates Ovid MEDLINE to PubMed only, and other targets would need their own measurement |
-| Polyglot / others | Cannot map controlled vocabulary between databases (MeSH to Emtree) | (a limit of those tools) | AllSearch does not search Embase, so it has the same gap and says so |
+| Polyglot Search Translator | Translate a strategy between databases | Reuse a search elsewhere | Not added: Synthesis Search translates Ovid MEDLINE to PubMed only, and other targets would need their own measurement |
+| Polyglot / others | Cannot map controlled vocabulary between databases (MeSH to Emtree) | (a limit of those tools) | Synthesis Search does not search Embase, so it has the same gap and says so |
 | searchRefiner | Visual view of a query, remove unneeded terms | Shorten a strategy | Declined for now: needs a record-level measure of what each term adds |
 | SR-Accelerator | Word frequency, search refinement | Suggest terms | Partly there: the report says which known studies are missed and which line excludes them |
-| Embase | Emtree and PICO forms | Structure a question | Not added: Embase is paid and AllSearch does not search it |
+| Embase | Emtree and PICO forms | Structure a question | Not added: Embase is paid and Synthesis Search does not search it |
 | Epistemonikos | Evidence matrix, broad syntheses | Find existing reviews | Declined: a different job |
 | Cochrane Library | Search manager with MeSH explorer | Line-by-line search with MeSH | Covered by the line editor and MeSH finder |
 | Europe PMC | Full text, preprints, grants | Wider coverage | Compared as a title-word search only ([coverage.md](coverage.md)); not a target of translation |

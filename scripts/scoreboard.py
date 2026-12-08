@@ -1,7 +1,7 @@
 """How many known included studies does each way of searching find, and at what cost?
 
 Arms, fixed before the first run:
-  translation     the review's own Ovid strategy, translated by AllSearch, on PubMed
+  translation     the review's own Ovid strategy, translated by Synthesis Search, on PubMed
   pubmed_title    every content word of the review title, joined by AND, on PubMed
   europepmc_title the same words, on Europe PMC
 A refused strategy counts as finding nothing. The reference row is the original
@@ -31,7 +31,7 @@ from allsearch import eutils, europepmc, headings, ovid, pubmed, stats  # noqa: 
 TOPIC_FILES = ("clef2019-intervention-dev.json", "clef2019-intervention-heldout.json")
 OUT = ROOT / "reports" / "scoreboard.json"
 PAGE = ROOT / "docs" / "scoreboard.md"
-ARMS = {"translation": "Review strategy, translated by AllSearch (PubMed)",
+ARMS = {"translation": "Review strategy, translated by Synthesis Search (PubMed)",
         "pubmed_title": "Review title words (PubMed)",
         "europepmc_title": "Review title words (Europe PMC)"}
 STOPWORDS = frozenset(
@@ -142,15 +142,15 @@ def markdown(result):
         lines.append(f"| {label} | {a['searched']} | {a['found']} | {a['share']:.3f} "
                      f"({low:.3f} to {high:.3f}) | {a['topics_complete']} | "
                      f"{a['median_records']:,.0f} |")
-    lines += ["", "## Where AllSearch loses", "",
+    lines += ["", "## Where Synthesis Search loses", "",
               "Topics where it found fewer included studies than the original search did.", ""]
     if t["we_lose"]:
-        lines += ["| Topic | AllSearch | Best title search | Included | Reason, if refused |",
+        lines += ["| Topic | Synthesis Search | Best title search | Included | Reason, if refused |",
                   "|---|---|---|---|---|"]
         lines += [f"| {x['id']} | {x['ours']} | {x['best_other']} | {x['included']} | "
                   f"{x['why']} |" for x in t["we_lose"]]
     else:
-        lines.append("No topic where AllSearch missed an included study.")
+        lines.append("No topic where Synthesis Search missed an included study.")
     lines += ["", "## What this cannot show", "",
               "- Every included study lies in the original MEDLINE result, so nothing here "
               "shows what registries, Europe PMC or other sources add.",

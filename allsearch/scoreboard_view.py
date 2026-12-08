@@ -4,7 +4,7 @@ import math
 import statistics
 from html import escape
 
-LABELS = {"translation": "Review strategy, translated by AllSearch (PubMed)",
+LABELS = {"translation": "Review strategy, translated by Synthesis Search (PubMed)",
           "pubmed_title": "Review title words (PubMed)",
           "europepmc_title": "Review title words (Europe PMC)"}
 
@@ -107,9 +107,9 @@ def _development(path):
             f"<td class='n'>{x['ours']}</td><td class='n'>{x['best_other']}</td>"
             f"<td class='n'>{x['included']}</td><td>{escape(x['why'])}</td></tr>"
             for x in totals["we_lose"])
-        out.append(f"<h2>Where AllSearch loses ({len(totals['we_lose'])})</h2><p class='mut'>"
+        out.append(f"<h2>Where Synthesis Search loses ({len(totals['we_lose'])})</h2><p class='mut'>"
                    "Topics where it found fewer included studies than the original search.</p>"
-                   "<div class='card scroll'><table><tr><th>Topic</th><th class='n'>AllSearch"
+                   "<div class='card scroll'><table><tr><th>Topic</th><th class='n'>Synthesis Search"
                    "</th><th class='n'>Best title search</th><th class='n'>Included</th>"
                    f"<th>Reason, if refused</th></tr>{rows}</table></div>")
     except (OSError, ValueError, KeyError, TypeError):

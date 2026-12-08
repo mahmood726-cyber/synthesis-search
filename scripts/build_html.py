@@ -1,4 +1,4 @@
-"""Build app/allsearch.html: one file, no Python, no runtime, nothing to download.
+"""Build app/synthesis-search.html: one file, no Python, no runtime, nothing to download.
 
 The JavaScript port in js/ (checked against the Python by js/test_golden.mjs and
 js/test_golden2.mjs) is bundled into the page together with a small shell: the form, the
@@ -9,7 +9,7 @@ requests) and groups the trials by their linked PubMed papers.
 Not in this version: the other trial registers (ISRCTN, CTIS, the EU register), Europe PMC, WHO files,
 the self-test page.
 
-    python scripts/build_html.py        writes app/allsearch.html and dist/bundle.js
+    python scripts/build_html.py        writes app/synthesis-search.html and dist/bundle.js
 """
 import json
 import re
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JS = ROOT / "js"
-OUT = ROOT / "app" / "allsearch.html"   # tracked: the file people download
+OUT = ROOT / "app" / "synthesis-search.html"   # tracked: the file people download
 BUNDLE_OUT = ROOT / "dist" / "bundle.js"
 EXAMPLES = ROOT / "data" / "benchmark" / "clef2019-intervention-dev.json"
 
@@ -120,7 +120,7 @@ const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
   .replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
 
 const HEADER = "<header class='top'><div class='wrap'><a class='brand' href='/'><span class='logo' " +
-  "aria-hidden='true'>A</span>AllSearch</a><nav><a href='/'>Search</a>" +
+  "aria-hidden='true'>S</span>Synthesis Search</a><nav><a href='/'>Search</a>" +
   "<button type='button' class='theme' id='theme' aria-label='Switch between light and dark colours'>Theme</button></nav></div></header>";
 const THEME_CSS = ".runbar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:var(--bg);border-top:1px solid var(--line)}.runbar button{margin:0}" +
   ".top .theme{margin:0 0 0 6px;padding:5px 12px;background:transparent;color:var(--mut);" +
@@ -173,7 +173,7 @@ function keyPanel() {
     "<div class='lbar'><button type='button' data-key='save'>Use this key</button>" +
     "<button type='button' data-key='clear'>Remove key</button></div><p class='lmsg' id='keymsg' role='status'></p></details>";
 }
-const FOOT_TEXT = "<p class='foot'>AllSearch runs in this page. Your strategy and known PubMed IDs are stored only if you tick Keep, and an API key only if you tick Remember; the light or dark choice is also remembered. Text or PubMed IDs are sent to PubMed (NCBI) when you run a search, count lines, preview records, find a MeSH heading, read your known studies or chase citations, and to ClinicalTrials.gov if you type words for it, and nowhere else. Early " +
+const FOOT_TEXT = "<p class='foot'>Synthesis Search runs in this page. Your strategy and known PubMed IDs are stored only if you tick Keep, and an API key only if you tick Remember; the light or dark choice is also remembered. Text or PubMed IDs are sent to PubMed (NCBI) when you run a search, count lines, preview records, find a MeSH heading, read your known studies or chase citations, and to ClinicalTrials.gov if you type words for it, and nowhere else. Early " +
   "test version: it does not replace a trained searcher.</p>";
 const foot = () => keyPanel() + FOOT_TEXT;
 const TOOLS = "<details class='tools' id='tools'><summary>Find MeSH headings &middot; MeSH of your known studies</summary>" +
@@ -269,7 +269,7 @@ function shell(body, { strategy = "", known = "", counts = false, terms = {}, he
     `<h1 class='pagehead'>${esc(heading || "Translation and checks")}</h1>` + chooser();
   const fixed = body.replace(/<th>/g, "<th scope='col'>");
   return "<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' " +
-    "content='width=device-width,initial-scale=1'><title>AllSearch</title><style>" + G.CSS + THEME_CSS + LINES_CSS + "</style></head><body>" +
+    "content='width=device-width,initial-scale=1'><title>Synthesis Search</title><style>" + G.CSS + THEME_CSS + LINES_CSS + "</style></head><body>" +
     HEADER + "<main>" + hero + form(strategy, known, counts, terms) + fixed + foot() + "</main>" + BUSY + "</body></html>";
 }
 
@@ -303,7 +303,7 @@ function render(html) {
   let tag = document.getElementById("page-style");
   if (!tag) { tag = document.createElement("style"); tag.id = "page-style"; document.head.appendChild(tag); }
   if (style) tag.textContent = style.textContent + THEME_CSS;
-  document.title = doc.title || "AllSearch";
+  document.title = doc.title || "Synthesis Search";
   document.body.innerHTML = doc.body.innerHTML;
   // A results report has its own header: give it the same light/dark button as the form page.
   const nav = document.querySelector("header.top nav");
@@ -730,7 +730,7 @@ def build():
     script = code + SHELL.replace("__EXAMPLES__", json.dumps(examples(), ensure_ascii=False)
                                   .replace("</", "<\\/"))
     html = ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
-            "content='width=device-width,initial-scale=1'><title>AllSearch</title></head>"
+            "content='width=device-width,initial-scale=1'><title>Synthesis Search</title></head>"
             "<body><p>Loading&hellip;</p><script>\n" + script.replace("</script", "<\\/script") +
             "\n</script></body></html>")
     OUT.parent.mkdir(exist_ok=True)

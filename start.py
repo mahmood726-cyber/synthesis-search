@@ -1,4 +1,4 @@
-"""Start AllSearch on this computer and open it in the browser.
+"""Start Synthesis Search on this computer and open it in the browser.
 
     python start.py            (Windows: double-click start.bat)
 
@@ -19,7 +19,7 @@ def python_ok(version=None):
 
 def main():
     if not python_ok():
-        print(f"AllSearch needs Python {MINIMUM[0]}.{MINIMUM[1]} or newer; this is "
+        print(f"Synthesis Search needs Python {MINIMUM[0]}.{MINIMUM[1]} or newer; this is "
               f"{sys.version_info[0]}.{sys.version_info[1]}. Get Python from python.org.")
         return 1
     from allsearch import web
@@ -27,14 +27,14 @@ def main():
         try:
             server = web.Server(port)
         except OSError:
-            continue  # that port is taken (often AllSearch already running): try the next
+            continue  # that port is taken (often Synthesis Search already running): try the next
         break
     else:
         print("None of the ports " + ", ".join(map(str, PORTS)) + " is free. Close the other "
-              "AllSearch window, or run: python -m allsearch serve --port 8123")
+              "Synthesis Search window, or run: python -m allsearch serve --port 8123")
         return 1
     address = f"http://127.0.0.1:{server.server_address[1]}/"
-    print(f"AllSearch is at {address}  (Ctrl+C stops it)", flush=True)
+    print(f"Synthesis Search is at {address}  (Ctrl+C stops it)", flush=True)
     threading.Timer(1.0, webbrowser.open, args=(address,)).start()
     with server:
         try:

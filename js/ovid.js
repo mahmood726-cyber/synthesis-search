@@ -429,7 +429,7 @@ export function parseLine(text, number) {
     } else if (USE_LINE.test(stripped)) {
       throw new StrategyError(
         "this chooses an Ovid database, which is not a search line: remove it, " +
-        "because it would change which lines the numbers refer to (AllSearch " +
+        "because it would change which lines the numbers refer to (Synthesis Search " +
         "searches PubMed)");
     } else if (FREQ_LINE.test(stripped)) {
       throw new StrategyError(

@@ -72,7 +72,7 @@ const maxOf = (xs) => xs.reduce((a, b) => (b > a ? b : a), xs[0]);
 export function translationRecord(raw, rows) {
   const final = rows[rows.length - 1];
   const day = today();
-  const out = ["AllSearch translation record", `Date: ${day}`, "", "Ovid MEDLINE lines as pasted:"];
+  const out = ["Synthesis Search translation record", `Date: ${day}`, "", "Ovid MEDLINE lines as pasted:"];
   for (const r of rows) out.push(`${r.number}. ${r.text}`);
   out.push("", "PubMed query (last line):", final.query, "", "Differences from Ovid:");
   const notes = [];
@@ -82,7 +82,7 @@ export function translationRecord(raw, rows) {
   const omitted = notes.filter(([, n]) => n.dropped).map(([number]) => number);
   const paragraph =
     `An Ovid MEDLINE strategy of ${rows.length} lines was translated to PubMed syntax by ` +
-    `AllSearch on ${day}; each line was translated on its own and the translation is not ` +
+    `Synthesis Search on ${day}; each line was translated on its own and the translation is not ` +
     "identical to the Ovid search, because PubMed has no equivalent of some Ovid " +
     "features (for example, Ovid's multi-purpose field and its subject-heading " +
     "explosion). " +
@@ -190,7 +190,7 @@ export function translationView(raw) {
       : "";
     const record = translationRecord(raw, rows);
     const keep = downloadLink("Download the translation record (text)", record,
-      `allsearch-translation-${today()}.txt`, "text/plain;charset=utf-8");
+      `synthesis-search-translation-${today()}.txt`, "text/plain;charset=utf-8");
     out.push("<details class='card'><summary>The whole PubMed query</summary>" +
       `<p><code>${escape(query)}</code></p></details>${open}` +
       "<div class='card'><h3>To keep with your review</h3>" +

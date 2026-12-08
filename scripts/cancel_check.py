@@ -1,4 +1,4 @@
-"""Regression check for Cancel in app/allsearch.html (Chrome via Playwright, fake NCBI replies; nothing real is sent).
+"""Regression check for Cancel in app/synthesis-search.html (Chrome via Playwright, fake NCBI replies; nothing real is sent).
 
 1. Ctrl+Enter pressed while a run is on screen must not queue more runs: no request may follow a Cancel.
 2. A Cancel pressed within a few milliseconds of Run must send no request at all.
@@ -26,7 +26,7 @@ def session(browser):
         except Exception:  # noqa: BLE001 - the request was aborted by the page
             pass
     page.route("**/eutils.ncbi.nlm.nih.gov/**", answer)
-    page.goto((ROOT / "app" / "allsearch.html").as_uri())
+    page.goto((ROOT / "app" / "synthesis-search.html").as_uri())
     page.fill("textarea[name=strategy]", "1. asthma.ti,ab.\n2. copd.ti,ab.\n3. 1 or 2")
     page.fill("textarea[name=known]", "12345678")
     return page, count

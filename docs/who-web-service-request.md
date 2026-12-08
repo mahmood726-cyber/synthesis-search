@@ -4,7 +4,7 @@
 database of clinical trials in real time by using JSON web services", that it is
 "available to the public for research purposes only", and that the cost "can be provided
 upon request". The portal's robots.txt disallows all automated agents, so this is the route
-for AllSearch to search WHO ICTRP itself. Until access is granted AllSearch reads only files
+for Synthesis Search to search WHO ICTRP itself. Until access is granted Synthesis Search reads only files
 a person exports by hand ([who-import.md](who-import.md)).
 
 **The owner needs a free route.** WHO says the cost is given on request and the owner has
@@ -20,7 +20,7 @@ Service page.
 > Dear ICTRP team,
 >
 > I am [your name], [role and affiliation]. I am building a free tool, working name
-> AllSearch, that helps people doing systematic reviews search trial registers together with
+> Synthesis Search, that helps people doing systematic reviews search trial registers together with
 > PubMed. It has no charges and no advertising and will not be used for marketing,
 > promotional or commercial purposes. It runs on the user's own computer and is not yet
 > public.

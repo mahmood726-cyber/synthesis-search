@@ -1,7 +1,7 @@
 # Permission letters: drafts
 
 **None of these has been sent.** Fill in the bracketed fields, check each contact on the
-operator's site, and send from your own account. "AllSearch" is a working name.
+operator's site, and send from your own account. "Synthesis Search" is a working name.
 
 Order of value: 1 and 2 first (most coverage), then 3 and 4.
 
@@ -46,7 +46,7 @@ post: Rua Vergueiro 1759, São Paulo 04101-100, Brazil.
 
 ## 2. WHO ICTRP
 
-**Decision 2026-12-01 (owner delegated):** not sent. AllSearch reads WHO files only on the
+**Decision 2026-12-01 (owner delegated):** not sent. Synthesis Search reads WHO files only on the
 user's own computer, for non-commercial use, which WHO's published terms allow. Send this
 letter before any hosted or public version. The phrase "research purposes only" was
 dropped from question 2 because no source for it is recorded.
@@ -65,7 +65,7 @@ Contact: institutional access form linked from the ICTRP site
 >    leave them out.
 
 See also [who-web-service-request.md](who-web-service-request.md): the request for the
-ICTRP Web Service, which is the route for AllSearch to search WHO itself.
+ICTRP Web Service, which is the route for Synthesis Search to search WHO itself.
 
 ## 3. OpenAlex (OurResearch)
 

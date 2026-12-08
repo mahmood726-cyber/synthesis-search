@@ -5031,6 +5031,55 @@ false
 },
 {
 "lines": [
+"(asthma or wheezing).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "asthma",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "wheezing",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(asthma[tiab] OR wheezing[tiab])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "(asthma) AND (FIRST_PDATE:[1946-01-01 TO 2018-11-19])"
 ],
 "parsed": [
@@ -5047,6 +5096,90 @@ false
 "query": "",
 "refused": "line 1: square brackets not understood: 'FIRST_PDATE:[1946-01-01'",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"(asthma* or wheezing).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "wheezing",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(asthma*[tiab] OR wheezing[tiab])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"(asthma*).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma*[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
 }
 ]
 },
@@ -6625,6 +6758,41 @@ false
 },
 {
 "lines": [
+"(wheezing).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "wheezing",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "wheezing[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 ")"
 ],
 "parsed": [
@@ -7034,7 +7202,7 @@ false
 },
 {
 "lines": [
-"----AllSearchTest"
+"----Synthesis SearchTest"
 ],
 "parsed": [
 {
@@ -7043,7 +7211,7 @@ false
 "notes": [],
 "node": {
 "t": "Term",
-"text": "----AllSearchTest",
+"text": "----Synthesis SearchTest",
 "fields": []
 }
 }
@@ -7051,13 +7219,19 @@ false
 "rows": [
 {
 "number": 1,
-"query": "----AllSearchTest[all]",
+"query": "(----Synthesis[all] AND SearchTest[all])",
 "refused": "",
 "notes": [
 [
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: ----Synthesis SearchTest",
 false
 ]
 ]
@@ -13106,6 +13280,27 @@ false
 },
 {
 "lines": [
+"4 and 5"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 4, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 4, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "4 diet*.tw."
 ],
 "parsed": [
@@ -13141,6 +13336,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"4 or 5"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 4, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 4, which is not an earlier line.",
+"notes": []
 }
 ]
 },
@@ -29576,6 +29792,33 @@ false
 },
 {
 "lines": [
+"Steroids/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Steroids",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Steroids\"[mh:noexp]",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Stopped"
 ],
 "parsed": [
@@ -30865,6 +31108,27 @@ false
 },
 {
 "lines": [
+"Title]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "square brackets not understood: 'Title]'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: square brackets not understood: 'Title]'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "Topic: "
 ],
 "parsed": [
@@ -31684,7 +31948,7 @@ false
 },
 {
 "lines": [
-"Where AllSearch loses"
+"Where Synthesis Search loses"
 ],
 "parsed": [
 {
@@ -31693,7 +31957,7 @@ false
 "notes": [],
 "node": {
 "t": "Term",
-"text": "Where AllSearch loses",
+"text": "Where Synthesis Search loses",
 "fields": []
 }
 }
@@ -31701,7 +31965,7 @@ false
 "rows": [
 {
 "number": 1,
-"query": "(Where[all] AND AllSearch[all] AND loses[all])",
+"query": "(Where[all] AND Synthesis[all] AND Search[all] AND loses[all])",
 "refused": "",
 "notes": [
 [
@@ -31713,7 +31977,7 @@ false
 [
 1,
 "may add records",
-"phrase searched as separate words joined by AND: Where AllSearch loses",
+"phrase searched as separate words joined by AND: Where Synthesis Search loses",
 false
 ]
 ]
@@ -31722,7 +31986,7 @@ false
 },
 {
 "lines": [
-"Where AllSearch loses (1)"
+"Where Synthesis Search loses (1)"
 ],
 "parsed": [
 {
@@ -34375,6 +34639,38 @@ false
 },
 {
 "lines": [
+"after"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "after",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "after[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "agreed,commit"
 ],
 "parsed": [
@@ -34548,70 +34844,6 @@ false
 {
 "number": 1,
 "query": "allsearch[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"allsearch-pubmed-"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "allsearch-pubmed-",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "allsearch-pubmed-[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"allsearch.html"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "allsearch.html",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "allsearch.html[all]",
 "refused": "",
 "notes": [
 [
@@ -34861,6 +35093,59 @@ true
 "query": "anaemia[ti]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"and/1-3"
+],
+"parsed": [
+{
+"number": 1,
+"error": "range 1-3 refers to lines that are not earlier lines",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: range 1-3 refers to lines that are not earlier lines",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"and_to_or"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "and_to_or",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "and_to_or[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -38381,6 +38666,46 @@ false
 },
 {
 "lines": [
+"bronchial spasm.tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "bronchial spasm",
+"fields": [
+"tw"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"bronchial spasm\"[tiab:~0]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: bronchial spasm",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "bs"
 ],
 "parsed": [
@@ -38983,6 +39308,38 @@ false
 {
 "number": 1,
 "query": "caries[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"caught_by_all_known"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "caught_by_all_known",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "caught_by_all_known[all]",
 "refused": "",
 "notes": [
 [
@@ -45105,6 +45462,40 @@ false
 },
 {
 "lines": [
+"exp Animals/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Animals",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Animals\"[mh] OR \"Animals\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Animals/ also searched as a pharmacological action [pa]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "exp Asthma/"
 ],
 "parsed": [
@@ -45543,6 +45934,40 @@ false
 },
 {
 "lines": [
+"exp Steroids/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Steroids",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Steroids\"[mh] OR \"Steroids\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Steroids/ also searched as a pharmacological action [pa]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "exp Thrombosis/pc"
 ],
 "parsed": [
@@ -45679,6 +46104,38 @@ false
 {
 "number": 1,
 "query": "explanation[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"explode_dropped"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "explode_dropped",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "explode_dropped[all]",
 "refused": "",
 "notes": [
 [
@@ -47317,6 +47774,38 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: had been seen before the run",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"harmful"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "harmful",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "harmful[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
 ]
 ]
@@ -52721,6 +53210,38 @@ false
 },
 {
 "lines": [
+"line_left_out"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "line_left_out",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "line_left_out[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "liners.ti."
 ],
 "parsed": [
@@ -54404,6 +54925,38 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: my export.xml",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"n"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "n",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "n[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
 ]
 ]
@@ -57511,6 +58064,38 @@ false
 "query": "",
 "refused": "line 1: range 11-77 refers to lines that are not earlier lines",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"or_to_and"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "or_to_and",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "or_to_and[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -64885,6 +65470,38 @@ false
 },
 {
 "lines": [
+"silent"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "silent",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "silent[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "sincumar[ti]"
 ],
 "parsed": [
@@ -65590,6 +66207,38 @@ false
 {
 "number": 1,
 "query": "startDateEU[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"static"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "static",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "static[all]",
 "refused": "",
 "notes": [
 [
@@ -66498,6 +67147,70 @@ false
 },
 {
 "lines": [
+"synthesis-search-pubmed-"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "synthesis-search-pubmed-",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "synthesis-search-pubmed-[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"synthesis-search.html"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "synthesis-search.html",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "synthesis-search.html[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "systematic review"
 ],
 "parsed": [
@@ -66753,6 +67466,70 @@ false
 {
 "number": 1,
 "query": "term[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"term_left_out"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "term_left_out",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "term_left_out[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"term_repeated"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "term_repeated",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "term_repeated[all]",
 "refused": "",
 "notes": [
 [
@@ -67583,6 +68360,38 @@ false
 {
 "number": 1,
 "query": "title,year,expected[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"title_only"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "title_only",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "title_only[all]",
 "refused": "",
 "notes": [
 [
@@ -68596,6 +69405,38 @@ false
 },
 {
 "lines": [
+"truncation_dropped"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "truncation_dropped",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "truncation_dropped[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "tu.xs."
 ],
 "parsed": [
@@ -69563,7 +70404,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (AllSearch searches PubMed)",
+"error": "this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (Synthesis Search searches PubMed)",
 "notes": [],
 "node": null
 }
@@ -69572,7 +70413,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (AllSearch searches PubMed)",
+"refused": "line 1: this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (Synthesis Search searches PubMed)",
 "notes": []
 }
 ]
@@ -70495,6 +71336,38 @@ false
 {
 "number": 1,
 "query": "wanted[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"warned"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "warned",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "warned[all]",
 "refused": "",
 "notes": [
 [
@@ -73616,7 +74489,7 @@ false
 },
 {
 "number": 5,
-"error": "this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (AllSearch searches PubMed)",
+"error": "this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (Synthesis Search searches PubMed)",
 "notes": [],
 "node": null
 },
@@ -73661,7 +74534,7 @@ false
 {
 "number": 5,
 "query": "",
-"refused": "line 5: this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (AllSearch searches PubMed)",
+"refused": "line 5: this chooses an Ovid database, which is not a search line: remove it, because it would change which lines the numbers refer to (Synthesis Search searches PubMed)",
 "notes": []
 },
 {
@@ -84215,6 +85088,404 @@ false
 "number": 3,
 "query": "",
 "refused": "line 3: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Asthma/",
+"(asthma* or wheezing).ti,ab.",
+"bronchial spasm.tw.",
+"or/1-3",
+"exp Steroids/",
+"4 and 5"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "wheezing",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "bronchial spasm",
+"fields": [
+"tw"
+]
+}
+},
+{
+"number": 4,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+},
+{
+"t": "Ref",
+"line": 3
+}
+]
+}
+},
+{
+"number": 5,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Steroids",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 6,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 4
+},
+{
+"t": "Ref",
+"line": 5
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Asthma\"[mh] OR \"Asthma\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Asthma/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(asthma*[tiab] OR wheezing[tiab])",
+"refused": "",
+"notes": [
+[
+2,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "\"bronchial spasm\"[tiab:~0]",
+"refused": "",
+"notes": [
+[
+3,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+],
+[
+3,
+"may add records",
+"phrase searched as adjacent words, any order: bronchial spasm",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "((\"Asthma\"[mh] OR \"Asthma\"[pa]) OR (asthma*[tiab] OR wheezing[tiab]) OR \"bronchial spasm\"[tiab:~0])",
+"refused": "",
+"notes": []
+},
+{
+"number": 5,
+"query": "(\"Steroids\"[mh] OR \"Steroids\"[pa])",
+"refused": "",
+"notes": [
+[
+5,
+"may add records",
+"exp Steroids/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 6,
+"query": "(((\"Asthma\"[mh] OR \"Asthma\"[pa]) OR (asthma*[tiab] OR wheezing[tiab]) OR \"bronchial spasm\"[tiab:~0]) AND (\"Steroids\"[mh] OR \"Steroids\"[pa]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"asthma.ti.",
+"exp Animals/",
+"1 not 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"ti"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Animals",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Not",
+"keep": {
+"t": "Ref",
+"line": 1
+},
+"drop": {
+"t": "Ref",
+"line": 2
+}
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma[ti]",
+"refused": "",
+"notes": []
+},
+{
+"number": 2,
+"query": "(\"Animals\"[mh] OR \"Animals\"[pa])",
+"refused": "",
+"notes": [
+[
+2,
+"may add records",
+"exp Animals/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "(asthma[ti] NOT \"Animals\"[mh])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"line_left_out",
+"term_repeated"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "line_left_out",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "line_left_out[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"(asthma*).ti,ab.",
+"(wheezing).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+}
+},
+{
+"number": 2,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma*[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Asthma/",
+"Steroids/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": false,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Asthma\"[mh:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
 "notes": []
 }
 ]

@@ -456,7 +456,7 @@ def parse_line(text, number):
         elif re.fullmatch(r"use\s+[a-z]{3,6}", stripped, re.I):
             raise StrategyError(
                 "this chooses an Ovid database, which is not a search line: remove it, "
-                "because it would change which lines the numbers refer to (AllSearch "
+                "because it would change which lines the numbers refer to (Synthesis Search "
                 "searches PubMed)")
         elif re.fullmatch(r"freq\s*=.*", stripped, re.I):
             raise StrategyError(

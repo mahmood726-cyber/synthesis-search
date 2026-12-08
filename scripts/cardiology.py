@@ -248,7 +248,7 @@ def translate(lines):
 
 
 def examine(article, client):
-    """One article: what it prints, and what AllSearch makes of it."""
+    """One article: what it prints, and what Synthesis Search makes of it."""
     row = {k: article[k] for k in ("pmcid", "pmid", "year", "title")}
     try:
         found = read_article(fetch(article["pmcid"]))

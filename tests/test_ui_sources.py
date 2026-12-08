@@ -65,7 +65,7 @@ def test_scoreboard_page(server, tmp_path, monkeypatch):
     monkeypatch.setattr(web, "SCOREBOARD", saved)
     status, html = call(server, "/scoreboard")
     assert status == 200 and "3 of 4" in html and "width:75.0%" in html
-    assert "Incomplete run" in html and "Where AllSearch loses (1)" in html
+    assert "Incomplete run" in html and "Where Synthesis Search loses (1)" in html
     assert "<i>" not in html and "What this cannot show" in html
     assert "<textarea" not in html
 

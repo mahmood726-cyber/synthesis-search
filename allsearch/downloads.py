@@ -74,9 +74,9 @@ def merged_files(trials, papers, day, coverage=()):
         rows.append(["SEARCH NOTE"] + [""] * 3 + [line] + [""] * (len(header) - 5))
     ids = "\r\n".join(dict.fromkeys(pmids)) + ("\r\n" if pmids else "")
     return ("<p>" + link("Download the trial list (CSV)", csv_bytes(header, rows),
-                         f"allsearch-trials-{day}.csv", "text/csv") + " · "
+                         f"synthesis-search-trials-{day}.csv", "text/csv") + " · "
             + link("PubMed IDs of linked papers (.txt)", ids.encode("ascii"),
-                   f"allsearch-linked-pmids-{day}.txt", "text/plain") + "</p>")
+                   f"synthesis-search-linked-pmids-{day}.txt", "text/plain") + "</p>")
 
 
 def who_files(trials, linked, day):
@@ -93,8 +93,8 @@ def who_files(trials, linked, day):
         pmids += found
     ids = "\r\n".join(dict.fromkeys(pmids)) + ("\r\n" if pmids else "")
     out = "<p>" + link("Download the list (CSV)", csv_bytes(header, rows),
-                       f"allsearch-who-trials-{day}.csv", "text/csv")
+                       f"synthesis-search-who-trials-{day}.csv", "text/csv")
     if linked is not None:
         out += " · " + link("PubMed IDs of linked papers (.txt)", ids.encode("ascii"),
-                            f"allsearch-linked-pmids-{day}.txt", "text/plain")
+                            f"synthesis-search-linked-pmids-{day}.txt", "text/plain")
     return out + "</p>"

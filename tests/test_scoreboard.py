@@ -89,7 +89,7 @@ def test_arms_are_scored_and_a_refusal_counts_as_zero(tmp_path):
     assert (arm["found"], result["totals"]["included"], arm["searched"]) == (1, 3, 1)
     assert [x["id"] for x in result["totals"]["we_lose"]] == ["A", "B"]
     page = scoreboard.markdown(result)
-    assert "Where AllSearch loses" in page and "What this cannot show" in page
+    assert "Where Synthesis Search loses" in page and "What this cannot show" in page
 
 
 def test_finished_topics_are_reused_and_a_short_budget_is_reported(tmp_path):

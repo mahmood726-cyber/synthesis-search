@@ -22,8 +22,8 @@ function isExpected(error) {
     error instanceof eutils.PubMedError || error instanceof eutils.NetworkError || error?.constructor === Error;
 }
 
-// Python's f"AllSearch failed ({type(error).__name__}: {error})" for a fault of ours.
-const fault = (error) => ({ status: 500, html: views.problem(`AllSearch failed (${error?.name ?? "Error"}: ${error?.message ?? error})`) });
+// Python's f"Synthesis Search failed ({type(error).__name__}: {error})" for a fault of ours.
+const fault = (error) => ({ status: 500, html: views.problem(`Synthesis Search failed (${error?.name ?? "Error"}: ${error?.message ?? error})`) });
 
 function readStrategy(text) {
   let raw;
@@ -104,7 +104,7 @@ export async function exportRecords(text, format, client) {
     if (!views.translation(raw)[raw.length - 1].query) return { status: 200, html: checked(text, raw, readTerms(null)) };
     const [body, count] = await exportMod.exportRecords(client, raw, format);
     return { status: 200, kind: "file", text: body,
-             name: `allsearch-pubmed-${today()}-${count}-records.${exportMod.FORMATS[format]}` };
+             name: `synthesis-search-pubmed-${today()}-${count}-records.${exportMod.FORMATS[format]}` };
   } catch (error) {
     if (isExpected(error)) return { status: 200, html: views.problem(error.message) };
     return fault(error);
