@@ -78,6 +78,11 @@ def test_the_warning_reaches_the_top_box(last):
     assert [f["line"] for f in found] == [3]
 
 
+@pytest.mark.parametrize("letter", ["\u0130", "\u0131"])
+def test_turkish_i_reads_as_i(letter):
+    assert query([f"asthma*.t{letter},ab."]) == query(["asthma*.ti,ab."])
+
+
 def test_headers_removed_is_counted():
     assert inputs.headers_removed("\n".join(PASTES["saved search history"])) == 3
     assert inputs.headers_removed("\n".join(BASE)) == 0
@@ -89,7 +94,8 @@ def test_javascript_reads_the_same():
         pytest.skip("node is not installed")
     cases = [*PASTES.values(), *KEPT.values(),
              *[["exp Asthma/", "asthma.ti.", "wheeze.ti.", s] for s in STRAY],
-             *[["exp Asthma/", "asthma.ti.", s] for s in ALLOWED + NOTED]]
+             *[["exp Asthma/", "asthma.ti.", s] for s in ALLOWED + NOTED],
+             ["trial.\u0130pt."], ["asthma*.t\u0131,ab."]]
     script = """
 import { strategyLines, headersRemoved } from "./inputs.js";
 import { parse } from "./ovid.js";

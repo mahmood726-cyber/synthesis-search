@@ -19,7 +19,10 @@ GLUED = re.compile(
 PLAIN = str.maketrans({
     "\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'", "\u2010": "-",
     "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2212": "-",
-    "\u2217": "*"})  # typesetting prints Ovid's truncation mark this way
+    "\u2217": "*",  # typesetting prints Ovid's truncation mark this way
+    # Turkish dotted and dotless i: Python and JavaScript disagree on whether these are
+    # the letter i, so a damaged field label was refused by one and searched by the other.
+    "\u0130": "I", "\u0131": "i"})
 # A field label that is no Ovid label ("asthma.tiab.") was searched as a word.
 MISTYPED = re.compile(r"\.[a-z]{2,10}(?:[,&][a-z]{2,10})+\.?$|\.[a-z]{2,10}\.$"
                       r"|\.(?:tiab|title|abstract|abs|mesh)$", re.I)

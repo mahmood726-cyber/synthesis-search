@@ -7411,6 +7411,38 @@ false
 },
 {
 "lines": [
+",ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": ",ab.",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": ",ab.[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "-"
 ],
 "parsed": [
@@ -37330,6 +37362,38 @@ false
 },
 {
 "lines": [
+"asthma*.t"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*.t",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: 'asthma*.t': wildcard inside a word",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "asthma*.ti,ab."
 ],
 "parsed": [
@@ -37387,6 +37451,41 @@ false
 "query": "asthma*[ti]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"asthma*.tı,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma*",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "asthma*[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
 }
 ]
 },
@@ -53663,6 +53762,38 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('lesion[all]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"letter"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "letter",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "letter[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -71351,6 +71482,27 @@ false
 },
 {
 "lines": [
+"trial.İpt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "field label not understood: 'trial.Ipt.'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: field label not understood: 'trial.Ipt.'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "trialPhase"
 ],
 "parsed": [
@@ -75720,6 +75872,70 @@ false
 "query": "",
 "refused": "line 1: unexpected 'i>'",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"İ"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "I",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "I[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"ı"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "i",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "i[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -82505,6 +82721,51 @@ false
 "number": 4,
 "query": "",
 "refused": "line 4: not searched because line 1 cannot be read: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"İ",
+"ı"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "I",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "I[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
 "notes": []
 }
 ]

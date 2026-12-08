@@ -22,8 +22,10 @@ const GLUED = rx(String.raw`\.(?:${F})(?:,[a-z]{2,5})*[.,]|\.[a-z]{2}(?:,[a-z]{2
 const PLAIN = new Map([
   ["“", '"'], ["”", '"'], ["‘", "'"], ["’", "'"], ["‐", "-"],
   ["‑", "-"], ["‒", "-"], ["–", "-"], ["—", "-"], ["−", "-"],
-  ["∗", "*"]]);
-const PLAIN_RE = /[“”‘’‐‑‒–—−∗]/g;
+  ["∗", "*"],
+  // Turkish dotted and dotless i: see the note in allsearch/ovid.py.
+  ["\u0130", "I"], ["\u0131", "i"]]);
+const PLAIN_RE = /[“”‘’‐‑‒–—−∗\u0130\u0131]/g;
 // A field label that is no Ovid label ("asthma.tiab.") was searched as a word.
 const MISTYPED = rx(String.raw`\.[a-z]{2,10}(?:[,&][a-z]{2,10})+\.?$|\.[a-z]{2,10}\.$|\.(?:tiab|title|abstract|abs|mesh)$`);
 const PUBMED_TAG = rx(String.raw`\[(?:tiab|ti|mh|mesh|majr|pt|tw|all|au|dp|sh|nm|ot|pa|la)(?!${WORD})`);
