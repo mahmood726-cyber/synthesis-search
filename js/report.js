@@ -2,6 +2,7 @@
 import { REPORT_CSS as CSS } from "./generated.js";
 import * as lint from "./lint.js";
 import * as stats from "./stats.js";
+import * as suggest from "./suggest.js";
 import { commas, escape, percent0, pyStr as pyStrW } from "./pyfmt.js";
 import { cpLen, cpSlice } from "./pystr.js";
 
@@ -63,6 +64,25 @@ function lineCounts(r) {
     "<th>Strategy line</th><th class='n'>PubMed records</th><th></th></tr>" +
     `${rows}</table><p class='mut'>PubMed's counts today. Ovid's will differ: PubMed ` +
     "is searched differently and has newer records.</p></div>";
+}
+
+function suggestions(r) {
+  const found = suggest.headings(r);
+  if (!found.length) return "";
+  const out = ["<div class='card'><b>Subject headings you could consider</b>"];
+  for (const [number, stopped, items] of found) {
+    const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
+    if (!items.length) {
+      out.push(`<p>Line ${number} stops ${studies}. Their records carry no further subject heading ` +
+        "to suggest: look for words in the titles below.</p>");
+      continue;
+    }
+    out.push(`<p>Line ${number} stops ${studies}. Headings on those records that your strategy does ` +
+      "not name:</p><ul>" + items.map(([line, count]) =>
+        `<li><code>${escape(line)}</code> on ${count} of ${stopped}</li>`).join("") + "</ul>");
+  }
+  out.push("<p class='mut'>Nothing has been changed. Add a heading only if it means the same idea as that line: some belong to your other ideas. A search changed this way is fitted to the studies you listed, so test it on studies you held back. How many more records a heading brings is not known until you run it.</p></div>");
+  return out.join("");
 }
 
 export function render(r) {
@@ -131,6 +151,7 @@ export function render(r) {
     out.push("<p class='card'>No known study in PubMed was missed.</p>");
   }
   const texts = new Map(r.blocks.map((b) => [b.line, b]));
+  out.push(suggestions(r));
   for (const study of r.missed) {
     out.push(`<div class='card'><b>${escape(study.title) || "Title unavailable"}</b>` +
       `<p class='mut'>${escape(study.year)} · ${link(study.pmid)}</p>`);

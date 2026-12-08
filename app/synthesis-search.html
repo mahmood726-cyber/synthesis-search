@@ -2975,11 +2975,70 @@ function pyRound(x) {
 
 return { lgamma, fsum, exactInterval, neededWithoutAMiss, digest, spread, holdBack };
 })();
+__m.suggest = (() => {
+// Port of allsearch/suggest.py: subject headings that missed studies carry and the strategy does
+// not name. Suggestions only: nothing is added to a search.
+const ovid = __m.ovid;
+const {cmpCodePoints} = __m.pystr;
+
+const LIMIT = 8;
+const GENERIC = new Set([
+  "Humans", "Animals", "Male", "Female", "Adult", "Aged", "Aged, 80 and over", "Middle Aged",
+  "Young Adult", "Adolescent", "Child", "Child, Preschool", "Infant", "Infant, Newborn",
+  "Pregnancy", "Treatment Outcome", "Time Factors", "Follow-Up Studies", "Prospective Studies",
+  "Retrospective Studies"]);
+
+/** The Ovid line for a heading, or "" if the parser would not read it back. */
+function written(name) {
+  for (const line of [`exp ${name}/`, `exp "${name}"/`]) {
+    const node = ovid.parse([line])[0].node;
+    if (node instanceof ovid.Heading && node.name === name) return line;
+  }
+  return "";
+}
+
+/** [[line, studies it stops, [[Ovid line, studies carrying it]]]] for a finished run. */
+function headings(report) {
+  const named = new Set();
+  for (const line of ovid.parse(report.strategy)) {
+    if (!line.node) continue;
+    for (const node of ovid.walk(line.node)) if (node instanceof ovid.Heading) named.add(node.name.toLowerCase());
+  }
+  const repaired = report.repaired_headings || {};
+  for (const next of repaired instanceof Map ? repaired.values() : Object.values(repaired)) named.add(next.toLowerCase());
+  const mesh = new Map(report.missed.map((s) => [s.pmid, s.mesh]));
+  const stopped = new Map();
+  for (const block of report.blocks) {
+    if (block.wanted && block.blocks.length) {
+      if (!stopped.has(block.line)) stopped.set(block.line, new Set());
+      for (const pmid of block.blocks) stopped.get(block.line).add(pmid);
+    }
+  }
+  return [...stopped].map(([number, pmids]) => {
+    const counts = new Map();
+    for (const pmid of pmids) {
+      for (const name of new Set(mesh.get(pmid) || [])) {
+        if (!GENERIC.has(name) && !named.has(name.toLowerCase())) counts.set(name, (counts.get(name) || 0) + 1);
+      }
+    }
+    const items = [];
+    for (const [name, count] of [...counts].sort((a, b) => (b[1] - a[1]) || cmpCodePoints(a[0], b[0]))) {
+      const line = written(name);
+      if (line) items.push([line, count]);
+      if (items.length === LIMIT) break;
+    }
+    return [number, pmids.size, items];
+  });
+}
+
+return { LIMIT, written, headings };
+})();
 __m.report = (() => {
 // Port of allsearch/report.py: render an X-ray as one self-contained HTML page.
 const {REPORT_CSS: CSS} = __m.generated;
 const lint = __m.lint;
 const stats = __m.stats;
+const suggest = __m.suggest;
 const {commas, escape, percent0, pyStr: pyStrW} = __m.pyfmt;
 const {cpLen, cpSlice} = __m.pystr;
 
@@ -3041,6 +3100,25 @@ function lineCounts(r) {
     "<th>Strategy line</th><th class='n'>PubMed records</th><th></th></tr>" +
     `${rows}</table><p class='mut'>PubMed's counts today. Ovid's will differ: PubMed ` +
     "is searched differently and has newer records.</p></div>";
+}
+
+function suggestions(r) {
+  const found = suggest.headings(r);
+  if (!found.length) return "";
+  const out = ["<div class='card'><b>Subject headings you could consider</b>"];
+  for (const [number, stopped, items] of found) {
+    const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
+    if (!items.length) {
+      out.push(`<p>Line ${number} stops ${studies}. Their records carry no further subject heading ` +
+        "to suggest: look for words in the titles below.</p>");
+      continue;
+    }
+    out.push(`<p>Line ${number} stops ${studies}. Headings on those records that your strategy does ` +
+      "not name:</p><ul>" + items.map(([line, count]) =>
+        `<li><code>${escape(line)}</code> on ${count} of ${stopped}</li>`).join("") + "</ul>");
+  }
+  out.push("<p class='mut'>Nothing has been changed. Add a heading only if it means the same idea as that line: some belong to your other ideas. A search changed this way is fitted to the studies you listed, so test it on studies you held back. How many more records a heading brings is not known until you run it.</p></div>");
+  return out.join("");
 }
 
 function render(r) {
@@ -3109,6 +3187,7 @@ function render(r) {
     out.push("<p class='card'>No known study in PubMed was missed.</p>");
   }
   const texts = new Map(r.blocks.map((b) => [b.line, b]));
+  out.push(suggestions(r));
   for (const study of r.missed) {
     out.push(`<div class='card'><b>${escape(study.title) || "Title unavailable"}</b>` +
       `<p class='mut'>${escape(study.year)} · ${link(study.pmid)}</p>`);

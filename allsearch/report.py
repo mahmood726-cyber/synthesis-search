@@ -1,7 +1,7 @@
 """Render an X-ray as one self-contained HTML page (no scripts, no outside files)."""
 from html import escape
 
-from . import lint, stats
+from . import lint, stats, suggest
 
 CSS = """
 button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 16px;
@@ -26,6 +26,25 @@ code{font:12.5px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 td.n,th.n{text-align:right;white-space:nowrap}summary{cursor:pointer;font-weight:600}
 """
+
+
+def _suggestions(r):
+    found = suggest.headings(r)
+    if not found:
+        return ""
+    out = ["<div class='card'><b>Subject headings you could consider</b>"]
+    for number, stopped, items in found:
+        studies = "1 known study" if stopped == 1 else f"{stopped} known studies"
+        if not items:
+            out.append(f"<p>Line {number} stops {studies}. Their records carry no further subject heading "
+                       "to suggest: look for words in the titles below.</p>")
+            continue
+        out.append(f"<p>Line {number} stops {studies}. Headings on those records that your strategy does "
+                   "not name:</p><ul>" + "".join(
+                       f"<li><code>{escape(line)}</code> on {count} of {stopped}</li>"
+                       for line, count in items) + "</ul>")
+    out.append("<p class='mut'>Nothing has been changed. Add a heading only if it means the same idea as that line: some belong to your other ideas. A search changed this way is fitted to the studies you listed, so test it on studies you held back. How many more records a heading brings is not known until you run it.</p></div>")
+    return "".join(out)
 
 
 def _link(pmid):
@@ -153,6 +172,7 @@ def render(r):
     elif not r["missed"]:
         out.append("<p class='card'>No known study in PubMed was missed.</p>")
     texts = {b["line"]: b for b in r["blocks"]}
+    out.append(_suggestions(r))
     for study in r["missed"]:
         out.append(f"<div class='card'><b>{escape(study['title']) or 'Title unavailable'}</b>"
                    f"<p class='mut'>{escape(study['year'])} · {_link(study['pmid'])}</p>")

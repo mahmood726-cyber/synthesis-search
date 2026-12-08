@@ -15899,6 +15899,38 @@ false
 },
 {
 "lines": [
+"<b>x"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "<b>x",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: '<b>x': symbol not understood",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "<basicReport>Yes</basicReport>"
 ],
 "parsed": [
@@ -18302,6 +18334,38 @@ false
 },
 {
 "lines": [
+"Adult"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Adult",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Adult[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Also retrieved by your PubMed search (1)"
 ],
 "parsed": [
@@ -18778,6 +18842,38 @@ false
 },
 {
 "lines": [
+"Beclomethasone"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Beclomethasone",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Beclomethasone[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Blood clots"
 ],
 "parsed": [
@@ -18884,6 +18980,38 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: Breast-feeding rates",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Budesonide"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Budesonide",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Budesonide[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
 ]
 ]
@@ -23435,6 +23563,38 @@ false
 },
 {
 "lines": [
+"Humans"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Humans",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Humans[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "ICTRP-Results"
 ],
 "parsed": [
@@ -25124,6 +25284,38 @@ false
 },
 {
 "lines": [
+"Male"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Male",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Male[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Meta-Analysis/"
 ],
 "parsed": [
@@ -26298,6 +26490,44 @@ false
 1,
 "may add records",
 "phrase searched as separate words joined by AND: Notes in square brackets must never be searched as words.",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Nothing has been changed"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Nothing has been changed",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Nothing[all] AND has[all] AND been[all] AND changed[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Nothing has been changed",
 false
 ]
 ]
@@ -29986,6 +30216,38 @@ false
 },
 {
 "lines": [
+"Steroids"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Steroids",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Steroids[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Steroids/"
 ],
 "parsed": [
@@ -32249,6 +32511,49 @@ false
 "query": "",
 "refused": "line 1: mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"Wounds and Injuries"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "Wounds",
+"fields": []
+},
+{
+"t": "Term",
+"text": "Injuries",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Wounds[all] AND Injuries[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -45791,6 +46096,74 @@ false
 1,
 "may add records",
 "exp Asthma/ also searched as a pharmacological action [pa]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"exp Beclomethasone/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Beclomethasone",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Beclomethasone\"[mh] OR \"Beclomethasone\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Beclomethasone/ also searched as a pharmacological action [pa]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"exp Budesonide/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Budesonide",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Budesonide\"[mh] OR \"Budesonide\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Budesonide/ also searched as a pharmacological action [pa]",
 false
 ]
 ]
@@ -87649,6 +88022,323 @@ true
 "number": 4,
 "query": "",
 "refused": "line 4: quotation marks around spaces or an operator: '\"asthma \"'. A stray quotation mark can turn 'or' into part of a phrase",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Asthma/",
+"exp Steroids/",
+"1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Steroids",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Asthma\"[mh] OR \"Asthma\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Asthma/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(\"Steroids\"[mh] OR \"Steroids\"[pa])",
+"refused": "",
+"notes": [
+[
+2,
+"may add records",
+"exp Steroids/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "((\"Asthma\"[mh] OR \"Asthma\"[pa]) AND (\"Steroids\"[mh] OR \"Steroids\"[pa]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Humans",
+"Budesonide",
+"Asthma"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Humans",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Budesonide",
+"fields": []
+}
+},
+{
+"number": 3,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Humans[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "Budesonide[all]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Budesonide",
+"Beclomethasone",
+"Male"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Budesonide",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Beclomethasone",
+"fields": []
+}
+},
+{
+"number": 3,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Budesonide[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "Beclomethasone[all]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"Humans",
+"Steroids",
+"asthma",
+"Adult"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Humans",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Steroids",
+"fields": []
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": []
+}
+},
+{
+"number": 4,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Humans[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "Steroids[all]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "asthma[all]",
+"refused": "",
+"notes": [
+[
+3,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
 "notes": []
 }
 ]

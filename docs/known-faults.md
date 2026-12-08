@@ -32,6 +32,9 @@ found several. There are probably others.
 
 ## Open
 
+- **Heading suggestions for missed studies (added 8 December 2026) are not measured.** They list subject headings
+  on the missed records that the strategy does not name, and cannot tell which idea a heading belongs to. In the
+  one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
 - Something written in a strategy is often not searched: 30 of 63 translatable benchmark
   strategies are headed "not as it is written".
 - `limit to english language` and `humans` are translated since 3 December 2026 (`[la]`;
