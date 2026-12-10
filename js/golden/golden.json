@@ -644,6 +644,27 @@ false
 },
 {
 "lines": [
+" or asthma.ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "expected a term, found 'or'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: expected a term, found 'or'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "\""
 ],
 "parsed": [
@@ -2572,6 +2593,44 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[tiab:~2]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"\"statins and cardiovascular risk in older adults\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "statins and cardiovascular risk in older adults",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(statins[all] AND cardiovascular[all] AND risk[all] AND older[all] AND adults[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: statins and cardiovascular risk in older adults",
+false
+]
+]
 }
 ]
 },
@@ -6721,6 +6780,66 @@ false
 1,
 "may add records",
 "adj3 searched as proximity ~2",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"(statins or fibrates) and cardiovascular risk in adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "fibrates",
+"fields": []
+}
+]
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in adults",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((statins[all] OR fibrates[all]) AND (cardiovascular[all] AND risk[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk in adults",
 false
 ]
 ]
@@ -18159,6 +18278,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: mixes OR with AND/NOT without brackets: order is ambiguous",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"A line of field-less words joined by and/or reads like a sentence, not a search line."
+],
+"parsed": [
+{
+"number": 1,
+"error": "expected a term, found '/'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: expected a term, found '/'",
 "notes": []
 }
 ]
@@ -34804,6 +34944,44 @@ true
 },
 {
 "lines": [
+"a single term of six words long here"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "a single term of six words long here",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(single[all] AND term[all] AND six[all] AND words[all] AND long[all] AND here[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: a single term of six words long here",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "a\" or \"b.ti,ab."
 ],
 "parsed": [
@@ -42749,6 +42927,38 @@ false
 },
 {
 "lines": [
+"copd"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "copd",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "copd[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "core"
 ],
 "parsed": [
@@ -46882,6 +47092,55 @@ false
 },
 {
 "lines": [
+"exercise or physical activity for depression in adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "exercise",
+"fields": []
+},
+{
+"t": "Term",
+"text": "physical activity for depression in adults",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(exercise[all] OR (physical[all] AND activity[all] AND depression[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: physical activity for depression in adults",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "exp "
 ],
 "parsed": [
@@ -47305,6 +47564,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: 'exp' used without a subject heading '/'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Heart Failure/ or heart failure in older adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
 "notes": []
 }
 ]
@@ -50020,6 +50300,61 @@ false
 },
 {
 "lines": [
+"heart failure or cardiac failure"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "heart failure",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiac failure",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((heart[all] AND failure[all]) OR (cardiac[all] AND failure[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: heart failure",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiac failure",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "heart failure\" .ti."
 ],
 "parsed": [
@@ -52589,6 +52924,27 @@ false
 {
 "lines": [
 "is not in this list"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a question, not an Ovid search line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a question, not an Ovid search line",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"is this a search line, or a question or sentence?"
 ],
 "parsed": [
 {
@@ -68617,6 +68973,159 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('statin*[all]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"statins and cardiovascular risk"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiovascular risk",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(statins[all] AND (cardiovascular[all] AND risk[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"statins and cardiovascular risk in older adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in older adults",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(statins[all] AND (cardiovascular[all] AND risk[all] AND older[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk in older adults",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"statins.ti,ab. and cardiovascular risk in older adults.ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in older adults",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(statins[tiab] AND \"cardiovascular risk in older adults\"[tiab:~0])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as adjacent words, any order: cardiovascular risk in older adults",
+false
+]
+]
 }
 ]
 },
@@ -88923,6 +89432,347 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"statins and cardiovascular risk in older adults",
+"exercise or physical activity for depression in adults",
+"a single term of six words long here"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in older adults",
+"fields": []
+}
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "exercise",
+"fields": []
+},
+{
+"t": "Term",
+"text": "physical activity for depression in adults",
+"fields": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(statins[all] AND (cardiovascular[all] AND risk[all] AND older[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk in older adults",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(exercise[all] OR (physical[all] AND activity[all] AND depression[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+2,
+"may add records",
+"phrase searched as separate words joined by AND: physical activity for depression in adults",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"heart failure or cardiac failure",
+"statins and cardiovascular risk",
+"\"statins and cardiovascular risk in older adults\"",
+"(statins or fibrates) and cardiovascular risk in adults",
+"statins.ti,ab. and cardiovascular risk in older adults.ti,ab.",
+"exp Heart Failure/ or heart failure in older adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "heart failure",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiac failure",
+"fields": []
+}
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "cardiovascular risk",
+"fields": []
+}
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "statins and cardiovascular risk in older adults",
+"fields": []
+}
+},
+{
+"number": 4,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": []
+},
+{
+"t": "Term",
+"text": "fibrates",
+"fields": []
+}
+]
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in adults",
+"fields": []
+}
+]
+}
+},
+{
+"number": 5,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "statins",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "cardiovascular risk in older adults",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+},
+{
+"number": 6,
+"error": "mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((heart[all] AND failure[all]) OR (cardiac[all] AND failure[all]))",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: heart failure",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: cardiac failure",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(statins[all] AND (cardiovascular[all] AND risk[all]))",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+2,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "(statins[all] AND cardiovascular[all] AND risk[all] AND older[all] AND adults[all])",
+"refused": "",
+"notes": [
+[
+3,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+3,
+"may add records",
+"phrase searched as separate words joined by AND: statins and cardiovascular risk in older adults",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "((statins[all] OR fibrates[all]) AND (cardiovascular[all] AND risk[all] AND adults[all]))",
+"refused": "",
+"notes": [
+[
+4,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+4,
+"may add records",
+"phrase searched as separate words joined by AND: cardiovascular risk in adults",
+false
+]
+]
+},
+{
+"number": 5,
+"query": "(statins[tiab] AND \"cardiovascular risk in older adults\"[tiab:~0])",
+"refused": "",
+"notes": [
+[
+5,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+],
+[
+5,
+"may add records",
+"phrase searched as adjacent words, any order: cardiovascular risk in older adults",
+false
+]
+]
+},
+{
+"number": 6,
+"query": "",
+"refused": "line 6: mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
 "notes": []
 }
 ]
