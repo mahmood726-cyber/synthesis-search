@@ -199,3 +199,11 @@ def test_a_word_written_another_way_still_matches(line, text):
 
 def test_joining_words_does_not_invent_neighbours():
     assert verdict("(blood adj clot*).ti.", record(ti="blood - and later a clot")) is False
+
+
+def test_long_chain_of_line_references_does_not_hit_recursion_limit():
+    # The 3 Dec 2026 overnight run logged "maximum recursion depth exceeded" for two topics; 9bab279
+    # made line values iterative. A chain far longer than Python's limit must still be judged.
+    lines = ["asthma.ti."] + [f"{n} or asthma.ab." for n in range(1, 1500)]
+    assert verdict(lines, record(ti="asthma in children")) is True
+    assert verdict(lines, record(ti="copd", ab="copd")) is False
