@@ -458,6 +458,9 @@ def parse_line(text, number):
         elif _unpaired(stripped):
             raise StrategyError(
                 "a bracket has no partner: the line may be cut short or wrapped onto two")
+        elif stripped.count('"') % 2:
+            raise StrategyError(
+                "a quotation mark has no partner: the line may be cut short or a phrase left open")
         elif stripped.endswith("?") and len(stripped.split()) >= 4:
             raise StrategyError("this looks like a question, not an Ovid search line")
         elif not re.search(SUFFIX, stripped) and OTHER_DATABASE.search(stripped):

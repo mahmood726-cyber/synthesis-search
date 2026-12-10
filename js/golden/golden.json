@@ -649,7 +649,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -658,7 +658,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -691,7 +691,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"><isrctn>'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -700,7 +700,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"><isrctn>'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -912,7 +912,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\">'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -921,7 +921,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\">'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -1114,7 +1114,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"Insulin/'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -1123,7 +1123,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"Insulin/'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -1518,7 +1518,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"['",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -1527,7 +1527,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"['",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -1539,7 +1539,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -1548,7 +1548,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -1560,7 +1560,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"[mh:noexp]'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -1569,7 +1569,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"[mh:noexp]'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -1581,7 +1581,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"[si]'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -1590,7 +1590,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"[si]'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -2314,6 +2314,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[tiab:~2]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"\"heart failure.ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -10644,7 +10665,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"b'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -10653,7 +10674,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"b'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -15818,7 +15839,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -15827,7 +15848,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -16567,7 +16588,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -16576,7 +16597,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -34346,7 +34367,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: ' \"b'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -34355,7 +34376,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: ' \"b'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -34809,7 +34830,7 @@ true
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"b'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -34818,7 +34839,7 @@ true
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"b'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -37879,6 +37900,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"asthma.ti,ab. or \"copd"
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
 }
 ]
 },
@@ -49973,6 +50015,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"heart failure\" .ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
 }
 ]
 },
@@ -62796,6 +62859,44 @@ false
 },
 {
 "lines": [
+"quotation mark has no partner"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "quotation mark has no partner",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(quotation[all] AND mark[all] AND has[all] AND no[all] AND partner[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: quotation mark has no partner",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "quotation marks"
 ],
 "parsed": [
@@ -74994,7 +75095,7 @@ false
 "parsed": [
 {
 "number": 1,
-"error": "cannot read from: '\"y.xml'",
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": [],
 "node": null
 }
@@ -75003,7 +75104,7 @@ false
 {
 "number": 1,
 "query": "",
-"refused": "line 1: cannot read from: '\"y.xml'",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]
@@ -82766,6 +82867,53 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"\"heart failure.ti.",
+"heart failure\" .ti.",
+"asthma.ti,ab. or \"copd"
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+},
+{
+"number": 3,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: a quotation mark has no partner: the line may be cut short or a phrase left open",
 "notes": []
 }
 ]

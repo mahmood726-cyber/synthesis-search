@@ -432,6 +432,8 @@ export function parseLine(text, number) {
         "starts with a mark left over from copying (a table or a quoted email): remove it");
     } else if (unpaired(stripped)) {
       throw new StrategyError("a bracket has no partner: the line may be cut short or wrapped onto two");
+    } else if ((stripped.split('"').length - 1) % 2 === 1) {
+      throw new StrategyError("a quotation mark has no partner: the line may be cut short or a phrase left open");
     } else if (stripped.endsWith("?") && splitWS(stripped).length >= 4) {
       throw new StrategyError("this looks like a question, not an Ovid search line");
     } else if (!SUFFIX.test(stripped) && OTHER_DATABASE.test(stripped)) {
