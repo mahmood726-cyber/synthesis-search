@@ -1,0 +1,452 @@
+{
+ "judged": [
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "interval",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "chance",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "chronic",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "gait",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "lokomat",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 14,
+   "word": "training",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "control",
+   "on": 5,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "controller",
+   "on": 1,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "training",
+   "on": 5,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "based",
+   "on": 4,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "upper",
+   "on": 4,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "chronic",
+   "on": 3,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "extremity",
+   "on": 3,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "ability",
+   "on": 2,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "balance",
+   "on": 2,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC12178777",
+   "line": 22,
+   "word": "community",
+   "on": 2,
+   "of": 8,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "exercises",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": true
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "insufficient",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "based",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "benefit",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "community",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "depression",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "everyday",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "feasibility",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "health",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 25,
+   "word": "healthcare",
+   "on": 1,
+   "of": 2,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "activ",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "ankles",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "mobile",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "transport",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "alleviates",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "available",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "benefit",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "blinded",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "cognition",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "cognitive",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "community",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 41,
+   "word": "conductive",
+   "on": 1,
+   "of": 6,
+   "names_a_concept": true
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "accidents",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": true
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "acute",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "intensive",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "oriented",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "program",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "series",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11812092",
+   "line": 50,
+   "word": "task",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": true
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "randomised",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "cognitive",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "impacts",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "impairment",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "mild",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC11285297",
+   "line": 77,
+   "word": "undergoing",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC10996021",
+   "line": 39,
+   "word": "cardioverter",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC10996021",
+   "line": 39,
+   "word": "defibrillator",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC10996021",
+   "line": 39,
+   "word": "health",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC10996021",
+   "line": 39,
+   "word": "implantable",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": false
+  },
+  {
+   "review": "PMC10996021",
+   "line": 39,
+   "word": "webcare",
+   "on": 1,
+   "of": 1,
+   "names_a_concept": true
+  }
+ ]
+}
