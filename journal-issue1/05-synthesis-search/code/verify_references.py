@@ -8,7 +8,8 @@ import urllib.parse
 import urllib.request
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-REFS = {  # number: (doi, pmid or None, first-author surname, year, short title words that must appear)
+# Reference 12 (CEUR-WS vol 2380, paper 250) has no DOI and is checked by hand on the volume page.
+REFS = {
     1: ("10.1002/9781119536604.ch4", None, "Lefebvre", 2019, "searching for and selecting studies"),
     2: ("10.1186/s13643-017-0644-y", "29208034", "Bramer", 2017, "database combinations"),
     3: ("10.1002/jrsm.1378", "31614060", "Gusenbauer", 2020, "academic search systems"),
@@ -16,11 +17,12 @@ REFS = {  # number: (doi, pmid or None, first-author surname, year, short title 
     5: ("10.5195/jmla.2019.567", "31019390", "Salvador", 2019, "errors in search strategies"),
     6: ("10.1016/j.jclinepi.2016.01.021", "27005575", "McGowan", 2016, "press peer review"),
     7: ("10.1186/s13643-020-01542-z", "33499930", "Rethlefsen", 2021, "prisma-s"),
-    8: ("10.5195/jmla.2020.834", "32256231", "Clark", 2020, "polyglot"),
-    9: ("10.1145/3269206.3269215", None, "Scells", 2018, "searchrefiner"),
-    10: ("10.1186/1471-2288-6-33", "16848895", "Sampson", 2006, "relative recall"),
-    11: ("10.34894/HE6NAQ", None, "De Bruin", 2023, "synergy"),
-    12: ("10.1093/nar/gkaa994", "33180112", "Ferguson", 2021, "europe pmc"),
+    8: ("10.1002/jrsm.1314", "30067314", "Wanner", 2019, "conversion of search strategies"),
+    9: ("10.5195/jmla.2020.834", "32256231", "Clark", 2020, "polyglot"),
+    10: ("10.1145/3269206.3269215", None, "Scells", 2018, "searchrefiner"),
+    11: ("10.1186/1471-2288-6-33", "16848895", "Sampson", 2006, "relative recall"),
+    13: ("10.5281/zenodo.23687208", None, "van der Kuil", 2026, "synergy+"),
+    14: ("10.1093/nar/gkaa994", "33180112", "Ferguson", 2021, "europe pmc"),
 }
 UA = {"User-Agent": "reference-check/1.0 (mailto:none@example.invalid)"}
 

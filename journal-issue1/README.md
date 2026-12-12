@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 05-synthesis-search
-- **Status:** REVISED, not gate-passed
-- **Done:** Software note; reports that the search tool fails its own pre-set scoring contract.
-- **Open:** Planted-error test parts 2 and 3; user testing; archived release DOI. Planned merge with 04.
+- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
+- **Done:** Headline numbers reproduced by the referee. Corrected a false ownership claim about SYNERGY+, added uncited prior work, reported a silent translator fault; abstract 330 words. The third-test contract was not met (22 of 33; 29 needed). Warnings on planted mistakes: 48 of 79, 32 of them from checks added after first results.
+- **Open:** Cannot be fixed from existing data: contract failure, no user study, no head-to-head comparison, no unseen test, no archive DOI. Also: journal (JATS) build; owner facts.
 
