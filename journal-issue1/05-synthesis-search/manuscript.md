@@ -303,9 +303,9 @@ All references were checked against a bibliographic record: 1 to 7, 9 to 11 and 
 
 No established reporting guideline covers software that translates and checks search strategies. The items below are those a software article and an accuracy test of this kind should report.
 
-**Table A1.** Reporting checklist: each item and where it is reported.
-
 PRISMA-S [7] applies to reports of reviews and is not claimed here: this article describes software and does not report a systematic review. Its principle, that every search be reported so it can be repeated, is applied to the examples and tests by giving commits, dates and saved result files. The references in this article were not found by a systematic search.
+
+**Table A1.** Reporting checklist: each item and where it is reported.
 
 | Item | Where reported |
 |---|---|
