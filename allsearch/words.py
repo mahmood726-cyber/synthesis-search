@@ -1,6 +1,7 @@
 """Words on missed studies that the strategy does not search.
 
-Suggestions only: nothing is added to a search. They come from the known studies the
+Only other forms of words already in the line that stops a study (ankle, ankles; infarct,
+infarction). Suggestions only: nothing is added to a search. They come from the known studies the
 searcher listed (held-back studies are never used), from records already fetched.
 """
 import re
@@ -8,7 +9,9 @@ import re
 from . import ovid
 
 LIMIT = 8  # words of each kind shown for one line
-STEM = 5  # letters two forms of a word must share
+# A word and another form of it leave the same root once one of these is taken off each.
+ENDINGS = ("ations ation ities ity ions ion ives ive ally ical als al ics ic ies ing ers er ed es is ia ae "
+           "y s e a").split()
 TEXT_FIELDS = frozenset(("ti", "ab", "tw", "mp", "kw", "kf"))
 WORD = re.compile(r"[a-z][a-z0-9]*")
 # Carried by so many records that adding one would not describe any idea.
@@ -72,12 +75,10 @@ def stem(word):
     return re.split(r"[*$?#]", word)[0]
 
 
-def _other_form(word, stems):
-    for base in stems:
-        need = max(STEM, len(base) - 3)
-        if len(base) >= STEM and len(word) >= need and word[:need] == base[:need]:
-            return True
-    return False
+def roots(word):
+    """What is left of a word after each ending it has; the word itself counts."""
+    return {word} | {word[:-len(e)] for e in ENDINGS
+                     if word.endswith(e) and len(word) - len(e) >= (3 if e in ("s", "es") else 4)}
 
 
 def _tokens(study, parts):
@@ -86,7 +87,7 @@ def _tokens(study, parts):
 
 
 def words(report):
-    """[(line, studies it stops, [(word, studies)] other forms, [(word, studies)] other words)]."""
+    """[(line, studies it stops, [(word, studies, the word of the line it is a form of)])]."""
     lines = ovid.parse(report["strategy"])
     table = {line.number: line for line in lines}
     searched = {w for line in lines for t in terms(line.node) for w in written_words(t)}
@@ -98,19 +99,19 @@ def words(report):
             stopped.setdefault(block["line"], {}).update(dict.fromkeys(block["blocks"]))
     out = []
     for number, pmids in stopped.items():
-        stems = {stem(w) for t in terms(table[number].node, table) for w in written_words(t)}
-        forms, others = {}, {}
+        here = {}  # root: the first word of the line, in order, that leaves it
+        for base in sorted({stem(w) for t in terms(table[number].node, table) for w in written_words(t)}):
+            for root in roots(base) if len(base) >= 3 else ():
+                here.setdefault(root, base)
+        found = {}
         for pmid in pmids:
-            study = studies.get(pmid, {})
-            named = _tokens(study, ("title", "keywords"))
-            for word in _tokens(study, ("title", "keywords", "abstract")):
-                if len(word) < 4 or any(p.fullmatch(word) for p in patterns):
+            for word in _tokens(studies.get(pmid, {}), ("title", "keywords", "abstract")):
+                if len(word) < 3 or word in COMMON or any(p.fullmatch(word) for p in patterns):
                     continue
-                if _other_form(word, stems):
-                    forms[word] = forms.get(word, 0) + 1
-                elif word in named and word not in COMMON:
-                    others[word] = others.get(word, 0) + 1
-        ranked = [sorted(found.items(), key=lambda item: (-item[1], item[0]))[:LIMIT]
-                  for found in (forms, others)]
-        out.append((number, len(pmids), ranked[0], ranked[1]))
+                shared = sorted(roots(word) & here.keys(), key=lambda r: (-len(r), r))
+                if shared:
+                    count = found.get(word, (0, ""))[0]
+                    found[word] = (count + 1, here[shared[0]])
+        ranked = sorted(found.items(), key=lambda item: (-item[1][0], item[0]))[:LIMIT]
+        out.append((number, len(pmids), [(word, count, base) for word, (count, base) in ranked]))
     return out

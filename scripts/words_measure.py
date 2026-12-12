@@ -63,7 +63,7 @@ def removals(topic, raw):
 
 def given_back(found, word):
     """(suggested words the removed term matches, words shown)."""
-    shown = [w for _, _, forms, others in found for w, _ in forms + others]
+    shown = [w for _, _, forms in found for w, _, _ in forms]
     return sorted({w for w in shown if words.pattern(word).fullmatch(w)}), len(shown)
 
 
@@ -106,6 +106,7 @@ def main(argv=None):
     parser.add_argument("--dry", action="store_true")
     parser.add_argument("--wait", action="store_true")
     parser.add_argument("--budget", type=int, default=6000)
+    parser.add_argument("--out", default="words-measure.json")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     topics = seeded.topics()
@@ -117,7 +118,7 @@ def main(argv=None):
     if args.wait:
         while not eutils.off_peak(dt.datetime.now(dt.timezone.utc)):
             time.sleep(60)
-    out = ROOT / "reports" / "words-measure.json"
+    out = ROOT / "reports" / args.out
     rows = json.loads(out.read_text(encoding="utf-8"))["rows"] if out.exists() else []
     done = {r["id"] for r in rows}
     client = seeded.Cached(budget=args.budget)

@@ -2,7 +2,9 @@
 import * as ovid from "./ovid.js";
 
 export const LIMIT = 8;
-const STEM = 5;
+// A word and another form of it leave the same root once one of these is taken off each.
+const ENDINGS = ("ations ation ities ity ions ion ives ive ally ical als al ics ic ies ing ers er ed es is ia ae " +
+  "y s e a").split(" ");
 const COMMON = new Set(`
 about after also among analysis because been before being between blind both case cases cohort
 compare compared comparing comparison conclusion conclusions control controlled controls could data
@@ -59,20 +61,21 @@ function pattern(word) {
 
 const stem = (word) => word.split(/[*$?#]/)[0];
 
-function otherForm(word, stems) {
-  for (const base of stems) {
-    const need = Math.max(STEM, base.length - 3);
-    if (base.length >= STEM && word.length >= need && word.slice(0, need) === base.slice(0, need)) return true;
+/** What is left of a word after each ending it has; the word itself counts. */
+function roots(word) {
+  const out = new Set([word]);
+  for (const e of ENDINGS) {
+    if (word.endsWith(e) && word.length - e.length >= (e === "s" || e === "es" ? 3 : 4)) out.add(word.slice(0, -e.length));
   }
-  return false;
+  return out;
 }
 
 const tokens = (study, parts) =>
   new Set(parts.map((p) => study[p] || "").join(" ").toLowerCase().match(/[a-z][a-z0-9]*/g) || []);
 
-const ranked = (found) => [...found].sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : 1)).slice(0, LIMIT);
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** [[line, studies it stops, [[word, studies]] other forms, [[word, studies]] other words]]. */
+/** [[line, studies it stops, [[word, studies, the word of the line it is a form of]]]]. */
 export function words(report) {
   const lines = ovid.parse(report.strategy);
   const table = new Map(lines.map((l) => [l.number, l]));
@@ -88,19 +91,23 @@ export function words(report) {
   }
   const out = [];
   for (const [number, pmids] of stopped) {
-    const stems = new Set();
-    for (const t of terms(table.get(number).node, table)) for (const w of writtenWords(t)) stems.add(stem(w));
-    const forms = new Map(), others = new Map();
+    const bases = new Set();
+    for (const t of terms(table.get(number).node, table)) for (const w of writtenWords(t)) bases.add(stem(w));
+    const here = new Map(); // root: the first word of the line, in order, that leaves it
+    for (const base of [...bases].sort(byText)) {
+      if (base.length < 3) continue;
+      for (const root of roots(base)) if (!here.has(root)) here.set(root, base);
+    }
+    const found = new Map();
     for (const pmid of pmids) {
-      const study = studies.get(pmid) || {};
-      const named = tokens(study, ["title", "keywords"]);
-      for (const word of tokens(study, ["title", "keywords", "abstract"])) {
-        if (word.length < 4 || patterns.some((p) => p.test(word))) continue;
-        if (otherForm(word, stems)) forms.set(word, (forms.get(word) || 0) + 1);
-        else if (named.has(word) && !COMMON.has(word)) others.set(word, (others.get(word) || 0) + 1);
+      for (const word of tokens(studies.get(pmid) || {}, ["title", "keywords", "abstract"])) {
+        if (word.length < 3 || COMMON.has(word) || patterns.some((p) => p.test(word))) continue;
+        const shared = [...roots(word)].filter((r) => here.has(r)).sort((a, b) => (b.length - a.length) || byText(a, b));
+        if (shared.length) found.set(word, [(found.get(word) || [0])[0] + 1, here.get(shared[0])]);
       }
     }
-    out.push([number, pmids.size, ranked(forms), ranked(others)]);
+    const ranked = [...found].sort((a, b) => (b[1][0] - a[1][0]) || byText(a[0], b[0])).slice(0, LIMIT);
+    out.push([number, pmids.size, ranked.map(([word, [count, base]]) => [word, count, base])]);
   }
   return out;
 }

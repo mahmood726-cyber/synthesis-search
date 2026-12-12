@@ -56,22 +56,18 @@ def _suggestions(r):
 def _words(r):
     out = []
     filters = words.trial_filters(r["strategy"])
-    for number, stopped, forms, others in words.words(r):
-        if number in filters or not (forms or others):
+    for number, stopped, forms in words.words(r):
+        if number in filters or not forms:
             continue
-        out.append(f"<p>Line {number}</p>")
-        for label, items in (("Other forms of a word in this line", forms),
-                             ("Other words in their titles and keywords", others)):
-            if items:
-                out.append(f"<p class='mut'>{label}</p><ul>" + "".join(
-                    f"<li><code>{escape(word)}.ti,ab.</code> on {count} of {stopped}</li>"
-                    for word, count in items) + "</ul>")
+        out.append(f"<p>Line {number}</p><ul>" + "".join(
+            f"<li><code>{escape(word)}.ti,ab.</code> on {count} of {stopped} (the line has "
+            f"<code>{escape(base)}</code>)</li>" for word, count, base in forms) + "</ul>")
     if not out:
         return ""
-    return ("<div class='card'><b>Words you could consider</b><p class='mut'>Words on the missed records "
-            "that your strategy does not search.</p>" + "".join(out) +
-            "<p class='mut'>Nothing has been changed. Many of these will be noise: add a word only if it means "
-            "the same idea as that line, then test on studies you held back.</p></div>")
+    return ("<div class='card'><b>Word forms you could consider</b><p class='mut'>Other forms of words in "
+            "your strategy that are on the missed records and that it does not search.</p>" + "".join(out) +
+            "<p class='mut'>Nothing has been changed. Add a form only if it means the same as the word in the "
+            "line, then test on studies you held back.</p></div>")
 
 
 def _link(pmid):

@@ -5309,6 +5309,46 @@ false
 },
 {
 "lines": [
+"(ankle or eye).ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "ankle",
+"fields": [
+"ti"
+]
+},
+{
+"t": "Term",
+"text": "eye",
+"fields": [
+"ti"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(ankle[ti] OR eye[ti])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "(asthma or wheeze or bronchospasm.tiab.).ti,ab."
 ],
 "parsed": [
@@ -6069,7 +6109,7 @@ false
 },
 {
 "lines": [
-"(cardi$ or wom?n).ti,ab."
+"(cardi$ or diabetes).ti,ab."
 ],
 "parsed": [
 {
@@ -6090,7 +6130,7 @@ false
 },
 {
 "t": "Term",
-"text": "wom?n",
+"text": "diabetes",
 "fields": [
 "ti",
 "ab"
@@ -6103,19 +6143,13 @@ false
 "rows": [
 {
 "number": 1,
-"query": "(cardi*[tiab] OR (womn[tiab] OR wom-n[tiab] OR woman[tiab] OR wombn[tiab] OR womcn[tiab] OR womdn[tiab] OR women[tiab] OR womfn[tiab] OR womgn[tiab] OR womhn[tiab] OR womin[tiab] OR womjn[tiab] OR womkn[tiab] OR womln[tiab] OR wommn[tiab] OR womnn[tiab] OR womon[tiab] OR wompn[tiab] OR womqn[tiab] OR womrn[tiab] OR womsn[tiab] OR womtn[tiab] OR womun[tiab] OR womvn[tiab] OR womwn[tiab] OR womxn[tiab] OR womyn[tiab] OR womzn[tiab]))",
+"query": "(cardi*[tiab] OR diabetes[tiab])",
 "refused": "",
 "notes": [
 [
 1,
 "may add records",
 "title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
-false
-],
-[
-1,
-"may differ",
-"wom?n spelled out as 28 variants",
 false
 ]
 ]
@@ -19338,6 +19372,49 @@ false
 },
 {
 "lines": [
+"Ankles and eyes"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Term",
+"text": "Ankles",
+"fields": []
+},
+{
+"t": "Term",
+"text": "eyes",
+"fields": []
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Ankles[all] AND eyes[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Another paper"
 ],
 "parsed": [
@@ -21239,7 +21316,7 @@ false
 },
 {
 "lines": [
-"Cardiac care for women"
+"Cardiac diabetic care"
 ],
 "parsed": [
 {
@@ -21248,7 +21325,7 @@ false
 "notes": [],
 "node": {
 "t": "Term",
-"text": "Cardiac care for women",
+"text": "Cardiac diabetic care",
 "fields": []
 }
 }
@@ -21256,7 +21333,7 @@ false
 "rows": [
 {
 "number": 1,
-"query": "(Cardiac[all] AND care[all] AND women[all])",
+"query": "(Cardiac[all] AND diabetic[all] AND care[all])",
 "refused": "",
 "notes": [
 [
@@ -21268,7 +21345,7 @@ false
 [
 1,
 "may add records",
-"phrase searched as separate words joined by AND: Cardiac care for women",
+"phrase searched as separate words joined by AND: Cardiac diabetic care",
 false
 ]
 ]
@@ -21791,44 +21868,6 @@ true
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"Cognitive impairment"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Cognitive impairment",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Cognitive[all] AND impairment[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Cognitive impairment",
 false
 ]
 ]
@@ -25810,6 +25849,44 @@ false
 },
 {
 "lines": [
+"Infarct size"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Infarct size",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Infarct[all] AND size[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Infarct size",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Insulin/"
 ],
 "parsed": [
@@ -25832,6 +25909,44 @@ false
 "query": "\"Insulin\"[mh:noexp]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"Interval internet"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Interval internet",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Interval[all] AND internet[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Interval internet",
+false
+]
+]
 }
 ]
 },
@@ -37376,6 +37491,70 @@ false
 },
 {
 "lines": [
+"ankle"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "ankle",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "ankle[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"ankles"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "ankles",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "ankles[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "another database"
 ],
 "parsed": [
@@ -41665,38 +41844,6 @@ false
 },
 {
 "lines": [
-"care"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "care",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "care[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "caries"
 ],
 "parsed": [
@@ -43100,38 +43247,6 @@ false
 },
 {
 "lines": [
-"cognitive"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "cognitive",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "cognitive[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "colo?r.ti."
 ],
 "parsed": [
@@ -43692,38 +43807,6 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: 'core.hooksPath=no-hooks': symbol not understood",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"coronary"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "coronary",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "coronary[all]",
-"refused": "",
 "notes": [
 [
 1,
@@ -45826,7 +45909,7 @@ false
 },
 {
 "lines": [
-"diabetes.ti."
+"diabetes"
 ],
 "parsed": [
 {
@@ -45836,18 +45919,23 @@ false
 "node": {
 "t": "Term",
 "text": "diabetes",
-"fields": [
-"ti"
-]
+"fields": []
 }
 }
 ],
 "rows": [
 {
 "number": 1,
-"query": "diabetes[ti]",
+"query": "diabetes[all]",
 "refused": "",
-"notes": []
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -45877,44 +45965,6 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"diabetic nephropathy"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "diabetic nephropathy",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(diabetic[all] AND nephropathy[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: diabetic nephropathy",
 false
 ]
 ]
@@ -49065,6 +49115,102 @@ false
 {
 "number": 1,
 "query": "exported[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"eye"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "eye",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "eye[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"eyelid"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "eyelid",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "eyelid[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"eyes"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "eyes",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "eyes[all]",
 "refused": "",
 "notes": [
 [
@@ -52343,6 +52489,38 @@ false
 },
 {
 "lines": [
+"hypertension"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "hypertension",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "hypertension[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "hypertension.tw."
 ],
 "parsed": [
@@ -53481,6 +53659,38 @@ false
 },
 {
 "lines": [
+"infarction"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarction",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarction[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "infarction.ti,ab."
 ],
 "parsed": [
@@ -53739,6 +53949,40 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"interface.tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "interface",
+"fields": [
+"tw"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "interface[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
 false
 ]
 ]
@@ -60989,38 +61233,6 @@ false
 },
 {
 "lines": [
-"occlusion"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "occlusion",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "occlusion[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "of the"
 ],
 "parsed": [
@@ -63122,6 +63334,38 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('placebo[tiab]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"placebos"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "placebos",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "placebos[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },

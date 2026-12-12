@@ -96,22 +96,17 @@ function suggestions(r) {
 function wordCard(r) {
   const out = [];
   const filters = wordlist.trialFilters(r.strategy);
-  for (const [number, stopped, forms, others] of wordlist.words(r)) {
-    if (filters.has(number) || !(forms.length || others.length)) continue;
-    out.push(`<p>Line ${number}</p>`);
-    for (const [label, items] of [["Other forms of a word in this line", forms],
-      ["Other words in their titles and keywords", others]]) {
-      if (items.length) {
-        out.push(`<p class='mut'>${label}</p><ul>` + items.map(([word, count]) =>
-          `<li><code>${escape(word)}.ti,ab.</code> on ${count} of ${stopped}</li>`).join("") + "</ul>");
-      }
-    }
+  for (const [number, stopped, forms] of wordlist.words(r)) {
+    if (filters.has(number) || !forms.length) continue;
+    out.push(`<p>Line ${number}</p><ul>` + forms.map(([word, count, base]) =>
+      `<li><code>${escape(word)}.ti,ab.</code> on ${count} of ${stopped} (the line has ` +
+      `<code>${escape(base)}</code>)</li>`).join("") + "</ul>");
   }
   if (!out.length) return "";
-  return "<div class='card'><b>Words you could consider</b><p class='mut'>Words on the missed records " +
-    "that your strategy does not search.</p>" + out.join("") +
-    "<p class='mut'>Nothing has been changed. Many of these will be noise: add a word only if it means " +
-    "the same idea as that line, then test on studies you held back.</p></div>";
+  return "<div class='card'><b>Word forms you could consider</b><p class='mut'>Other forms of words in " +
+    "your strategy that are on the missed records and that it does not search.</p>" + out.join("") +
+    "<p class='mut'>Nothing has been changed. Add a form only if it means the same as the word in the " +
+    "line, then test on studies you held back.</p></div>";
 }
 
 export function render(r) {
