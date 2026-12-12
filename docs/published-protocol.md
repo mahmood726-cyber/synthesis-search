@@ -10,7 +10,9 @@ PubMed Central, searched on 12 December 2026 (22 hits, all taken):
 
 A review is used if PMC sends its full text, the text has an Ovid MEDLINE strategy with numbered lines, and its
 references to included studies carry at least 5 PubMed IDs. With several MEDLINE strategies, the first is used.
-A script copies the strategy; it is not edited by hand. An extraction fault (text copied wrongly) is fixed in the
+**Amended after fetching, before the tool was run on anything:** newer Cochrane reviews keep strategies and study
+tables in supplement files. These are taken from NCBI's open-access bucket (`pmc-oa-opendata`) and count as part of
+the review's text. A script copies the strategy; it is not edited by hand. An extraction fault (text copied wrongly) is fixed in the
 script, before the tool is run on any review.
 
 ## Known studies
