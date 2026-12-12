@@ -1,0 +1,130 @@
+{
+ "protocol": "docs/narrow-words-protocol.md",
+ "code_commit": "c138d9d",
+ "requests": 43,
+ "reviews": [
+  {
+   "id": "PMC12640750",
+   "title": "Human papillomavirus (HPV) vaccination for the prevention of cervical cancer and other HPV\u2010related diseases: a network meta\u2010analysis",
+   "lines": 19,
+   "listed": 142,
+   "refused": "",
+   "in_pubmed": 142,
+   "found": 137,
+   "records": 113674,
+   "filter_lines_stopping": [
+    16
+   ],
+   "topic_lines_stopping": {},
+   "new": [],
+   "old": []
+  },
+  {
+   "id": "PMC12197409",
+   "title": "Brexanolone, zuranolone and related neurosteroid GABAA receptor positive allosteric modulators for postnatal depression",
+   "lines": 12,
+   "listed": 6,
+   "refused": "line 12: not searched because line 9 cannot be read: field label not understood: '.yr,dp,dt,ep,ez.'"
+  },
+  {
+   "id": "PMC11005084",
+   "title": "Wolbachia\u2010carrying Aedes mosquitoes for preventing dengue infection",
+   "lines": 24,
+   "listed": 7,
+   "refused": "",
+   "in_pubmed": 7,
+   "found": 6,
+   "records": 69,
+   "filter_lines_stopping": [],
+   "topic_lines_stopping": {},
+   "new": [],
+   "old": []
+  },
+  {
+   "id": "PMC10486188",
+   "title": "Platinum\u2010based chemotherapy for early triple\u2010negative breast cancer",
+   "lines": 47,
+   "listed": 38,
+   "refused": "",
+   "in_pubmed": 38,
+   "found": 32,
+   "records": 920,
+   "filter_lines_stopping": [
+    45
+   ],
+   "topic_lines_stopping": {
+    "31": 3
+   },
+   "new": [],
+   "old": [
+    {
+     "line": 31,
+     "words": [
+      "assessment",
+      "early",
+      "neoadjuvant",
+      "phase",
+      "prediction",
+      "therapy",
+      "adapt",
+      "adjusted"
+     ],
+     "studies_carrying": [
+      "23958221",
+      "30301470",
+      "31606288"
+     ]
+    }
+   ],
+   "new_studies_carrying": {
+    "31": []
+   }
+  },
+  {
+   "id": "PMC10463554",
+   "title": "Monotherapy treatment of epilepsy in pregnancy: congenital malformation outcomes in the child",
+   "lines": 124,
+   "listed": 126,
+   "refused": "line 124: not searched because line 122 cannot be read: field label not understood: '.dt.'"
+  },
+  {
+   "id": "PMC10233616",
+   "title": "Quality improvement strategies for diabetes care: Effects on outcomes for adults living with diabetes",
+   "lines": 59,
+   "listed": 548,
+   "refused": "line 59: not searched because line 57 cannot be read: field label not understood: '.dc,dp,ed,ep,yr.'"
+  },
+  {
+   "id": "PMC8406580",
+   "title": "Point\u2010of\u2010care tests detecting HIV nucleic acids for diagnosis of HIV\u20101 or HIV\u20102 infection in infants and children aged 18 months or less",
+   "lines": 13,
+   "listed": 12,
+   "refused": "",
+   "in_pubmed": 12,
+   "found": 11,
+   "records": 453,
+   "filter_lines_stopping": [],
+   "topic_lines_stopping": {
+    "12": 1
+   },
+   "new": [],
+   "old": [
+    {
+     "line": 12,
+     "words": [
+      "birth",
+      "clinics",
+      "health",
+      "performance"
+     ],
+     "studies_carrying": [
+      "29912987"
+     ]
+    }
+   ],
+   "new_studies_carrying": {
+    "12": []
+   }
+  }
+ ]
+}
