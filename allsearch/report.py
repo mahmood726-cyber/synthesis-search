@@ -1,7 +1,7 @@
 """Render an X-ray as one self-contained HTML page (no scripts, no outside files)."""
 from html import escape
 
-from . import lint, stats, suggest, words
+from . import lint, stats, suggest
 
 CSS = """
 button{background:var(--accent);color:var(--card);border:0;border-radius:8px;padding:9px 16px;
@@ -33,11 +33,11 @@ def _suggestions(r):
     if not found:
         return ""
     out = ["<div class='card'><b>Subject headings you could consider</b>"]
-    filters = words.trial_filters(r["strategy"])
+    filters = suggest.trial_filters(r["strategy"])
     for number, stopped, items in found:
         studies = "1 known study" if stopped == 1 else f"{stopped} known studies"
         if number in filters:
-            out.append(f"<p>Line {number} stops {studies}. It is a trial filter, so no headings or words are "
+            out.append(f"<p>Line {number} stops {studies}. It is a trial filter, so no headings are "
                        "suggested for it: a topic term added there lets any kind of study through. Read those "
                        "records to see why the filter does not catch them.</p>")
             continue
@@ -51,23 +51,6 @@ def _suggestions(r):
                        for line, count in items) + "</ul>")
     out.append("<p class='mut'>Nothing has been changed. Add a heading only if it means the same idea as that line: some belong to your other ideas. A search changed this way is fitted to the studies you listed, so test it on studies you held back. How many more records a heading brings is not known until you run it.</p></div>")
     return "".join(out)
-
-
-def _words(r):
-    out = []
-    filters = words.trial_filters(r["strategy"])
-    for number, stopped, forms in words.words(r):
-        if number in filters or not forms:
-            continue
-        out.append(f"<p>Line {number}</p><ul>" + "".join(
-            f"<li><code>{escape(word)}.ti,ab.</code> on {count} of {stopped} (the line has "
-            f"<code>{escape(base)}</code>)</li>" for word, count, base in forms) + "</ul>")
-    if not out:
-        return ""
-    return ("<div class='card'><b>Word forms you could consider</b><p class='mut'>Other forms of words in "
-            "your strategy that are on the missed records and that it does not search.</p>" + "".join(out) +
-            "<p class='mut'>Nothing has been changed. Add a form only if it means the same as the word in the "
-            "line, then test on studies you held back.</p></div>")
 
 
 def _link(pmid):
@@ -196,7 +179,6 @@ def render(r):
         out.append("<p class='card'>No known study in PubMed was missed.</p>")
     texts = {b["line"]: b for b in r["blocks"]}
     out.append(_suggestions(r))
-    out.append(_words(r))
     for study in r["missed"]:
         out.append(f"<div class='card'><b>{escape(study['title']) or 'Title unavailable'}</b>"
                    f"<p class='mut'>{escape(study['year'])} · {_link(study['pmid'])}</p>")

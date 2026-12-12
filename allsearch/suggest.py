@@ -23,6 +23,33 @@ def written(name):
     return ""
 
 
+def _terms(node, table, seen):
+    """Every Term in a node, through references to other lines."""
+    if isinstance(node, ovid.Term):
+        yield node
+    elif isinstance(node, ovid.Ref):
+        if node.line not in seen:
+            seen.add(node.line)
+            yield from _terms(table[node.line].node, table, seen)
+    elif isinstance(node, ovid.Not):
+        yield from _terms(node.keep, table, seen)
+    elif isinstance(node, ovid.UnsupportedLimit):
+        yield from _terms(node.child, table, seen)
+    elif isinstance(node, (ovid.Bool, ovid.Adj)):
+        for part in node.parts:
+            yield from _terms(part, table, seen)
+
+
+def trial_filters(strategy):
+    """Line numbers that filter by study design: a publication type naming trials, under them.
+
+    Nothing is suggested for these. A topic term added there lets any kind of study through.
+    """
+    table = {line.number: line for line in ovid.parse(strategy)}
+    return {number for number, line in table.items()
+            if any("pt" in t.fields and "trial" in t.text.lower() for t in _terms(line.node, table, set()))}
+
+
 def headings(report):
     """[(line, studies it stops, [(Ovid line, studies carrying it)])] for a finished run."""
     named = {node.name.lower() for line in ovid.parse(report["strategy"])

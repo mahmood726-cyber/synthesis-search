@@ -20,6 +20,36 @@ export function written(name) {
 }
 
 /** [[line, studies it stops, [[Ovid line, studies carrying it]]]] for a finished run. */
+/** Every Term in a node, through references to other lines. */
+function* terms(node, table, seen) {
+  if (node instanceof ovid.Term) yield node;
+  else if (node instanceof ovid.Ref) {
+    if (!seen.has(node.line)) {
+      seen.add(node.line);
+      yield* terms(table.get(node.line).node, table, seen);
+    }
+  } else if (node instanceof ovid.Not) yield* terms(node.keep, table, seen);
+  else if (node instanceof ovid.UnsupportedLimit) yield* terms(node.child, table, seen);
+  else if (node instanceof ovid.Bool || node instanceof ovid.Adj) {
+    for (const part of node.parts) yield* terms(part, table, seen);
+  }
+}
+
+/**
+ * Line numbers that filter by study design: a publication type naming trials, under them.
+ * Nothing is suggested for these. A topic term added there lets any kind of study through.
+ */
+export function trialFilters(strategy) {
+  const table = new Map(ovid.parse(strategy).map((l) => [l.number, l]));
+  const out = new Set();
+  for (const [number, line] of table) {
+    for (const t of terms(line.node, table, new Set())) {
+      if (t.fields.includes("pt") && t.text.toLowerCase().includes("trial")) out.add(number);
+    }
+  }
+  return out;
+}
+
 export function headings(report) {
   const named = new Set();
   for (const line of ovid.parse(report.strategy)) {

@@ -43,3 +43,5 @@ A trial filter (a `.pt.` term naming trials under the line) now gets no heading 
 why. Re-run in Chrome on the four reviews with a box: lines 22, 50 and 77 show the note, and the other lines show
 what they did before. Other kinds of design filter (cohort headings, for one) are not recognised. These six reviews
 are now development material. 1,109 tests pass, 2 skipped.
+
+The word box was removed later the same day ([why](narrow-words-results.md)).

@@ -19,3 +19,5 @@ Not given back: `randomly` (on the common-word list), `eye` and `pet` (under the
 ## Limits
 15 cases is few, and the strategies are development material. A given-back word is one form, which need not recover
 every study (`vaccine` for `vaccin*`). How much of what is shown is noise was not judged, and no searcher has used it.
+
+The word box was removed later the same day ([why](narrow-words-results.md)).

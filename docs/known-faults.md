@@ -42,12 +42,10 @@ found several. There are probably others.
   was suggested in 7 of 12 cases ([results](suggest-results.md)). The suggestions list subject headings
   on the missed records that the strategy does not name, and cannot tell which idea a heading belongs to. In the
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
-- **Word suggestions for missed studies are weakly measured:** a removed word was given back in 10 of 15 cases;
-  how much of the list is noise was not judged ([results](words-results.md)).
-- **Most suggested words are noise:** on six published searches 5 of 56 named a review concept, and the median
-  word added 3,677 records ([results](published-results.md)). Trial filters now get no suggestions; only filters
-  written with `.pt.` terms naming trials are recognised.
-- **One of seven published searches was refused** (PMC9631864: more truncated words than PubMed can search).
+- **Ovid date fields in a line refuse the whole strategy** (`.dt.`, `.yr,dp,dt,ep,ez.`): 3 of 7 published searches
+  ([results](narrow-words-results.md)). With one other refusal, 4 of 14 published searches could not be run.
+- **Trial filters are recognised only by `.pt.` terms naming trials;** other design filters still get heading
+  suggestions. There are no word suggestions: they were mostly noise and were removed ([results](published-results.md)).
 - **Some mistakes that lose studies show no warning:** 27 of 79 harmful planted mistakes showed neither a warning
   nor an unfound term, 16 of them an OR typed as AND ([results](seeded-results.md)). A rule added afterwards warns 3 of those 16 (`and/N-M`,
   [test](range-and-protocol.md)).

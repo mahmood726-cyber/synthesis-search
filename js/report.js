@@ -3,7 +3,6 @@ import { REPORT_CSS as CSS } from "./generated.js";
 import * as lint from "./lint.js";
 import * as stats from "./stats.js";
 import * as suggest from "./suggest.js";
-import * as wordlist from "./words.js";
 import { commas, escape, percent0, pyStr as pyStrW } from "./pyfmt.js";
 import { cpLen, cpSlice } from "./pystr.js";
 
@@ -71,11 +70,11 @@ function suggestions(r) {
   const found = suggest.headings(r);
   if (!found.length) return "";
   const out = ["<div class='card'><b>Subject headings you could consider</b>"];
-  const filters = wordlist.trialFilters(r.strategy);
+  const filters = suggest.trialFilters(r.strategy);
   for (const [number, stopped, items] of found) {
     const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
     if (filters.has(number)) {
-      out.push(`<p>Line ${number} stops ${studies}. It is a trial filter, so no headings or words are ` +
+      out.push(`<p>Line ${number} stops ${studies}. It is a trial filter, so no headings are ` +
         "suggested for it: a topic term added there lets any kind of study through. Read those " +
         "records to see why the filter does not catch them.</p>");
       continue;
@@ -91,22 +90,6 @@ function suggestions(r) {
   }
   out.push("<p class='mut'>Nothing has been changed. Add a heading only if it means the same idea as that line: some belong to your other ideas. A search changed this way is fitted to the studies you listed, so test it on studies you held back. How many more records a heading brings is not known until you run it.</p></div>");
   return out.join("");
-}
-
-function wordCard(r) {
-  const out = [];
-  const filters = wordlist.trialFilters(r.strategy);
-  for (const [number, stopped, forms] of wordlist.words(r)) {
-    if (filters.has(number) || !forms.length) continue;
-    out.push(`<p>Line ${number}</p><ul>` + forms.map(([word, count, base]) =>
-      `<li><code>${escape(word)}.ti,ab.</code> on ${count} of ${stopped} (the line has ` +
-      `<code>${escape(base)}</code>)</li>`).join("") + "</ul>");
-  }
-  if (!out.length) return "";
-  return "<div class='card'><b>Word forms you could consider</b><p class='mut'>Other forms of words in " +
-    "your strategy that are on the missed records and that it does not search.</p>" + out.join("") +
-    "<p class='mut'>Nothing has been changed. Add a form only if it means the same as the word in the " +
-    "line, then test on studies you held back.</p></div>";
 }
 
 export function render(r) {
@@ -176,7 +159,6 @@ export function render(r) {
   }
   const texts = new Map(r.blocks.map((b) => [b.line, b]));
   out.push(suggestions(r));
-  out.push(wordCard(r));
   for (const study of r.missed) {
     out.push(`<div class='card'><b>${escape(study.title) || "Title unavailable"}</b>` +
       `<p class='mut'>${escape(study.year)} · ${link(study.pmid)}</p>`);

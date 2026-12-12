@@ -5309,46 +5309,6 @@ false
 },
 {
 "lines": [
-"(ankle or eye).ti."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "or",
-"parts": [
-{
-"t": "Term",
-"text": "ankle",
-"fields": [
-"ti"
-]
-},
-{
-"t": "Term",
-"text": "eye",
-"fields": [
-"ti"
-]
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(ankle[ti] OR eye[ti])",
-"refused": "",
-"notes": []
-}
-]
-},
-{
-"lines": [
 "(asthma or wheeze or bronchospasm.tiab.).ti,ab."
 ],
 "parsed": [
@@ -6101,55 +6061,6 @@ true
 1,
 "may differ",
 "Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"(cardi$ or diabetes).ti,ab."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "or",
-"parts": [
-{
-"t": "Term",
-"text": "cardi$",
-"fields": [
-"ti",
-"ab"
-]
-},
-{
-"t": "Term",
-"text": "diabetes",
-"fields": [
-"ti",
-"ab"
-]
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(cardi*[tiab] OR diabetes[tiab])",
-"refused": "",
-"notes": [
-[
-1,
-"may add records",
-"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
 false
 ]
 ]
@@ -19372,49 +19283,6 @@ false
 },
 {
 "lines": [
-"Ankles and eyes"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "and",
-"parts": [
-{
-"t": "Term",
-"text": "Ankles",
-"fields": []
-},
-{
-"t": "Term",
-"text": "eyes",
-"fields": []
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Ankles[all] AND eyes[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "Another paper"
 ],
 "parsed": [
@@ -21316,44 +21184,6 @@ false
 },
 {
 "lines": [
-"Cardiac diabetic care"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Cardiac diabetic care",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Cardiac[all] AND diabetic[all] AND care[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Cardiac diabetic care",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "Care of older adults"
 ],
 "parsed": [
@@ -22126,44 +21956,6 @@ true
 1,
 "may add records",
 "phrase searched as separate words joined by AND: a warning.",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"Coronary occlusion after aspirin"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Coronary occlusion after aspirin",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Coronary[all] AND occlusion[all] AND after[all] AND aspirin[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Coronary occlusion after aspirin",
 false
 ]
 ]
@@ -24989,44 +24781,6 @@ false
 },
 {
 "lines": [
-"Hypertensive adults"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Hypertensive adults",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Hypertensive[all] AND adults[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Hypertensive adults",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "ICTRP-Results"
 ],
 "parsed": [
@@ -25849,44 +25603,6 @@ false
 },
 {
 "lines": [
-"Infarct size"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Infarct size",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Infarct[all] AND size[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Infarct size",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "Insulin/"
 ],
 "parsed": [
@@ -25909,44 +25625,6 @@ false
 "query": "\"Insulin\"[mh:noexp]",
 "refused": "",
 "notes": []
-}
-]
-},
-{
-"lines": [
-"Interval internet"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "Interval internet",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(Interval[all] AND internet[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: Interval internet",
-false
-]
-]
 }
 ]
 },
@@ -37291,44 +36969,6 @@ true
 },
 {
 "lines": [
-"an infarct was seen"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "an infarct was seen",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(infarct[all] AND was[all] AND seen[all])",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-],
-[
-1,
-"may add records",
-"phrase searched as separate words joined by AND: an infarct was seen",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "an$emi$.ti."
 ],
 "parsed": [
@@ -37483,70 +37123,6 @@ false
 1,
 "may differ",
 "animal/ is the check tag Animals in PubMed",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"ankle"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "ankle",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "ankle[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"ankles"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "ankles",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "ankles[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
 ]
 ]
@@ -37989,40 +37565,6 @@ false
 1,
 "may differ",
 "Ovid original title, heading word and substance name fields searched in PubMed [all], which is much wider: every field is searched, including author, affiliation and journal",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"aspirin.tw."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "aspirin",
-"fields": [
-"tw"
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "aspirin[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
 false
 ]
 ]
@@ -45909,70 +45451,6 @@ false
 },
 {
 "lines": [
-"diabetes"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "diabetes",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "diabetes[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"diabetic"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "diabetic",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "diabetic[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "distinct"
 ],
 "parsed": [
@@ -48452,40 +47930,6 @@ false
 },
 {
 "lines": [
-"exp Hypertension/"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Heading",
-"name": "Hypertension",
-"explode": true,
-"major": false,
-"subheadings": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(\"Hypertension\"[mh] OR \"Hypertension\"[pa])",
-"refused": "",
-"notes": [
-[
-1,
-"may add records",
-"exp Hypertension/ also searched as a pharmacological action [pa]",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "exp Lasers/du, di"
 ],
 "parsed": [
@@ -49115,102 +48559,6 @@ false
 {
 "number": 1,
 "query": "exported[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"eye"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "eye",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "eye[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"eyelid"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "eyelid",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "eyelid[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"eyes"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "eyes",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "eyes[all]",
 "refused": "",
 "notes": [
 [
@@ -52489,104 +51837,6 @@ false
 },
 {
 "lines": [
-"hypertension"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "hypertension",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "hypertension[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"hypertension.tw."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "hypertension",
-"fields": [
-"tw"
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "hypertension[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"hypertensive"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "hypertensive",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "hypertensive[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "i"
 ],
 "parsed": [
@@ -53627,70 +52877,6 @@ false
 },
 {
 "lines": [
-"infarct"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "infarct",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "infarct[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"infarction"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "infarction",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "infarction[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
 "infarction.ti,ab."
 ],
 "parsed": [
@@ -53949,40 +53135,6 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
-}
-]
-},
-{
-"lines": [
-"interface.tw."
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "interface",
-"fields": [
-"tw"
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "interface[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
 false
 ]
 ]
@@ -63334,38 +62486,6 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('placebo[tiab]'): paste the Ovid MEDLINE strategy",
 "notes": []
-}
-]
-},
-{
-"lines": [
-"placebos"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "placebos",
-"fields": []
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "placebos[all]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
-false
-]
-]
 }
 ]
 },
@@ -95237,6 +94357,217 @@ false
 },
 {
 "lines": [
+"infarction.ti,ab.",
+"randomized controlled trial.pt.",
+"placebo.ab.",
+"or/2-3",
+"1 and 4"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarction",
+"fields": [
+"ti",
+"ab"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "randomized controlled trial",
+"fields": [
+"pt"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "placebo",
+"fields": [
+"ab"
+]
+}
+},
+{
+"number": 4,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 2
+},
+{
+"t": "Ref",
+"line": 3
+}
+]
+}
+},
+{
+"number": 5,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 4
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarction[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "\"randomized controlled trial\"[pt:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "placebo[tiab]",
+"refused": "",
+"notes": [
+[
+3,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "(\"randomized controlled trial\"[pt:noexp] OR placebo[tiab])",
+"refused": "",
+"notes": []
+},
+{
+"number": 5,
+"query": "(infarction[tiab] AND (\"randomized controlled trial\"[pt:noexp] OR placebo[tiab]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Trial Design/",
+"asthma.pt.",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Trial Design",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"pt"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Trial Design\"[mh] OR \"Trial Design\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Trial Design/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "\"asthma\"[pt:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "((\"Trial Design\"[mh] OR \"Trial Design\"[pa]) OR \"asthma\"[pt:noexp])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "/translate",
 "/run"
 ],
@@ -95923,390 +95254,6 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: not searched because line 1 cannot be read: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"infarction.ti,ab.",
-"randomized controlled trial.pt.",
-"placebo.ab.",
-"or/2-3",
-"1 and 4"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "infarction",
-"fields": [
-"ti",
-"ab"
-]
-}
-},
-{
-"number": 2,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "randomized controlled trial",
-"fields": [
-"pt"
-]
-}
-},
-{
-"number": 3,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "placebo",
-"fields": [
-"ab"
-]
-}
-},
-{
-"number": 4,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "or",
-"parts": [
-{
-"t": "Ref",
-"line": 2
-},
-{
-"t": "Ref",
-"line": 3
-}
-]
-}
-},
-{
-"number": 5,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "and",
-"parts": [
-{
-"t": "Ref",
-"line": 1
-},
-{
-"t": "Ref",
-"line": 4
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "infarction[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may add records",
-"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
-false
-]
-]
-},
-{
-"number": 2,
-"query": "\"randomized controlled trial\"[pt:noexp]",
-"refused": "",
-"notes": []
-},
-{
-"number": 3,
-"query": "placebo[tiab]",
-"refused": "",
-"notes": [
-[
-3,
-"may add records",
-"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
-false
-]
-]
-},
-{
-"number": 4,
-"query": "(\"randomized controlled trial\"[pt:noexp] OR placebo[tiab])",
-"refused": "",
-"notes": []
-},
-{
-"number": 5,
-"query": "(infarction[tiab] AND (\"randomized controlled trial\"[pt:noexp] OR placebo[tiab]))",
-"refused": "",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"infarction.ti,ab.",
-"aspirin.tw.",
-"1 and 2"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "infarction",
-"fields": [
-"ti",
-"ab"
-]
-}
-},
-{
-"number": 2,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "aspirin",
-"fields": [
-"tw"
-]
-}
-},
-{
-"number": 3,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "and",
-"parts": [
-{
-"t": "Ref",
-"line": 1
-},
-{
-"t": "Ref",
-"line": 2
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "infarction[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may add records",
-"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
-false
-]
-]
-},
-{
-"number": 2,
-"query": "aspirin[tiab]",
-"refused": "",
-"notes": [
-[
-2,
-"may differ",
-"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
-false
-]
-]
-},
-{
-"number": 3,
-"query": "(infarction[tiab] AND aspirin[tiab])",
-"refused": "",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"hypertension.tw.",
-"exp Hypertension/",
-"or/1-2"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "hypertension",
-"fields": [
-"tw"
-]
-}
-},
-{
-"number": 2,
-"error": "",
-"notes": [],
-"node": {
-"t": "Heading",
-"name": "Hypertension",
-"explode": true,
-"major": false,
-"subheadings": []
-}
-},
-{
-"number": 3,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "or",
-"parts": [
-{
-"t": "Ref",
-"line": 1
-},
-{
-"t": "Ref",
-"line": 2
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "hypertension[tiab]",
-"refused": "",
-"notes": [
-[
-1,
-"may differ",
-"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
-false
-]
-]
-},
-{
-"number": 2,
-"query": "(\"Hypertension\"[mh] OR \"Hypertension\"[pa])",
-"refused": "",
-"notes": [
-[
-2,
-"may add records",
-"exp Hypertension/ also searched as a pharmacological action [pa]",
-false
-]
-]
-},
-{
-"number": 3,
-"query": "(hypertension[tiab] OR (\"Hypertension\"[mh] OR \"Hypertension\"[pa]))",
-"refused": "",
-"notes": []
-}
-]
-},
-{
-"lines": [
-"exp Trial Design/",
-"asthma.pt.",
-"1 or 2"
-],
-"parsed": [
-{
-"number": 1,
-"error": "",
-"notes": [],
-"node": {
-"t": "Heading",
-"name": "Trial Design",
-"explode": true,
-"major": false,
-"subheadings": []
-}
-},
-{
-"number": 2,
-"error": "",
-"notes": [],
-"node": {
-"t": "Term",
-"text": "asthma",
-"fields": [
-"pt"
-]
-}
-},
-{
-"number": 3,
-"error": "",
-"notes": [],
-"node": {
-"t": "Bool",
-"op": "or",
-"parts": [
-{
-"t": "Ref",
-"line": 1
-},
-{
-"t": "Ref",
-"line": 2
-}
-]
-}
-}
-],
-"rows": [
-{
-"number": 1,
-"query": "(\"Trial Design\"[mh] OR \"Trial Design\"[pa])",
-"refused": "",
-"notes": [
-[
-1,
-"may add records",
-"exp Trial Design/ also searched as a pharmacological action [pa]",
-false
-]
-]
-},
-{
-"number": 2,
-"query": "\"asthma\"[pt:noexp]",
-"refused": "",
-"notes": []
-},
-{
-"number": 3,
-"query": "((\"Trial Design\"[mh] OR \"Trial Design\"[pa]) OR \"asthma\"[pt:noexp])",
-"refused": "",
 "notes": []
 }
 ]
