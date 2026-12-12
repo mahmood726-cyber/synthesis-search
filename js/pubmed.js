@@ -156,6 +156,39 @@ export class Compiler {
     return n > MAX_TRUNCATED;
   }
 
+  /**
+   * What "keep not drop" really excludes when keep is one of drop's own conditions.
+   * "54 not 55", where 55 is "limit 54 to english language", is "54 not english": the same records.
+   * Excluding all of 55 instead meant translating line 54 again as an exclusion, far narrower than
+   * the line kept, and most of what should go stayed in.
+   */
+  beyond(keep, drop) {
+    if (!(keep instanceof ovid.Ref)) return drop;
+    const others = [], seen = new Set(), waiting = [drop];
+    let found = false;
+    while (waiting.length) {
+      const node = waiting.shift();
+      if (node instanceof ovid.Ref) {
+        if (node.line === keep.line) {
+          found = true;
+          continue;
+        }
+        const target = this.lines.get(node.line);
+        if (!target.error && !seen.has(node.line) && target.node instanceof ovid.Bool && target.node.op === "and") {
+          seen.add(node.line);
+          waiting.unshift(...target.node.parts);
+          continue;
+        }
+      } else if (node instanceof ovid.Bool && node.op === "and") {
+        waiting.unshift(...node.parts);
+        continue;
+      }
+      others.push(node);
+    }
+    if (!(found && others.length)) return drop;
+    return others.length === 1 ? others[0] : new ovid.Bool("and", others);
+  }
+
   compile(node, wanted, line) {
     if (node instanceof ovid.Ref) {
       const key = `${node.line}|${wanted}`;
@@ -172,7 +205,7 @@ export class Compiler {
     }
     if (node instanceof ovid.Not) {
       const keep = this.compile(node.keep, wanted, line);
-      const drop = this.compile(node.drop, !wanted, line);
+      const drop = this.compile(this.beyond(node.keep, node.drop), !wanted, line);
       if (drop === NONE) {
         this.note(line, "may add records", "nothing is excluded on this line: the " +
           "exclusion could not be expressed in PubMed", true);
@@ -379,6 +412,11 @@ export class Compiler {
     }
     if (subset(fields, new Set(["rn"]))) return this.substance(text, wanted, line);
     if (subset(fields, new Set(["au"]))) return this.author(text, wanted, line);
+    if (!wanted && subset(fields, new Set(Object.keys(DATE_TAGS))) && /^[12][*$]$/.test(text)) {
+      // "not (1$ or 2$).ed." keeps records with no date yet; without it more are kept.
+      this.note(line, "exclusion narrowed", "excluded 'has any date' line left out", true);
+      return NONE;
+    }
     if (subset(fields, new Set(Object.keys(DATE_TAGS))) && !(setEq(fields, new Set(["ed"])) ||
         (subset(fields, new Set(["yr", "dp"])) && !/[*$]$/.test(text)))) {
       return this.dateList(text, fields, wanted, line);

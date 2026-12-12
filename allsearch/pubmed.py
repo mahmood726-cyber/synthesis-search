@@ -139,6 +139,37 @@ class Compiler:
     def _too_large(result):
         return isinstance(result, str) and result.count("*") > MAX_TRUNCATED
 
+    def beyond(self, keep, drop):
+        """What "keep not drop" really excludes when keep is one of drop's own conditions.
+
+        "54 not 55", where 55 is "limit 54 to english language", is "54 not english": the
+        same records. Excluding all of 55 instead meant translating line 54 again as an
+        exclusion, far narrower than the line kept, and most of what should go stayed in.
+        """
+        if not isinstance(keep, ovid.Ref):
+            return drop
+        others, found, seen = [], False, set()
+        waiting = [drop]
+        while waiting:
+            node = waiting.pop(0)
+            if isinstance(node, ovid.Ref):
+                if node.line == keep.line:
+                    found = True
+                    continue
+                target = self.lines[node.line]
+                if (not target.error and node.line not in seen and isinstance(target.node, ovid.Bool)
+                        and target.node.op == "and"):
+                    seen.add(node.line)
+                    waiting[:0] = target.node.parts
+                    continue
+            elif isinstance(node, ovid.Bool) and node.op == "and":
+                waiting[:0] = node.parts
+                continue
+            others.append(node)
+        if not (found and others):
+            return drop
+        return others[0] if len(others) == 1 else ovid.Bool("and", tuple(others))
+
     def compile(self, node, wanted, line):
         if isinstance(node, ovid.Ref):
             key = (node.line, wanted)
@@ -153,7 +184,7 @@ class Compiler:
             return self.boolean(node.op, parts, line)
         if isinstance(node, ovid.Not):
             keep = self.compile(node.keep, wanted, line)
-            drop = self.compile(node.drop, not wanted, line)
+            drop = self.compile(self.beyond(node.keep, node.drop), not wanted, line)
             if drop is NONE:
                 self.note(line, "may add records", "nothing is excluded on this line: the "
                           "exclusion could not be expressed in PubMed", dropped=True)
@@ -354,6 +385,10 @@ class Compiler:
             return self.substance(text, wanted, line)
         if fields <= {"au"}:
             return self.author(text, wanted, line)
+        if not wanted and fields <= set(DATE_TAGS) and re.fullmatch(r"[12][*$]", text):
+            # "not (1$ or 2$).ed." keeps records with no date yet; without it more are kept.
+            self.note(line, "exclusion narrowed", "excluded 'has any date' line left out", dropped=True)
+            return NONE
         if fields <= set(DATE_TAGS) and not (fields == {"ed"} or (fields <= {"yr", "dp"} and text[-1:] not in "*$")):
             return self.date_list(text, fields, wanted, line)
         if fields <= {"ed"}:

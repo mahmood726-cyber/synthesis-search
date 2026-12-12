@@ -484,6 +484,69 @@ false
 },
 {
 "lines": [
+" NOT "
+],
+"parsed": [
+{
+"number": 1,
+"error": "expected a term, found 'NOT'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: expected a term, found 'NOT'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+" NOT ("
+],
+"parsed": [
+{
+"number": 1,
+"error": "a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": []
+}
+]
+},
+{
+"lines": [
+" NOT (english[la] AND placebo[ti]))"
+],
+"parsed": [
+{
+"number": 1,
+"error": "a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": []
+}
+]
+},
+{
+"lines": [
 " OR "
 ],
 "parsed": [
@@ -4362,6 +4425,46 @@ true
 },
 {
 "lines": [
+"(1$ or 2$).ed."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "1$",
+"fields": [
+"ed"
+]
+},
+{
+"t": "Term",
+"text": "2$",
+"fields": [
+"ed"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read entry date '1$'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "(2)"
 ],
 "parsed": [
@@ -5422,6 +5525,53 @@ false
 "query": "",
 "refused": "line 1: a '/' here is read as the end of a subject heading, inside text: if it is part of a word, put that word in quotation marks",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"(asthma adj3 child*).ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Adj",
+"distance": 3,
+"parts": [
+{
+"t": "Term",
+"text": "asthma",
+"fields": [
+"ti"
+]
+},
+{
+"t": "Term",
+"text": "child*",
+"fields": [
+"ti"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(asthma[ti] AND child*[ti])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"adj3 widened to AND",
+false
+]
+]
 }
 ]
 },
@@ -10553,6 +10703,27 @@ false
 },
 {
 "lines": [
+"1 not (1$ or 2$).ed."
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "1 not (2 not 3)"
 ],
 "parsed": [
@@ -11643,6 +11814,27 @@ true
 {
 "lines": [
 "2 and 1"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 2, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 2, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2 and placebo.ti."
 ],
 "parsed": [
 {
@@ -14404,6 +14596,27 @@ false
 },
 {
 "lines": [
+"3 and placebo.ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 3, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 3, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "3 lines:"
 ],
 "parsed": [
@@ -14471,6 +14684,27 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"3 not 4"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 3, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 3, which is not an earlier line.",
+"notes": []
 }
 ]
 },
@@ -14717,6 +14951,27 @@ false
 {
 "lines": [
 "4 and 7"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 4, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 4, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"4 and placebo.ti."
 ],
 "parsed": [
 {
@@ -47292,6 +47547,27 @@ false
 },
 {
 "lines": [
+"english[la]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like PubMed syntax, which is not read here ('english[la]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like PubMed syntax, which is not read here ('english[la]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "enrollmentInfo"
 ],
 "parsed": [
@@ -48490,6 +48766,35 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"exp Asthma/th"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": [
+"th"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"Asthma/therapy\"[mh]",
+"refused": "",
+"notes": []
 }
 ]
 },
@@ -55931,6 +56236,27 @@ false
 },
 {
 "lines": [
+"limit 3 to english language"
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 3, which is not an earlier line",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 3, which is not an earlier line",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "limit 8 to yr=\"2000 - 2020\""
 ],
 "parsed": [
@@ -56036,6 +56362,38 @@ false
 1,
 "may add records",
 "phrase searched as adjacent words, any order: limit of detection",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"limit,tag"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "limit,tag",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "limit,tag[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
 false
 ]
 ]
@@ -84139,6 +84497,168 @@ false
 },
 {
 "lines": [
+"(asthma adj3 child*).ti.",
+"exp Asthma/th",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Adj",
+"distance": 3,
+"parts": [
+{
+"t": "Term",
+"text": "asthma",
+"fields": [
+"ti"
+]
+},
+{
+"t": "Term",
+"text": "child*",
+"fields": [
+"ti"
+]
+}
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Asthma",
+"explode": true,
+"major": false,
+"subheadings": [
+"th"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(asthma[ti] AND child*[ti])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"adj3 widened to AND",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "\"Asthma/therapy\"[mh]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "((asthma[ti] AND child*[ti]) OR \"Asthma/therapy\"[mh])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"limit 3 to english language",
+"english[la]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "limits line 3, which is not an earlier line",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('english[la]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: limits line 3, which is not an earlier line",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('english[la]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"3 and placebo.ti.",
+"placebo[ti]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 3, which is not an earlier line.",
+"notes": [],
+"node": null
+},
+{
+"number": 2,
+"error": "this looks like PubMed syntax, which is not read here ('placebo[ti]'): paste the Ovid MEDLINE strategy",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 3, which is not an earlier line.",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: this looks like PubMed syntax, which is not read here ('placebo[ti]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "asthma.mp.",
 "asthma.hw.",
 "aspirin.nm."
@@ -97595,13 +98115,13 @@ false
 },
 {
 "number": 11,
-"query": "((\"animals\"[mh] OR \"animals\"[pa]) NOT (\"animals\"[mh] AND \"humans\"[mh]))",
+"query": "((\"animals\"[mh] OR \"animals\"[pa]) NOT \"humans\"[mh])",
 "refused": "",
 "notes": []
 },
 {
 "number": 12,
-"query": "((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT ((\"animals\"[mh] OR \"animals\"[pa]) AND (\"humans\"[mh] OR \"humans\"[pa]))))",
+"query": "((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT (\"humans\"[mh] OR \"humans\"[pa])))",
 "refused": "",
 "notes": []
 },
@@ -97900,13 +98420,13 @@ false
 },
 {
 "number": 35,
-"query": "(((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT ((\"animals\"[mh] OR \"animals\"[pa]) AND (\"humans\"[mh] OR \"humans\"[pa])))) AND (((\"macular degeneration\"[mh] OR \"macular degeneration\"[pa]) OR (\"retinal degeneration\"[mh] OR \"retinal degeneration\"[pa]) OR (\"retinal neovascularization\"[mh] OR \"retinal neovascularization\"[pa]) OR (\"choroidal neovascularization\"[mh] OR \"choroidal neovascularization\"[pa]) OR (\"macula lutea\"[mh] OR \"macula lutea\"[pa]) OR maculopath*[tiab] OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND degener*[tiab]) OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND neovasc*[tiab]) OR (macula*[tiab] AND lutea[tiab]) OR (AMD[tiab] OR ARMD[tiab] OR CNV[tiab])) AND ((\"angiogenesis inhibitors\"[mh] OR \"angiogenesis inhibitors\"[pa]) OR \"angiogenesis inducing agents\"[mh:noexp] OR \"endothelial growth factors\"[mh:noexp] OR (\"vascular endothelial growth factors\"[mh] OR \"vascular endothelial growth factors\"[pa]) OR (anti[tiab] AND VEGF*[tiab]) OR (endothelial[tiab] AND growth[tiab] AND factor*[tiab]) OR (anti[tiab] AND angiogen*[tiab]) OR (macugen*[tiab] OR pegaptanib*[tiab] OR lucentis*[tiab] OR rhufab*[tiab] OR ranibizumab*[tiab] OR bevacizumab*[tiab] OR avastin[tiab] OR aflibercept*[tiab] OR conbercept*[tiab]) OR (VEGF[tiab] AND TRAP*[tiab]))))",
+"query": "(((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT (\"humans\"[mh] OR \"humans\"[pa]))) AND (((\"macular degeneration\"[mh] OR \"macular degeneration\"[pa]) OR (\"retinal degeneration\"[mh] OR \"retinal degeneration\"[pa]) OR (\"retinal neovascularization\"[mh] OR \"retinal neovascularization\"[pa]) OR (\"choroidal neovascularization\"[mh] OR \"choroidal neovascularization\"[pa]) OR (\"macula lutea\"[mh] OR \"macula lutea\"[pa]) OR maculopath*[tiab] OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND degener*[tiab]) OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND neovasc*[tiab]) OR (macula*[tiab] AND lutea[tiab]) OR (AMD[tiab] OR ARMD[tiab] OR CNV[tiab])) AND ((\"angiogenesis inhibitors\"[mh] OR \"angiogenesis inhibitors\"[pa]) OR \"angiogenesis inducing agents\"[mh:noexp] OR \"endothelial growth factors\"[mh:noexp] OR (\"vascular endothelial growth factors\"[mh] OR \"vascular endothelial growth factors\"[pa]) OR (anti[tiab] AND VEGF*[tiab]) OR (endothelial[tiab] AND growth[tiab] AND factor*[tiab]) OR (anti[tiab] AND angiogen*[tiab]) OR (macugen*[tiab] OR pegaptanib*[tiab] OR lucentis*[tiab] OR rhufab*[tiab] OR ranibizumab*[tiab] OR bevacizumab*[tiab] OR avastin[tiab] OR aflibercept*[tiab] OR conbercept*[tiab]) OR (VEGF[tiab] AND TRAP*[tiab]))))",
 "refused": "",
 "notes": []
 },
 {
 "number": 36,
-"query": "((((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT ((\"animals\"[mh] OR \"animals\"[pa]) AND (\"humans\"[mh] OR \"humans\"[pa])))) AND (((\"macular degeneration\"[mh] OR \"macular degeneration\"[pa]) OR (\"retinal degeneration\"[mh] OR \"retinal degeneration\"[pa]) OR (\"retinal neovascularization\"[mh] OR \"retinal neovascularization\"[pa]) OR (\"choroidal neovascularization\"[mh] OR \"choroidal neovascularization\"[pa]) OR (\"macula lutea\"[mh] OR \"macula lutea\"[pa]) OR maculopath*[tiab] OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND degener*[tiab]) OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND neovasc*[tiab]) OR (macula*[tiab] AND lutea[tiab]) OR (AMD[tiab] OR ARMD[tiab] OR CNV[tiab])) AND ((\"angiogenesis inhibitors\"[mh] OR \"angiogenesis inhibitors\"[pa]) OR \"angiogenesis inducing agents\"[mh:noexp] OR \"endothelial growth factors\"[mh:noexp] OR (\"vascular endothelial growth factors\"[mh] OR \"vascular endothelial growth factors\"[pa]) OR (anti[tiab] AND VEGF*[tiab]) OR (endothelial[tiab] AND growth[tiab] AND factor*[tiab]) OR (anti[tiab] AND angiogen*[tiab]) OR (macugen*[tiab] OR pegaptanib*[tiab] OR lucentis*[tiab] OR rhufab*[tiab] OR ranibizumab*[tiab] OR bevacizumab*[tiab] OR avastin[tiab] OR aflibercept*[tiab] OR conbercept*[tiab]) OR (VEGF[tiab] AND TRAP*[tiab])))) AND ((\"1946/01/01\"[edat] : \"2018/01/31\"[edat]) OR (\"1946/01/01\"[dcom] : \"2018/01/31\"[dcom])))",
+"query": "((((\"randomized controlled trial\"[pt:noexp] OR (randomized[tiab] OR randomised[tiab]) OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab]) NOT (\"animals\"[mh] NOT (\"humans\"[mh] OR \"humans\"[pa]))) AND (((\"macular degeneration\"[mh] OR \"macular degeneration\"[pa]) OR (\"retinal degeneration\"[mh] OR \"retinal degeneration\"[pa]) OR (\"retinal neovascularization\"[mh] OR \"retinal neovascularization\"[pa]) OR (\"choroidal neovascularization\"[mh] OR \"choroidal neovascularization\"[pa]) OR (\"macula lutea\"[mh] OR \"macula lutea\"[pa]) OR maculopath*[tiab] OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND degener*[tiab]) OR ((macul*[tiab] OR retina*[tiab] OR choroid*[tiab]) AND neovasc*[tiab]) OR (macula*[tiab] AND lutea[tiab]) OR (AMD[tiab] OR ARMD[tiab] OR CNV[tiab])) AND ((\"angiogenesis inhibitors\"[mh] OR \"angiogenesis inhibitors\"[pa]) OR \"angiogenesis inducing agents\"[mh:noexp] OR \"endothelial growth factors\"[mh:noexp] OR (\"vascular endothelial growth factors\"[mh] OR \"vascular endothelial growth factors\"[pa]) OR (anti[tiab] AND VEGF*[tiab]) OR (endothelial[tiab] AND growth[tiab] AND factor*[tiab]) OR (anti[tiab] AND angiogen*[tiab]) OR (macugen*[tiab] OR pegaptanib*[tiab] OR lucentis*[tiab] OR rhufab*[tiab] OR ranibizumab*[tiab] OR bevacizumab*[tiab] OR avastin[tiab] OR aflibercept*[tiab] OR conbercept*[tiab]) OR (VEGF[tiab] AND TRAP*[tiab])))) AND ((\"1946/01/01\"[edat] : \"2018/01/31\"[edat]) OR (\"1946/01/01\"[dcom] : \"2018/01/31\"[dcom])))",
 "refused": "",
 "notes": [
 [
@@ -101688,19 +102208,19 @@ false
 },
 {
 "number": 30,
-"query": "(\"Animals\"[mh:noexp] NOT (\"Animals\"[mh:noexp] AND \"Humans\"[mh:noexp]))",
+"query": "(\"Animals\"[mh:noexp] NOT \"Humans\"[mh:noexp])",
 "refused": "",
 "notes": []
 },
 {
 "number": 31,
-"query": "(((((\"Ovarian Failure, Premature\"[mh] OR \"Ovarian Failure, Premature\"[pa]) OR (ovar*[all] AND (failure[all] OR function[all] OR damage[all])) OR (\"Fertility\"[mh] OR \"Fertility\"[pa]) OR fertility[all]) AND (chemotherap*[all] OR ((gonadal[all] AND toxicity[all]) OR gonadotoxic*[all]) OR (\"Antineoplastic Agents\"[mh] OR \"Antineoplastic Agents\"[pa]) OR (\"Antineoplastic Combined Chemotherapy Protocols\"[mh] OR \"Antineoplastic Combined Chemotherapy Protocols\"[pa])) AND ((\"Gonadotropin-Releasing Hormone\"[mh] OR \"Gonadotropin-Releasing Hormone\"[pa]) OR GnRH[all] OR (gonadotropin-releasing[all] AND hormone[all]) OR LHRH[all] OR (luteinizing-hormone[all] AND releasing[all] AND hormone[all]))) AND (\"randomized controlled trial\"[pt:noexp] OR \"controlled clinical trial\"[pt:noexp] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab])) NOT (\"Animals\"[mh:noexp] NOT (\"Animals\"[mh:noexp] AND \"Humans\"[mh:noexp])))",
+"query": "(((((\"Ovarian Failure, Premature\"[mh] OR \"Ovarian Failure, Premature\"[pa]) OR (ovar*[all] AND (failure[all] OR function[all] OR damage[all])) OR (\"Fertility\"[mh] OR \"Fertility\"[pa]) OR fertility[all]) AND (chemotherap*[all] OR ((gonadal[all] AND toxicity[all]) OR gonadotoxic*[all]) OR (\"Antineoplastic Agents\"[mh] OR \"Antineoplastic Agents\"[pa]) OR (\"Antineoplastic Combined Chemotherapy Protocols\"[mh] OR \"Antineoplastic Combined Chemotherapy Protocols\"[pa])) AND ((\"Gonadotropin-Releasing Hormone\"[mh] OR \"Gonadotropin-Releasing Hormone\"[pa]) OR GnRH[all] OR (gonadotropin-releasing[all] AND hormone[all]) OR LHRH[all] OR (luteinizing-hormone[all] AND releasing[all] AND hormone[all]))) AND (\"randomized controlled trial\"[pt:noexp] OR \"controlled clinical trial\"[pt:noexp] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab])) NOT (\"Animals\"[mh:noexp] NOT \"Humans\"[mh:noexp]))",
 "refused": "",
 "notes": []
 },
 {
 "number": 32,
-"query": "((((((\"Ovarian Failure, Premature\"[mh] OR \"Ovarian Failure, Premature\"[pa]) OR (ovar*[all] AND (failure[all] OR function[all] OR damage[all])) OR (\"Fertility\"[mh] OR \"Fertility\"[pa]) OR fertility[all]) AND (chemotherap*[all] OR ((gonadal[all] AND toxicity[all]) OR gonadotoxic*[all]) OR (\"Antineoplastic Agents\"[mh] OR \"Antineoplastic Agents\"[pa]) OR (\"Antineoplastic Combined Chemotherapy Protocols\"[mh] OR \"Antineoplastic Combined Chemotherapy Protocols\"[pa])) AND ((\"Gonadotropin-Releasing Hormone\"[mh] OR \"Gonadotropin-Releasing Hormone\"[pa]) OR GnRH[all] OR (gonadotropin-releasing[all] AND hormone[all]) OR LHRH[all] OR (luteinizing-hormone[all] AND releasing[all] AND hormone[all]))) AND (\"randomized controlled trial\"[pt:noexp] OR \"controlled clinical trial\"[pt:noexp] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab])) NOT (\"Animals\"[mh:noexp] NOT (\"Animals\"[mh:noexp] AND \"Humans\"[mh:noexp]))) AND ((\"1946/01/01\"[edat] : \"2018/11/19\"[edat]) OR (\"1946/01/01\"[dcom] : \"2018/11/19\"[dcom])))",
+"query": "((((((\"Ovarian Failure, Premature\"[mh] OR \"Ovarian Failure, Premature\"[pa]) OR (ovar*[all] AND (failure[all] OR function[all] OR damage[all])) OR (\"Fertility\"[mh] OR \"Fertility\"[pa]) OR fertility[all]) AND (chemotherap*[all] OR ((gonadal[all] AND toxicity[all]) OR gonadotoxic*[all]) OR (\"Antineoplastic Agents\"[mh] OR \"Antineoplastic Agents\"[pa]) OR (\"Antineoplastic Combined Chemotherapy Protocols\"[mh] OR \"Antineoplastic Combined Chemotherapy Protocols\"[pa])) AND ((\"Gonadotropin-Releasing Hormone\"[mh] OR \"Gonadotropin-Releasing Hormone\"[pa]) OR GnRH[all] OR (gonadotropin-releasing[all] AND hormone[all]) OR LHRH[all] OR (luteinizing-hormone[all] AND releasing[all] AND hormone[all]))) AND (\"randomized controlled trial\"[pt:noexp] OR \"controlled clinical trial\"[pt:noexp] OR randomized[tiab] OR placebo[tiab] OR \"drug therapy\"[sh] OR randomly[tiab] OR trial[tiab] OR groups[tiab])) NOT (\"Animals\"[mh:noexp] NOT \"Humans\"[mh:noexp])) AND ((\"1946/01/01\"[edat] : \"2018/11/19\"[edat]) OR (\"1946/01/01\"[dcom] : \"2018/11/19\"[dcom])))",
 "refused": "",
 "notes": [
 [
@@ -122529,7 +123049,7 @@ false
 },
 {
 "number": 21,
-"query": "(\"Animals\"[mh:noexp] NOT (\"Animals\"[mh:noexp] AND \"Humans\"[mh:noexp]))",
+"query": "(\"Animals\"[mh:noexp] NOT \"Humans\"[mh:noexp])",
 "refused": "",
 "notes": []
 },
