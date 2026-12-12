@@ -6,7 +6,11 @@
    "word": "interval",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 19198
   },
   {
    "review": "PMC12178777",
@@ -14,7 +18,11 @@
    "word": "chance",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 631
   },
   {
    "review": "PMC12178777",
@@ -22,7 +30,11 @@
    "word": "chronic",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 14200
   },
   {
    "review": "PMC12178777",
@@ -30,7 +42,11 @@
    "word": "gait",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 1939
   },
   {
    "review": "PMC12178777",
@@ -38,7 +54,11 @@
    "word": "lokomat",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 39
   },
   {
    "review": "PMC12178777",
@@ -46,7 +66,11 @@
    "word": "training",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 6335
   },
   {
    "review": "PMC12178777",
@@ -54,7 +78,11 @@
    "word": "control",
    "on": 5,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 5,
+   "lost": 0,
+   "extra_records": 19256
   },
   {
    "review": "PMC12178777",
@@ -62,7 +90,11 @@
    "word": "controller",
    "on": 1,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 282
   },
   {
    "review": "PMC12178777",
@@ -70,7 +102,11 @@
    "word": "training",
    "on": 5,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 7,
+   "lost": 0,
+   "extra_records": 8160
   },
   {
    "review": "PMC12178777",
@@ -78,7 +114,11 @@
    "word": "based",
    "on": 4,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 5,
+   "lost": 0,
+   "extra_records": 38218
   },
   {
    "review": "PMC12178777",
@@ -86,7 +126,11 @@
    "word": "upper",
    "on": 4,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 4,
+   "lost": 0,
+   "extra_records": 5155
   },
   {
    "review": "PMC12178777",
@@ -94,7 +138,11 @@
    "word": "chronic",
    "on": 3,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 5,
+   "lost": 0,
+   "extra_records": 16253
   },
   {
    "review": "PMC12178777",
@@ -102,7 +150,11 @@
    "word": "extremity",
    "on": 3,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 3,
+   "lost": 0,
+   "extra_records": 2656
   },
   {
    "review": "PMC12178777",
@@ -110,7 +162,11 @@
    "word": "ability",
    "on": 2,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 3,
+   "lost": 0,
+   "extra_records": 7099
   },
   {
    "review": "PMC12178777",
@@ -118,7 +174,11 @@
    "word": "balance",
    "on": 2,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 2,
+   "lost": 0,
+   "extra_records": 3418
   },
   {
    "review": "PMC12178777",
@@ -126,7 +186,11 @@
    "word": "community",
    "on": 2,
    "of": 8,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 2,
+   "lost": 0,
+   "extra_records": 3963
   },
   {
    "review": "PMC11812092",
@@ -134,7 +198,11 @@
    "word": "exercises",
    "on": 1,
    "of": 2,
-   "names_a_concept": true
+   "names_a_concept": true,
+   "refused": "",
+   "gained": 0,
+   "lost": 0,
+   "extra_records": 11770
   },
   {
    "review": "PMC11812092",
@@ -142,7 +210,11 @@
    "word": "insufficient",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 7076
   },
   {
    "review": "PMC11812092",
@@ -150,7 +222,11 @@
    "word": "based",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 163685
   },
   {
    "review": "PMC11812092",
@@ -158,7 +234,11 @@
    "word": "benefit",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 0,
+   "lost": 0,
+   "extra_records": 25511
   },
   {
    "review": "PMC11812092",
@@ -166,7 +246,11 @@
    "word": "community",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 23516
   },
   {
    "review": "PMC11812092",
@@ -174,7 +258,11 @@
    "word": "depression",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 0,
+   "lost": 0,
+   "extra_records": 15952
   },
   {
    "review": "PMC11812092",
@@ -182,7 +270,11 @@
    "word": "everyday",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 2914
   },
   {
    "review": "PMC11812092",
@@ -190,7 +282,11 @@
    "word": "feasibility",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 13823
   },
   {
    "review": "PMC11812092",
@@ -198,7 +294,11 @@
    "word": "health",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 86080
   },
   {
    "review": "PMC11812092",
@@ -206,7 +306,11 @@
    "word": "healthcare",
    "on": 1,
    "of": 2,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 14520
   },
   {
    "review": "PMC11812092",
@@ -214,7 +318,11 @@
    "word": "activ",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 4
   },
   {
    "review": "PMC11812092",
@@ -222,7 +330,11 @@
    "word": "ankles",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 9
   },
   {
    "review": "PMC11812092",
@@ -230,7 +342,11 @@
    "word": "mobile",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 1071
   },
   {
    "review": "PMC11812092",
@@ -238,7 +354,11 @@
    "word": "transport",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 280
   },
   {
    "review": "PMC11812092",
@@ -246,7 +366,11 @@
    "word": "alleviates",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 123
   },
   {
    "review": "PMC11812092",
@@ -254,7 +378,11 @@
    "word": "available",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 4345
   },
   {
    "review": "PMC11812092",
@@ -262,7 +390,11 @@
    "word": "benefit",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 4130
   },
   {
    "review": "PMC11812092",
@@ -270,7 +402,11 @@
    "word": "blinded",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 2,
+   "lost": 0,
+   "extra_records": 1929
   },
   {
    "review": "PMC11812092",
@@ -278,7 +414,11 @@
    "word": "cognition",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 1404
   },
   {
    "review": "PMC11812092",
@@ -286,7 +426,11 @@
    "word": "cognitive",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 2,
+   "lost": 0,
+   "extra_records": 7290
   },
   {
    "review": "PMC11812092",
@@ -294,7 +438,11 @@
    "word": "community",
    "on": 1,
    "of": 6,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 3,
+   "lost": 0,
+   "extra_records": 3933
   },
   {
    "review": "PMC11812092",
@@ -302,7 +450,11 @@
    "word": "conductive",
    "on": 1,
    "of": 6,
-   "names_a_concept": true
+   "names_a_concept": true,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 34
   },
   {
    "review": "PMC11812092",
@@ -310,7 +462,11 @@
    "word": "accidents",
    "on": 1,
    "of": 1,
-   "names_a_concept": true
+   "names_a_concept": true,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 756
   },
   {
    "review": "PMC11812092",
@@ -318,7 +474,11 @@
    "word": "acute",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 10443
   },
   {
    "review": "PMC11812092",
@@ -326,7 +486,11 @@
    "word": "intensive",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 3421
   },
   {
    "review": "PMC11812092",
@@ -334,7 +498,11 @@
    "word": "oriented",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 1230
   },
   {
    "review": "PMC11812092",
@@ -342,7 +510,11 @@
    "word": "program",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 8252
   },
   {
    "review": "PMC11812092",
@@ -350,7 +522,11 @@
    "word": "series",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 4918
   },
   {
    "review": "PMC11812092",
@@ -358,7 +534,11 @@
    "word": "task",
    "on": 1,
    "of": 1,
-   "names_a_concept": true
+   "names_a_concept": true,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 7034
   },
   {
    "review": "PMC11285297",
@@ -366,7 +546,11 @@
    "word": "randomised",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 279
   },
   {
    "review": "PMC11285297",
@@ -374,7 +558,11 @@
    "word": "cognitive",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 498
   },
   {
    "review": "PMC11285297",
@@ -382,7 +570,11 @@
    "word": "impacts",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 205
   },
   {
    "review": "PMC11285297",
@@ -390,7 +582,11 @@
    "word": "impairment",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 663
   },
   {
    "review": "PMC11285297",
@@ -398,7 +594,11 @@
    "word": "mild",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 624
   },
   {
    "review": "PMC11285297",
@@ -406,7 +606,11 @@
    "word": "undergoing",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 2674
   },
   {
    "review": "PMC10996021",
@@ -414,7 +618,11 @@
    "word": "cardioverter",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 19
   },
   {
    "review": "PMC10996021",
@@ -422,7 +630,11 @@
    "word": "defibrillator",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 19
   },
   {
    "review": "PMC10996021",
@@ -430,7 +642,11 @@
    "word": "health",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 31403
   },
   {
    "review": "PMC10996021",
@@ -438,7 +654,11 @@
    "word": "implantable",
    "on": 1,
    "of": 1,
-   "names_a_concept": false
+   "names_a_concept": false,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 42
   },
   {
    "review": "PMC10996021",
@@ -446,7 +666,81 @@
    "word": "webcare",
    "on": 1,
    "of": 1,
-   "names_a_concept": true
+   "names_a_concept": true,
+   "refused": "",
+   "gained": 1,
+   "lost": 0,
+   "extra_records": 2
   }
- ]
+ ],
+ "reviews": [
+  {
+   "id": "PMC12178777",
+   "title": "Virtual reality for stroke rehabilitation",
+   "lines": 25,
+   "listed": 163,
+   "refused": "",
+   "in_pubmed": 163,
+   "found": 154,
+   "records": 27870
+  },
+  {
+   "id": "PMC11812092",
+   "title": "Physical rehabilitation approaches for the recovery of function and mobility following stroke",
+   "lines": 53,
+   "listed": 142,
+   "refused": "",
+   "in_pubmed": 142,
+   "found": 134,
+   "records": 53587
+  },
+  {
+   "id": "PMC11600501",
+   "title": "Prophylactic use of inotropic agents for the prevention of low cardiac output syndrome and mortality in adults undergoing cardiac surgery",
+   "lines": 51,
+   "listed": 27,
+   "refused": "",
+   "in_pubmed": 27,
+   "found": 27,
+   "records": 3756
+  },
+  {
+   "id": "PMC11590178",
+   "title": "Inotropes for the prevention of low cardiac output syndrome and mortality for paediatric patients undergoing surgery for congenital heart disease: a network meta\u2010analysis",
+   "lines": 78,
+   "listed": 15,
+   "refused": "",
+   "in_pubmed": 15,
+   "found": 15,
+   "records": 495
+  },
+  {
+   "id": "PMC11285297",
+   "title": "Clinical service organisation for adults with atrial fibrillation",
+   "lines": 80,
+   "listed": 17,
+   "refused": "",
+   "in_pubmed": 17,
+   "found": 16,
+   "records": 4528
+  },
+  {
+   "id": "PMC10996021",
+   "title": "Psychological interventions for depression and anxiety in patients with coronary heart disease, heart failure or atrial fibrillation",
+   "lines": 81,
+   "listed": 32,
+   "refused": "",
+   "in_pubmed": 32,
+   "found": 31,
+   "records": 5371
+  },
+  {
+   "id": "PMC9631864",
+   "title": "Interventions for perceptual disorders following stroke",
+   "lines": 35,
+   "listed": 17,
+   "refused": "line 35: more truncated words than PubMed can search"
+  }
+ ],
+ "requests": 484
 }
