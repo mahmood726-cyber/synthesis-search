@@ -18,11 +18,11 @@
 
 **Implementation:** Synthesis Search (formerly AllSearch) takes an Ovid MEDLINE strategy and the PubMed identifiers (PMIDs) of known relevant studies, translates the strategy to PubMed, runs it, reports which known studies are missed and at which line, and flags some faults. It is free, open source, and runs in Python or as a single web page. No searcher has tested it and no other tool was compared.
 
-**Methods of testing:** Three tests of the translator on strategies held back from development (CLEF TAR 2019, where each strategy's original results are known), and a planted-mistake test of which only the first of three parts was run.
+**Methods of testing:** Three tests of the translator on strategies held back from development (CLEF TAR 2019, where each strategy's original results are known), and a planted-mistake test on development strategies, with a protocol fixed before measuring: warnings before searching, then PubMed searches for lost included studies.
 
-**Results:** The third test did not follow the scoring contract agreed for it and fails it: 22 of 33 topics met the contract's topic conditions, where 29 were needed; the entry gate (63 of 70 seen strategies passing) was not met (40 of 70); there was no external registration; no waiver is recorded. It passed only the looser mark its protocol used. The first two tests fell short of that mark (10 of 18 and 24 of 32 strategies translated). Counting the listed included studies of refused topics as missed, translations retrieved 145 of 501, 528 of 732 and 869 of 926 included studies (145 of 146, 528 of 529 and 869 of 869 within translated topics only). Of translated topics, 5, 4 and 7 returned more than twice the original records (up to 376-fold). Without a warning, translation lost every original record in one topic of test 2 and 86% in one of test 1. In part 1 of the planted-mistake test, 168 of 608 planted mistakes drew a new warning before any search, all of them line-number or repeated-term mistakes; none of eight other kinds was flagged. Parts 2 and 3 have not been run.
+**Results:** The scoring contract agreed for the third test was not applied when it ran, and the test fails it: 22 of 33 topics met the contract's topic conditions, where 29 were needed; the entry gate (63 of 70 seen strategies passing) was not met (40 of 70); there was no external registration; no waiver is recorded. It passed only the looser mark its protocol used. The first two tests fell short of that mark (10 of 18 and 24 of 32 strategies translated). Counting the listed included studies of refused topics as missed, translations retrieved 145 of 501, 528 of 732 and 869 of 926 included studies (145 of 146, 528 of 529 and 869 of 869 within translated topics only). Of translated topics, 5, 4 and 7 returned more than twice the original records (up to 377-fold). Without a warning, translation lost every original record in one topic of test 2 and 86% in one of test 1. Of 608 planted mistakes, 79 lost at least one included study. The checker warned of 48 of these before searching, but 32 of the 48 came from AND and OR checks added after first results had been seen (the original checker warned of 16). PubMed named an unfound term for 4 more; 27 showed neither sign, 16 of them OR typed as AND.
 
-**Conclusions:** The tool runs a translated Ovid MEDLINE strategy on PubMed and shows where known studies drop out, but its translator has not met the standard set for it: it refused 12% to 44% of strategies, can lose records or widen a search without warning, covers no Embase, and does not replace a trained searcher or peer review. Whether it helps searchers is untested. There is no archived release with a DOI.
+**Conclusions:** The tool runs a translated Ovid MEDLINE strategy on PubMed and shows where known studies drop out, but its translator has not met the standard set for it: it refused 12% to 44% of strategies, can lose records or widen a search without warning, can miss a searcher's mistake that loses studies, covers no Embase, and does not replace a trained searcher or peer review. Whether it helps searchers is untested. There is no archived release with a DOI.
 
 ## Introduction
 
@@ -84,13 +84,15 @@ None of the protocols is registered outside the authors' repository. Strategies 
 
 ### Planted mistakes
 
-A protocol fixed on 8 December 2026 in the repository plants at most one mistake of each of 11 kinds into the 63 strategies of the development, test 1 and test 2 sets that translate unchanged (the sealed set was not read) and asks whether the tool notices. It has three parts: warnings before any search; terms PubMed reports it cannot find; and known studies that go missing. Only the first part has been run, and only it is reported; as of 10 December 2026 the output log of the later parts in the repository is empty and no result file exists for them. No pass mark was set. Because the translator was tuned on these strategies, and published strategies may contain mistakes of their own, the results describe the checker, not searchers' real mistakes.
+A protocol and script committed on 8 December 2026 (commit ceca6fa) plant at most one mistake of each of 11 kinds into the 63 strategies of the development, test 1 and test 2 sets that translate unchanged (the sealed set was not read) and ask whether the tool notices, in three ways: a new warning before any search; a term PubMed reports it cannot find; and included studies going missing. A planted mistake counts as harmful if the changed strategy loses at least one included study that the unchanged translation finds. For harmful mistakes the protocol also gives the chance that a searcher holding 5 or 10 of the found studies, chosen at random, would see at least one missing. No pass mark was set. Because the translator was tuned on these strategies, and published strategies may contain mistakes of their own, the results describe the checker, not searchers' real mistakes.
 
-After seeing these results, two checks on AND and OR were added (post hoc, so exploratory). Their protocol, fixed before their single test run, designed the rules on the development strategies and tested them on the 46 other translatable strategies, with mistakes planted by the same rule. A check was kept if it warned on at most three unchanged strategies. The denominators (42 and 43) are the strategies among the 46 in which a change of that kind could be planted, since a mistake is planted only where a line of that kind exists.
+What was fixed before results were seen, and what was not, rests on the repository history. The protocol and script were committed before the warnings were counted (commit 6578a02, four minutes later) and before any planted mistake was searched on PubMed (12 December 2026, code 48dab96; results committed as 0114fd0); neither file changed between ceca6fa and the public commit of 12 December (50c8806). The checker did change. After the warnings had been counted, two checks on AND and OR were added (post hoc, so exploratory). Their own protocol, committed before their single test run (commit 03a28fa), designed the rules on the development strategies and tested them on the 46 other translatable strategies, with mistakes planted by the same rule. A check was kept if it warned on at most three unchanged strategies. The denominators (42 and 43) are the strategies among the 46 in which a change of that kind could be planted, since a mistake is planted only where a line of that kind exists. The searched test used the changed checker, although the first protocol says that changing the checker after reading results makes these strategies development material for the change. We therefore also give, from the two saved result files, what the original checker would have flagged (our comparison, post hoc). A third rule, on AND over a range of lines, was added after the searched results (protocol commit c8dcbbe, code f323807) and is not counted in them.
+
+A separate protocol, also committed on 8 December (commit c867de1) and run on 12 December (code 48dab96), tests the suggestions of subject headings for missed studies: a heading whose removal loses an included study is taken out of a strategy, and we record whether its name is suggested. One of the 63 strategies failed with a rate limit from PubMed and was run again the same morning.
 
 ### Checks made for this article
 
-On 8 December 2026 on a copy of the public code (commit 687e5a8), and again on 10 December 2026 on the current public code (commit 48dab96, which changes only the reading of Turkish letters in Ovid text), we ran the Python test suite (1,084 passed and 2 skipped at 687e5a8; 1,086 passed and 2 skipped at 48dab96), the four tests of the JavaScript port against recorded outputs (all cases agreed: 2,725 translation cases, 65 inputs, 277 replayed runs, 270 counted-request cases for each of two checks, and 3,800 bundle cases at 48dab96), the network check, and live PubMed runs of two development examples in the Python version, one of them also in the web page. On 10 December 2026 we also recomputed Tables 2 and 3 and the intervals from the saved result files with a script of our own (supplementary file `recompute_numbers.py`), which gave the same values as the repository's reports. We did not rerun the held-back tests, which are single-use, and did not re-run the live PubMed searches on 10 December.
+On 8 December 2026 on a copy of the public code (commit 687e5a8), and again on 10 December 2026 on the then-current public code (commit 48dab96, which changes only the reading of Turkish letters in Ovid text), we ran the Python test suite (1,084 passed and 2 skipped at 687e5a8; 1,086 passed and 2 skipped at 48dab96), the four tests of the JavaScript port against recorded outputs (all cases agreed: 2,725 translation cases, 65 inputs, 277 replayed runs, 270 counted-request cases for each of two checks, and 3,800 bundle cases at 48dab96), the network check, and live PubMed runs of two development examples in the Python version, one of them also in the web page. On 10 December 2026 we also recomputed Tables 2 and 3 and the intervals from the saved result files with a script of our own (supplementary file `recompute_numbers.py`), which gave the same values as the repository's reports. We did not rerun the held-back tests, which are single-use, and did not re-run the live PubMed searches on 10 December. On 12 December 2026 we checked the planted-mistake and heading-suggestion numbers against the saved result files with a second script (supplementary file `verify_numbers.py`), and reproduced the warnings before searching, including those on unchanged strategies, by running the code of commit 48dab96 offline. We did not repeat the PubMed searches behind them.
 
 ## Results
 
@@ -126,17 +128,17 @@ Test 1 failed mainly on refusals: seven of the eight untranslated strategies use
 
 In test 2 one translation retrieved none of the original records, again silently: the instruction "remove duplicates from" was searched as words.
 
-**Test 3 fails the scoring contract agreed for it**: 22 of 33 topics met the three conditions, against 29 of 33 needed; counting the six PubMed-syntax topics as failures gives 22 of 39, against 34 needed. Seven translated topics returned more than twice the original records and four were refused. No translated topic lost more than 1% of records. The tests also show that high retention is bought with wide searches: a search returning two to 376 times as many records as the original is a practical cost to a searcher who must screen them, and is a failure of equal weight to a lost record. The translator had also been changed after test 2 in response to its failures, so test 3 shows that those fixes carried over to further strategies from the same collection and review type; it is not an independent replication.
+**Test 3 fails the scoring contract agreed for it**: 22 of 33 topics met the three conditions, against 29 of 33 needed; counting the six PubMed-syntax topics as failures gives 22 of 39, against 34 needed. Seven translated topics returned more than twice the original records and four were refused. No translated topic lost more than 1% of records. The tests also show that high retention is bought with wide searches: a search returning two to 377 times as many records as the original is a practical cost to a searcher who must screen them, and is a failure of equal weight to a lost record. The translator had also been changed after test 2 in response to its failures, so test 3 shows that those fixes carried over to further strategies from the same collection and review type; it is not an independent replication.
 
 ### Development figures
 
 On 35 development topics with 787 included studies in PubMed, the translator at commit 1ede176 translated 32 and refused 3 (which held 23 included studies). The translations retrieved 762 of 787 (96.8%), or 762 of 764 among translated topics. The median number of records was 1,868, against 739 for the original searches (record counts include records added since). These topics were used to correct the translator.
 
-### Planted mistakes (first of three parts)
+### Planted mistakes
 
-Of 63 translatable strategies, 608 mistakes were planted and 168 (27.6%; exact 95% interval 24.1% to 31.4%) drew a new warning before any search. This pooled figure has no meaning as "share of mistakes caught", because the kinds were planted in unequal numbers and are not a sample of real mistakes. Table 3 gives the result by kind (Figure 5). All of a line left out (57 of 57), a wrong line number (56 of 56) and a repeated term (55 of 55) were flagged; the last is harmless to a search. None of the eight other kinds was flagged: misspelt words or headings, swapped AND and OR, dropped explosion or truncation, narrowing to title only, or an omitted term. The unchanged published strategies already drew 14 warnings, which were not judged.
+**Warnings before searching, original checker.** In the 63 translatable strategies, 608 mistakes were planted and 168 (27.6%; exact 95% interval 24.1% to 31.4%) drew a new warning before any search. This pooled figure has no meaning as "share of mistakes caught", because the kinds were planted in unequal numbers and are not a sample of real mistakes. Table 3 gives the result by kind (Figure 5). All of a line left out (57 of 57), a wrong line number (56 of 56) and a repeated term (55 of 55) were flagged; the last is harmless to a search. None of the eight other kinds was flagged: misspelt words or headings, swapped AND and OR, dropped explosion or truncation, narrowing to title only, or an omitted term. The unchanged published strategies already drew 14 warnings, which were not judged.
 
-**Table 3.** Part 1 of the planted-mistake test: mistakes planted in the 63 translatable strategies of the development, first and second tests, and those drawing a new warning before any search (checker at commit ceca6fa).
+**Table 3.** First part of the planted-mistake test: mistakes planted in the 63 translatable strategies of the development, first and second tests, and those drawing a new warning before any search (checker at commit ceca6fa).
 
 | Kind of planted mistake | Planted | Warned |
 |---|---|---|
@@ -153,7 +155,34 @@ Of 63 translatable strategies, 608 mistakes were planted and 168 (27.6%; exact 9
 | One alternative left out of an OR | 55 | 0 |
 | **All kinds** | **608** | **168** |
 
-The two checks added afterwards for AND and OR (post hoc) were tested once on 46 strategies not used to design them. They flagged 23 of 42 changes of OR to AND (55%; exact 95% interval 39% to 70%) and 14 of 43 changes of AND to OR (33%; 19% to 49%), with warnings on unchanged strategies in 1 of 46 (a false alarm, because that review joined two whole searches with OR). These figures are exploratory, from strategies on which the translator had been tuned. Parts 2 and 3 of the planted-mistake test (terms PubMed cannot find, and known studies that go missing) have not been run; no result from them exists, and none is implied.
+The two checks added afterwards for AND and OR (post hoc) were tested once on 46 strategies not used to design them. They flagged 23 of 42 changes of OR to AND (55%; exact 95% interval 39% to 70%) and 14 of 43 changes of AND to OR (33%; 19% to 49%), with warnings on unchanged strategies in 1 of 46 (a false alarm, because that review joined two whole searches with OR). These figures are exploratory, from strategies on which the translator had been tuned.
+
+**Harm on PubMed.** Of the 608 planted mistakes, all were searched and 79 (13.0%) were harmful. The checker of commit 48dab96, which includes the AND and OR checks, warned of 48 of the 79 before searching. PubMed named an unfound term for 4 more, and 27 showed neither sign (Table 4). The original checker would have warned of only 16, all line-number mistakes, leaving 59 with neither sign. OR typed as AND was the largest source of harm (48 of the 79) and of harm with no sign (16 of the 27). The 48 warnings are not a held-back result: 32 are for OR typed as AND, from a check designed after the first results, partly on these strategies.
+
+**Table 4.** Planted mistakes searched on PubMed: those that lost at least one included study (harmful) and what signalled them. The last two columns divide the harmful mistakes that the later checker did not warn of.
+
+| Kind of planted mistake | Planted | Harmful | Warned, original checker | Warned, later checker (post hoc) | Unfound term only | Neither |
+|---|---|---|---|---|---|---|
+| OR changed to AND | 56 | 48 | 0 | 32 | 0 | 16 |
+| A wrong earlier line number | 56 | 13 | 13 | 13 | 0 | 0 |
+| Two letters swapped in a text word | 63 | 3 | 0 | 0 | 2 | 1 |
+| Explosion dropped | 56 | 3 | 0 | 0 | 0 | 3 |
+| Truncation dropped | 62 | 3 | 0 | 0 | 0 | 3 |
+| A line number left out | 57 | 3 | 3 | 3 | 0 | 0 |
+| Two letters swapped in a subject heading | 53 | 2 | 0 | 0 | 2 | 0 |
+| Narrowed to title only | 37 | 2 | 0 | 0 | 0 | 2 |
+| One alternative left out of an OR | 55 | 2 | 0 | 0 | 0 | 2 |
+| AND changed to OR | 58 | 0 | 0 | 0 | 0 | 0 |
+| A term written twice (harmless) | 55 | 0 | 0 | 0 | 0 | 0 |
+| **All kinds** | **608** | **79** | **16** | **48** | **4** | **27** |
+
+Zero harm does not mean no cost. Only lost included studies count as harm, so a mistake that floods the results shows none: AND changed to OR returned a median of 312 times as many records as the unchanged translation, and more than twice as many in 56 of 58 cases. A wrong line number returned more than twice as many in 25 of 56. For the 27 harmful mistakes with neither sign, a searcher holding 5 of the found studies, chosen at random, would on average have had a 66% chance of seeing one go missing, and with 10 a 79% chance. PubMed named an unfound term for 42 of all 63 misspelt words and all 53 misspelt headings, harmful or not; this appears only after a search. The later checker also drew 17 warnings on the 63 unchanged strategies, which were not judged. Several kinds had only 2 or 3 harmful cases.
+
+The rule on AND over a range of lines, added after these results, was tested on 46 strategies not used to design it (the pooled planted-mistake counts had been seen). It drew no warning on unchanged strategies and warned of 3 of 42 planted OR-to-AND mistakes that no earlier rule had flagged, 2 of which were harmful. This count is partly built in, because planting turns any such range joined with OR into one joined with AND.
+
+### Heading suggestions
+
+Of the 63 strategies, 12 had a heading whose removal lost an included study. Its name was suggested in 7 of the 12 (58%; exact 95% interval 28% to 85%): 3 of 7 exploded headings and 4 of 5 others. A median of 8 headings was shown, the most shown for any one line, so the searcher still has to choose. This is a small sample of the easiest kind of gap for the rule.
 
 ### Two examples
 
@@ -165,7 +194,7 @@ A separate measurement, made on 28 November 2026 with the SYNERGY collection of 
 
 ## Discussion
 
-**Principal findings.** The translator did not meet the standard set for it. In the one test run after the standard was agreed, 22 of 33 topics met the contract's topic conditions where 29 were needed, mainly because seven translated topics returned more than twice the original records and four strategies were refused. The result was reported as a pass only under an older, looser mark. The two earlier tests fell short of that mark. In all three tests, topics where the translator accepted the strategy mostly retained nearly all of the original records still in PubMed (median share 1.0 in tests 1 and 3 and 0.9998 in test 2), but it refused 12% to 44% of strategies, sometimes returned many times more records, and in held-back tests lost records without a warning (one topic in test 1, one in test 2). Further silent faults were found by inspection (listed in the repository), and others probably remain. In the first part of the planted-mistake test the checker flagged wrong or missing line references and repeated terms and nothing else.
+**Principal findings.** The translator did not meet the standard set for it. In the one test run after the standard was agreed, 22 of 33 topics met the contract's topic conditions where 29 were needed, mainly because seven translated topics returned more than twice the original records and four strategies were refused. The result was reported as a pass only under an older, looser mark. The two earlier tests fell short of that mark. In all three tests, topics where the translator accepted the strategy mostly retained nearly all of the original records still in PubMed (median share 1.0 in tests 1 and 3 and 0.9998 in test 2), but it refused 12% to 44% of strategies, sometimes returned many times more records, and in held-back tests lost records without a warning (one topic in test 1, one in test 2). Further silent faults were found by inspection (listed in the repository), and others probably remain. In the planted-mistake test the original checker flagged wrong or missing line references and repeated terms and nothing else. With checks added afterwards it warned of 48 of 79 harmful mistakes, and 27 showed no warning and no unfound term.
 
 **What can and cannot be said.** The tests do not show that the tool helps a searcher; nobody has tested it with searchers. They show that, for strategies of the kind in the collection, a translated search often finds known studies that the original found, and they show where it does not. Because the third test was run without meeting the entry gate (40 of 70 seen strategies passing against 63 required), the sealed material is spent and cannot be used again as unseen. The reason the contract was not applied is not recorded in the repository and rests with the owner [OWNER TO CONFIRM]. Until a new, registered test on new strategies is done, the third test should be read as the result of a tune-and-test sequence on strategies of one kind, not as an estimate of performance on a searcher's own strategy.
 
@@ -179,24 +208,24 @@ A user should therefore read the notes and warnings, compare line counts with Ov
 - The collection is public, and the AI system that helped write the translator may have seen it in training.
 - Of 63 translatable benchmark strategies, 30 are marked as not searched exactly as written.
 - Most Ovid limits are not translated. Language and human limits are, and the human limit leaves out recent records not yet indexed.
-- Suggestions of extra subject headings for missed studies have not been measured, and in the one run examined most did not fit. The accuracy of links between trials and papers has not been measured.
+- Suggestions of extra subject headings for missed studies are weakly measured (12 removed headings), and in the one real run examined most did not fit. The accuracy of links between trials and papers has not been measured.
 - No real searchers and no screen reader have tested the interface. Reviews recorded in the repository used simulated personas.
 - The test pastes of Ovid history output were written by hand, not copied from Ovid.
 - The tool depends on NCBI services and on PubMed's query behaviour, which can change.
 - The same person developed the software, wrote the protocols, ran the tests and wrote this article, with an AI assistant. The protocols and scoring scripts are committed in the repository, but no outside party time-stamped or checked them.
 - Counts of refused-topic included studies are listed studies and may include studies no longer in PubMed.
 - The references were chosen by the author and not by a systematic search of the literature, so related work may be missing. No comparison with Polyglot, searchrefiner or any other tool was made.
-- Planted mistakes, and especially the post hoc AND/OR checks, are exploratory and come from strategies on which the translator was tuned.
+- Planted mistakes come from strategies on which the translator was tuned and are not a sample of real mistakes. The checker was changed after the first results, so its warnings in the harm test are post hoc. Harm counts lost included studies only, not extra records, and no false alarm on an unchanged strategy was judged.
 
 ### Future work
 
-The next steps, none done, are: the remaining parts of the planted-mistake test; a new test on newly published strategies whose original results are exported by someone with Ovid access, with its protocol registered outside the authors' repository before the run and its entry gate checked; a usability study with information specialists (a protocol is in the repository); and a release with an archived DOI.
+The next steps, none done, are: a planted-mistake test of the current checker on strategies not used in development, with its false alarms judged; a new test on newly published strategies whose original results are exported by someone with Ovid access, with its protocol registered outside the authors' repository before the run and its entry gate checked; a usability study with information specialists (a protocol is in the repository); and a release with an archived DOI.
 
 ## Availability and requirements
 
 - **Project name:** Synthesis Search (package name `allsearch`).
 - **Project home page:** https://github.com/mahmood726-cyber/synthesis-search
-- **Version described:** 0.1.0. Tests reported here were run at commit 687e5a8 (8 December 2026) and repeated at the current public commit 48dab96 (10 December 2026). No release tag, archived release or DOI exists yet [OWNER TO CONFIRM: tag a release and archive it, for example on Zenodo, before submission]. The README's counts of automated tests and its page size were written earlier than the figures in this article and differ from them.
+- **Version described:** 0.1.0. The software checks reported here were run at commit 687e5a8 (8 December 2026) and repeated at commit 48dab96 (10 December 2026), which is also the code of the searched planted-mistake and heading tests. The public repository had moved to commit 50c8806 by 12 December 2026, adding, among other changes, further warnings and the saved results of those tests; our software checks were not repeated on it. No release tag, archived release or DOI exists yet [OWNER TO CONFIRM: tag a release and archive it, for example on Zenodo, before submission]. The README's counts of automated tests and its page size were written earlier than the figures in this article and differ from them.
 - **Operating systems:** developed and tested on Windows; the code is Python and JavaScript. Other systems not tested.
 - **Programming languages:** Python, JavaScript.
 - **Requirements:** Python 3.11 or later, or a web browser (tested in Chrome); internet access to NCBI.
@@ -217,7 +246,7 @@ AI, artificial intelligence; CENTRAL, Cochrane Central Register of Controlled Tr
 
 **Ethics:** The work used published search strategies and bibliographic records. No people were studied; we did not seek ethics committee approval [OWNER TO CONFIRM].
 
-**Data availability:** Test protocols, benchmark topic sets (MIT licence, from CLEF TAR 2019) and the saved result files from which every number in Tables 2 and 3 can be recomputed are in the repository (folders `docs`, `data/benchmark` and `reports`). The script that recomputes them from those files, and the script that checks the references against Crossref, DataCite and PubMed, are supplementary files to this article. The SYNERGY data are available from their provider [11]; the extended version used for the PubMed-holdings measurement is not separately published, and the files that measurement needs are not in the repository [OWNER TO CONFIRM where they can be deposited]. A deposit with a DOI does not yet exist [OWNER TO CONFIRM].
+**Data availability:** Test protocols, benchmark topic sets (MIT licence, from CLEF TAR 2019) and the saved result files from which every number in Tables 2 to 4 can be recomputed are in the repository (folders `docs`, `data/benchmark` and `reports`). The scripts that recompute and check them from those files, and the script that checks the references against Crossref, DataCite and PubMed, are supplementary files to this article. The SYNERGY data are available from their provider [11]; the extended version used for the PubMed-holdings measurement is not separately published, and the files that measurement needs are not in the repository [OWNER TO CONFIRM where they can be deposited]. A deposit with a DOI does not yet exist [OWNER TO CONFIRM].
 
 **Code availability:** The software is at the repository above under the MIT licence; see Availability and requirements for the commits tested and for the absence of an archived release.
 
@@ -243,7 +272,7 @@ AI, artificial intelligence; CENTRAL, Cochrane Central Register of Controlled Tr
 
 ![Bar chart of planted mistakes flagged before searching: all line left out, wrong line number and repeated term; none for misspelt words or headings, AND and OR swaps, removed explode or truncation, title-only narrowing or an omitted term.](figures/figure5_planted.png)
 
-**Figure 5.** Planted mistakes that drew a new warning before any search (first part of a three-part test; checker at commit ceca6fa, before the AND and OR checks were added).
+**Figure 5.** Planted mistakes that drew a new warning before any search (original checker at commit ceca6fa, before the AND and OR checks were added).
 
 ## References
 
@@ -299,8 +328,8 @@ PRESS [6] is a checklist for human peer review. This table is not a claim that t
 | PRESS element | What the tool does | Evidence |
 |---|---|---|
 | Translation of the research question | Nothing | Not applicable |
-| Boolean and proximity operators | Flags some line-joining faults; approximates adjacency on PubMed | Planted-mistake results |
-| Subject headings | Refuses or marks some headings; unmeasured suggestions for missed studies | No measured detection of misspelt headings before searching |
-| Text word search | Lists terms PubMed does not recognise after a search | Second part of planted-mistake test not yet run |
+| Boolean and proximity operators | Flags some line-joining faults; approximates adjacency on PubMed | Planted-mistake results; 16 harmful OR-to-AND mistakes showed no sign |
+| Subject headings | Refuses or marks some headings; suggests headings for missed studies | No misspelt heading warned before searching; removed heading suggested in 7 of 12 cases |
+| Text word search | Lists terms PubMed does not recognise after a search | Unfound term named for 42 of 63 misspelt words |
 | Spelling, syntax and line numbers | Refuses unreadable lines; flags faulty line references | All planted line faults flagged; no spelling mistakes flagged before searching |
 | Limits and filters | Translates language and human limits; warns on some others | Not measured |

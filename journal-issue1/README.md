@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 05-synthesis-search
-- **Status:** REVISED, not gate-passed
-- **Done:** Software note; reports that the search tool fails its own pre-set scoring contract.
-- **Open:** Planted-error test parts 2 and 3; user testing; archived release DOI. Planned merge with 04.
+- **Status:** REVISED 12 Dec: planted-mistake harm test added; not independently reviewed
+- **Done:** The harm test is now reported: 79 of 608 planted mistakes lost at least one included study; the tool warned of 48, of which 32 came from checks added after the first results (original checker: 16). The contract for the third translator test was not met (22 of 33 topics; 29 needed).
+- **Open:** Independent review; abstract is about 440 words and needs cutting to 350; journal (JATS) build; owner facts.
 
