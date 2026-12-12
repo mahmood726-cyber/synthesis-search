@@ -143,7 +143,7 @@ row("Included studies retrieved, refused topics counted as missed (R)", lambda t
 c("| Translator commit | 774990a | 265b2b4 | cb94b2c |")
 
 # abstract and text built from the same values
-c(f"{T3['p3']} of {T3['n']} strategies met all its per-strategy conditions, where {T3['need']} were needed")
+c(f"{T3['p3']} of {T3['n']} strategies passed where {T3['need']} were needed")
 c(f"the tool found {T1['found']} of {T1['all']}, {T2['found']} of {T2['all']} and {T3['found']} of {T3['all']} included studies")
 c(f"(at most {max(t['wmax'] for t in T):.0f} times)")
 c(f"**Test 3 fails the scoring contract agreed for it**: {T3['p3']} of {T3['n']} topics met the three conditions, against {T3['need']} of {T3['n']} needed")
@@ -216,8 +216,9 @@ c(f"In the {first['strategies']} translatable strategies")
 c(f"mistakes planted in the {first['strategies']} translatable strategies")
 
 # abstract, results, discussion
-c(f"Of {planted} planted mistakes, {harm} lost at least one included study. The tool warned of {w1} before searching, "
-  f"but {o2a[3]} of these warnings came from checks added after first results were seen. A further {neither} gave no warning and no unrecognised term.")
+c(f"Of {planted} planted mistakes, {harm} lost at least one included study. The tool warned of {w1} of these before searching, "
+  f"{o2a[3]} through checks added after first results were seen; {neither} gave no warning and no unrecognised term.")
+c(f"The {harm} harmful mistakes came from {len({r['id'] for r in rows if r['lost']})} strategies and are not independent.")
 must(w1 - w0 == o2a[3] and o2a[2] == 0, "extra warnings are all OR-to-AND")
 c(f"Of the {planted} planted mistakes, all were searched and {harm} ({pc(harm / planted, 1)}) were harmful.")
 c(f"warned of {w1} of the {harm} before searching. PubMed named an unfound term for {said} more, and {neither} showed neither sign (Table 4).")
@@ -241,8 +242,9 @@ def seen(k):
     return statistics.mean(1 - math.comb(r["n"] - r["lost"], min(k, r["n"])) / math.comb(r["n"], min(k, r["n"])) for r in silent)
 
 
-c(f"For the {len(silent)} harmful mistakes with neither sign, a searcher holding 5 of the found studies, chosen at random, would on average "
-  f"have had a {pc(seen(5))} chance of seeing one go missing, and with 10 a {pc(seen(10))} chance.")
+c(f"For the {len(silent)} harmful mistakes with neither sign, a searcher holding 5 of the found studies, chosen at random (or all of them where fewer than 5 were found), would on average "
+  f"have had a {pc(seen(5))} chance of seeing one go missing, and with 10 (or all) a {pc(seen(10))} chance.")
+must(all(r["n"] > 0 for r in silent), "min(k, n) in seen()")
 sw, sh = K["spelling_word"], K["spelling_heading"]
 c(f"PubMed named an unfound term for {sum(bool(r['unrecognised']) for r in sw)} of all {len(sw)} misspelt words and all {len(sh)} misspelt headings")
 must(all(r["unrecognised"] for r in sh), "all headings named")
@@ -321,23 +323,18 @@ must(T2["n"] + 8 == 40 and T3["n"] + 6 == 39, "PubMed-syntax counts")
 rec("at most one mistake of each of 11 kinds", "docs/seeded-protocol.md", r"2026-12-08", r"term_repeated")
 must(len(K) == 11, "eleven kinds")
 rec("that a searcher holding 5 or 10 of the found studies", "docs/seeded-protocol.md", r"k = 5, 10 and all n")
-rec("In 42 reviews classed as health", "docs/coverage.md", r"\| Health \| 42 \|")
-rec("93.5% of 2,157 included studies were in PubMed, 0.3% were in Europe PMC [14] only and 6.2% in neither", "docs/coverage.md",
-    r"2,157 \| 2,017 \(93\.5%\)", r"7 \(0\.3%\)", r"133 \(6\.2%\)")
-rec("55 of 119 reviews in the data could not be measured", "docs/coverage.md", r"64 eligible reviews of 119")
 rec("30 are marked as not searched exactly as written", "docs/known-faults.md", r"30 of 63 translatable")
 rec("Of 63 translatable benchmark strategies", "docs/known-faults.md", r"30 of 63 translatable")
 rec("terms for 45 sources", "data/sources.json", r'"id"')
 must(len(load("data/sources.json")["sources"]) == 45, "45 sources")
-rec("CLEF TAR 2019, Task 2 [12] (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence)", "data/benchmark/clef2019-dta-heldout.json", r"dbc13d02")
+rec("CLEF TAR 2019, Task 2 [13] (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence)", "data/benchmark/clef2019-dta-heldout.json", r"dbc13d02")
 
 # software checks and live examples: recorded in this folder's CHECKS.md, not re-run here
 CH = PAPER / "CHECKS.md"
-rec("(1,084 passed and 2 skipped at 687e5a8; 1,086 passed and 2 skipped at 48dab96)", CH, r"1,084 passed, 2 skipped", r"1,086 passed, 2 skipped")
-rec("2,725 translation cases, 65 inputs, 277 replayed runs, 270 counted-request cases for each of two checks, and 3,800 bundle cases", CH,
-    r"2,725 translation cases and 65 inputs", r"277 replayed runs", r"270/270", r"3,800 cases")
+rec("(commit 48dab96: 1,086 passed, 2 skipped)", CH, r"1,086 passed, 2 skipped")
+rec("the JavaScript port agreed with recorded outputs of the Python code in all cases", CH, r"2,725 translation cases and 65 inputs", r"270/270", r"3,800 cases")
 size = int(git("cat-file", "-s", "48dab96:app/synthesis-search.html").stdout)
-c(f"about {size / 1000:.0f} kB ({size:,} bytes as committed at 48dab96)")
+c(f"(about {size / 1000:.0f} kB)")
 rec("returned 58 records and all 6 known studies", CH, r"58 records, 6 of 6")
 rec("returned 117,414 records and 9 of 11 known studies", CH, r"117,414 records, 9 of 11")
 rec("58 records to screen, 6 of 6 known studies found with a 95% interval of 54% to 100%", CH, r"58 records, 6 of 6")
@@ -369,15 +366,32 @@ same = {}
 for t in load("data/benchmark/clef2019-dta-heldout.json")["topics"]:
     same.setdefault(re.sub(r"\s+", "", "".join(map(str, t["query_lines"]))).lower(), []).append(t["id"])
 must([v for v in same.values() if len(v) > 1] == [["CD011975", "CD011984"]], "identical strategies in test 2")
-rec("commit 7efde4a, CC0", "docs/coverage-protocol.md", r"7efde4a37bed", r"SYNERGY\+ \(CC0\)")
+
+# ---------------------------------------------------------------- added after the panel review
+rec("in one evaluation median sensitivity was 85% and the interviewed librarians judged that the queries could not be used without scrutiny [12]",
+    CH, r"PMID 39323560.*median sensitivity of 85%", r"to be used without scrutiny")
+trailers = set(re.findall(r"(?im)^co-authored-by: (claude[^<]*?) <", git("log", "48dab96", "--format=%B").stdout))
+must(trailers == {"Claude Sonnet 5.5"}, f"AI models named in commit records: {trailers}")
+c("Commit records name Claude Sonnet 5.5 [OWNER TO CONFIRM all models and versions used].")
+must(git("grep", "-iqE", r"anthropic|openai|language model|claude", "48dab96", "--", "allsearch", "js", "app").returncode == 1, "no AI call in the tool")
+c("No AI system is used by the tool itself when it runs.")
+import json as _j
+_pw = _j.loads(git("show", "1609671:reports/published-words.json").stdout)["reviews"]
+_doc = git("show", "1609671:docs/published-results.md").stdout
+c("Of seven reviews with a usable strategy, one strategy was refused")
+must("7 reviews were used. The tool refused one" in _doc, "published look: seven used, one refused")
+c("the translations retrieved 377 of 396 PubMed records cited as reports of included studies")
+_rows = [[int(x) for x in m] for m in __import__("re").findall(r"^\| PMC\d+ \|[^|]+\| \d+ \| (\d+) \| (\d+) \|", _doc, __import__("re").M)]
+must(len(_rows) == 6 and sum(r[0] for r in _rows) == 396 and sum(r[1] for r in _rows) == 377, "published look: 377 of 396")
+c("The public repository had moved to commit 1609671 by 12 December 2026")
+must(git("merge-base", "--is-ancestor", "1609671", "origin/main").returncode == 0, "1609671 is on the public branch")
+must(len(re.findall(r"\S+", TEXT.split("## Abstract")[1].split("## Introduction")[0])) <= 350, "abstract at most 350 words")
 
 # ---------------------------------------------------------------- git: commits and dates
 log = git("log", "--all", "--format=%h %ad", "--date=format:%e %B %Y").stdout
 days = {" ".join(line.split()[1:]) for line in log.splitlines()}
 docs = " ".join(p.read_text(encoding="utf-8", errors="replace") for p in (REPO / "docs").glob("*.md"))
 for m in re.finditer(r"(?<![\w-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7}(?![\w-])", TEXT):
-    if m.group() == "7efde4a":  # a commit of the SYNERGY+ repository, checked above
-        continue
     N["git"] += 1
     if git("cat-file", "-e", m.group() + "^{commit}").returncode:
         BAD.append(f"commit not in clone: {m.group()}")
