@@ -63,6 +63,11 @@ export class Note {
 // ---- small Python-set helpers (fields are Sets of strings) ---------------------------------
 const subset = (a, b) => [...a].every((x) => b.has(x));
 const meets = (a, ...b) => b.some((x) => a.has(x));
+// Ovid date field -> the PubMed dates it may be (docs/date-fields-protocol.md).
+const DATE_TAGS = { yr: ["dp"], dp: ["dp"], ep: ["epdat"], dt: ["crdt", "edat"], dc: ["crdt", "edat"],
+  ez: ["crdt", "edat"], ed: ["edat", "dcom"] };
+const lastDay = (year, month) => (month === 2 ? (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28)
+  : [4, 6, 9, 11].includes(month) ? 30 : 31);
 const setEq = (a, b) => a.size === b.size && subset(a, b);
 
 export function clean(text) { return pyStrip(text.replace(/[\[\]"]/g, " ")); }
@@ -222,6 +227,27 @@ export class Compiler {
     return `("${first}/01/01"[dp] : "${last}/12/31"[dp])`;
   }
 
+  /** A year, month or day searched in several date fields: every PubMed date they could be. */
+  dateList(text, fields, wanted, line) {
+    const found = /^([0-9]{4})([0-9]{2})?([0-9]{2})?([*$]?)$/.exec(text);
+    const [, year, month, day, truncated] = found || [];
+    if (!found || (month && !day && !truncated) || (month && !(Number(month) >= 1 && Number(month) <= 12)) ||
+        (day && !(Number(day) >= 1 && Number(day) <= lastDay(Number(year), Number(month))))) {
+      throw new Untranslatable(`line ${line}: cannot read ${pyRepr(text)} as a date in ` +
+        `.${[...fields].sort(cmpCodePoints).join(",")}.`);
+    }
+    if (!wanted) {
+      this.note(line, "exclusion narrowed", "excluded date line left out: PubMed's dates may take " +
+        "in more than Ovid's", true);
+      return NONE;
+    }
+    const start = `${year}/${month || "01"}/${day || "01"}`;
+    const end = `${year}/${month || "12"}/${day || String(lastDay(Number(year), Number(month || 12))).padStart(2, "0")}`;
+    const tags = [...new Set(Object.entries(DATE_TAGS).filter(([f]) => fields.has(f)).flatMap(([, several]) => several))];
+    this.note(line, "may add records", "Ovid date fields searched as PubMed " + tags.map((t) => `[${t}]`).join(" OR "));
+    return join("OR", tags.map((t) => `("${start}"[${t}] : "${end}"[${t}])`));
+  }
+
   /** Ovid's entry date matched neither PubMed date alone, so use both safely. */
   entryDate(start, end, wanted, line) {
     const ranges = ["edat", "dcom"].map((tag) => `("${start}"[${tag}] : "${end}"[${tag}])`);
@@ -353,6 +379,10 @@ export class Compiler {
     }
     if (subset(fields, new Set(["rn"]))) return this.substance(text, wanted, line);
     if (subset(fields, new Set(["au"]))) return this.author(text, wanted, line);
+    if (subset(fields, new Set(Object.keys(DATE_TAGS))) && !(setEq(fields, new Set(["ed"])) ||
+        (subset(fields, new Set(["yr", "dp"])) && !/[*$]$/.test(text)))) {
+      return this.dateList(text, fields, wanted, line);
+    }
     if (subset(fields, new Set(["ed"]))) {
       const year = /^(\p{Nd}{4})[*$]?$/u.exec(text);
       if (!year) throw new Untranslatable(`line ${line}: cannot read entry date ${pyRepr(text)}`);
@@ -363,7 +393,7 @@ export class Compiler {
       return "english[la]";
     }
     if (subset(fields, new Set(["yr", "dp"]))) return this.years(text, fields, wanted, line);
-    if (meets(fields, "pt", "sh", "fs", "xs", "ed", "rn", "au", "yr", "dp", "la")) {
+    if (meets(fields, "pt", "sh", "fs", "xs", "rn", "au", "la", ...Object.keys(DATE_TAGS))) {
       throw new Untranslatable(`line ${line}: unsupported field mix ${pyReprList([...fields].sort(cmpCodePoints))}`);
     }
     if (fields.has("ti") && subset(fields, new Set(["ti", "kw", "kf"])) && !setEq(fields, new Set(["ti"]))) {

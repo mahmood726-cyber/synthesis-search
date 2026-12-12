@@ -7,7 +7,7 @@ import {
 
 // ---- patterns (Python re -> JS; scoped (?i:) spelled out by using the i flag, which is
 // equivalent here because every part of those patterns is case-insensitive) --------------
-const F = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw|nm|au|yr|dp"; // FIELDS
+const F = "ti|ab|tw|mp|pt|fs|xs|sh|af|kw|kf|ed|rn|ot|hw|nm|au|yr|dp|dt|dc|ep|ez"; // FIELDS
 const SUFFIX_SRC = String.raw`\.(?:${F})(?:,${SP}*(?:${F})(?![A-Za-z]))*,?\.?(?=${SP}|\)|\(|$)`;
 const SUFFIX = new RegExp(SUFFIX_SRC, "iu");
 

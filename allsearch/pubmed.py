@@ -85,6 +85,17 @@ def clean(text):
     return re.sub(r'[\[\]"]', " ", text).strip()
 
 
+# Ovid date field -> the PubMed dates it may be (docs/date-fields-protocol.md).
+DATE_TAGS = {"yr": ("dp",), "dp": ("dp",), "ep": ("epdat",), "dt": ("crdt", "edat"),
+             "dc": ("crdt", "edat"), "ez": ("crdt", "edat"), "ed": ("edat", "dcom")}
+
+
+def _last_day(year, month):
+    if month == 2:
+        return 29 if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else 28
+    return 30 if month in (4, 6, 9, 11) else 31
+
+
 def _join(op, parts):
     if len(parts) == 1:
         return parts[0]
@@ -195,6 +206,24 @@ class Compiler:
         self.note(line, "may differ", "Ovid year searched as PubMed publication date [dp], "
                   "which also takes in electronic publication dates")
         return f'("{first}/01/01"[dp] : "{last}/12/31"[dp])'
+
+    def date_list(self, text, fields, wanted, line):
+        """A year, month or day searched in several date fields: every PubMed date they could be."""
+        found = re.fullmatch(r"([0-9]{4})([0-9]{2})?([0-9]{2})?([*$]?)", text)
+        year, month, day, truncated = found.groups() if found else (None,) * 4
+        if (not found or (month and not day and not truncated) or (month and not 1 <= int(month) <= 12)
+                or (day and not 1 <= int(day) <= _last_day(int(year), int(month)))):
+            raise Untranslatable(f"line {line}: cannot read {text!r} as a date in .{','.join(sorted(fields))}.")
+        if not wanted:
+            self.note(line, "exclusion narrowed", "excluded date line left out: PubMed's dates may take "
+                      "in more than Ovid's", dropped=True)
+            return NONE
+        start = f"{year}/{month or '01'}/{day or '01'}"
+        end = f"{year}/{month or '12'}/{day or _last_day(int(year), int(month or 12)):>02}"
+        tags = list(dict.fromkeys(t for f, several in DATE_TAGS.items() if f in fields for t in several))
+        self.note(line, "may add records", "Ovid date fields searched as PubMed "
+                  + " OR ".join(f"[{t}]" for t in tags))
+        return _join("OR", [f'("{start}"[{t}] : "{end}"[{t}])' for t in tags])
 
     def entry_date(self, start, end, wanted, line):
         """Ovid's entry date matched neither PubMed date alone, so use both safely."""
@@ -325,6 +354,8 @@ class Compiler:
             return self.substance(text, wanted, line)
         if fields <= {"au"}:
             return self.author(text, wanted, line)
+        if fields <= set(DATE_TAGS) and not (fields == {"ed"} or (fields <= {"yr", "dp"} and text[-1:] not in "*$")):
+            return self.date_list(text, fields, wanted, line)
         if fields <= {"ed"}:
             year = re.fullmatch(r"(\d{4})[*$]?", text)
             if not year:
@@ -336,7 +367,7 @@ class Compiler:
             return "english[la]"
         if fields <= {"yr", "dp"}:
             return self.years(text, fields, wanted, line)
-        if fields & {"pt", "sh", "fs", "xs", "ed", "rn", "au", "yr", "dp", "la"}:
+        if fields & {"pt", "sh", "fs", "xs", "rn", "au", "la", *DATE_TAGS}:
             raise Untranslatable(f"line {line}: unsupported field mix {sorted(fields)}")
         if "ti" in fields and fields <= {"ti", "kw", "kf"} and fields != {"ti"}:
             # Title plus keywords: search each, never widen to the abstract.

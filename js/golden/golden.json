@@ -3878,6 +3878,27 @@ false
 },
 {
 "lines": [
+"(\""
+],
+"parsed": [
+{
+"number": 1,
+"error": "a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "(\"2015/01/01\"[dp] : \"2020/12/31\"[dp])"
 ],
 "parsed": [
@@ -3893,6 +3914,48 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[dp]'): paste the Ovid MEDLINE strategy",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"(\"2021/03/15\"[epdat] : \"2021/03/15\"[epdat])"
+],
+"parsed": [
+{
+"number": 1,
+"error": "square brackets not understood: '[epdat]'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: square brackets not understood: '[epdat]'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"(\"2024/02/01\"[crdt] : \"2024/02/29\"[crdt])"
+],
+"parsed": [
+{
+"number": 1,
+"error": "square brackets not understood: '[crdt]'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: square brackets not understood: '[crdt]'",
 "notes": []
 }
 ]
@@ -4336,6 +4399,61 @@ true
 "query": "",
 "refused": "line 1: refers to line 2020, which is not an earlier line. If it is a year, use a line such as limit 1 to yr=\"2020 - 2022\".",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"(2021* or 2022*).yr,dp,dt,ep,ez."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "2021*",
+"fields": [
+"yr",
+"dp",
+"dt",
+"ep",
+"ez"
+]
+},
+{
+"t": "Term",
+"text": "2022*",
+"fields": [
+"yr",
+"dp",
+"dt",
+"ep",
+"ez"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(((\"2021/01/01\"[dp] : \"2021/12/31\"[dp]) OR (\"2021/01/01\"[epdat] : \"2021/12/31\"[epdat]) OR (\"2021/01/01\"[crdt] : \"2021/12/31\"[crdt]) OR (\"2021/01/01\"[edat] : \"2021/12/31\"[edat])) OR ((\"2022/01/01\"[dp] : \"2022/12/31\"[dp]) OR (\"2022/01/01\"[epdat] : \"2022/12/31\"[epdat]) OR (\"2022/01/01\"[crdt] : \"2022/12/31\"[crdt]) OR (\"2022/01/01\"[edat] : \"2022/12/31\"[edat])))",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"Ovid date fields searched as PubMed [dp] OR [epdat] OR [crdt] OR [edat]",
+false
+]
+]
 }
 ]
 },
@@ -9059,6 +9177,48 @@ false
 },
 {
 "lines": [
+"/01/01\"["
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"/12/31\"["
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "/?example=CD010526"
 ],
 "parsed": [
@@ -12588,6 +12748,301 @@ false
 },
 {
 "lines": [
+"2021"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2021*.da."
+],
+"parsed": [
+{
+"number": 1,
+"error": "field label not understood: '2021*.da.'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: field label not understood: '2021*.da.'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2021*.dt,ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "2021*",
+"fields": [
+"dt",
+"ti"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: unsupported field mix ['dt', 'ti']",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2021*.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "2021*",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((\"2021/01/01\"[crdt] : \"2021/12/31\"[crdt]) OR (\"2021/01/01\"[edat] : \"2021/12/31\"[edat]))",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"Ovid date fields searched as PubMed [crdt] OR [edat]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"2021*.up."
+],
+"parsed": [
+{
+"number": 1,
+"error": "field label not understood: '2021*.up.'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: field label not understood: '2021*.up.'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2021.yr."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "2021",
+"fields": [
+"yr"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"2021/01/01\"[dp] : \"2021/12/31\"[dp])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid year searched as PubMed publication date [dp], which also takes in electronic publication dates",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"20210230.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "20210230",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read '20210230' as a date in .dt.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"202103.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "202103",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read '202103' as a date in .dt.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"20210315.ep."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "20210315",
+"fields": [
+"ep"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"2021/03/15\"[epdat] : \"2021/03/15\"[epdat])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"Ovid date fields searched as PubMed [epdat]",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"202113*.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "202113*",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read '202113*' as a date in .dt.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"2022"
+],
+"parsed": [
+{
+"number": 1,
+"error": "this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "2022-502409-14-00"
 ],
 "parsed": [
@@ -12896,6 +13351,40 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"202402*.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "202402*",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "((\"2024/02/01\"[crdt] : \"2024/02/29\"[crdt]) OR (\"2024/02/01\"[edat] : \"2024/02/29\"[edat]))",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"Ovid date fields searched as PubMed [crdt] OR [edat]",
 false
 ]
 ]
@@ -34169,6 +34658,27 @@ false
 },
 {
 "lines": [
+"[crdt]"
+],
+"parsed": [
+{
+"number": 1,
+"error": "square brackets not understood: '[crdt]'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: square brackets not understood: '[crdt]'",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "[dcom]"
 ],
 "parsed": [
@@ -34590,6 +35100,48 @@ true
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"] : \""
+],
+"parsed": [
+{
+"number": 1,
+"error": "a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a quotation mark has no partner: the line may be cut short or a phrase left open",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"])"
+],
+"parsed": [
+{
+"number": 1,
+"error": "a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: a bracket has no partner: the line may be cut short or wrapped onto two",
+"notes": []
 }
 ]
 },
@@ -38086,6 +38638,33 @@ false
 false
 ]
 ]
+}
+]
+},
+{
+"lines": [
+"asthma.dt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"dt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read 'asthma' as a date in .dt.",
+"notes": []
 }
 ]
 },
@@ -43822,6 +44401,38 @@ false
 },
 {
 "lines": [
+"crdt"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "crdt",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "crdt[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "created_utc"
 ],
 "parsed": [
@@ -46387,6 +46998,38 @@ false
 },
 {
 "lines": [
+"edat"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "edat",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "edat[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "efetch.fcgi"
 ],
 "parsed": [
@@ -46699,6 +47342,38 @@ false
 {
 "number": 1,
 "query": "entresto[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"epdat"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "epdat",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "epdat[all]",
 "refused": "",
 "notes": [
 [
@@ -77956,6 +78631,222 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: unexpected 'x'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"dp",
+"epdat",
+"crdt",
+"edat"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "dp",
+"fields": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "epdat",
+"fields": []
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "crdt",
+"fields": []
+}
+},
+{
+"number": 4,
+"error": "the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "dp[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "epdat[all]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "crdt[all]",
+"refused": "",
+"notes": [
+[
+3,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: the last line does not join any earlier line, so the other lines would be ignored: a strategy ends with a line such as '1 and 2'",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"202113*.dt.",
+"20210230.dt.",
+"202103.dt.",
+"asthma.dt.",
+"2021*.da.",
+"2021*.up.",
+"2021*.dt,ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "202113*",
+"fields": [
+"dt"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "20210230",
+"fields": [
+"dt"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "202103",
+"fields": [
+"dt"
+]
+}
+},
+{
+"number": 4,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"dt"
+]
+}
+},
+{
+"number": 5,
+"error": "field label not understood: '2021*.da.'",
+"notes": [],
+"node": null
+},
+{
+"number": 6,
+"error": "field label not understood: '2021*.up.'",
+"notes": [],
+"node": null
+},
+{
+"number": 7,
+"error": "not searched because line 5 cannot be read: field label not understood: '2021*.da.'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: cannot read '202113*' as a date in .dt.",
+"notes": []
+},
+{
+"number": 2,
+"query": "",
+"refused": "line 2: cannot read '20210230' as a date in .dt.",
+"notes": []
+},
+{
+"number": 3,
+"query": "",
+"refused": "line 3: cannot read '202103' as a date in .dt.",
+"notes": []
+},
+{
+"number": 4,
+"query": "",
+"refused": "line 4: cannot read 'asthma' as a date in .dt.",
+"notes": []
+},
+{
+"number": 5,
+"query": "",
+"refused": "line 5: field label not understood: '2021*.da.'",
+"notes": []
+},
+{
+"number": 6,
+"query": "",
+"refused": "line 6: field label not understood: '2021*.up.'",
+"notes": []
+},
+{
+"number": 7,
+"query": "",
+"refused": "line 7: not searched because line 5 cannot be read: field label not understood: '2021*.da.'",
 "notes": []
 }
 ]
