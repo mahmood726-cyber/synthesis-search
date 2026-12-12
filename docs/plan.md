@@ -176,7 +176,7 @@ This order replaces the sequence of the table further down.
 |---|---|---|---|
 | 1 | Retrieval of the original result set on every translated topic; wildcards; per-line losses | Freeze the translator, then score the unread Testing topics once ([protocol](heldout-protocol.md)) | Run twice on unseen strategies (28 and 29 Nov); fell short both times |
 | 2 | Held-back known studies, exact intervals, run receipt, run comparison | A saved run can be audited and compared | Built, PubMed |
-| 3 | Seeded-error test set, then an audit of published strategies | Checker sensitivity and false alarms published | Not started |
+| 3 | Seeded-error test set, then an audit of published strategies | Checker sensitivity and false alarms published | Seeded errors [measured](seeded-results.md) 12 Dec; false alarms not judged; no audit of published strategies |
 | 4 | Repair suggestions: headings, variants, truncation, restrictive blocks | Each shows gains and losses; nothing applied automatically | Not started |
 | 5 | Browser interface and user testing | Registered trial protocol | Local test page built; no user testing |
 | 6 | Citation searching, then registry linkage | Unique eligible studies per route | Not started |

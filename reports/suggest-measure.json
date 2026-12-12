@@ -1,0 +1,407 @@
+{
+ "protocol": "docs/suggest-protocol.md",
+ "code_commit": "48dab96",
+ "date": "2026-12-12 10:44 UTC",
+ "summary": {
+  "strategies": 63,
+  "with_a_harmful_removal": 12,
+  "exploded": {
+   "removed": 7,
+   "given_back": 3
+  },
+  "not_exploded": {
+   "removed": 5,
+   "given_back": 4
+  },
+  "headings_shown_median": 8
+ },
+ "rows": [
+  {
+   "id": "CD005139",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD005253",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD006715",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008018",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008170",
+   "line": 36,
+   "heading": "thiazides",
+   "exploded": true,
+   "lost": 1,
+   "known": 81,
+   "tried": 3,
+   "place": null,
+   "shown": 8
+  },
+  {
+   "id": "CD008201",
+   "line": 41,
+   "heading": "Hospitalization",
+   "exploded": true,
+   "lost": 1,
+   "known": 8,
+   "tried": 7,
+   "place": 6,
+   "shown": 8
+  },
+  {
+   "id": "CD010019",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010355",
+   "line": 1,
+   "heading": "Positive-Pressure Respiration",
+   "exploded": true,
+   "lost": 4,
+   "known": 6,
+   "tried": 1,
+   "place": null,
+   "shown": 8
+  },
+  {
+   "id": "CD010526",
+   "line": 1,
+   "heading": "Dental cavity liners",
+   "exploded": false,
+   "lost": 1,
+   "known": 8,
+   "tried": 1,
+   "place": null,
+   "shown": 8
+  },
+  {
+   "id": "CD010778",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011380",
+   "tried": 4,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011436",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011571",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012120",
+   "tried": 4,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012164",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012223",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012347",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD000996",
+   "line": 4,
+   "heading": "Adrenal Cortex Hormones",
+   "exploded": true,
+   "lost": 1,
+   "known": 6,
+   "tried": 1,
+   "place": null,
+   "shown": 8
+  },
+  {
+   "id": "CD001261",
+   "tried": 2,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD004414",
+   "line": 2,
+   "heading": "Hand Dermatoses",
+   "exploded": false,
+   "lost": 2,
+   "known": 7,
+   "tried": 5,
+   "place": 2,
+   "shown": 8
+  },
+  {
+   "id": "CD006468",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD007867",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009069",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009642",
+   "line": 2,
+   "heading": "Postoperative Complications",
+   "exploded": false,
+   "lost": 4,
+   "known": 50,
+   "tried": 4,
+   "place": 1,
+   "shown": 8
+  },
+  {
+   "id": "CD010038",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010239",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010558",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010753",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011140",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011768",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011977",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012069",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012342",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012455",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012551",
+   "line": 5,
+   "heading": "Pelvic Pain",
+   "exploded": true,
+   "lost": 1,
+   "known": 29,
+   "tried": 2,
+   "place": null,
+   "shown": 8
+  },
+  {
+   "id": "CD008759",
+   "tried": 2,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008803",
+   "line": 29,
+   "heading": "tomography, optical coherence",
+   "exploded": false,
+   "lost": 1,
+   "known": 99,
+   "tried": 2,
+   "place": 8,
+   "shown": 8
+  },
+  {
+   "id": "CD008874",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008892",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009135",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009551",
+   "line": 1,
+   "heading": "Aspergillosis",
+   "exploded": true,
+   "lost": 1,
+   "known": 16,
+   "tried": 1,
+   "place": 2,
+   "shown": 8
+  },
+  {
+   "id": "CD009591",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009647",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009694",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010173",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010213",
+   "line": 10,
+   "heading": "Magnetic Resonance Imaging",
+   "exploded": true,
+   "lost": 1,
+   "known": 33,
+   "tried": 2,
+   "place": 8,
+   "shown": 8
+  },
+  {
+   "id": "CD010438",
+   "tried": 1,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010633",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010680",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010705",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010864",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011053",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011126",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011134",
+   "line": 15,
+   "heading": "Neoplasm Recurrence, Local",
+   "exploded": false,
+   "lost": 2,
+   "known": 48,
+   "tried": 6,
+   "place": 2,
+   "shown": 5
+  },
+  {
+   "id": "CD011431",
+   "tried": 2,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011515",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011975",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011984",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012010",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012233",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012567",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012599",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012019",
+   "tried": 8,
+   "no_harmful_removal": true
+  }
+ ]
+}
