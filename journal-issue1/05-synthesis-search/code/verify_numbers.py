@@ -143,13 +143,9 @@ row("Included studies retrieved, refused topics counted as missed (R)", lambda t
 c("| Translator commit | 774990a | 265b2b4 | cb94b2c |")
 
 # abstract and text built from the same values
-c(f"{T3['p3']} of {T3['n']} topics met the contract's topic conditions, where {T3['need']} were needed")
-c(f"The first two tests fell short of that mark ({T1['tr']} of {T1['n']} and {T2['tr']} of {T2['n']} strategies translated)")
-c(f"translations retrieved {T1['found']} of {T1['all']}, {T2['found']} of {T2['all']} and {T3['found']} of {T3['all']} included studies "
-  f"({T1['found']} of {T1['inpm']}, {T2['found']} of {T2['inpm']} and {T3['found']} of {T3['inpm']} within translated topics only)")
-c(f"{T1['over2']}, {T2['over2']} and {T3['over2']} returned more than twice the original records (up to {max(t['wmax'] for t in T):.0f}-fold)")
-c(f"translation lost every original record in one topic of test 2 and {pc(1 - T1['low'])} in one of test 1")
-c(f"it refused {pc(1 - T3['tr'] / T3['n'])} to {pc(1 - T1['tr'] / T1['n'])} of strategies")
+c(f"{T3['p3']} of {T3['n']} strategies met all its per-strategy conditions, where {T3['need']} were needed")
+c(f"the tool found {T1['found']} of {T1['all']}, {T2['found']} of {T2['all']} and {T3['found']} of {T3['all']} included studies")
+c(f"(at most {max(t['wmax'] for t in T):.0f} times)")
 c(f"**Test 3 fails the scoring contract agreed for it**: {T3['p3']} of {T3['n']} topics met the three conditions, against {T3['need']} of {T3['n']} needed")
 c(f"gives {T3['p3']} of {T3['n'] + T3['left']}, against {need(T3['n'] + T3['left'])} needed")
 c("Seven translated topics returned more than twice the original records and four were refused.")
@@ -157,7 +153,7 @@ must(T3["over2"] == 7 and T3["n"] - T3["tr"] == 4 and T3["under99"] == 0, "seven
 c("No translated topic lost more than 1% of records.")
 c(f"a search returning two to {max(t['wmax'] for t in T):.0f} times as many records")
 c(f"{T3['p3']} of {T3['n']} topics met the contract's topic conditions where {T3['need']} were needed")
-c(f"(median share {T1['median']:.1f} in tests 1 and 3 and {T2['median']:.4f} in test 2), but it refused "
+c(f"(median share {T1['median']:.1f} in tests 1 and 3 and {T2['median']:.4f} in test 2), but the tested versions refused "
   f"{pc(1 - T3['tr'] / T3['n'])} to {pc(1 - T1['tr'] / T1['n'])} of strategies")
 c(f"the refused-topic counts ({T1['missed']}, {T2['missed']} and {T3['missed']})")
 c(f"Strategies translated: {T1['tr']} of {T1['n']}, {T2['tr']} of {T2['n']}, {T3['tr']} of {T3['n']}. Meeting all three contract topic conditions: "
@@ -209,8 +205,7 @@ for kind, label in [("line_left_out", "A line number left out of a joining line"
     c(f"| {label} | {len(g)} | {sum(r['static'] == 'warned' for r in g)} |")
 s_warn = sum(r["static"] == "warned" for r in first["rows"])
 c(f"| **All kinds** | **{planted}** | **{s_warn}** |")
-lo, hi = cp(s_warn, planted)
-c(f"{planted} mistakes were planted and {s_warn} ({pc(s_warn / planted, 1)}; exact 95% interval {pc(lo, 1)} to {pc(hi, 1)}) drew a new warning")
+c(f"{planted} mistakes were planted and {s_warn} ({pc(s_warn / planted, 1)}) drew a new warning")
 ll, lw1, tr_ = ([sum(r["static"] == "warned" for r in first["rows"] if r["kind"] == k), sum(r["kind"] == k for r in first["rows"])]
                 for k in ("line_left_out", "line_wrong", "term_repeated"))
 c(f"All of a line left out ({ll[0]} of {ll[1]}), a wrong line number ({lw1[0]} of {lw1[1]}) and a repeated term ({tr_[0]} of {tr_[1]})")
@@ -221,9 +216,8 @@ c(f"In the {first['strategies']} translatable strategies")
 c(f"mistakes planted in the {first['strategies']} translatable strategies")
 
 # abstract, results, discussion
-c(f"Of {planted} planted mistakes, {harm} lost at least one included study. The checker warned of {w1} of these before searching, "
-  f"but {o2a[3]} of the {w1} came from AND and OR checks added after first results had been seen (the original checker warned of {w0}). "
-  f"PubMed named an unfound term for {said} more; {neither} showed neither sign, {o2a[5]} of them OR typed as AND.")
+c(f"Of {planted} planted mistakes, {harm} lost at least one included study. The tool warned of {w1} before searching, "
+  f"but {o2a[3]} of these warnings came from checks added after first results were seen. A further {neither} gave no warning and no unrecognised term.")
 must(w1 - w0 == o2a[3] and o2a[2] == 0, "extra warnings are all OR-to-AND")
 c(f"Of the {planted} planted mistakes, all were searched and {harm} ({pc(harm / planted, 1)}) were harmful.")
 c(f"warned of {w1} of the {harm} before searching. PubMed named an unfound term for {said} more, and {neither} showed neither sign (Table 4).")
@@ -317,7 +311,6 @@ rec("retrieved at least 99% of the original records still in PubMed and returned
 must(need(39) == 34 and T3["need"] == 29, "34 of 39, 29 of 33")
 rec("until 63 of 70 strategies already seen passed", "docs/scoring-contract.md", r"63 of the 70")
 rec("with only 40 of 70 seen strategies passing", "docs/scoring-contract.md", r"40 of 70")
-rec("the entry gate (63 of 70 seen strategies passing) was not met (40 of 70)", "docs/scoring-contract.md", r"63 of the 70", r"40 of 70")
 rec("40 of 70 seen strategies passing against 63 required", "docs/scoring-contract.md", r"40 of 70")
 rec("the contract's floor", "docs/scoring-contract.md", r"0\.70")
 rec("lower bound exceeds 0.70", "docs/scoring-contract.md", r"0\.70")
@@ -329,21 +322,22 @@ rec("at most one mistake of each of 11 kinds", "docs/seeded-protocol.md", r"2026
 must(len(K) == 11, "eleven kinds")
 rec("that a searcher holding 5 or 10 of the found studies", "docs/seeded-protocol.md", r"k = 5, 10 and all n")
 rec("In 42 reviews classed as health", "docs/coverage.md", r"\| Health \| 42 \|")
-rec("93.5% of 2,157 included studies were in PubMed, 0.3% were in Europe PMC only and 6.2% in neither", "docs/coverage.md",
+rec("93.5% of 2,157 included studies were in PubMed, 0.3% were in Europe PMC [14] only and 6.2% in neither", "docs/coverage.md",
     r"2,157 \| 2,017 \(93\.5%\)", r"7 \(0\.3%\)", r"133 \(6\.2%\)")
 rec("55 of 119 reviews in the data could not be measured", "docs/coverage.md", r"64 eligible reviews of 119")
 rec("30 are marked as not searched exactly as written", "docs/known-faults.md", r"30 of 63 translatable")
 rec("Of 63 translatable benchmark strategies", "docs/known-faults.md", r"30 of 63 translatable")
 rec("terms for 45 sources", "data/sources.json", r'"id"')
 must(len(load("data/sources.json")["sources"]) == 45, "45 sources")
-rec("CLEF TAR 2019, Task 2 (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence)", "data/benchmark/clef2019-dta-heldout.json", r"dbc13d02")
+rec("CLEF TAR 2019, Task 2 [12] (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence)", "data/benchmark/clef2019-dta-heldout.json", r"dbc13d02")
 
 # software checks and live examples: recorded in this folder's CHECKS.md, not re-run here
 CH = PAPER / "CHECKS.md"
 rec("(1,084 passed and 2 skipped at 687e5a8; 1,086 passed and 2 skipped at 48dab96)", CH, r"1,084 passed, 2 skipped", r"1,086 passed, 2 skipped")
 rec("2,725 translation cases, 65 inputs, 277 replayed runs, 270 counted-request cases for each of two checks, and 3,800 bundle cases", CH,
     r"2,725 translation cases and 65 inputs", r"277 replayed runs", r"270/270", r"3,800 cases")
-rec("about 328 kB (328,111 bytes at commit 48dab96)", CH, r"328,111 bytes")
+size = int(git("cat-file", "-s", "48dab96:app/synthesis-search.html").stdout)
+c(f"about {size / 1000:.0f} kB ({size:,} bytes as committed at 48dab96)")
 rec("returned 58 records and all 6 known studies", CH, r"58 records, 6 of 6")
 rec("returned 117,414 records and 9 of 11 known studies", CH, r"117,414 records, 9 of 11")
 rec("58 records to screen, 6 of 6 known studies found with a 95% interval of 54% to 100%", CH, r"58 records, 6 of 6")
@@ -357,11 +351,33 @@ for phrase, pats in [("in one prospective study of 58 reviews, 16% of included r
                      ("In 137 reviews with reproducible MEDLINE or PubMed strategies, 92.7%", (r"137 reviews, 92\.7%",))]:
     rec(phrase, CH, *pats)
 
+# ---------------------------------------------------------------- added after the referee report
+M = [test("remeasure-intervention-heldout.json", "clef2019-intervention-heldout.json", 0),
+     test("remeasure-dta-heldout.json", "clef2019-dta-heldout.json", 8),
+     test("remeasure-dta-sealed.json", "clef2019-dta-sealed.json", 6)]
+must(all(load("reports/" + f)["run"]["code_commit"] == "1ede176" for f in
+         ("remeasure-intervention-heldout.json", "remeasure-dta-heldout.json", "remeasure-dta-sealed.json")), "re-measurement commit")
+c("On 5 December the same topics, by then seen, were measured again at commit 1ede176 (not a test): "
+  f"{M[0]['tr']} of {M[0]['n']}, {M[1]['tr']} of {M[1]['n']} and {M[2]['tr']} of {M[2]['n']} strategies translated, and "
+  f"{M[0]['p3']} of {M[0]['n']}, {M[1]['p3']} of {M[1]['n']} and {M[2]['p3']} of {M[2]['n']} met all three contract topic conditions, "
+  f"still short of {M[0]['need']}, {M[1]['need']} and {M[2]['need']}.")
+c("Included studies found in translated topics were " + f"{M[0]['found']} of {M[0]['inpm']}, {M[1]['found']} of {M[1]['inpm']} and {M[2]['found']} of {M[2]['inpm']}.")
+rec("5 of 18, 4 of 32 and 3 of 33 strategies use such a heading", "docs/known-faults.md",
+    r"DTA held-out 4 of 32, DTA sealed 3 of 33, intervention dev 2 of 20, intervention held-out 5 of 18")
+rec("A second test 1 topic retrieved 88%", "docs/heldout-results.md", r"CD000996 \| 0\.883")
+same = {}
+for t in load("data/benchmark/clef2019-dta-heldout.json")["topics"]:
+    same.setdefault(re.sub(r"\s+", "", "".join(map(str, t["query_lines"]))).lower(), []).append(t["id"])
+must([v for v in same.values() if len(v) > 1] == [["CD011975", "CD011984"]], "identical strategies in test 2")
+rec("commit 7efde4a, CC0", "docs/coverage-protocol.md", r"7efde4a37bed", r"SYNERGY\+ \(CC0\)")
+
 # ---------------------------------------------------------------- git: commits and dates
 log = git("log", "--all", "--format=%h %ad", "--date=format:%e %B %Y").stdout
 days = {" ".join(line.split()[1:]) for line in log.splitlines()}
 docs = " ".join(p.read_text(encoding="utf-8", errors="replace") for p in (REPO / "docs").glob("*.md"))
 for m in re.finditer(r"(?<![\w-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7}(?![\w-])", TEXT):
+    if m.group() == "7efde4a":  # a commit of the SYNERGY+ repository, checked above
+        continue
     N["git"] += 1
     if git("cat-file", "-e", m.group() + "^{commit}").returncode:
         BAD.append(f"commit not in clone: {m.group()}")

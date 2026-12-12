@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 05-synthesis-search
-- **Status:** REVISED 12 Dec: planted-mistake harm test added; not independently reviewed
-- **Done:** The harm test is now reported: 79 of 608 planted mistakes lost at least one included study; the tool warned of 48, of which 32 came from checks added after the first results (original checker: 16). The contract for the third translator test was not met (22 of 33 topics; 29 needed).
-- **Open:** Independent review; abstract is about 440 words and needs cutting to 350; journal (JATS) build; owner facts.
+- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
+- **Done:** Headline numbers reproduced by the referee. Corrected a false ownership claim about SYNERGY+, added uncited prior work, reported a silent translator fault; abstract 330 words. The third-test contract was not met (22 of 33; 29 needed). Warnings on planted mistakes: 48 of 79, 32 of them from checks added after first results.
+- **Open:** Cannot be fixed from existing data: contract failure, no user study, no head-to-head comparison, no unseen test, no archive DOI. Also: journal (JATS) build; owner facts.
 
