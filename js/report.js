@@ -3,6 +3,7 @@ import { REPORT_CSS as CSS } from "./generated.js";
 import * as lint from "./lint.js";
 import * as stats from "./stats.js";
 import * as suggest from "./suggest.js";
+import * as wordlist from "./words.js";
 import { commas, escape, percent0, pyStr as pyStrW } from "./pyfmt.js";
 import { cpLen, cpSlice } from "./pystr.js";
 
@@ -85,6 +86,26 @@ function suggestions(r) {
   return out.join("");
 }
 
+function wordCard(r) {
+  const out = [];
+  for (const [number, stopped, forms, others] of wordlist.words(r)) {
+    if (!(forms.length || others.length)) continue;
+    out.push(`<p>Line ${number}</p>`);
+    for (const [label, items] of [["Other forms of a word in this line", forms],
+      ["Other words in their titles and keywords", others]]) {
+      if (items.length) {
+        out.push(`<p class='mut'>${label}</p><ul>` + items.map(([word, count]) =>
+          `<li><code>${escape(word)}.ti,ab.</code> on ${count} of ${stopped}</li>`).join("") + "</ul>");
+      }
+    }
+  }
+  if (!out.length) return "";
+  return "<div class='card'><b>Words you could consider</b><p class='mut'>Words on the missed records " +
+    "that your strategy does not search.</p>" + out.join("") +
+    "<p class='mut'>Nothing has been changed. Many of these will be noise: add a word only if it means " +
+    "the same idea as that line, then test on studies you held back.</p></div>";
+}
+
 export function render(r) {
   const known = r.known;
   const recall = known.recall;
@@ -152,6 +173,7 @@ export function render(r) {
   }
   const texts = new Map(r.blocks.map((b) => [b.line, b]));
   out.push(suggestions(r));
+  out.push(wordCard(r));
   for (const study of r.missed) {
     out.push(`<div class='card'><b>${escape(study.title) || "Title unavailable"}</b>` +
       `<p class='mut'>${escape(study.year)} · ${link(study.pmid)}</p>`);

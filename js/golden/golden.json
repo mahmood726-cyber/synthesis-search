@@ -6069,6 +6069,61 @@ false
 },
 {
 "lines": [
+"(cardi$ or wom?n).ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "cardi$",
+"fields": [
+"ti",
+"ab"
+]
+},
+{
+"t": "Term",
+"text": "wom?n",
+"fields": [
+"ti",
+"ab"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(cardi*[tiab] OR (womn[tiab] OR wom-n[tiab] OR woman[tiab] OR wombn[tiab] OR womcn[tiab] OR womdn[tiab] OR women[tiab] OR womfn[tiab] OR womgn[tiab] OR womhn[tiab] OR womin[tiab] OR womjn[tiab] OR womkn[tiab] OR womln[tiab] OR wommn[tiab] OR womnn[tiab] OR womon[tiab] OR wompn[tiab] OR womqn[tiab] OR womrn[tiab] OR womsn[tiab] OR womtn[tiab] OR womun[tiab] OR womvn[tiab] OR womwn[tiab] OR womxn[tiab] OR womyn[tiab] OR womzn[tiab]))",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+],
+[
+1,
+"may differ",
+"wom?n spelled out as 28 variants",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "(child* or infant.ti.).ti,ab."
 ],
 "parsed": [
@@ -21163,6 +21218,44 @@ false
 },
 {
 "lines": [
+"Cardiac care for women"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Cardiac care for women",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Cardiac[all] AND care[all] AND women[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Cardiac care for women",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Care of older adults"
 ],
 "parsed": [
@@ -21903,6 +21996,44 @@ true
 1,
 "may add records",
 "phrase searched as separate words joined by AND: a warning.",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Coronary occlusion after aspirin"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Coronary occlusion after aspirin",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Coronary[all] AND occlusion[all] AND after[all] AND aspirin[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Coronary occlusion after aspirin",
 false
 ]
 ]
@@ -24720,6 +24851,44 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Hypertensive adults"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Hypertensive adults",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Hypertensive[all] AND adults[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Hypertensive adults",
 false
 ]
 ]
@@ -36151,6 +36320,38 @@ false
 },
 {
 "lines": [
+"abstract"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "abstract",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "abstract[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "abstracts"
 ],
 "parsed": [
@@ -36840,6 +37041,44 @@ true
 },
 {
 "lines": [
+"an infarct was seen"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "an infarct was seen",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(infarct[all] AND was[all] AND seen[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: an infarct was seen",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "an$emi$.ti."
 ],
 "parsed": [
@@ -37436,6 +37675,40 @@ false
 1,
 "may differ",
 "Ovid original title, heading word and substance name fields searched in PubMed [all], which is much wider: every field is searched, including author, affiliation and journal",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"aspirin.tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "aspirin",
+"fields": [
+"tw"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "aspirin[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
 false
 ]
 ]
@@ -41230,6 +41503,38 @@ false
 },
 {
 "lines": [
+"care"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "care",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "care[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "caries"
 ],
 "parsed": [
@@ -43193,6 +43498,38 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: 'core.hooksPath=no-hooks': symbol not understood",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"coronary"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "coronary",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "coronary[all]",
+"refused": "",
 "notes": [
 [
 1,
@@ -45287,6 +45624,103 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"diabetes.ti."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "diabetes",
+"fields": [
+"ti"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "diabetes[ti]",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"diabetic"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "diabetic",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "diabetic[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"diabetic nephropathy"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "diabetic nephropathy",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(diabetic[all] AND nephropathy[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: diabetic nephropathy",
 false
 ]
 ]
@@ -47769,6 +48203,40 @@ false
 "query": "",
 "refused": "line 1: mixes subject headings with unlabelled words: a heading containing 'and' or 'or' may have been split",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"exp Hypertension/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Hypertension",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Hypertension\"[mh] OR \"Hypertension\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Hypertension/ also searched as a pharmacological action [pa]",
+false
+]
+]
 }
 ]
 },
@@ -51647,6 +52115,72 @@ false
 },
 {
 "lines": [
+"hypertension.tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "hypertension",
+"fields": [
+"tw"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "hypertension[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"hypertensive"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "hypertensive",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "hypertensive[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "i"
 ],
 "parsed": [
@@ -52679,6 +53213,73 @@ false
 1,
 "may differ",
 "Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"infarct"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarct",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarct[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"infarction.ti,ab."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarction",
+"fields": [
+"ti",
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarction[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
 false
 ]
 ]
@@ -53883,6 +54484,38 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('[tiab]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"keywords"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "keywords",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "keywords[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -60123,6 +60756,38 @@ false
 "query": "",
 "refused": "line 1: this looks like PubMed syntax, which is not read here ('occlus*[ti]'): paste the Ovid MEDLINE strategy",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"occlusion"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "occlusion",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "occlusion[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
 }
 ]
 },
@@ -94731,6 +95396,179 @@ false
 "number": 2,
 "query": "",
 "refused": "line 2: not searched because line 1 cannot be read: this looks like a page number, not a search line: remove it, because it would change which lines the numbers refer to",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"infarction.ti,ab.",
+"aspirin.tw.",
+"1 and 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarction",
+"fields": [
+"ti",
+"ab"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "aspirin",
+"fields": [
+"tw"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarction[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "aspirin[tiab]",
+"refused": "",
+"notes": [
+[
+2,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "(infarction[tiab] AND aspirin[tiab])",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"hypertension.tw.",
+"exp Hypertension/",
+"or/1-2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "hypertension",
+"fields": [
+"tw"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Hypertension",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "hypertension[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "(\"Hypertension\"[mh] OR \"Hypertension\"[pa])",
+"refused": "",
+"notes": [
+[
+2,
+"may add records",
+"exp Hypertension/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 3,
+"query": "(hypertension[tiab] OR (\"Hypertension\"[mh] OR \"Hypertension\"[pa]))",
+"refused": "",
 "notes": []
 }
 ]

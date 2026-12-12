@@ -325,8 +325,12 @@ export class PubMed {
         for (const bank of all.filter((e) => e.tag === "DataBank")) {
           for (const n of xml.descendants(bank)) if (n.tag === "AccessionNumber" && n.text) carried.add(pyStrip(n.text).toUpperCase());
         }
+        const texts = (parent, tag) => all.filter((e) => e.tag === parent)
+          .flatMap((e) => e.children.filter((c) => c.tag === tag))
+          .map((e) => pyStrip(xml.textOf(e))).join(" ");
         out[pmid === null ? "None" : pmid] = {
           title: title ? pyStrip(xml.textOf(title)) : "",
+          abstract: texts("Abstract", "AbstractText"), keywords: texts("KeywordList", "Keyword"),
           year: year || "", mesh, ncts: [...new Set(ncts)].sort(cmpCodePoints),
           registry_ids: [...carried].sort(cmpCodePoints),
           dois: [...new Set(dois.filter((d) => d).map((d) => pyStrip(d).toLowerCase()))].sort(cmpCodePoints),
