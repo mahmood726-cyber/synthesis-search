@@ -43,6 +43,16 @@ def terms(node, table=None, seen=None):
             yield from terms(part, table, seen)
 
 
+def trial_filters(strategy):
+    """Line numbers that filter by study design: a publication type naming trials, under them.
+
+    Nothing is suggested for these. A topic term added there lets any kind of study through.
+    """
+    table = {line.number: line for line in ovid.parse(strategy)}
+    return {number for number, line in table.items()
+            if any("pt" in t.fields and "trial" in t.text.lower() for t in terms(line.node, table))}
+
+
 def written_words(term):
     """The words of a term as written, lower case, with their truncation marks."""
     return re.findall(r"[a-z0-9*$?#]+", term.text.lower())

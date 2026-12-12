@@ -33,8 +33,14 @@ def _suggestions(r):
     if not found:
         return ""
     out = ["<div class='card'><b>Subject headings you could consider</b>"]
+    filters = words.trial_filters(r["strategy"])
     for number, stopped, items in found:
         studies = "1 known study" if stopped == 1 else f"{stopped} known studies"
+        if number in filters:
+            out.append(f"<p>Line {number} stops {studies}. It is a trial filter, so no headings or words are "
+                       "suggested for it: a topic term added there lets any kind of study through. Read those "
+                       "records to see why the filter does not catch them.</p>")
+            continue
         if not items:
             out.append(f"<p>Line {number} stops {studies}. Their records carry no further subject heading "
                        "to suggest: look for words in the titles below.</p>")
@@ -49,8 +55,9 @@ def _suggestions(r):
 
 def _words(r):
     out = []
+    filters = words.trial_filters(r["strategy"])
     for number, stopped, forms, others in words.words(r):
-        if not (forms or others):
+        if number in filters or not (forms or others):
             continue
         out.append(f"<p>Line {number}</p>")
         for label, items in (("Other forms of a word in this line", forms),

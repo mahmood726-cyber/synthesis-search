@@ -10223,6 +10223,27 @@ false
 },
 {
 "lines": [
+"1 and 4"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "1 and 5"
 ],
 "parsed": [
@@ -21746,6 +21767,76 @@ true
 },
 {
 "lines": [
+"Cognition"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Cognition",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "Cognition[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"Cognitive impairment"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Cognitive impairment",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Cognitive[all] AND impairment[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Cognitive impairment",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "Comparing printed Ovid counts with PubMed. Synthetic data only."
 ],
 "parsed": [
@@ -26137,6 +26228,50 @@ true
 1,
 "may add records",
 "nothing is excluded on this line: the exclusion could not be expressed in PubMed",
+true
+]
+]
+}
+]
+},
+{
+"lines": [
+"Line 4 stops 1 known study. It is a trial filter"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "Line 4 stops 1 known study. It is a trial filter",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(Line[all] AND 4[all] AND stops[all] AND 1[all] AND known[all] AND study.[all] AND trial[all] AND filter[all])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+],
+[
+1,
+"may add records",
+"phrase searched as separate words joined by AND: Line 4 stops 1 known study. It is a trial filter",
+false
+],
+[
+1,
+"may add records",
+"Line 4 stops 1 known study. It is a trial filter: the letter 'a' is left out, because PubMed does not search it on its own",
 true
 ]
 ]
@@ -38462,6 +38597,33 @@ false
 },
 {
 "lines": [
+"asthma.pt."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"pt"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "\"asthma\"[pt:noexp]",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "asthma.ti&ab."
 ],
 "parsed": [
@@ -42924,6 +43086,38 @@ false
 {
 "number": 1,
 "query": "code_commit[all]",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .mp./.af. searched in PubMed [all], which is wider: it also covers author, affiliation and journal fields",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"cognitive"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "cognitive",
+"fields": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "cognitive[all]",
 "refused": "",
 "notes": [
 [
@@ -48629,6 +48823,40 @@ false
 "query": "\"Thrombosis/prevention and control\"[mh]",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"exp Trial Design/"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Trial Design",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Trial Design\"[mh] OR \"Trial Design\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Trial Design/ also searched as a pharmacological action [pa]",
+false
+]
+]
 }
 ]
 },
@@ -61330,6 +61558,27 @@ false
 },
 {
 "lines": [
+"or/2-3"
+],
+"parsed": [
+{
+"number": 1,
+"error": "range 2-3 refers to lines that are not earlier lines",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: range 2-3 refers to lines that are not earlier lines",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "or/5-6"
 ],
 "parsed": [
@@ -62742,6 +62991,40 @@ false
 {
 "lines": [
 "placebo.ab,."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "placebo",
+"fields": [
+"ab"
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "placebo[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
+"placebo.ab."
 ],
 "parsed": [
 {
@@ -95403,6 +95686,138 @@ false
 {
 "lines": [
 "infarction.ti,ab.",
+"randomized controlled trial.pt.",
+"placebo.ab.",
+"or/2-3",
+"1 and 4"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "infarction",
+"fields": [
+"ti",
+"ab"
+]
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "randomized controlled trial",
+"fields": [
+"pt"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "placebo",
+"fields": [
+"ab"
+]
+}
+},
+{
+"number": 4,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 2
+},
+{
+"t": "Ref",
+"line": 3
+}
+]
+}
+},
+{
+"number": 5,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "and",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 4
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "infarction[tiab]",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "\"randomized controlled trial\"[pt:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "placebo[tiab]",
+"refused": "",
+"notes": [
+[
+3,
+"may add records",
+"title/abstract fields searched in PubMed [tiab] (which does not search keywords)",
+false
+]
+]
+},
+{
+"number": 4,
+"query": "(\"randomized controlled trial\"[pt:noexp] OR placebo[tiab])",
+"refused": "",
+"notes": []
+},
+{
+"number": 5,
+"query": "(infarction[tiab] AND (\"randomized controlled trial\"[pt:noexp] OR placebo[tiab]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"infarction.ti,ab.",
 "aspirin.tw.",
 "1 and 2"
 ],
@@ -95568,6 +95983,85 @@ false
 {
 "number": 3,
 "query": "(hypertension[tiab] OR (\"Hypertension\"[mh] OR \"Hypertension\"[pa]))",
+"refused": "",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"exp Trial Design/",
+"asthma.pt.",
+"1 or 2"
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Heading",
+"name": "Trial Design",
+"explode": true,
+"major": false,
+"subheadings": []
+}
+},
+{
+"number": 2,
+"error": "",
+"notes": [],
+"node": {
+"t": "Term",
+"text": "asthma",
+"fields": [
+"pt"
+]
+}
+},
+{
+"number": 3,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Ref",
+"line": 1
+},
+{
+"t": "Ref",
+"line": 2
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(\"Trial Design\"[mh] OR \"Trial Design\"[pa])",
+"refused": "",
+"notes": [
+[
+1,
+"may add records",
+"exp Trial Design/ also searched as a pharmacological action [pa]",
+false
+]
+]
+},
+{
+"number": 2,
+"query": "\"asthma\"[pt:noexp]",
+"refused": "",
+"notes": []
+},
+{
+"number": 3,
+"query": "((\"Trial Design\"[mh] OR \"Trial Design\"[pa]) OR \"asthma\"[pt:noexp])",
 "refused": "",
 "notes": []
 }

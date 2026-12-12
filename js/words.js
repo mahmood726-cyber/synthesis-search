@@ -30,6 +30,21 @@ function* terms(node, table = null, seen = new Set()) {
   }
 }
 
+/**
+ * Line numbers that filter by study design: a publication type naming trials, under them.
+ * Nothing is suggested for these. A topic term added there lets any kind of study through.
+ */
+export function trialFilters(strategy) {
+  const table = new Map(ovid.parse(strategy).map((l) => [l.number, l]));
+  const out = new Set();
+  for (const [number, line] of table) {
+    for (const t of terms(line.node, table)) {
+      if (t.fields.includes("pt") && t.text.toLowerCase().includes("trial")) out.add(number);
+    }
+  }
+  return out;
+}
+
 const writtenWords = (term) => term.text.toLowerCase().match(/[a-z0-9*$?#]+/g) || [];
 
 /** What a written word matches: * and $ any ending, ? at most one letter, # one letter. */

@@ -44,6 +44,10 @@ found several. There are probably others.
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
 - **Word suggestions for missed studies are weakly measured:** a removed word was given back in 10 of 15 cases;
   how much of the list is noise was not judged ([results](words-results.md)).
+- **Most suggested words are noise:** on six published searches 5 of 56 named a review concept, and the median
+  word added 3,677 records ([results](published-results.md)). Trial filters now get no suggestions; only filters
+  written with `.pt.` terms naming trials are recognised.
+- **One of seven published searches was refused** (PMC9631864: more truncated words than PubMed can search).
 - **Some mistakes that lose studies show no warning:** 27 of 79 harmful planted mistakes showed neither a warning
   nor an unfound term, 16 of them an OR typed as AND ([results](seeded-results.md)). A rule added afterwards warns 3 of those 16 (`and/N-M`,
   [test](range-and-protocol.md)).

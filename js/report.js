@@ -71,8 +71,15 @@ function suggestions(r) {
   const found = suggest.headings(r);
   if (!found.length) return "";
   const out = ["<div class='card'><b>Subject headings you could consider</b>"];
+  const filters = wordlist.trialFilters(r.strategy);
   for (const [number, stopped, items] of found) {
     const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
+    if (filters.has(number)) {
+      out.push(`<p>Line ${number} stops ${studies}. It is a trial filter, so no headings or words are ` +
+        "suggested for it: a topic term added there lets any kind of study through. Read those " +
+        "records to see why the filter does not catch them.</p>");
+      continue;
+    }
     if (!items.length) {
       out.push(`<p>Line ${number} stops ${studies}. Their records carry no further subject heading ` +
         "to suggest: look for words in the titles below.</p>");
@@ -88,8 +95,9 @@ function suggestions(r) {
 
 function wordCard(r) {
   const out = [];
+  const filters = wordlist.trialFilters(r.strategy);
   for (const [number, stopped, forms, others] of wordlist.words(r)) {
-    if (!(forms.length || others.length)) continue;
+    if (filters.has(number) || !(forms.length || others.length)) continue;
     out.push(`<p>Line ${number}</p>`);
     for (const [label, items] of [["Other forms of a word in this line", forms],
       ["Other words in their titles and keywords", others]]) {
