@@ -1,0 +1,431 @@
+{
+ "protocol": "docs/words-protocol.md",
+ "code_commit": "8d3f400",
+ "date": "2026-12-12 12:30 UTC",
+ "summary": {
+  "strategies": 63,
+  "with_a_harmful_removal": 15,
+  "given_back": 10,
+  "truncated": {
+   "removed": 7,
+   "given_back": 6
+  },
+  "untruncated": {
+   "removed": 8,
+   "given_back": 4
+  },
+  "words_shown_median": 8
+ },
+ "rows": [
+  {
+   "id": "CD005139",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD005253",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD006715",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008018",
+   "line": 4,
+   "word": "fertility",
+   "lost": 1,
+   "known": 13,
+   "tried": 2,
+   "given_back": [
+    "fertility"
+   ],
+   "shown": 4
+  },
+  {
+   "id": "CD008170",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008201",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010019",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010355",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010526",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010778",
+   "line": 6,
+   "word": "intralesion*",
+   "lost": 2,
+   "known": 18,
+   "tried": 3,
+   "given_back": [
+    "intralesional"
+   ],
+   "shown": 8
+  },
+  {
+   "id": "CD011380",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011436",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011571",
+   "tried": 6,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012120",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012164",
+   "tried": 4,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012223",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012347",
+   "line": 2,
+   "word": "depression",
+   "lost": 7,
+   "known": 9,
+   "tried": 6,
+   "given_back": [
+    "depression"
+   ],
+   "shown": 14
+  },
+  {
+   "id": "CD000996",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD001261",
+   "line": 6,
+   "word": "vaccin*",
+   "lost": 3,
+   "known": 22,
+   "tried": 2,
+   "given_back": [
+    "vaccine"
+   ],
+   "shown": 9
+  },
+  {
+   "id": "CD004414",
+   "line": 18,
+   "word": "randomly",
+   "lost": 2,
+   "known": 7,
+   "tried": 1,
+   "given_back": [],
+   "shown": 9
+  },
+  {
+   "id": "CD006468",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD007867",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009069",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009642",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010038",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010239",
+   "line": 1,
+   "word": "oxygen",
+   "lost": 3,
+   "known": 10,
+   "tried": 1,
+   "given_back": [
+    "oxygen"
+   ],
+   "shown": 8
+  },
+  {
+   "id": "CD010558",
+   "tried": 2,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010753",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011140",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011768",
+   "line": 12,
+   "word": "intervention$",
+   "lost": 1,
+   "known": 25,
+   "tried": 1,
+   "given_back": [
+    "intervention"
+   ],
+   "shown": 7
+  },
+  {
+   "id": "CD011977",
+   "line": 47,
+   "word": "sn6oat",
+   "lost": 1,
+   "known": 37,
+   "tried": 4,
+   "given_back": [],
+   "shown": 5
+  },
+  {
+   "id": "CD012069",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012342",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012455",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012551",
+   "line": 14,
+   "word": "abacterial*",
+   "lost": 1,
+   "known": 29,
+   "tried": 2,
+   "given_back": [
+    "abacterial"
+   ],
+   "shown": 7
+  },
+  {
+   "id": "CD008759",
+   "tried": 4,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008803",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008874",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD008892",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009135",
+   "tried": 4,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009551",
+   "line": 4,
+   "word": "aspergillus",
+   "lost": 2,
+   "known": 16,
+   "tried": 3,
+   "given_back": [
+    "aspergillus"
+   ],
+   "shown": 9
+  },
+  {
+   "id": "CD009591",
+   "tried": 5,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD009647",
+   "line": 49,
+   "word": "eye",
+   "lost": 1,
+   "known": 17,
+   "tried": 4,
+   "given_back": [],
+   "shown": 3
+  },
+  {
+   "id": "CD009694",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010173",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010213",
+   "line": 9,
+   "word": "pet",
+   "lost": 1,
+   "known": 33,
+   "tried": 4,
+   "given_back": [],
+   "shown": 8
+  },
+  {
+   "id": "CD010438",
+   "line": 3,
+   "word": "thromboelasto$",
+   "lost": 1,
+   "known": 2,
+   "tried": 3,
+   "given_back": [],
+   "shown": 6
+  },
+  {
+   "id": "CD010633",
+   "tried": 7,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010680",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010705",
+   "tried": 1,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD010864",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011053",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011126",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011134",
+   "line": 17,
+   "word": "recur*",
+   "lost": 2,
+   "known": 48,
+   "tried": 2,
+   "given_back": [
+    "recurrence"
+   ],
+   "shown": 8
+  },
+  {
+   "id": "CD011431",
+   "tried": 0,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011515",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011975",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD011984",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012010",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012019",
+   "tried": 8,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012233",
+   "line": 2,
+   "word": "gallbladder*",
+   "lost": 1,
+   "known": 9,
+   "tried": 2,
+   "given_back": [
+    "gallbladder"
+   ],
+   "shown": 5
+  },
+  {
+   "id": "CD012567",
+   "tried": 3,
+   "no_harmful_removal": true
+  },
+  {
+   "id": "CD012599",
+   "tried": 8,
+   "no_harmful_removal": true
+  }
+ ]
+}
