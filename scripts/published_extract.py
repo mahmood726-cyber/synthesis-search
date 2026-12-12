@@ -15,6 +15,9 @@ from pathlib import Path
 BLOCKS = ("p", "br", "li", "h1", "h2", "h3", "h4", "tr", "div", "list-item", "break", "title")
 
 
+OTHER = re.compile(r"(ovid )?(embase|apa psycinfo|psycinfo|cinahl|central|cochrane)\b", re.I)
+
+
 def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
@@ -66,6 +69,8 @@ def xml_lines(node):
                 out.append("")
         else:
             out[-1] += el.text or ""
+            if el.tag in ("td", "th"):
+                out[-1] += " "
             for child in el:
                 walk(child)
         if block:
@@ -101,6 +106,18 @@ def numbered(blocks):
     return found
 
 
+def without_counts(lines):
+    """Some appendices print Ovid's record count after each line."""
+    count = r" +\(?\d[\d,]*\)?$"
+    if lines and sum(bool(re.search(count, x)) for x in lines) >= 0.9 * len(lines):
+        return [re.sub(count, "", x) for x in lines]
+    return lines
+
+
+def pubmed_syntax(lines):
+    return any(re.search(r"\[(mesh|tw|tiab|title/abstract)\]|Field:", x, re.I) for x in lines)
+
+
 def medline_blocks(folder, number, root):
     """The blocks that follow the first MEDLINE heading, and where they were."""
     page = folder / f"PMC{number}-SUP-01-searchStrategy.html"
@@ -124,8 +141,11 @@ def medline_blocks(folder, number, root):
     for app in root.iter("app"):
         blocks = [b for child in app if child.tag != "title" for b in xml_lines(child)]
         for i, block in enumerate(blocks):
-            if re.match(r"medline\b", clean(block), re.I) and len(clean(block)) < 80 and numbered(blocks[i + 1:]):
-                return blocks[i + 1:], "article text"
+            if re.match(r"(ovid )?medline\b", clean(block), re.I) and len(clean(block)) < 250:
+                after = blocks[i + 1:]
+                first = next((j for j, b in enumerate(after) if re.match(r"#?1[.):]? ", clean(b))), None)
+                if first is not None and not any(OTHER.match(clean(b)) for b in after[:first]) and numbered(after):
+                    return after, "article text"
     return [], "article text"
 
 
@@ -154,12 +174,14 @@ def main(folder):
         root = ET.parse(folder / f"PMC{number}.xml").getroot()
         title = clean("".join(root.find(".//article-title").itertext()))
         blocks, where = medline_blocks(folder, number, root)
-        strategy = numbered(blocks)
+        strategy = without_counts(numbered(blocks))
+        if pubmed_syntax(strategy):
+            strategy = []
         pmids, how = included(root)
         results = any(t.text and re.match(r"(main )?results$", clean("".join(t.itertext())), re.I)
                       for t in root.find(".//body").iter("title"))
         why = "" if results or pmids else "no results section (a protocol or editorial)"
-        why = why or ("" if strategy else "no numbered MEDLINE strategy found")
+        why = why or ("" if len(strategy) >= 3 else "no numbered MEDLINE strategy found")
         why = why or ("" if len(pmids) >= 5 else f"{len(pmids)} included-study IDs")
         out.append({"id": f"PMC{number}", "title": title, "strategy_from": where, "included_from": how,
                     "query_lines": strategy, "included": pmids, "left_out": why})

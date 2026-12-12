@@ -1,6 +1,6 @@
 """Fetch the open-access reviews of docs/published-protocol.md from PubMed Central.
 
-    python -I scripts/published_fetch.py <data folder outside the repository>
+    python -I scripts/published_fetch.py <data folder outside the repository> [heart|narrow]
 """
 import json
 import re
@@ -18,6 +18,12 @@ QUERY = ('"Cochrane Database Syst Rev"[journal] AND "open access"[filter] AND (h
          'coronary[title] OR hypertension[title] OR stroke[title] OR "atrial fibrillation"[title]) AND 2021:2026[pdat]')
 
 
+NARROW = ('"Cochrane Database Syst Rev"[journal] AND "open access"[filter] AND (diabetes[title] OR asthma[title] OR '
+          'cancer[title] OR pain[title] OR depression[title] OR pregnancy[title] OR infection[title]) '
+          'AND 2021:2026[pdat]')
+SETS = {"heart": (QUERY, 100), "narrow": (NARROW, 100)}  # docs/published-protocol.md, narrow-words-protocol.md
+
+
 def fetch(number):
     for attempt in range(4):
         time.sleep(1 + 5 * attempt)
@@ -29,12 +35,14 @@ def fetch(number):
     return None
 
 
-def main(folder):
+def main(folder, name="heart"):
     folder = Path(folder)
+    query, retmax = SETS[name]
     listing = folder / "ids.json"
     if not listing.exists():
-        body = eutils._http("esearch.fcgi", {"db": "pmc", "term": QUERY, "retmode": "json",
-                                             "retmax": 100, "tool": eutils.TOOL})
+        body = eutils._http("esearch.fcgi", {"db": "pmc", "term": query, "retmode": "json",
+                                             "retmax": retmax, "sort": "pub_date",
+                                             "tool": eutils.TOOL})
         listing.write_text(json.dumps(json.loads(body)["esearchresult"]["idlist"]), encoding="utf-8")
     for number in json.loads(listing.read_text(encoding="utf-8")):
         out = folder / f"PMC{number}.xml"
@@ -85,5 +93,5 @@ def supplements(folder):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:3])
     supplements(sys.argv[1])
