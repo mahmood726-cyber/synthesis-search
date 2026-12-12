@@ -71,6 +71,23 @@ def joins(findings):
             or f["message"].endswith(ovid.NOT_A_LINE_NUMBER)]
 
 
+def _bare_words(node):
+    """Words in a node made only of field-less words joined by and/or/not; None if it holds anything else."""
+    if isinstance(node, ovid.Term):
+        return None if node.fields else len(node.text.split())
+    if isinstance(node, ovid.Bool):
+        counts = [_bare_words(part) for part in node.parts]
+        return None if None in counts else sum(counts)
+    return None
+
+
+def _bare_sentence(node, text):
+    """A line of field-less words joined by and/or, six or more in all, with no quotes or brackets: it
+    reads like a sentence. On 2,465 development lines this flagged none (2026-12-10)."""
+    return (isinstance(node, ovid.Bool) and (_bare_words(node) or 0) >= 6
+            and not any(mark in text for mark in '"('))
+
+
 def lint(raw_lines):
     """Return findings as dicts: line, level ("error"|"warning"), message."""
     lines = ovid.parse(raw_lines)
@@ -86,8 +103,8 @@ def lint(raw_lines):
         for note in line.notes:
             add(line.number, "warning", note)
         node = line.node
-        if isinstance(node, ovid.Term) and not node.fields and len(node.text.split()) >= 6 \
-                and '"' not in line.text:
+        if (isinstance(node, ovid.Term) and not node.fields and len(node.text.split()) >= 6
+                and '"' not in line.text) or _bare_sentence(node, line.text):
             add(line.number, "warning", "searched as separate words in all fields: is this a "
                                         "search line, or a question or sentence?")
         for node in ovid._walk(line.node):

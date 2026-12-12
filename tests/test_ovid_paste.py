@@ -121,3 +121,12 @@ console.log(JSON.stringify(JSON.parse(text).map((t) => {
             return ["refused", str(error)]
 
     assert json.loads(done.stdout) == [python(t) for t in texts]
+
+
+@pytest.mark.parametrize("line", ['"heart failure.ti.', 'heart failure" .ti.', 'asthma.ti,ab. or "copd'])
+def test_open_quotation_mark_is_named(line):
+    assert "quotation mark has no partner" in ovid.parse([line])[0].error
+
+
+def test_paired_quotation_marks_still_read():
+    assert not ovid.parse(['"heart failure".ti,ab.'])[0].error

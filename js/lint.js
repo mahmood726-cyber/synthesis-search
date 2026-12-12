@@ -63,6 +63,24 @@ export const joins = (findings) => findings.filter((f) =>
   f.message.endsWith(ovid.NOT_A_LINE_NUMBER));
 
 /** Findings as {line, level ("error"|"warning"), message}. */
+function bareWords(node) {
+  if (node instanceof ovid.Term) return node.fields.length ? null : splitWS(node.text).length;
+  if (node instanceof ovid.Bool) {
+    let total = 0;
+    for (const part of node.parts) {
+      const n = bareWords(part);
+      if (n === null) return null;
+      total += n;
+    }
+    return total;
+  }
+  return null;
+}
+
+function bareSentence(node, text) {
+  return node instanceof ovid.Bool && (bareWords(node) ?? 0) >= 6 && !text.includes('"') && !text.includes("(");
+}
+
 export function lint(rawLines) {
   const lines = ovid.parse(rawLines);
   const findings = [];
@@ -71,7 +89,8 @@ export function lint(rawLines) {
     if (line.error) { add(line.number, "error", line.error); continue; }
     for (const note of line.notes) add(line.number, "warning", note);
     const top = line.node;
-    if (top instanceof ovid.Term && !top.fields.length && splitWS(top.text).length >= 6 && !line.text.includes('"')) {
+    if ((top instanceof ovid.Term && !top.fields.length && splitWS(top.text).length >= 6 && !line.text.includes('"'))
+        || bareSentence(top, line.text)) {
       add(line.number, "warning", "searched as separate words in all fields: is this a " +
         "search line, or a question or sentence?");
     }

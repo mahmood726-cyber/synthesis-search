@@ -55,3 +55,16 @@ Three variants were tried on the same three topics (`fields`, `union`) and on ei
 few topics invites picking whatever happens to pass. No variant is adopted, so nothing was picked; a fourth variant
 tuned on these same topics would need fresh topics to mean anything. The current translator (`[all]` for these
 combinations) stays, because it loses nothing and is wider than Ovid, which the notes now say.
+
+## Addendum (2026-12-10): `.nm.`, `.ot.` and `.hw.` mapped to their own PubMed fields: no test material
+The 4 Dec review proposed `.nm.` as `[nm]`, `.ot.` as `[ot]` and `.hw.` as `[mh:noexp]`/`[sh]` instead of `[all]`.
+Counted in the 70 development topics (the same three files as above; the sealed set not read), by the fields of each
+searched line: `.nm.` on its own: 0 lines; `.ot.` only inside a combination (`ot+tw`, 143 lines, 1 topic); `.hw.`:
+4 lines in 1 topic (3 alone, 1 with `kf`). A single-field `nm` or `ot` variant changed 0 of 70 topics (dry run).
+So no measurement of these three mappings is possible on what exists, and none is claimed. Nothing in the translator
+changed. They need topics whose strategies use these fields, which means unseen strategies that do; until then they
+stay as noted in the page (the `[all]` search is wider than Ovid's, and the note says so).
+
+`scripts/variants.py` now also reports the largest single-topic records ratio (`max_record_ratio`) in every verdict,
+since the median alone hid CD011768's 1.62 under `tw`. The adoption rule itself is unchanged.
+

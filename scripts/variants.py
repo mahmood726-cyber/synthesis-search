@@ -113,7 +113,8 @@ def verdict(rows):
     widen = [r["variant"]["records"] / r["base"]["records"] for r in rows if r["base"]["records"]]
     median = statistics.median(widen) if widen else None
     ok = not worse and var_found >= base_found and var_inc >= base_inc and median is not None and median <= 1.10
-    return {"adopt": ok, "topics_worse": worse, "original_found": [base_found, var_found],
+    top = max(widen) if widen else None
+    return {"adopt": ok, "max_record_ratio": top, "topics_worse": worse, "original_found": [base_found, var_found],
             "included_found": [base_inc, var_inc], "median_record_ratio": median}
 
 

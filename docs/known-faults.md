@@ -132,3 +132,13 @@ CLEF TAR data repository the original result sets were read from (`data/external
 repository. The translator code is in `run.code_commit` (for example 1ede176 for the 5 December re-measurement,
 8ef36c2 for the sealed test). The sealed protocol freezes translator commit cb94b2c; 8ef36c2 is the protocol commit
 just after it, and `git diff cb94b2c 8ef36c2 -- allsearch` is empty, so the translator was the same.
+
+## Sentence-like lines (10 December 2026)
+A line of field-less words joined by and/or (six or more words in all, no quotes or brackets) now gets the same
+warning as one long field-less term: "searched as separate words in all fields: is this a search line, or a question
+or sentence?". Before, `statins and cardiovascular risk in older adults` read as two short terms and was not
+warned about. Question starters (`what`, `does`, `how`...) are refused as before, with or without "?". Measured
+before building: 0 of 2,465 lines in the development topics would be flagged (`docs` records the count here; sealed
+set not read). It is a warning, not a refusal, because a real line such as `quality of life or wellbeing or happiness`
+is also field-less words and will be warned about.
+
