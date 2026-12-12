@@ -43,7 +43,8 @@ found several. There are probably others.
   on the missed records that the strategy does not name, and cannot tell which idea a heading belongs to. In the
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
 - **Some mistakes that lose studies show no warning:** 27 of 79 harmful planted mistakes showed neither a warning
-  nor an unfound term, 16 of them an OR typed as AND ([results](seeded-results.md)).
+  nor an unfound term, 16 of them an OR typed as AND ([results](seeded-results.md)). A rule added afterwards warns 3 of those 16 (`and/N-M`,
+  [test](range-and-protocol.md)).
 - Something written in a strategy is often not searched: 30 of 63 translatable benchmark
   strategies are headed "not as it is written".
 - `limit to english language` and `humans` are translated since 3 December 2026 (`[la]`;
