@@ -1,0 +1,46 @@
+{
+ "protocol": "docs/date-fields-protocol.md",
+ "code_commit": "550d2bb",
+ "reviews": [
+  {
+   "id": "PMC12197409",
+   "title": "Brexanolone, zuranolone and related neurosteroid GABAA receptor positive allosteric modulators for postnatal depression",
+   "listed": 6,
+   "refused": "",
+   "in_pubmed": 6,
+   "found": 2,
+   "records": 249,
+   "counts": [
+    {
+     "line": 9,
+     "text": "(2021* or 2022*).yr,dp,dt,ep,ez.",
+     "ovid": 2128800,
+     "pubmed": 3526141
+    },
+    {
+     "line": 12,
+     "text": "(10 or 11)",
+     "ovid": 36,
+     "pubmed": 249
+    }
+   ]
+  },
+  {
+   "id": "PMC10463554",
+   "title": "Monotherapy treatment of epilepsy in pregnancy: congenital malformation outcomes in the child",
+   "listed": 126,
+   "refused": "line 121: cannot read entry date '1$'",
+   "counts": []
+  },
+  {
+   "id": "PMC10233616",
+   "title": "Quality improvement strategies for diabetes care: Effects on outcomes for adults living with diabetes",
+   "listed": 548,
+   "refused": "",
+   "in_pubmed": 548,
+   "found": 294,
+   "records": 26566,
+   "counts": []
+  }
+ ]
+}

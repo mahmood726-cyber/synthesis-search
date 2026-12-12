@@ -42,8 +42,10 @@ found several. There are probably others.
   was suggested in 7 of 12 cases ([results](suggest-results.md)). The suggestions list subject headings
   on the missed records that the strategy does not name, and cannot tell which idea a heading belongs to. In the
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
-- **Ovid date fields in a line refuse the whole strategy** (`.dt.`, `.yr,dp,dt,ep,ez.`): 3 of 7 published searches
-  ([results](narrow-words-results.md)). With one other refusal, 4 of 14 published searches could not be run.
+- **`X not (X limited to …)` keeps far too much:** one published search gets 25,332 records from a line Ovid would
+  keep small, because everything after NOT is narrowed ([results](date-fields-results.md)).
+- **Some published searches are still refused:** 1 of 3 with Ovid date fields (`(1$ or 2$).ed.`), and one with more
+  truncated words than PubMed can search. Date fields are otherwise read since 12 December 2026.
 - **Trial filters are recognised only by `.pt.` terms naming trials;** other design filters still get heading
   suggestions. There are no word suggestions: they were mostly noise and were removed ([results](published-results.md)).
 - **Some mistakes that lose studies show no warning:** 27 of 79 harmful planted mistakes showed neither a warning
