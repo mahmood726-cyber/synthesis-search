@@ -8,7 +8,7 @@ def warned(last):
 
 def test_and_over_three_lines_is_warned():
     assert warned("and/1-3") == ["joins lines 1 to 3 with AND, so a record must match every one: "
-                                 "a range like this is usually meant as or/1-3"]
+                                 "if they are alternatives for one idea, use or/1-3"]
 
 
 def test_or_range_and_two_line_range_are_not():

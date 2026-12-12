@@ -45,7 +45,7 @@ def _and_of_alternatives(node, table):
             "if they are alternatives for one idea, use OR")
 
 
-AND_RANGE = "a range like this is usually meant as or/"
+AND_RANGE = "if they are alternatives for one idea, use or/"
 
 
 def _and_of_range(node, text):

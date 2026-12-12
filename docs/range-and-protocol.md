@@ -20,3 +20,11 @@ warned by this rule that the existing rules miss.
 **Pass mark:** it warns on at most 3 unchanged strategies. A rule over the mark is removed, not adjusted and re-run.
 The count of catches is partly built in, because planting turns any `or/N-M` line into `and/N-M`; the false-alarm
 count is the informative one.
+
+## Result (2026-12-12, code f323807, `reports/range-and-test.json`)
+46 strategies not used for design: warnings on unchanged strategies **0** (mark: at most 3, so the rule is kept). Of 42
+planted OR-to-AND mistakes, 3 were warned by this rule and by no earlier one.
+Of those 3, 2 lost an included study in the planted-error test.
+
+After the run the message wording was softened (it had claimed such a range is "usually" meant as `or/`, which was
+not measured). What is flagged did not change.

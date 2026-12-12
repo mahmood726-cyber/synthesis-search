@@ -1,0 +1,12 @@
+{
+ "protocol": "docs/range-and-protocol.md",
+ "code_commit": "f323807",
+ "strategies": 46,
+ "warns_on_unchanged": [],
+ "planted": 42,
+ "caught_only_by_this_rule": [
+  "CD010558",
+  "CD009591",
+  "CD011126"
+ ]
+}

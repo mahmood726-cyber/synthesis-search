@@ -41,7 +41,7 @@ function andOfAlternatives(node, table) {
     "if they are alternatives for one idea, use OR";
 }
 
-const AND_RANGE = "a range like this is usually meant as or/";
+const AND_RANGE = "if they are alternatives for one idea, use or/";
 
 /** A warning if "and/N-M" joins three or more lines. */
 function andOfRange(node, text) {
