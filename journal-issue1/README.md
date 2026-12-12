@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 05-synthesis-search
-- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
-- **Done:** Headline numbers reproduced by the referee. Corrected a false ownership claim about SYNERGY+, added uncited prior work, reported a silent translator fault; abstract 330 words. The third-test contract was not met (22 of 33; 29 needed). Warnings on planted mistakes: 48 of 79, 32 of them from checks added after first results.
-- **Open:** Cannot be fixed from existing data: contract failure, no user study, no head-to-head comparison, no unseen test, no archive DOI. Also: journal (JATS) build; owner facts.
+- **Status:** REVISED 12 Dec; AI review: minor revision in all three roles; its one new blocking sentence fixed
+- **Done:** The third-test standard was still not met. Adds a look at newly fetched strategies: 377 of 396 PubMed records of included-study reports retrieved (not a fidelity test). Included counts are PubMed records, not studies. Number check 0 mismatches.
+- **Open:** No user study, comparison or archived release; owner facts; judge the unjudged warnings. docs/published-results.md in this repo calls PubMed records known studies.
 

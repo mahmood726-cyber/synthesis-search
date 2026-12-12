@@ -1,4 +1,4 @@
-# Synthesis Search: a free tool that checks an Ovid MEDLINE strategy by running it on PubMed, with held-back tests of its translator
+# Synthesis Search: an open-source tool that translates Ovid MEDLINE strategies to PubMed, and held-back tests that did not meet its agreed standard
 
 **Article type:** Software.
 
@@ -14,15 +14,15 @@
 
 ## Abstract
 
-**Background:** Search strategies for systematic reviews often contain errors. Many are written for Ovid MEDLINE, a subscription service. We built a free tool that runs them on PubMed instead.
+**Background:** Search strategies for systematic reviews often contain errors. Many are written for Ovid MEDLINE, a subscription service. We describe a free tool that translates them and runs them on PubMed.
 
-**Implementation:** Synthesis Search takes an Ovid MEDLINE strategy and, optionally, the PubMed identifiers of studies already known to be relevant. It rewrites the strategy for PubMed, runs it, shows which known studies are missed and at which line, and warns of some faults. It is open source and runs in Python or as a single web page.
+**Implementation:** Synthesis Search takes an Ovid MEDLINE strategy and, optionally, identifiers of studies already known to be relevant. It runs the translated search, shows which known studies are missed and at which line, and warns of some faults. It is open source (MIT licence) and runs in Python or as a single web page (https://github.com/mahmood726-cyber/synthesis-search).
 
-**Methods of testing:** We tested the rewriting three times on published strategies held back from development, comparing results with the original searches. A stricter pass standard was agreed before the third test. We also planted mistakes in strategies used in development and asked whether the tool noticed them.
+**Methods:** We tested the translation three times on published strategies held back from development, comparing results with the original searches. Before the third test a stricter standard was agreed, but the test was run under the older one. We also planted mistakes in development strategies.
 
-**Results:** The tool failed the stricter standard, which was not applied when the third test ran: 22 of 33 strategies met all its per-strategy conditions, where 29 were needed. Other required steps were also skipped. The third test passed only the older, looser mark; the first two failed it. Counting refused strategies as finding nothing, the tool found 145 of 501, 528 of 732 and 869 of 926 included studies. Some rewritten searches returned over twice as many records as the original (at most 377 times). Some lost records with no warning. Of 608 planted mistakes, 79 lost at least one included study. The tool warned of 48 before searching, but 32 of these warnings came from checks added after first results were seen. A further 27 gave no warning and no unrecognised term.
+**Results:** The third test did not meet the agreed standard: 22 of 33 strategies passed where 29 were needed. It passed the older mark, which the first two tests failed. Counting refused strategies as finding nothing, the tool found 145 of 501, 528 of 732 and 869 of 926 included studies. Some translations returned over twice as many records as the original (at most 377 times), and some lost records without warning. Of 608 planted mistakes, 79 lost at least one included study. The tool warned of 48 of these before searching, 32 through checks added after first results were seen; 27 gave no warning and no unrecognised term. The warnings it gave on unchanged strategies in this test were not judged.
 
-**Conclusions:** The tool can show where known studies drop out of a search, but it is not reliable enough to stand in for Ovid MEDLINE or a trained searcher. It searches no Embase. No searcher has tried it, no other tool was compared, and the version described has had no test on unseen strategies. There is no archived release with a DOI.
+**Conclusions:** The tool can show where known studies drop out of a search, but it cannot replace Ovid MEDLINE or a trained searcher. It does not search Embase, has not been tried by searchers or compared with other tools, and has no archived release.
 
 ## Introduction
 
@@ -30,7 +30,7 @@ The search determines what a systematic review can find. Guidance expects severa
 
 Strategies often contain errors. Among 63 MEDLINE strategies from Cochrane reviews, 90.5% had at least one error and 82.5% had an error that could lower recall [4]. In 137 reviews with reproducible MEDLINE or PubMed strategies, 92.7% contained an error [5]. Peer review of search strategies is recommended, and the PRESS guideline gives a checklist for it [6]. Reporting guidance asks for full strategies to be published [7].
 
-Software can help. Medline Transpose is a free web tool that converts strategies between Ovid MEDLINE and PubMed and recommends changes where no exact translation exists [8]. The Polyglot Search Translator converts search strings between database syntaxes; in a randomised trial, people using it were faster and made fewer errors on average than when translating by hand [9]. searchrefiner provides an environment for visualising and refining Boolean queries [10]. Including known relevant studies to check a search, and estimating recall relative to the studies that reviews included, are established ideas [11].
+Software can help. Medline Transpose is a free web tool that converts strategies between Ovid MEDLINE and PubMed and recommends changes where no exact translation exists [8]. The Polyglot Search Translator converts search strings between database syntaxes; in a randomised trial, people using it were faster and made fewer errors on average than when translating by hand [9]. searchrefiner provides an environment for visualising and refining Boolean queries [10]. Including known relevant studies to check a search, and estimating recall relative to the studies that reviews included, are established ideas [11]. Large language models are also being used to draft Boolean queries from a review title or question; in one evaluation median sensitivity was 85% and the interviewed librarians judged that the queries could not be used without scrutiny [12].
 
 Synthesis Search addresses a narrower problem: given an Ovid MEDLINE strategy and some known studies, what does an equivalent search on the free PubMed service find, which known studies does it miss, and where? Translating between Ovid MEDLINE and PubMed is not new [8]; what the tool adds is running the translation and tracing missed known studies to lines. This article describes the software and reports how far its translation can be trusted. We did not compare it with Medline Transpose, Polyglot, searchrefiner or any commercial product, and we make no claim of equivalence to any of them.
 
@@ -62,7 +62,7 @@ Figure 2 shows a result page and Figure 3 the explanation of missed studies. A 9
 
 ### Architecture, requirements and privacy
 
-The Python package needs Python 3.11 or later (developed on 3.13) and no third-party libraries to run; tests use pytest. The single file `app/synthesis-search.html` (about 323 kB (322,631 bytes as committed at 48dab96)) is a JavaScript port that opens from disk in a browser (tried in Chrome only). The port is checked against recorded outputs of the Python code. In a test with simulated replies, the page contacted only the NCBI E-utilities host for a PubMed search; a registry search also contacts ClinicalTrials.gov. The user's strategy is sent to NCBI to be run. No e-mail address is sent. NCBI's usage rules apply, and large runs are restricted to off-peak hours. A register in the repository records access routes and terms for 45 sources; most of them are not searched by the tool.
+The Python package needs Python 3.11 or later (developed on 3.13) and no third-party libraries to run; tests use pytest. The single file `app/synthesis-search.html` (about 323 kB) is a JavaScript port that opens from disk in a browser (tried in Chrome only). The port is checked against recorded outputs of the Python code. In a test with simulated replies, the page contacted only the NCBI E-utilities host for a PubMed search; a registry search also contacts ClinicalTrials.gov. The user's strategy is sent to NCBI to be run. No e-mail address is sent. NCBI's usage rules apply, and large runs are restricted to off-peak hours. A register in the repository records access routes and terms for 45 sources; most of them are not searched by the tool.
 
 The WHO portal is not searched automatically: the user exports a file and the Python version reads it. Permission letters to source owners have been drafted but not sent.
 
@@ -70,17 +70,19 @@ The WHO portal is not searched automatically: the user exports a file and the Py
 
 ### Material
 
-CLEF TAR 2019, Task 2 [12] (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence) gives Cochrane review search strategies in Ovid syntax, the records each search returned, and the studies included. Intervention-review topics were used for development and the first test; diagnostic test accuracy (DTA) topics for the second and third tests.
+CLEF TAR 2019, Task 2 [13] (https://github.com/CLEF-TAR/tar, commit dbc13d02, MIT licence) gives Cochrane review search strategies in Ovid syntax, the records each search returned, and the studies included. Intervention-review topics were used for development and the first test; diagnostic test accuracy (DTA) topics for the second and third tests.
 
 ### Measures
 
-For each translated topic: the share of the original records still in PubMed that the translation retrieves. Also: strategies translated out of those eligible; included studies retrieved (in translated topics, as pre-specified, and, added during peer review, with the listed included studies of refused topics counted as missed); and widening, the number of records returned up to the estimated search date divided by the number of original records. A refusal retrieves nothing.
+For each translated topic: the share of the original records still in PubMed that the translation retrieves. Also: strategies translated out of those eligible; included studies retrieved (in translated topics, as pre-specified, and, as a post hoc analysis, with the listed included studies of refused topics counted as missed); and widening, the number of records returned up to the estimated search date divided by the number of original records. A refusal retrieves nothing.
+
+"Included studies" in the benchmark are counted as the PubMed records listed as included, so a study with several reports may count more than once.
 
 ### Held-back tests
 
 Each test had a protocol in the repository naming the translator commit, with one scored run. All three protocols used this pass mark: median share at least 0.99, at least 9 in 10 translated topics at 0.90 or above, and at least 4 in 5 topics translated. The protocols were committed before the runs (repository history), but none was time-stamped by an outside party, so their dates rest on the repository alone.
 
-Two points qualify these tests. First, the first test's mark was relaxed after development results were seen (from no topic below 0.90 to 9 in 10), and two of its 18 topics were later found to have been displayed before the translator was written. Second, and more important, **the scoring contract agreed for the third test was not applied to it.** On 30 November 2026, after tests 1 and 2, the owner agreed that on the sealed topics a strategy would pass only if it was translated, retrieved at least 99% of the original records still in PubMed and returned at most twice as many; that at least 34 of 39 topics (by the same rule, 29 of 33) had to pass, with no loss unaccompanied by a warning; that the protocol would first be registered outside the repository; and that the sealed topics would not be opened until 63 of 70 strategies already seen passed. The third test was run on 4 December under the earlier pass mark, with only 40 of 70 seen strategies passing and no external registration. The repository holds no decision to waive the contract [OWNER TO CONFIRM: whether and why it was waived]. **The third test fails the contract.** We also report its result under the protocol actually used. The contract's topic conditions were applied to all three tests afterwards; for tests 1 and 2, which preceded the contract, this is descriptive only. Of the contract's requirements, the topic conditions and the count of passing topics can be checked after the fact (and fail in test 3); the requirements for external registration and for the entry gate were not met; the requirement of no unwarned loss was met in test 3 (no translated topic retrieved under 99%).
+Two points qualify these tests. First, the first test's mark was relaxed after development results were seen (from no topic below 0.90 to 9 in 10), and two of its 18 topics were later found to have been displayed before the translator was written. Second, and more important, **the scoring contract agreed for the third test was not applied to it.** On 30 November 2026, after tests 1 and 2, the author set, in a written scoring contract, that on the sealed topics a strategy would pass only if it was translated, retrieved at least 99% of the original records still in PubMed and returned at most twice as many; that at least 34 of 39 topics (by the same rule, 29 of 33) had to pass, with no loss unaccompanied by a warning; that the protocol would first be registered outside the repository; and that the sealed topics would not be opened until 63 of 70 strategies already seen passed. The third test was run on 4 December under the earlier pass mark, with only 40 of 70 seen strategies passing and no external registration. The repository holds no decision to waive the contract [OWNER TO CONFIRM: whether and why it was waived]. **The third test fails the contract.** We also report its result under the protocol actually used. The contract's topic conditions were applied to all three tests afterwards; for tests 1 and 2, which preceded the contract, this is descriptive only. Of the contract's requirements, the topic conditions and the count of passing topics can be checked after the fact (and fail in test 3); the requirements for external registration and for the entry gate were not met; the requirement of no unwarned loss was met in test 3 (no translated topic retrieved under 99%).
 
 None of the protocols is registered outside the authors' repository. Strategies written in PubMed syntax (8 topics in test 2, 6 in test 3) were left out by an eligibility rule stated in the protocols before the runs; no such count is recorded for test 1. Because the choice of exclusion affects the contract count, Results shows it both ways.
 
@@ -92,9 +94,13 @@ What was fixed before results were seen, and what was not, rests on the reposito
 
 A separate protocol, also committed on 8 December (commit c867de1) and run on 12 December (code 48dab96), tests the suggestions of subject headings for missed studies: a heading whose removal loses an included study is taken out of a strategy, and we record whether its name is suggested. One of the 63 strategies failed with a rate limit from PubMed and was run again the same morning.
 
-### Checks made for this article
+### Verification
 
-On 8 December 2026 on a copy of the public code (commit 687e5a8), and again on 10 December 2026 on the then-current public code (commit 48dab96, which changes only the reading of Turkish letters in Ovid text), we ran the Python test suite (1,084 passed and 2 skipped at 687e5a8; 1,086 passed and 2 skipped at 48dab96), the four tests of the JavaScript port against recorded outputs (all cases agreed: 2,725 translation cases, 65 inputs, 277 replayed runs, 270 counted-request cases for each of two checks, and 3,800 bundle cases at 48dab96), the network check, and live PubMed runs of two development examples in the Python version, one of them also in the web page. On 10 December 2026 we also recomputed Tables 2 and 3 and the intervals from the saved result files with a script of our own (supplementary file `recompute_numbers.py`), which gave the same values as the repository's reports. We did not rerun the held-back tests, which are single-use, and did not re-run the live PubMed searches on 10 December. On 12 December 2026 we checked the planted-mistake and heading-suggestion numbers against the saved result files with a second script (supplementary file `verify_numbers.py`), and reproduced the warnings before searching, including those on unchanged strategies, by running the code of commit 48dab96 offline. We did not repeat the PubMed searches behind them.
+The automated tests of the described version passed (commit 48dab96: 1,086 passed, 2 skipped), and the JavaScript port agreed with recorded outputs of the Python code in all cases. The numbers in Tables 2 to 4 and the results on planted mistakes and heading suggestions were recomputed from the saved result files with scripts supplied as supplementary files. The held-back tests are single-use and were not repeated; the PubMed searches behind the saved results were not repeated.
+
+### Use of artificial intelligence
+
+Claude (Anthropic), used through Claude Code, assisted in writing the translator and its tests, in writing the protocols and scoring and planting scripts, in running them, in checking numbers and references, and in drafting the article. Commit records name Claude Sonnet 5.5 [OWNER TO CONFIRM all models and versions used]. No AI system is used by the tool itself when it runs. The author is responsible for the content.
 
 ## Results
 
@@ -102,7 +108,7 @@ On 8 December 2026 on a copy of the public code (commit 687e5a8), and again on 1
 
 Table 2 and Figure 4 give the results.
 
-**Table 2.** Three tests of the translator on strategies held back from development. The contract rows come first because the contract, not the older mark, is the standard set for the third test. Rows marked (R) were added during peer review.
+**Table 2.** Three tests of the translator on strategies held back from development. The contract rows come first because the contract, not the older mark, is the standard set for the third test. Rows marked (R) are post hoc.
 
 | Measure | Test 1: intervention, 28 Nov 2026 | Test 2: DTA, 29 Nov 2026 | Test 3: DTA sealed set, 4 Dec 2026 |
 |---|---|---|---|
@@ -180,7 +186,7 @@ The two checks added afterwards for AND and OR (post hoc) were tested once on 46
 | A term written twice (harmless) | 55 | 0 | 0 | 0 | 0 | 0 |
 | **All kinds** | **608** | **79** | **16** | **48** | **4** | **27** |
 
-Zero harm does not mean no cost. Only lost included studies count as harm, so a mistake that floods the results shows none: AND changed to OR returned a median of 312 times as many records as the unchanged translation, and more than twice as many in 56 of 58 cases. A wrong line number returned more than twice as many in 25 of 56. For the 27 harmful mistakes with neither sign, a searcher holding 5 of the found studies, chosen at random, would on average have had a 66% chance of seeing one go missing, and with 10 a 79% chance. PubMed named an unfound term for 42 of all 63 misspelt words and all 53 misspelt headings, harmful or not; this appears only after a search. The later checker also drew 17 warnings on the 63 unchanged strategies, which were not judged. Several kinds had only 2 or 3 harmful cases.
+Zero harm does not mean no cost. Only lost included studies count as harm, so a mistake that floods the results shows none: AND changed to OR returned a median of 312 times as many records as the unchanged translation, and more than twice as many in 56 of 58 cases. A wrong line number returned more than twice as many in 25 of 56. For the 27 harmful mistakes with neither sign, a searcher holding 5 of the found studies, chosen at random (or all of them where fewer than 5 were found), would on average have had a 66% chance of seeing one go missing, and with 10 (or all) a 79% chance. PubMed named an unfound term for 42 of all 63 misspelt words and all 53 misspelt headings, harmful or not; this appears only after a search. The later checker also drew 17 warnings on the 63 unchanged strategies, which were not judged. Several kinds had only 2 or 3 harmful cases. The 79 harmful mistakes came from 52 strategies and are not independent.
 
 The rule on AND over a range of lines, added after these results, was tested on 46 strategies not used to design it (the pooled planted-mistake counts had been seen). It drew no warning on unchanged strategies and warned of 3 of 42 planted OR-to-AND mistakes that no earlier rule had flagged, 2 of which were harmful. This count is partly built in, because planting turns any such range joined with OR into one joined with AND.
 
@@ -188,19 +194,19 @@ The rule on AND over a range of lines, added after these results, was tested on 
 
 Of the 63 strategies, 12 had a heading whose removal lost an included study. Its name was suggested in 7 of the 12 (58%; exact 95% interval 28% to 85%): 3 of 7 exploded headings and 4 of 5 others. A median of 8 headings was shown, the most shown for any one line, so the searcher still has to choose. This is a small sample of the easiest kind of gap for the rule.
 
+### A look at newly fetched published strategies
+
+On 12 December 2026, after the version described here, a later version of the tool was run on Ovid MEDLINE strategies from Cochrane reviews newly taken from PubMed Central (heart and stroke topics; protocol fixed before any review was fetched, and amended after fetching but before the tool was run, to include supplement files). Of seven reviews with a usable strategy, one strategy was refused. In the other six, the translations retrieved 377 of 396 PubMed records cited as reports of included studies (one study can have several reports). This is not a test of agreement with the original searches, which were not available, and these reviews have since been used to change the tool.
+
 ### Two examples
 
 The live run of the development example CD010355 returned 58 records and all 6 known studies, in both versions (Figure 2). The development topic CD012347 returned 117,414 records and 9 of 11 known studies; the report showed that the two missed trials failed to match the lines defining mental disorders (Figure 3).
-
-### What PubMed holds
-
-A separate measurement of holdings, not of search results, was made on 28 November 2026 with SYNERGY+, a public collection of review decisions [13]. In 42 reviews classed as health (classed after the overall results were seen, from titles, by an AI agent), 93.5% of 2,157 included studies were in PubMed, 0.3% were in Europe PMC [14] only and 6.2% in neither. 55 of 119 reviews in the data could not be measured.
 
 ## Discussion
 
 **Principal findings.** The translator did not meet the standard set for it. In the one test run after the standard was agreed, 22 of 33 topics met the contract's topic conditions where 29 were needed, mainly because seven translated topics returned more than twice the original records and four strategies were refused. The result was reported as a pass only under an older, looser mark. The two earlier tests fell short of that mark. In all three tests, topics where the translator accepted the strategy mostly retained nearly all of the original records still in PubMed (median share 1.0 in tests 1 and 3 and 0.9998 in test 2), but the tested versions refused 12% to 44% of strategies, sometimes returned many times more records, and in held-back tests lost records without a warning (one topic in test 1, one in test 2). Further silent faults were found by inspection (listed in the repository), and others probably remain. In the planted-mistake test the original checker flagged wrong or missing line references and repeated terms and nothing else. With checks added afterwards it warned of 48 of 79 harmful mistakes, and 27 showed no warning and no unfound term.
 
-**What can and cannot be said.** The tests do not show that the tool helps a searcher; nobody has tested it with searchers. They show that, for strategies of the kind in the collection, a translated search often finds known studies that the original found, and they show where it does not. Because the third test was run without meeting the entry gate (40 of 70 seen strategies passing against 63 required), the sealed material is spent and cannot be used again as unseen. The reason the contract was not applied is not recorded in the repository and rests with the owner [OWNER TO CONFIRM]. Until a new, registered test on new strategies is done, the third test should be read as the result of a tune-and-test sequence on strategies of one kind, not as an estimate of performance on a searcher's own strategy.
+**What can and cannot be said.** The tests do not show that the tool helps a searcher; nobody has tested it with searchers. They show that, for strategies of the kind in the collection, a translated search often finds known studies that the original found, and they show where it does not. Because the third test was run without meeting the entry gate (40 of 70 seen strategies passing against 63 required), the sealed material is spent and cannot be used again as unseen. The reason the contract was not applied is not recorded in the repository and is for the author to state [OWNER TO CONFIRM]. Until a new, registered test on new strategies is done, the third test should be read as the result of a tune-and-test sequence on strategies of one kind, not as an estimate of performance on a searcher's own strategy.
 
 A user should therefore read the notes and warnings, compare line counts with Ovid where possible, treat a missed known study as a prompt to look, and not treat finding all known studies as proof of completeness.
 
@@ -209,7 +215,7 @@ A user should therefore read the notes and warnings, compare line counts with Ov
 - Only Ovid MEDLINE strategies are translated, and only PubMed is searched for them. There is no Embase, CENTRAL or Web of Science, and the tool cannot show what they would add.
 - The test collection comes from one organisation and period. All included studies lie within the original MEDLINE results by construction.
 - Topics are not fully independent: two test 2 topics (CD011975 and CD011984) have identical strategies, so the intervals are probably too narrow.
-- The version described has had no test on unseen strategies.
+- The version described has had no test of agreement with original search results on unseen strategies; the later look at six published reviews measured only retrieval of the PubMed records of their included studies' reports.
 - Agreement with an old search is not recall of all relevant studies. PubMed has changed since the searches were run.
 - The collection is public, and the AI system that helped write the translator may have seen it in training.
 - Of 63 translatable benchmark strategies, 30 are marked as not searched exactly as written.
@@ -231,7 +237,7 @@ The next steps, none done, are: a planted-mistake test of the current checker on
 
 - **Project name:** Synthesis Search (package name `allsearch`).
 - **Project home page:** https://github.com/mahmood726-cyber/synthesis-search
-- **Version described:** 0.1.0. The software checks reported here were run at commit 687e5a8 (8 December 2026) and repeated at commit 48dab96 (10 December 2026), which is also the code of the searched planted-mistake and heading tests. The public repository had moved to commit 50c8806 by 12 December 2026, adding, among other changes, further warnings and the saved results of those tests; our software checks were not repeated on it. No release tag, archived release or DOI exists yet [OWNER TO CONFIRM: tag a release and archive it, for example on Zenodo, before submission]. The README's counts of automated tests and its page size were written earlier than the figures in this article and differ from them.
+- **Version described:** 0.1.0. The software checks reported here were run at commit 687e5a8 (8 December 2026) and repeated at commit 48dab96 (10 December 2026), which is also the code of the searched planted-mistake and heading tests. The public repository had moved to commit 1609671 by 12 December 2026, adding, among other changes, further warnings, suggestions of words from missed studies and the saved results of the tests; the software checks and evaluations reported here were not repeated on it. No release tag, archived release or DOI exists yet [OWNER TO CONFIRM: tag a release and archive it, for example on Zenodo, before submission].
 - **Operating systems:** developed and tested on Windows; the code is Python and JavaScript. Other systems not tested.
 - **Programming languages:** Python, JavaScript.
 - **Requirements:** Python 3.11 or later, or a web browser (tested in Chrome); internet access to NCBI.
@@ -248,11 +254,11 @@ AI, artificial intelligence; CENTRAL, Cochrane Central Register of Controlled Tr
 
 **Funding:** [OWNER TO CONFIRM: funding, or "No specific funding was received."]
 
-**Competing interests:** The author is an editor of the journal to which this paper is submitted. The paper must be handled by an independent editor, with outside peer review, and the author must take no part in editorial decisions about it. The author developed the software described, wrote its test protocols, ran the tests and, with an AI assistant, wrote this article, so the results have not been checked by anyone independent of the software. No payment or other benefit from the software or from any search tool or database vendor is known to us [OWNER TO CONFIRM, including any other interests].
+**Competing interests:** The author is an editor of the journal to which this paper is submitted. The paper must be handled by an independent editor, with outside peer review, and the author must take no part in editorial decisions about it. The author developed the software described, wrote its test protocols, ran the tests and, with an AI assistant, wrote this article, so the results have not been checked by anyone independent of the software. No payment or other benefit from the software or from any search tool or database vendor is known to the author [OWNER TO CONFIRM, including any other interests].
 
 **Ethics:** The work used published search strategies and bibliographic records. No people were studied; we did not seek ethics committee approval [OWNER TO CONFIRM].
 
-**Data availability:** Test protocols, benchmark topic sets (MIT licence, from CLEF TAR 2019) and the saved result files from which every number in Tables 2 to 4 can be recomputed are in the repository (folders `docs`, `data/benchmark` and `reports`). The scripts that recompute and check them from those files, and the script that checks the references against Crossref, DataCite and PubMed, are supplementary files to this article. The SYNERGY+ data used for the PubMed-holdings measurement are available from their providers [13] (https://github.com/asreview/synergy-dataset, commit 7efde4a, CC0); they are not copied into this repository. A deposit with a DOI does not yet exist [OWNER TO CONFIRM].
+**Data availability:** Test protocols, benchmark topic sets (MIT licence, from CLEF TAR 2019) and the saved result files from which every number in Tables 2 to 4 can be recomputed are in the repository (folders `docs`, `data/benchmark` and `reports`). Scripts that recompute the numbers from those files and check the references are supplementary files. A deposit with a DOI does not yet exist [OWNER TO CONFIRM].
 
 **Code availability:** The software is at the repository above under the MIT licence; see Availability and requirements for the commits tested and for the absence of an archived release.
 
@@ -282,7 +288,7 @@ AI, artificial intelligence; CENTRAL, Cochrane Central Register of Controlled Tr
 
 ## References
 
-All references were checked against a bibliographic record: 1 to 7, 9 to 11 and 14 on 10 December 2026 (Crossref and, where a PMID is given, PubMed); 8, 12 and 13 on 12 December 2026 (PubMed, the CEUR-WS volume page and DataCite). Reference 14 was published online in 2020 and in the 2021 volume.
+References were checked against Crossref, DataCite, PubMed or the publisher's page.
 
 1. Lefebvre C, Glanville J, Briscoe S, Littlewood A, Marshall C, Metzendorf MI, et al. Searching for and selecting studies. In: Cochrane Handbook for Systematic Reviews of Interventions. 2nd ed. Wiley; 2019. p. 67-107. doi:10.1002/9781119536604.ch4.
 2. Bramer WM, Rethlefsen ML, Kleijnen J, Franco OH. Optimal database combinations for literature searches in systematic reviews: a prospective exploratory study. Syst Rev. 2017;6:245. doi:10.1186/s13643-017-0644-y. PMID: 29208034.
@@ -295,9 +301,8 @@ All references were checked against a bibliographic record: 1 to 7, 9 to 11 and 
 9. Clark JM, Sanders S, Carter M, Honeyman D, Cleo G, Auld Y, et al. Improving the translation of search strategies using the Polyglot Search Translator: a randomized controlled trial. J Med Libr Assoc. 2020;108:195-207. doi:10.5195/jmla.2020.834. PMID: 32256231.
 10. Scells H, Zuccon G. searchrefiner. In: Proceedings of the 27th ACM International Conference on Information and Knowledge Management. 2018. p. 1939-1942. doi:10.1145/3269206.3269215.
 11. Sampson M, Zhang L, Morrison A, Barrowman NJ, Clifford TJ, Platt RW, et al. An alternative to the hand searching gold standard: validating methodological search filters using relative recall. BMC Med Res Methodol. 2006;6:33. doi:10.1186/1471-2288-6-33. PMID: 16848895.
-12. Kanoulas E, Li D, Azzopardi L, Spijker R. CLEF 2019 technology assisted reviews in empirical medicine overview. In: CLEF 2019 Working Notes. CEUR Workshop Proceedings, vol 2380; 2019. https://ceur-ws.org/Vol-2380/paper_250.pdf.
-13. van der Kuil T, Westerbeek E, de Bruin J, Fang Q, van de Schoot R. SYNERGY+: a large-scale, curated benchmark dataset of expert screening decisions for systematic reviews [preprint]. Zenodo; 2026. doi:10.5281/zenodo.23687208.
-14. Ferguson C, Araújo D, Faulk L, Gou Y, Hamelers A, Huang Z, et al. Europe PMC in 2020. Nucleic Acids Res. 2021;49:D1507-D1514. doi:10.1093/nar/gkaa994. PMID: 33180112.
+12. Adam GP, DeYoung J, Paul A, Saldanha IJ, Balk EM, Trikalinos TA, et al. Literature search sandbox: a large language model that generates search queries for systematic reviews. JAMIA Open. 2024;7:ooae098. doi:10.1093/jamiaopen/ooae098. PMID: 39323560.
+13. Kanoulas E, Li D, Azzopardi L, Spijker R. CLEF 2019 technology assisted reviews in empirical medicine overview. In: CLEF 2019 Working Notes. CEUR Workshop Proceedings, vol 2380; 2019. https://ceur-ws.org/Vol-2380/paper_250.pdf.
 
 ## Appendix 1. Reporting checklist
 
@@ -318,7 +323,7 @@ PRISMA-S [7] applies to reports of reviews and is not claimed here: this article
 | Protocol fixed before testing, and departures | Methods of testing, Held-back tests |
 | Development results separated from held-back results | Results |
 | Failures and refusals counted | Table 2; Results |
-| Automated tests | Methods of testing, Checks made |
+| Automated tests | Methods of testing, Verification |
 | Limitations | Discussion |
 | Protocol registered outside the repository | No (stated as a failure of the third test) |
 | Scoring rules applied as agreed | No for test 3 (Methods; Results; Table 2) |
