@@ -2759,6 +2759,18 @@ function andOfAlternatives(node, table) {
     "if they are alternatives for one idea, use OR";
 }
 
+const AND_RANGE = "a range like this is usually meant as or/";
+
+/** A warning if "and/N-M" joins three or more lines. */
+function andOfRange(node, text) {
+  const found = /^\s*and\/([0-9]+)-([0-9]+)/i.exec(text);
+  if (!(found && node instanceof ovid.Bool && node.op === "and")) return "";
+  const first = Number(found[1]), last = Number(found[2]);
+  if (last - first < 2) return "";
+  return `joins lines ${first} to ${last} with AND, so a record must match every one: ` +
+    `${AND_RANGE}${first}-${last}`;
+}
+
 /** The line that makes the final result, looking through limits and copies. */
 function resultLine(table, number) {
   for (;;) {
@@ -2778,6 +2790,7 @@ const combination = (node) => node instanceof ovid.Not ||
 /** The warnings about how lines are joined: shown at the top, not only in the list. */
 const joins = (findings) => findings.filter((f) =>
   f.message === ENDS_IN_OR || f.message.includes("most of them single terms") ||
+  f.message.includes(AND_RANGE) ||
   f.message.endsWith(ovid.NOT_A_LINE_NUMBER));
 
 /** Findings as {line, level ("error"|"warning"), message}. */
@@ -2838,7 +2851,7 @@ function lint(rawLines) {
     for (const line of lines) if (!used.has(line.number)) add(line.number, "warning", UNUSED);
     const table = new Map(lines.map((l) => [l.number, l]));
     for (const line of lines) {
-      const message = andOfAlternatives(line.node, table);
+      const message = andOfAlternatives(line.node, table) || andOfRange(line.node, line.text);
       if (message) add(line.number, "warning", message);
     }
     const [number, node] = resultLine(table, lines.length);

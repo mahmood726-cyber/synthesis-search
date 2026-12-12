@@ -1,4 +1,5 @@
 """Find faults in a search strategy without running it."""
+import re
 from collections import Counter
 
 from . import ovid
@@ -44,6 +45,21 @@ def _and_of_alternatives(node, table):
             "if they are alternatives for one idea, use OR")
 
 
+AND_RANGE = "a range like this is usually meant as or/"
+
+
+def _and_of_range(node, text):
+    """A warning if "and/N-M" joins three or more lines."""
+    found = re.match(r"\s*and/([0-9]+)-([0-9]+)", text, re.IGNORECASE)
+    if not (found and isinstance(node, ovid.Bool) and node.op == "and"):
+        return ""
+    first, last = int(found[1]), int(found[2])
+    if last - first < 2:
+        return ""
+    return (f"joins lines {first} to {last} with AND, so a record must match every one: "
+            f"{AND_RANGE}{first}-{last}")
+
+
 def _result_line(table, number):
     """The line that makes the final result, looking through limits and copies."""
     while True:
@@ -68,6 +84,7 @@ def joins(findings):
     """The warnings about how lines are joined: shown at the top, not only in the list."""
     return [f for f in findings
             if f["message"] == ENDS_IN_OR or "most of them single terms" in f["message"]
+            or AND_RANGE in f["message"]
             or f["message"].endswith(ovid.NOT_A_LINE_NUMBER)]
 
 
@@ -126,7 +143,8 @@ def lint(raw_lines):
                 add(line.number, "warning", UNUSED)
         table = {line.number: line for line in lines}
         for line in lines:
-            if message := _and_of_alternatives(line.node, table):
+            if message := (_and_of_alternatives(line.node, table)
+                           or _and_of_range(line.node, line.text)):
                 add(line.number, "warning", message)
         number, node = _result_line(table, len(lines))
         if isinstance(node, ovid.Bool) and node.op == "or" and sum(

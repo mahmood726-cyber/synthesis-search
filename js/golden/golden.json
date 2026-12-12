@@ -4953,6 +4953,53 @@ false
 },
 {
 "lines": [
+"(a or b).tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "a",
+"fields": [
+"tw"
+]
+},
+{
+"t": "Term",
+"text": "b",
+"fields": [
+"tw"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(a[tiab] OR b[tiab])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "(a1 adj2 b1 adj2 c1).ti."
 ],
 "parsed": [
@@ -5975,6 +6022,53 @@ true
 },
 {
 "lines": [
+"(c or d).tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "c",
+"fields": [
+"tw"
+]
+},
+{
+"t": "Term",
+"text": "d",
+"fields": [
+"tw"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(c[tiab] OR d[tiab])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
+}
+]
+},
+{
+"lines": [
 "(child* or infant.ti.).ti,ab."
 ],
 "parsed": [
@@ -6201,6 +6295,53 @@ false
 "query": "(e[ti] OR f[ti])",
 "refused": "",
 "notes": []
+}
+]
+},
+{
+"lines": [
+"(e or f).tw."
+],
+"parsed": [
+{
+"number": 1,
+"error": "",
+"notes": [],
+"node": {
+"t": "Bool",
+"op": "or",
+"parts": [
+{
+"t": "Term",
+"text": "e",
+"fields": [
+"tw"
+]
+},
+{
+"t": "Term",
+"text": "f",
+"fields": [
+"tw"
+]
+}
+]
+}
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "(e[tiab] OR f[tiab])",
+"refused": "",
+"notes": [
+[
+1,
+"may differ",
+"Ovid .tw. also searches heading words and substance names, which PubMed [tiab] does not: this line may lose records",
+false
+]
+]
 }
 ]
 },
@@ -9950,6 +10091,27 @@ false
 "notes": [
 "bracketed note ignored"
 ],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: refers to line 1, which is not an earlier line.",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"1 and 2 and 3"
+],
+"parsed": [
+{
+"number": 1,
+"error": "refers to line 1, which is not an earlier line.",
+"notes": [],
 "node": null
 }
 ],
@@ -36753,6 +36915,27 @@ true
 },
 {
 "lines": [
+"and/2-3"
+],
+"parsed": [
+{
+"number": 1,
+"error": "range 2-3 refers to lines that are not earlier lines",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: range 2-3 refers to lines that are not earlier lines",
+"notes": []
+}
+]
+},
+{
+"lines": [
 "and_to_or"
 ],
 "parsed": [
@@ -53142,6 +53325,27 @@ false
 "number": 1,
 "query": "",
 "refused": "line 1: unexpected '('",
+"notes": []
+}
+]
+},
+{
+"lines": [
+"joins lines 1 to 3 with AND, so a record must match every one: a range like this is usually meant as or/1-3"
+],
+"parsed": [
+{
+"number": 1,
+"error": "expected a term, found '/'",
+"notes": [],
+"node": null
+}
+],
+"rows": [
+{
+"number": 1,
+"query": "",
+"refused": "line 1: expected a term, found '/'",
 "notes": []
 }
 ]
