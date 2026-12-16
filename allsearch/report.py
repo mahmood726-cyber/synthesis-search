@@ -34,8 +34,13 @@ def _suggestions(r):
         return ""
     out = ["<div class='card'><b>Subject headings you could consider</b>"]
     filters = suggest.trial_filters(r["strategy"])
+    limits = suggest.limits(r["strategy"])
     for number, stopped, items in found:
         studies = "1 known study" if stopped == 1 else f"{stopped} known studies"
+        if number in limits:
+            out.append(f"<p>Line {number} stops {studies}. It is a limit, such as dates or language, so no "
+                       "subject heading would help: compare the limit with those records.</p>")
+            continue
         if number in filters:
             out.append(f"<p>Line {number} stops {studies}. It is a trial filter, so no headings are "
                        "suggested for it: a topic term added there lets any kind of study through. Read those "
@@ -178,7 +183,6 @@ def render(r):
     elif not r["missed"]:
         out.append("<p class='card'>No known study in PubMed was missed.</p>")
     texts = {b["line"]: b for b in r["blocks"]}
-    out.append(_suggestions(r))
     for study in r["missed"]:
         out.append(f"<div class='card'><b>{escape(study['title']) or 'Title unavailable'}</b>"
                    f"<p class='mut'>{escape(study['year'])} · {_link(study['pmid'])}</p>")
@@ -195,6 +199,7 @@ def render(r):
                        + "</p>")
         out.append("</div>")
 
+    out.append(_suggestions(r))
     out.append("<h2>What a record has to satisfy</h2>")
     for block in r["blocks"]:
         kind = "Must match" if block["wanted"] else "Excluded"

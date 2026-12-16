@@ -35,8 +35,16 @@ function* terms(node, table, seen) {
   }
 }
 
+const TRIAL_TYPES = new Set(["randomized controlled trial", "controlled clinical trial"]);
+
+/** Line numbers that are a limit (dates, language, humans): no topic heading belongs there. */
+export function limits(strategy) {
+  return new Set(ovid.parse(strategy).filter((l) => l.text.toLowerCase().startsWith("limit ")).map((l) => l.number));
+}
+
 /**
- * Line numbers that filter by study design: a publication type naming trials, under them.
+ * Line numbers that filter by study design: a publication type naming trials under them,
+ * or one of the two trial types written as words in any field.
  * Nothing is suggested for these. A topic term added there lets any kind of study through.
  */
 export function trialFilters(strategy) {
@@ -44,7 +52,8 @@ export function trialFilters(strategy) {
   const out = new Set();
   for (const [number, line] of table) {
     for (const t of terms(line.node, table, new Set())) {
-      if (t.fields.includes("pt") && t.text.toLowerCase().includes("trial")) out.add(number);
+      const text = t.text.toLowerCase();
+      if ((t.fields.includes("pt") && text.includes("trial")) || TRIAL_TYPES.has(text)) out.add(number);
     }
   }
   return out;

@@ -71,8 +71,14 @@ function suggestions(r) {
   if (!found.length) return "";
   const out = ["<div class='card'><b>Subject headings you could consider</b>"];
   const filters = suggest.trialFilters(r.strategy);
+  const limits = suggest.limits(r.strategy);
   for (const [number, stopped, items] of found) {
     const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
+    if (limits.has(number)) {
+      out.push(`<p>Line ${number} stops ${studies}. It is a limit, such as dates or language, so no ` +
+        "subject heading would help: compare the limit with those records.</p>");
+      continue;
+    }
     if (filters.has(number)) {
       out.push(`<p>Line ${number} stops ${studies}. It is a trial filter, so no headings are ` +
         "suggested for it: a topic term added there lets any kind of study through. Read those " +
@@ -158,7 +164,6 @@ export function render(r) {
     out.push("<p class='card'>No known study in PubMed was missed.</p>");
   }
   const texts = new Map(r.blocks.map((b) => [b.line, b]));
-  out.push(suggestions(r));
   for (const study of r.missed) {
     out.push(`<div class='card'><b>${escape(study.title) || "Title unavailable"}</b>` +
       `<p class='mut'>${escape(study.year)} · ${link(study.pmid)}</p>`);
@@ -174,6 +179,7 @@ export function render(r) {
     out.push("</div>");
   }
 
+  out.push(suggestions(r));
   out.push("<h2>What a record has to satisfy</h2>");
   for (const block of r.blocks) {
     const kind = block.wanted ? "Must match" : "Excluded";

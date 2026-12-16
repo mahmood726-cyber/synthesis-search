@@ -12,6 +12,12 @@ GENERIC = frozenset((
     "Young Adult", "Adolescent", "Child", "Child, Preschool", "Infant", "Infant, Newborn",
     "Pregnancy", "Treatment Outcome", "Time Factors", "Follow-Up Studies", "Prospective Studies",
     "Retrospective Studies"))
+TRIAL_TYPES = frozenset(("randomized controlled trial", "controlled clinical trial"))
+
+
+def limits(strategy):
+    """Line numbers that are a limit (dates, language, humans): no topic heading belongs there."""
+    return {line.number for line in ovid.parse(strategy) if line.text.lower().startswith("limit ")}
 
 
 def written(name):
@@ -41,13 +47,15 @@ def _terms(node, table, seen):
 
 
 def trial_filters(strategy):
-    """Line numbers that filter by study design: a publication type naming trials, under them.
+    """Line numbers that filter by study design, under them a publication type naming trials
+    or one of the two trial types written as words in any field.
 
     Nothing is suggested for these. A topic term added there lets any kind of study through.
     """
     table = {line.number: line for line in ovid.parse(strategy)}
     return {number for number, line in table.items()
-            if any("pt" in t.fields and "trial" in t.text.lower() for t in _terms(line.node, table, set()))}
+            if any(("pt" in t.fields and "trial" in t.text.lower()) or t.text.lower() in TRIAL_TYPES
+                   for t in _terms(line.node, table, set()))}
 
 
 def headings(report):
