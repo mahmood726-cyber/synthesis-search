@@ -143,7 +143,10 @@ export class Compiler {
     }
     if (Compiler._tooLarge(result)) result = shorter(result); // same meaning, fewer wildcards
     if (Compiler._tooLarge(result)) {
-      throw new Untranslatable(`line ${line}: more truncated words than PubMed can search`);
+      const stars = result.split("*").length - 1;
+      throw new Untranslatable(`line ${line}: more truncated words than PubMed can search: it needs ${stars} ` +
+        `wildcards (*) and PubMed allows ${MAX_TRUNCATED}. To run it, split one long OR group ` +
+        "into two searches and merge their records");
     }
     if (result === ALL || result === NONE) {
       throw new Untranslatable(`line ${line}: nothing in it can be expressed in PubMed`);

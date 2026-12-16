@@ -18,3 +18,11 @@ dates (lines 120-123), and the review lists older studies too, so this is not a 
 are missed for that reason was not measured.
 
 PMC9631864 has few repeats to remove. Of the four published searches once refused, three now run.
+
+## Combining saved searches does not get round the limit
+
+Tried on 16 December 2026 before building anything: two searches of 150 wildcards each were saved on PubMed's
+history server, then combined by number. PubMed refused the combination with the same message. Running the
+halves separately and merging record numbers inside the tool is possible but was not built: it would change the
+counts, explanations, links and downloads for one known published search. The refusal now says how many
+wildcards the search needs and suggests splitting it.

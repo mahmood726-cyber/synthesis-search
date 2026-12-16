@@ -131,7 +131,10 @@ class Compiler:
         if self._too_large(result):
             result = shrink.shorter(result)  # same meaning, fewer wildcards
         if self._too_large(result):
-            raise Untranslatable(f"line {line}: more truncated words than PubMed can search")
+            raise Untranslatable(
+                f"line {line}: more truncated words than PubMed can search: it needs {result.count('*')} "
+                f"wildcards (*) and PubMed allows {MAX_TRUNCATED}. To run it, split one long OR group "
+                "into two searches and merge their records")
         if result is ALL or result is NONE:
             raise Untranslatable(f"line {line}: nothing in it can be expressed in PubMed")
         return result
