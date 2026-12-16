@@ -35,6 +35,10 @@ def _suggestions(r):
     out = ["<div class='card'><b>Subject headings you could consider</b>"]
     filters = suggest.trial_filters(r["strategy"])
     limits = suggest.limits(r["strategy"])
+    same = {}  # lines that would print the same list share one
+    for number, stopped, items in found:
+        if items and number not in limits and number not in filters:
+            same.setdefault((stopped, tuple(items)), []).append(number)
     for number, stopped, items in found:
         studies = "1 known study" if stopped == 1 else f"{stopped} known studies"
         if number in limits:
@@ -50,7 +54,12 @@ def _suggestions(r):
             out.append(f"<p>Line {number} stops {studies}. Their records carry no further subject heading "
                        "to suggest: look for words in the titles below.</p>")
             continue
-        out.append(f"<p>Line {number} stops {studies}. Headings on those records that your strategy does "
+        numbers = same[stopped, tuple(items)]
+        if number != numbers[0]:
+            continue
+        who = (f"Line {number} stops" if len(numbers) == 1 else
+               f"Lines {', '.join(map(str, numbers[:-1]))} and {numbers[-1]} each stop")
+        out.append(f"<p>{who} {studies}. Headings on those records that your strategy does "
                    "not name:</p><ul>" + "".join(
                        f"<li><code>{escape(line)}</code> on {count} of {stopped}</li>"
                        for line, count in items) + "</ul>")

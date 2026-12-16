@@ -35,3 +35,8 @@ def test_the_page_says_nothing_was_changed_and_escapes_names():
     html = report._suggestions(run([("1", ["<b>x"])], [(2, True, ["1"])]))
     assert "<b>x" not in html
     assert "Nothing has been changed" in report._suggestions(run([("1", ["Budesonide"])], [(2, True, ["1"])]))
+
+
+def test_lines_with_the_same_list_share_it():
+    card = report._suggestions(run([("1", ["Budesonide"])], [(1, True, ["1"]), (2, True, ["1"])]))
+    assert "Lines 1 and 2 each stop 1 known study" in card and card.count("exp Budesonide/") == 1

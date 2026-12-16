@@ -3422,6 +3422,12 @@ function suggestions(r) {
   const out = ["<div class='card'><b>Subject headings you could consider</b>"];
   const filters = suggest.trialFilters(r.strategy);
   const limits = suggest.limits(r.strategy);
+  const same = new Map();   // lines that would print the same list share one
+  for (const [number, stopped, items] of found) {
+    if (!items.length || limits.has(number) || filters.has(number)) continue;
+    const key = JSON.stringify([stopped, items]);
+    same.set(key, [...(same.get(key) || []), number]);
+  }
   for (const [number, stopped, items] of found) {
     const studies = stopped === 1 ? "1 known study" : `${stopped} known studies`;
     if (limits.has(number)) {
@@ -3440,7 +3446,11 @@ function suggestions(r) {
         "to suggest: look for words in the titles below.</p>");
       continue;
     }
-    out.push(`<p>Line ${number} stops ${studies}. Headings on those records that your strategy does ` +
+    const numbers = same.get(JSON.stringify([stopped, items]));
+    if (number !== numbers[0]) continue;
+    const who = numbers.length === 1 ? `Line ${number} stops`
+      : `Lines ${numbers.slice(0, -1).join(", ")} and ${numbers[numbers.length - 1]} each stop`;
+    out.push(`<p>${who} ${studies}. Headings on those records that your strategy does ` +
       "not name:</p><ul>" + items.map(([line, count]) =>
         `<li><code>${escape(line)}</code> on ${count} of ${stopped}</li>`).join("") + "</ul>");
   }
