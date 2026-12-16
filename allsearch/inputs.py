@@ -147,14 +147,24 @@ def strategy_lines(text):
         "wrapped onto two, causes this.")
 
 
+PUBMED_LINK = re.compile(
+    r"https?://(?:pubmed\.ncbi\.nlm\.nih\.gov|(?:www\.)?ncbi\.nlm\.nih\.gov/pubmed)/"
+    r"([0-9]{1,9})/?(?:\?[^\s,;]*)?(?![^\s,;])", re.I)
+
+
 def pmids(text, where="the PMID list"):
-    """One PMID per line, optionally written 'PMID: 123'. Anything else is an error."""
+    """PMIDs, written as numbers, 'PMID: 123' or PubMed links. Anything else is an error.
+
+    Several may share a row, separated by spaces, commas or semicolons. They must then have
+    five digits or more, so that "21,835,638" is not read as three studies.
+    """
     out = []
     for number, raw in enumerate(text.splitlines(), 1):
-        value = re.sub(r"^\s*PMID\s*:?\s*", "", raw, flags=re.I).strip().rstrip(",;")
-        if not value:
-            continue
-        if not re.fullmatch(r"\d{1,9}", value):
+        value = PUBMED_LINK.sub(r"\1", raw)
+        value = re.sub(r"PMID\s*:?\s*", " ", value, flags=re.I)
+        found = [part for part in re.split(r"[\s,;]+", value) if part]
+        shortest = 5 if len(found) > 1 else 1
+        if not all(re.fullmatch(r"\d{%d,9}" % shortest, part) for part in found):
             raise ValueError(f"{where}, row {number}: not a PMID: {raw.strip()[:60]!r}")
-        out.append(value)
+        out.extend(found)
     return out

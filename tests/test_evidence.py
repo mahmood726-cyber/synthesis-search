@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from allsearch import __main__ as cli
+from allsearch import __main__ as cli, inputs
 from allsearch import diff, report, stats, xray
 
 from test_xray import SEEDS, STRATEGY, client
@@ -120,3 +120,11 @@ def test_pmid_file_is_strict(tmp_path):
     bad.write_text("Smith 2019, 123\n", encoding="utf-8")   # the year must not become a PMID
     with pytest.raises(ValueError):
         cli.read_pmids(bad)
+
+
+def test_pmids_may_be_links_or_share_a_row():
+    assert inputs.pmids("21835638, 22762307; 22770692") == ["21835638", "22762307", "22770692"]
+    assert inputs.pmids("https://pubmed.ncbi.nlm.nih.gov/22762307/?from=x PMID: 23357523") == ["22762307", "23357523"]
+    for wrong in ("21,835,638", "https://doi.org/10.1002/1", "https://pubmed.ncbi.nlm.nih.gov/22762307/figure", "Smith 2012"):
+        with pytest.raises(ValueError):
+            inputs.pmids(wrong)

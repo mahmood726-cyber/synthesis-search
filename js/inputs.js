@@ -136,14 +136,19 @@ export function strategyLines(text) {
 /** One PMID per line, optionally written 'PMID: 123'. Anything else is an error. */
 export function pmids(text, where = "the PMID list") {
   const out = [];
+  // Numbers, "PMID: 123" or PubMed links. Several on a row need five digits or more each,
+  // so that "21,835,638" is not read as three studies.
+  const link = rx(String.raw`https?://(?:pubmed\.ncbi\.nlm\.nih\.gov|(?:www\.)?ncbi\.nlm\.nih\.gov/pubmed)/` +
+    String.raw`([0-9]{1,9})/?(?:\?(?:(?!${SP}|[,;]).)*)?(?!(?!${SP}|[,;]).)`, "giu");
+  const label = rx(String.raw`PMID${SP}*:?${SP}*`, "giu");
+  const between = rx(String.raw`(?:${SP}|[,;])+`, "u");
   splitlines(text).forEach((raw, k) => {
-    let value = pyStrip(raw.replace(rx(String.raw`^${SP}*PMID${SP}*:?${SP}*`, "iu"), ""));
-    value = value.replace(/[,;]+$/, ""); // rstrip(",;")
-    if (!value) return;
-    if (!full(String.raw`${DIG}{1,9}`).test(value)) {
+    const found = raw.replace(link, "$1").replace(label, " ").split(between).filter(Boolean);
+    const whole = full(String.raw`${DIG}{${found.length > 1 ? 5 : 1},9}`);
+    if (!found.every((part) => whole.test(part))) {
       throw new Error(`${where}, row ${k + 1}: not a PMID: ${pyRepr(cpSlice(pyStrip(raw), 0, 60))}`);
     }
-    out.push(value);
+    out.push(...found);
   });
   return out;
 }
