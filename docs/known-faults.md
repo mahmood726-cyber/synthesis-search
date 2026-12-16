@@ -44,7 +44,8 @@ found several. There are probably others.
   one real run looked at (CD012347, lines about mental disorders), most suggestions did not fit the line.
 - **Other lines after NOT can still keep too much:** everything excluded is translated narrowly. The one case where a
   line excludes a limited copy of itself is handled since 12 December 2026 ([results](not-limit-results.md)).
-- **Very large searches are refused:** 2 of 14 published searches have more truncated words than PubMed can search.
+- **Very large searches are refused:** 1 of 14 published searches has more than PubMed's 256 wildcards, even after
+  rewriting without changing its meaning ([results](wildcard-limit-results.md)).
 - **Trial filters are recognised only by `.pt.` terms naming trials;** other design filters still get heading
   suggestions. There are no word suggestions: they were mostly noise and were removed ([results](published-results.md)).
 - **Some mistakes that lose studies show no warning:** 27 of 79 harmful planted mistakes showed neither a warning
@@ -63,8 +64,8 @@ found several. There are probably others.
   on 29 saved strategies (`reports/pt-exact.json`; development and held-out topics already
   scored): no original record lost, 389 of 221,671 records fewer. Exactness against Ovid's own
   counts has not been measured again.
-- Above 250 truncated terms, truncated words are widened to their stems, which adds
-  records. The limit is judged from one failure, not published by PubMed.
+- Above 256 truncated terms, truncated words are widened to their stems, which adds
+  records. The limit is the one PubMed's error message states.
 - `.dt.` is refused.
 
 - Refused although Ovid accepts it: any strategy with one unreadable line, even an unused

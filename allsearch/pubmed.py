@@ -12,15 +12,14 @@ import math
 import re
 from dataclasses import dataclass
 
-from . import ovid
+from . import ovid, shrink
 
 ALL = object()   # "cannot express; treat as everything" (wanted side)
 NONE = object()  # "cannot express; treat as nothing" (excluded side)
 MIN_STEM = 4     # PubMed needs four characters before '*'
 MAX_VARIANTS = 800  # enough to spell out two wildcards in one word
 MAX_QUERY = 1_000_000  # characters
-# PubMed failed with 309 truncated terms; queries with up to 173 have run.
-MAX_TRUNCATED = 250
+MAX_TRUNCATED = 256  # PubMed's own limit, from its error message
 UNREADABLE = re.compile(r"[:=!@^|~\\<>;%\u2217]")  # not understood in a word
 STOPWORDS = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
              "of", "on", "or", "the", "to", "with"}
@@ -129,6 +128,8 @@ class Compiler:
             self.compact = True
             self.notes, self.variants, self._cache = {}, set(), {}
             result = self.compile(node, wanted, line or 0)
+        if self._too_large(result):
+            result = shrink.shorter(result)  # same meaning, fewer wildcards
         if self._too_large(result):
             raise Untranslatable(f"line {line}: more truncated words than PubMed can search")
         if result is ALL or result is NONE:

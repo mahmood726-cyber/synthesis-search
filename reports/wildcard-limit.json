@@ -1,0 +1,25 @@
+{
+ "requests": 5,
+ "reviews": [
+  {
+   "id": "PMC10463554",
+   "wildcards_before": 286,
+   "wildcards_after": 138,
+   "same_meaning": true,
+   "javascript_identical": true,
+   "refused": "",
+   "records": 1903,
+   "listed": 126,
+   "found": 34,
+   "in_pubmed": 126
+  },
+  {
+   "id": "PMC9631864",
+   "wildcards_before": 278,
+   "wildcards_after": 276,
+   "same_meaning": true,
+   "javascript_identical": true,
+   "refused": "line 35: more truncated words than PubMed can search"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 // Port of allsearch/pubmed.py: compile a parsed strategy into a PubMed query.
 // Every departure from the Ovid meaning is recorded as a Note.
 import * as ovid from "./ovid.js";
+import { shorter } from "./shrink.js";
 import { SP, DIG, pyStrip, stripChars, splitWS, cpLen, pyRepr, pyReprList, isAlnum, isAlpha, cmpCodePoints } from "./pystr.js";
 
 export const ALL = { name: "ALL" };   // "cannot express; treat as everything" (wanted side)
@@ -8,7 +9,7 @@ export const NONE = { name: "NONE" }; // "cannot express; treat as nothing" (exc
 export const MIN_STEM = 4;            // PubMed needs four characters before '*'
 export const MAX_VARIANTS = 800;
 export const MAX_QUERY = 1_000_000;   // characters
-export const MAX_TRUNCATED = 250;
+export const MAX_TRUNCATED = 256;
 const UNREADABLE = /[:=!@^|~\\<>;%∗]/u; // not understood in a word
 const STOPWORDS = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "is", "it",
   "of", "on", "or", "the", "to", "with"]);
@@ -140,6 +141,7 @@ export class Compiler {
       this.notes = new Map(); this.variants = new Set(); this._cache = new Map();
       result = this.compile(node, wanted, line || 0);
     }
+    if (Compiler._tooLarge(result)) result = shorter(result); // same meaning, fewer wildcards
     if (Compiler._tooLarge(result)) {
       throw new Untranslatable(`line ${line}: more truncated words than PubMed can search`);
     }
