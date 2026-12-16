@@ -30,6 +30,7 @@ def main():
         def after(strategy, button, shown):
             page.goto(APP)
             page.locator("textarea").first.fill(strategy)
+            page.locator("#k").scroll_into_view_if_needed()   # a person who has scrolled down the form
             press(page, button)
             page.wait_for_selector(shown, timeout=90000)
             page.wait_for_timeout(300)
@@ -40,6 +41,8 @@ def main():
             "check, unreadable": after(UNREADABLE, "Check the translation", "main .card.bad"),
             "run, failed": after(GOOD, "Run the search", "main .card.bad"),
         }
+        on_screen = page.evaluate("() => { const r = document.querySelector('main .card.bad').getBoundingClientRect();"
+                                  " return r.top >= 0 && r.top < innerHeight; }")
         # Cancel while a search is waiting: focus goes back to the Run button.
         page.goto(APP)
         page.locator("textarea").first.fill(GOOD)
@@ -55,9 +58,10 @@ def main():
         "cancel": lambda f: f[0] == "BUTTON" and f[3].startswith("Run the search"),
     }
     wrong = [name for name, where in found.items() if not wanted[name](where)]
+    print(f"{'ok' if on_screen else 'WRONG':5} run, failed: the reason is on screen")
     for name, where in found.items():
         print(f"{'WRONG' if name in wrong else 'ok':5} {name}: {where[0]} id={where[1]!r} {where[3]!r}")
-    return 1 if wrong else 0
+    return 1 if wrong or not on_screen else 0
 
 
 if __name__ == "__main__":

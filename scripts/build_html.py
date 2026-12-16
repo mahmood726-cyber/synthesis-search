@@ -294,6 +294,7 @@ function announce(message) {
 function focusHeading() {
   const h = document.querySelector("h1");
   if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+  window.scrollTo(0, 0);   // a new report: show its summary, not the place the old form was scrolled to
 }
 // Take a keyboard or screen-reader user to what changed. False if it is not on the page.
 function focusOn(selector) {
@@ -301,6 +302,7 @@ function focusOn(selector) {
   if (!el) return false;
   if (!el.matches("button,input,textarea,select,a[href]")) el.setAttribute("tabindex", "-1");
   el.focus({ preventScroll: true });
+  if (el.matches(".card.bad")) el.scrollIntoView({ block: "center" });   // the reason must be on screen
   return true;
 }
 function render(html) {
@@ -684,7 +686,9 @@ async function postRun(path, f) {
       const r = await A.exportRecords(f.strategy || "", f.format || "nbib", client(runSig));
       if (myRun !== runId) return;
       if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); unlock(); return; }
-      return showShell(r.html, state);
+      showShell(r.html, state);
+      if (focusOn("main .card.bad")) announce("The download could not be made. The reason is shown below the box.");
+      return;
     }
     front();
   } catch (e) {
