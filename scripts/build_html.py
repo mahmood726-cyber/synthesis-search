@@ -305,6 +305,12 @@ function focusOn(selector) {
   if (el.matches(".card.bad")) el.scrollIntoView({ block: "center" });   // the reason must be on screen
   return true;
 }
+// A search that could not be run: put the reason on screen. A refused strategy comes back as its
+// translation, which opens with why; anything else is a red card. False if it is neither.
+function showReason() {
+  if (focusOn("#translation")) { document.getElementById("translation").scrollIntoView({ block: "start" }); return true; }
+  return focusOn("main .card.bad");
+}
 function render(html) {
   // A results report is a whole document; the other answers are the body for the shell.
   const cleaned = html.replace("<a href='/who'>WHO trial registers</a><a href='/scoreboard'>Self-test</a>", "");
@@ -678,7 +684,7 @@ async function postRun(path, f) {
       if (myRun !== runId) return;
       const shown = r.html.startsWith("<!doctype") ? render(r.html) : showShell(r.html, state);
       // A whole document is a report; anything else here is a reason the search did not run.
-      if (!r.html.startsWith("<!doctype") && focusOn("main .card.bad")) announce("The search could not be run. The reason is shown below the box.");
+      if (!r.html.startsWith("<!doctype") && showReason()) announce("The search could not be run. The reason is shown below the box.");
       else { focusHeading(); announce("The results are ready."); }
       return shown;
     }
@@ -687,7 +693,7 @@ async function postRun(path, f) {
       if (myRun !== runId) return;
       if (r.kind === "file") { save(r); if (busy) busy.classList.remove("on"); unlock(); return; }
       showShell(r.html, state);
-      if (focusOn("main .card.bad")) announce("The download could not be made. The reason is shown below the box.");
+      if (showReason()) announce("The download could not be made. The reason is shown below the box.");
       return;
     }
     front();

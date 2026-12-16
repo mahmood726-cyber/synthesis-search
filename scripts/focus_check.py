@@ -43,6 +43,10 @@ def main():
         }
         on_screen = page.evaluate("() => { const r = document.querySelector('main .card.bad').getBoundingClientRect();"
                                   " return r.top >= 0 && r.top < innerHeight; }")
+        # A strategy that reads but cannot be searched: its reason comes with the translation.
+        after("asthma.zz.", "Run the search", "#translation")
+        refused = page.evaluate("() => { const r = document.getElementById('translation').getBoundingClientRect();"
+                                " return r.top >= 0 && r.top < innerHeight / 2; }")
         # Cancel while a search is waiting: focus goes back to the Run button.
         page.goto(APP)
         page.locator("textarea").first.fill(GOOD)
@@ -59,9 +63,10 @@ def main():
     }
     wrong = [name for name, where in found.items() if not wanted[name](where)]
     print(f"{'ok' if on_screen else 'WRONG':5} run, failed: the reason is on screen")
+    print(f"{'ok' if refused else 'WRONG':5} run, refused: the reason is on screen")
     for name, where in found.items():
         print(f"{'WRONG' if name in wrong else 'ok':5} {name}: {where[0]} id={where[1]!r} {where[3]!r}")
-    return 1 if wrong or not on_screen else 0
+    return 1 if wrong or not on_screen or not refused else 0
 
 
 if __name__ == "__main__":
