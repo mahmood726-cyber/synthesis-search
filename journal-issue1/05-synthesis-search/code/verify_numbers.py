@@ -143,18 +143,19 @@ row("Included studies retrieved, refused topics counted as missed (R)", lambda t
 c("| Translator commit | 774990a | 265b2b4 | cb94b2c |")
 
 # abstract and text built from the same values
-c(f"{T3['p3']} of {T3['n']} strategies passed where {T3['need']} were needed")
+c(f"{T3['p3']} of {T3['n']} strategies passed where {T3['need']} were needed (exact 95% interval for the share passing {T3['ci'][0]:.2f} to {T3['ci'][1]:.2f})")
+c(f"included studies in the three tests. Some translations returned more than twice as many records as the original (at most {max(t['wmax'] for t in T):.0f} times)")
 c(f"the tool found {T1['found']} of {T1['all']}, {T2['found']} of {T2['all']} and {T3['found']} of {T3['all']} included studies")
-c(f"(at most {max(t['wmax'] for t in T):.0f} times)")
 c(f"**Test 3 fails the scoring contract agreed for it**: {T3['p3']} of {T3['n']} topics met the three conditions, against {T3['need']} of {T3['n']} needed")
 c(f"gives {T3['p3']} of {T3['n'] + T3['left']}, against {need(T3['n'] + T3['left'])} needed")
 c("Seven translated topics returned more than twice the original records and four were refused.")
 must(T3["over2"] == 7 and T3["n"] - T3["tr"] == 4 and T3["under99"] == 0, "seven, four, none")
 c("No translated topic lost more than 1% of records.")
-c(f"a search returning two to {max(t['wmax'] for t in T):.0f} times as many records")
+c(f"a search returning more than twice as many records as the original, and up to {max(t['wmax'] for t in T):.0f} times as many,")
 c(f"{T3['p3']} of {T3['n']} topics met the contract's topic conditions where {T3['need']} were needed")
 c(f"(median share {T1['median']:.1f} in tests 1 and 3 and {T2['median']:.4f} in test 2), but the tested versions refused "
-  f"{pc(1 - T3['tr'] / T3['n'])} to {pc(1 - T1['tr'] / T1['n'])} of strategies")
+  f"{pc(1 - T3['tr'] / T3['n'])} to {pc(1 - T1['tr'] / T1['n'])} of strategies "
+  f"({T3['n'] - T3['tr']} of {T3['n']} in test 3, {T2['n'] - T2['tr']} of {T2['n']} in test 2 and {T1['n'] - T1['tr']} of {T1['n']} in test 1)")
 c(f"the refused-topic counts ({T1['missed']}, {T2['missed']} and {T3['missed']})")
 c(f"Strategies translated: {T1['tr']} of {T1['n']}, {T2['tr']} of {T2['n']}, {T3['tr']} of {T3['n']}. Meeting all three contract topic conditions: "
   f"{T1['p3']} of {T1['n']}, {T2['p3']} of {T2['n']}, {T3['p3']} of {T3['n']}. Included studies found, counting refused topics as missed: "
@@ -249,6 +250,14 @@ sw, sh = K["spelling_word"], K["spelling_heading"]
 c(f"PubMed named an unfound term for {sum(bool(r['unrecognised']) for r in sw)} of all {len(sw)} misspelt words and all {len(sh)} misspelt headings")
 must(all(r["unrecognised"] for r in sh), "all headings named")
 rec("The later checker also drew 17 warnings on the 63 unchanged strategies", "docs/seeded-results.md", r"gives 17 warnings across the 63")
+rec("against 14 for the original checker", "docs/seeded-results.md", r"gives 17 warnings across the 63")
+c(f"The unchanged strategies drew {u} warnings from this checker. The later checker used for Table 4 drew 17 on the same 63 (see below), so the two counts differ by {17 - u}; the saved files do not itemise the {17 - u}.")
+must(17 - u == 3, "17 minus 14 is 3")
+rec("(commit b3a3ee2)", "docs/seeded-results.md", r"gives 17 warnings across the 63")
+must("warn when a line number would be searched as a word" in git("log", "-1", "--format=%s", "b3a3ee2").stdout, "b3a3ee2 subject")
+RERUN = PAPER / "test_rerun_22dec.txt"
+rec("the Python tests were run at the current head of the repository (commit 946d980) and gave 1,130 passed and 2 skipped", RERUN, r"commit 946d980", r"1130 passed, 2 skipped")
+must(git("rev-parse", "--short", "946d980").stdout.strip() == "946d980", "946d980 exists")
 must(all(1 < tally(K[k])[1] <= 3 for k in K if k not in ("or_to_and", "line_wrong", "and_to_or", "term_repeated")), "2 or 3 harmful cases")
 c("Several kinds had only 2 or 3 harmful cases.")
 c(f"With checks added afterwards it warned of {w1} of {harm} harmful mistakes, and {neither} showed no warning and no unfound term.")
@@ -390,7 +399,7 @@ must(len(re.findall(r"\S+", TEXT.split("## Abstract")[1].split("## Introduction"
 # ---------------------------------------------------------------- git: commits and dates
 log = git("log", "--all", "--format=%h %ad", "--date=format:%e %B %Y").stdout
 days = {" ".join(line.split()[1:]) for line in log.splitlines()}
-docs = " ".join(p.read_text(encoding="utf-8", errors="replace") for p in (REPO / "docs").glob("*.md"))
+docs = " ".join(p.read_text(encoding="utf-8", errors="replace") for p in (REPO / "docs").glob("*.md")) + " " + (PAPER / "test_rerun_22dec.txt").read_text(encoding="utf-8")
 for m in re.finditer(r"(?<![\w-])(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7}(?![\w-])", TEXT):
     N["git"] += 1
     if git("cat-file", "-e", m.group() + "^{commit}").returncode:
