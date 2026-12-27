@@ -321,6 +321,9 @@ function render(html) {
   if (style) tag.textContent = style.textContent + THEME_CSS;
   document.title = doc.title || "Synthesis Search";
   document.body.innerHTML = doc.body.innerHTML;
+  // Presentation only; no change to the replayed report HTML or downloadable records.
+  const main = document.querySelector("main");
+  if (main) main.insertAdjacentHTML("afterbegin", "<p class='mut' id='ams-brand'>Search support for the Ahmad Meta-analysis System (AMS): PSX for independently checked screening and extraction; Ahmad Meta for statistical analysis.</p>");
   // A results report has its own header: give it the same light/dark button as the form page.
   const nav = document.querySelector("header.top nav");
   if (nav && !document.getElementById("theme")) {

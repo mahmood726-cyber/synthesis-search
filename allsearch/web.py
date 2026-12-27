@@ -1097,7 +1097,14 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def _write(self, reply):
-        body = reply.body.encode("utf-8", "replace")
+        # Presentation only: keep the underlying page outputs, downloadable records and
+        # recorded JS/Python replay fixtures unchanged.
+        content = reply.body
+        if reply.kind != "file":
+            content = content.replace("<main>", "<main><p class='mut' id='ams-brand'>"
+                                      "Search support for the Ahmad Meta-analysis System (AMS): PSX for independently checked screening and extraction; Ahmad Meta for statistical analysis."
+                                      "</p>", 1)
+        body = content.encode("utf-8", "replace")
         self.send_response(reply.status)
         if reply.kind == "file":
             self.send_header("Content-Type", "text/plain; charset=utf-8")

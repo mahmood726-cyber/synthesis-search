@@ -52,6 +52,15 @@ def test_front_page_has_the_form_and_one_fixed_script_the_policy_allows(server):
     assert body == web.SCRIPT and "fetch" not in body and "XMLHttpRequest" not in body
 
 
+def test_ams_brand_is_visible_without_changing_page_logic(server):
+    for path, form in (("/", None), ("/translate", {"strategy": TEXT, "known": ""})):
+        status, html = call(server, path, form)
+        assert status == 200 and html.count("id='ams-brand'") == 1
+        assert "Ahmad Meta-analysis System (AMS)" in html
+        assert "PSX for independently checked screening and extraction" in html
+    assert "ams-brand" not in web.page("")
+
+
 def test_example_fills_the_form(server):
     status, html = call(server, "/?example=CD010526")
     assert status == 200 and "Dental cavity liners/" in html and "16683683" in html

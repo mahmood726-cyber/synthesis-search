@@ -1,5 +1,7 @@
 # Synthesis Search
 
+Search support for the Ahmad Meta-analysis System (AMS): PSX for independently checked screening and extraction; Ahmad Meta for statistical analysis. This is a separate search-assistance tool, not a replacement for the PSX search sign-off or independent human screening.
+
 Called AllSearch until 8 December 2026. The code folder, Python package and dated test records keep that name.
 
 Synthesis Search checks a database search strategy before you rely on it. Paste an **Ovid MEDLINE** strategy, and the PubMed
